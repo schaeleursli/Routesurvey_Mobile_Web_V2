@@ -63,12 +63,12 @@ const handleAccept = async () => {
 }
 
 .scroll-box {
-    background: rgb(0 0 0 / 4%);
-    border-radius: 12px;
+    background: var(--palette-black-a4);
+    border-radius: var(--radius-lg);
     padding: 1rem;
     max-height: 300px;
     overflow-y: auto;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     line-height: 1.5;
     color: var(--text-secondary);
     border: 1px solid var(--border);
@@ -87,7 +87,7 @@ const handleAccept = async () => {
     align-items: flex-start;
     gap: 0.75rem;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: var(--font-size-0-95rem);
     color: var(--text-primary);
     user-select: none;
 }

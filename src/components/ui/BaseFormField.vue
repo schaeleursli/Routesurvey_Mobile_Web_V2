@@ -162,16 +162,27 @@ const handleEndIconClick = (event) => {
     padding: var(--spacing-sm) var(--spacing-md);
     font-size: var(--font-size-base);
     color: var(--text-primary);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     outline: none;
     width: 100%;
+}
+
+.base-form-field__textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: var(--font-family-base);
+    line-height: 1.5;
+}
+
+.base-form-field__select {
+    cursor: pointer;
 }
 
 .base-form-field__input:focus,
 .base-form-field__textarea:focus,
 .base-form-field__select:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-focus-ring);
+    box-shadow: var(--shadow-offset-0-0-0-4) var(--accent-focus-ring);
 }
 
 .base-form-field__input-wrapper {
@@ -193,7 +204,7 @@ const handleEndIconClick = (event) => {
     right: 1rem;
     color: var(--text-secondary);
     z-index: 1;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: var(--motion-all-300ms-standard);
 }
 
 .base-form-field__end-icon--clickable {
@@ -250,17 +261,6 @@ const handleEndIconClick = (event) => {
     opacity: 0.5;
     cursor: not-allowed;
     background: var(--bg-elevated);
-}
-
-.base-form-field__textarea {
-    resize: vertical;
-    min-height: 80px;
-    font-family: var(--font-family-base);
-    line-height: 1.5;
-}
-
-.base-form-field__select {
-    cursor: pointer;
 }
 
 .base-form-field__checkbox {

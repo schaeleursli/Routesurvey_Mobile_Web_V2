@@ -222,16 +222,16 @@ const handleItemClick = (item) => {
 
 .panel-header h3 {
     margin: 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .status-badge {
-    padding: 4px 12px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: 700;
+    padding: var(--spacing-2xs) var(--spacing-sm);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-11px);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
 }
 
@@ -260,7 +260,7 @@ const handleItemClick = (item) => {
     display: flex;
     justify-content: space-between;
     margin-bottom: var(--spacing-xs);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .summary-item .label {
@@ -268,7 +268,7 @@ const handleItemClick = (item) => {
 }
 
 .summary-item .value {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -292,10 +292,10 @@ const handleItemClick = (item) => {
     border: none;
     border-bottom: 2px solid transparent;
     cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .tab.active {
@@ -315,15 +315,15 @@ const handleItemClick = (item) => {
 
 .section h4 {
     margin: 0 0 var(--spacing-sm) 0;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .conflict-item {
     padding: var(--spacing-sm);
     margin-bottom: var(--spacing-xs);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     border-left: 3px solid;
 }
 
@@ -344,10 +344,10 @@ const handleItemClick = (item) => {
 }
 
 .severity-badge {
-    padding: 2px 6px;
-    border-radius: 3px;
-    font-size: 10px;
-    font-weight: 700;
+    padding: var(--spacing-2px) var(--spacing-6px);
+    border-radius: var(--radius-3px);
+    font-size: var(--font-size-10px);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
     background: var(--accent-bg);
     color: var(--accent);
@@ -365,7 +365,7 @@ const handleItemClick = (item) => {
 
 .conflict-message {
     flex: 1;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
 }
 
@@ -373,9 +373,9 @@ const handleItemClick = (item) => {
     padding: var(--spacing-sm);
     margin-bottom: var(--spacing-xs);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .required-item:hover {
@@ -384,7 +384,7 @@ const handleItemClick = (item) => {
 }
 
 .required-item.missing {
-    background: rgba(var(--danger-rgb), 0.05);
+    background: var(--tint-danger-a5);
 }
 
 .item-header {
@@ -399,12 +399,12 @@ const handleItemClick = (item) => {
     align-items: center;
     gap: var(--spacing-xs);
     flex: 1;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
 }
 
 .status-icon {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     color: var(--success);
 }
 
@@ -413,7 +413,7 @@ const handleItemClick = (item) => {
 }
 
 .item-meta {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
     margin-bottom: var(--spacing-xs);
 }
@@ -423,8 +423,8 @@ const handleItemClick = (item) => {
     border: none;
     padding: var(--spacing-xs) 0;
     cursor: pointer;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     color: var(--accent);
     display: flex;
     align-items: center;
@@ -435,17 +435,17 @@ const handleItemClick = (item) => {
     margin-top: var(--spacing-xs);
     padding: var(--spacing-xs);
     background: var(--bg-elevated);
-    border-radius: 4px;
-    font-size: 12px;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-xs);
 }
 
 .rationale-content ul {
     margin: 0;
-    padding-left: 20px;
+    padding-left: var(--spacing-20px);
 }
 
 .rationale-content li {
-    margin-bottom: 4px;
+    margin-bottom: var(--spacing-2xs);
     color: var(--text-secondary);
 }
 </style>

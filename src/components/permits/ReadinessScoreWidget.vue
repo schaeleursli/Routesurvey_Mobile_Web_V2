@@ -62,7 +62,7 @@ const scoreClass = computed(() => {
 .score-circle {
     width: 80px;
     height: 80px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -77,8 +77,8 @@ const scoreClass = computed(() => {
 }
 
 .score-circle.score-good {
-    border-color: #4CAF50;
-    background: rgb(76 175 80 / 10%);
+    border-color: var(--palette-green-508);
+    background: var(--palette-green-508-a10);
 }
 
 .score-circle.score-fair {
@@ -92,16 +92,16 @@ const scoreClass = computed(() => {
 }
 
 .score-value {
-    font-size: 32px;
-    font-weight: 700;
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
     line-height: 1;
     color: var(--text-primary);
 }
 
 .score-label {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .score-breakdown {
@@ -111,13 +111,13 @@ const scoreClass = computed(() => {
 .breakdown-item {
     display: flex;
     gap: var(--spacing-xs);
-    margin-bottom: 4px;
-    font-size: 12px;
+    margin-bottom: var(--spacing-2xs);
+    font-size: var(--font-size-xs);
 }
 
 .breakdown-item .count {
     color: var(--danger);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     min-width: 40px;
 }
 

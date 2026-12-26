@@ -242,7 +242,7 @@ const savePreferences = async () => {
 }
 
 .tab-content {
-    animation: fadeIn 0.3s ease-in-out;
+    animation: fade-in 0.3s ease-in-out;
 }
 
 .section-title {
@@ -264,7 +264,7 @@ const savePreferences = async () => {
     padding: var(--spacing-xs) 0;
 }
 
-@keyframes fadeIn {
+@keyframes fade-in {
     from {
         opacity: 0;
         transform: translateY(10px);

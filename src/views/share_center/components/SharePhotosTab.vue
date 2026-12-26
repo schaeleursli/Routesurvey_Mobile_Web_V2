@@ -344,12 +344,12 @@ watch(() => props.routePoints, () => {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
     margin-bottom: 1rem;
     padding: 0.75rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
 }
 
@@ -371,25 +371,25 @@ watch(() => props.routePoints, () => {
     top: 0.75rem;
     right: 0.75rem;
     background: var(--success);
-    color: white;
-    border-radius: 50%;
+    color: var(--palette-white);
+    border-radius: var(--radius-50pct);
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
-    z-index: 10;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+    font-size: var(--font-size-0-8rem);
+    z-index: var(--layer-10);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a15);
 }
 
 .photo-img {
     width: 100%;
     height: 120px;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     margin-bottom: 0.75rem;
-    transition: transform 0.2s ease;
+    transition: var(--motion-transform-200ms);
 }
 
 .photo-card:hover .photo-img {
@@ -402,19 +402,19 @@ watch(() => props.routePoints, () => {
 }
 
 .photo-title {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     margin-bottom: 0.25rem;
-    line-height: 1.4;
-    word-break: break-word;
+    line-height: var(--line-height-1-4);
+    overflow-wrap: anywhere;
 }
 
 .photo-meta {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
-    font-weight: 500;
-    letter-spacing: 0.2%;
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-0-2pct);
 }
 
 .no-photos-message {
@@ -424,7 +424,7 @@ watch(() => props.routePoints, () => {
 }
 
 .no-photos-message i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     margin-bottom: 1rem;
     color: var(--text-secondary);
     opacity: 0.5;
@@ -433,13 +433,13 @@ watch(() => props.routePoints, () => {
 .no-photos-message h3 {
     margin-bottom: 0.5rem;
     color: var(--text-primary);
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
 }
 
 .no-photos-message p {
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .download-all-button {
@@ -455,7 +455,7 @@ watch(() => props.routePoints, () => {
 .progress-bar {
     height: 8px;
     background-color: var(--bg-elevated);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     overflow: hidden;
     border: 1px solid var(--border);
 }
@@ -463,16 +463,16 @@ watch(() => props.routePoints, () => {
 .progress-fill {
     height: 100%;
     background-color: var(--accent);
-    transition: width 0.3s ease;
-    border-radius: 4px;
+    transition: var(--motion-width-300ms);
+    border-radius: var(--radius-4px);
 }
 
 .progress-text {
     text-align: center;
     margin-top: 0.5rem;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 /* Responsive Design - Following Design System Guidelines */
@@ -493,7 +493,7 @@ watch(() => props.routePoints, () => {
     }
 
     .photos-instructions {
-        font-size: 13px;
+        font-size: var(--font-size-sm);
         padding: 0.5rem;
     }
 }
@@ -509,11 +509,11 @@ watch(() => props.routePoints, () => {
     }
 
     .photo-title {
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .photo-meta {
-        font-size: 11px;
+        font-size: var(--font-size-11px);
     }
 }
 </style>

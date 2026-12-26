@@ -191,6 +191,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, onMounted, inject, computed, onUnmounted, nextTick } from 'vue';
 import SubscriptionPlansController from "@/controllers/subscription_plans/subscription_plans_controller";
 // AuthController removed
@@ -698,21 +699,21 @@ const initializeStripe = async () => {
         // Get current theme
         const isDarkTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark';
         const themeColors = isDarkTheme ? {
-            colorPrimary: '#0d6efd',
-            colorBackground: '#212529',
-            colorText: '#e9ecef',
+            colorPrimary: paint.blue478,
+            colorBackground: paint.slate855,
+            colorText: paint.slate75,
             colorDanger: 'var(--error)',
-            colorSuccess: '#198754',
-            colorBorder: 'rgba(255, 255, 255, 0.1)',
-            colorPlaceholder: '#6c757d'
+            colorSuccess: paint.teal686,
+            colorBorder: paint.whiteAlpha10,
+            colorPlaceholder: paint.slate543
         } : {
-            colorPrimary: '#0d6efd',
-            colorBackground: '#ffffff',
-            colorText: '#212529',
+            colorPrimary: paint.blue478,
+            colorBackground: paint.white,
+            colorText: paint.slate855,
             colorDanger: 'var(--error)',
-            colorSuccess: '#198754',
-            colorBorder: '#dee2e6',
-            colorPlaceholder: '#6c757d'
+            colorSuccess: paint.teal686,
+            colorBorder: paint.slate114,
+            colorPlaceholder: paint.slate543
         };
 
         elements.value = stripe.value.elements({
@@ -840,14 +841,14 @@ onUnmounted(() => {
 
 .status-title h4 {
     margin: 0;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .status-title i {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--accent);
 }
 
@@ -864,7 +865,7 @@ onUnmounted(() => {
 
 .subscription-text,
 .trial-text {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-primary);
     margin-bottom: 0.25rem;
 }
@@ -875,12 +876,12 @@ onUnmounted(() => {
     gap: 1rem;
     padding: 0.5rem;
     background: var(--bg-elevated);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
 .plan-name-compact h4 {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0 0 0.25rem;
 }
@@ -892,13 +893,13 @@ onUnmounted(() => {
 }
 
 .plan-price-compact .price {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-bold);
     color: var(--accent);
 }
 
 .plan-price-compact .period {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
 }
 
@@ -910,8 +911,8 @@ onUnmounted(() => {
     gap: 0.375rem;
     padding: 0.375rem 0.625rem;
     background: var(--bg-elevated);
-    border-radius: 6px;
-    font-size: 0.8125rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-0-8125rem);
     color: var(--text-secondary);
     margin-top: 0.5rem;
 }
@@ -920,7 +921,7 @@ onUnmounted(() => {
 .remaining-days i,
 .billing-cycle i {
     color: var(--accent);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .subscription-actions {
@@ -942,8 +943,8 @@ onUnmounted(() => {
 }
 
 .plan-header-modal h4 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin-bottom: 0.5rem;
 }
@@ -956,13 +957,13 @@ onUnmounted(() => {
 }
 
 .plan-price-modal .price {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     color: var(--accent);
 }
 
 .plan-price-modal .period {
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
     color: var(--text-secondary);
 }
 
@@ -971,8 +972,8 @@ onUnmounted(() => {
 }
 
 .features-section h5 {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin-bottom: 1rem;
 }
@@ -991,7 +992,16 @@ onUnmounted(() => {
     gap: 0.75rem;
     padding: 0.75rem;
     border-bottom: 1px solid var(--border);
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
+}
+
+.features-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    font-size: var(--font-size-0-8125rem);
+    transition: var(--motion-all-200ms);
 }
 
 .features-list-modal li:last-child {
@@ -1002,14 +1012,28 @@ onUnmounted(() => {
     background: var(--bg-elevated);
 }
 
+.feature-enabled {
+    color: var(--success);
+    font-size: var(--font-size-0-875rem);
+}
+
 .features-list-modal .feature-enabled {
     color: var(--success);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
+}
+
+.feature-disabled-icon {
+    color: var(--error);
+    font-size: var(--font-size-0-875rem);
 }
 
 .features-list-modal .feature-disabled-icon {
     color: var(--error);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
+}
+
+.feature-disabled {
+    opacity: 0.6;
 }
 
 .features-list-modal .feature-disabled {
@@ -1017,7 +1041,7 @@ onUnmounted(() => {
 }
 
 .features-list-modal span {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-primary);
 }
 
@@ -1027,8 +1051,8 @@ onUnmounted(() => {
 }
 
 .plans-section h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0;
 }
@@ -1050,8 +1074,8 @@ onUnmounted(() => {
 }
 
 .plan-header h4 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin-bottom: 0.25rem;
 }
@@ -1064,13 +1088,13 @@ onUnmounted(() => {
 }
 
 .plan-price-header .price {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-bold);
     color: var(--accent);
 }
 
 .plan-price-header .period {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
 }
 
@@ -1079,8 +1103,8 @@ onUnmounted(() => {
 }
 
 .plan-features h5 {
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-875rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin-bottom: 0.75rem;
 }
@@ -1091,31 +1115,8 @@ onUnmounted(() => {
     margin: 0;
 }
 
-.features-list li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.25rem 0;
-    font-size: 0.8125rem;
-    transition: all 0.2s ease;
-}
-
 .features-list li:hover {
     transform: translateX(3px);
-}
-
-.feature-enabled {
-    color: var(--success);
-    font-size: 0.875rem;
-}
-
-.feature-disabled-icon {
-    color: var(--error);
-    font-size: 0.875rem;
-}
-
-.feature-disabled {
-    opacity: 0.6;
 }
 
 .subscribe-button {
@@ -1132,8 +1133,8 @@ onUnmounted(() => {
 }
 
 .payment-header h4 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin-bottom: 0.5rem;
 }
@@ -1143,7 +1144,7 @@ onUnmounted(() => {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
     margin: 0;
 }
@@ -1161,18 +1162,18 @@ onUnmounted(() => {
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1rem;
-    background: rgb(232 62 140 / 10%);
+    background: var(--palette-rose-424-a10);
     border: 1px solid var(--error);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: var(--error);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     margin-bottom: 1rem;
 }
 
 .stripe-card-element {
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--bg-surface);
     min-height: 40px;
     margin-bottom: 1.5rem;

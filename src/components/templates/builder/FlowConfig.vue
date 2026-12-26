@@ -2,11 +2,11 @@
     <div class="flow-config">
         <!-- 4. Impact Hint Toast (Positioned Absolute or Fixed relative to container) -->
         <Transition name="toast">
-            <div v-if="hintMessage" class="impact-hint-toast bg-dark text-white p-2 rounded small shadow-sm position-fixed start-50 translate-middle-x" style="z-index: 1060; bottom: 20px;">
+            <div v-if="hintMessage" class="impact-hint-toast bg-dark text-white p-2 rounded small shadow-sm position-fixed start-50 translate-middle-x" style="z-index: var(--layer-1060); bottom: 20px;">
                 <i class="bi bi-info-circle me-2"></i> {{ hintMessage }}
             </div>
         </Transition>
-        <h6 class="text-uppercase text-muted mb-3 font-weight-bold" style="font-size: 0.75rem;">Workflow Steps</h6>
+        <h6 class="text-uppercase text-muted mb-3 font-weight-bold config-heading">Workflow Steps</h6>
         
         <div class="alert alert-info small">
             <i class="bi bi-info-circle me-1"></i>
@@ -110,8 +110,12 @@ function onUpdate(items = steps.value) {
 </script>
 
 <style scoped>
+.config-heading {
+    font-size: var(--font-size-0-75rem);
+}
+
 .step-card {
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 .cursor-move {
     cursor: grab;
@@ -123,7 +127,7 @@ function onUpdate(items = steps.value) {
 /* Toast Animations */
 .toast-enter-active,
 .toast-leave-active {
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy */
+    transition: var(--motion-all-300ms-bounce); /* Bouncy */
 }
 
 .toast-enter-from,

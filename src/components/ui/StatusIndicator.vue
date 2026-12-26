@@ -54,7 +54,7 @@ const iconComponent = computed(() => {
     padding: 0.375rem 0.75rem;
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
 .status-indicator__icon {
@@ -63,7 +63,7 @@ const iconComponent = computed(() => {
     justify-content: center;
     width: 1.25rem;
     height: 1.25rem;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     flex-shrink: 0;
 }
 
@@ -73,32 +73,32 @@ const iconComponent = computed(() => {
 }
 
 .status-indicator__title {
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     margin-bottom: 0;
 }
 
 .status-indicator__description {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 /* Status Variants */
 .status-indicator--verified .status-indicator__icon {
     background: var(--success);
-    color: white;
+    color: var(--palette-white);
 }
 
 .status-indicator--caution .status-indicator__icon {
     background: var(--warning);
-    color: white;
+    color: var(--palette-white);
 }
 
 .status-indicator--blocked .status-indicator__icon {
     background: var(--error);
-    color: white;
+    color: var(--palette-white);
 }
 
 /* Responsive adjustments */
@@ -114,11 +114,11 @@ const iconComponent = computed(() => {
     }
 
     .status-indicator__title {
-        font-size: 11px;
+        font-size: var(--font-size-11px);
     }
 
     .status-indicator__description {
-        font-size: 10px;
+        font-size: var(--font-size-10px);
     }
 }
 </style>

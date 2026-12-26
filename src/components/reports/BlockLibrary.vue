@@ -348,7 +348,7 @@ function getVariableIcon(title) {
     display: flex;
     flex-wrap: nowrap;
     gap: 16px;
-    margin-bottom: 16px;
+    margin-bottom: var(--spacing-md);
     border-bottom: 1.5px solid var(--border);
     overflow: auto hidden;
     scrollbar-width: thin;
@@ -366,7 +366,7 @@ function getVariableIcon(title) {
 
 .library-tabs::-webkit-scrollbar-thumb {
     background-color: var(--text-secondary);
-    border-radius: 2px;
+    border-radius: var(--radius-2px);
 }
 
 .library-tabs::-webkit-scrollbar-thumb:hover {
@@ -377,13 +377,13 @@ function getVariableIcon(title) {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 16px;
+    padding: var(--spacing-xs) var(--spacing-md);
     background: none;
     border: none;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     cursor: pointer;
-    transition: all var(--transition-normal);
-    font-size: 14px;
+    transition: var(--motion-all-normal);
+    font-size: var(--font-size-base);
     font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
     white-space: nowrap;
@@ -404,7 +404,7 @@ function getVariableIcon(title) {
 }
 
 .tab-button i {
-    font-size: 1em;
+    font-size: var(--font-size-1em);
 }
 
 .tab-content {
@@ -435,7 +435,7 @@ function getVariableIcon(title) {
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     cursor: grab;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: var(--motion-all-200ms-standard);
     user-select: none;
     text-align: center;
     aspect-ratio: 1; /* Make them square-ish */
@@ -456,17 +456,17 @@ function getVariableIcon(title) {
 }
 
 .library-block i {
-    font-size: 24px; /* Larger icons */
+    font-size: var(--font-size-3xl); /* Larger icons */
     color: var(--accent);
-    margin-bottom: 4px;
+    margin-bottom: var(--spacing-2xs);
     width: auto;
 }
 
 .library-block span {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
-    font-weight: 500;
-    line-height: 1.2;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-1-2);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;

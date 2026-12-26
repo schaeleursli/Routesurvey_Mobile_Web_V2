@@ -347,14 +347,14 @@ watch(() => props.routeId, () => {
 }
 
 .document-title {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     margin: 0;
     color: var(--text-primary);
 }
 
 .document-meta {
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     color: var(--text-secondary);
     display: flex;
     gap: 1rem;
@@ -385,12 +385,12 @@ watch(() => props.routeId, () => {
 }
 
 .panel-header h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-95rem);
+    font-weight: var(--font-weight-semibold);
     margin: 0;
     text-transform: uppercase;
     color: var(--text-secondary);
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .versions-list {
@@ -403,7 +403,7 @@ watch(() => props.routeId, () => {
     padding: 1rem;
     border-bottom: 1px solid var(--border);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
 .version-item:hover {
@@ -411,7 +411,7 @@ watch(() => props.routeId, () => {
 }
 
 .version-item.active {
-    background: rgba(var(--primary-rgb), 0.05);
+    background: var(--tint-primary-a5);
     border-left: 3px solid var(--primary);
 }
 
@@ -421,10 +421,10 @@ watch(() => props.routeId, () => {
 
 .v-badge {
     background: var(--bg-elevated);
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    padding: var(--spacing-2px) var(--spacing-6px);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-0-8rem);
+    font-weight: var(--font-weight-semibold);
     border: 1px solid var(--border);
 }
 
@@ -433,13 +433,13 @@ watch(() => props.routeId, () => {
 }
 
 .v-date {
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: var(--font-size-0-9rem);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
 .v-note {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     color: var(--text-secondary);
 }
 
@@ -463,7 +463,7 @@ watch(() => props.routeId, () => {
 }
 
 .current-file {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
@@ -490,7 +490,7 @@ watch(() => props.routeId, () => {
 }
 
 .preview-placeholder i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     opacity: 0.5;
 }
 
@@ -515,7 +515,7 @@ watch(() => props.routeId, () => {
 .share-card {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 1rem;
 }
 
@@ -526,8 +526,8 @@ watch(() => props.routeId, () => {
 }
 
 .share-label {
-    font-weight: 600;
-    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-0-9rem);
 }
 
 .share-actions {
@@ -540,7 +540,7 @@ watch(() => props.routeId, () => {
     border: none;
     cursor: pointer;
     color: var(--text-secondary);
-    padding: 2px;
+    padding: var(--spacing-2px);
 }
 
 .btn-icon:hover {
@@ -551,7 +551,7 @@ watch(() => props.routeId, () => {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     color: var(--text-secondary);
     margin-bottom: 0.25rem;
 }
@@ -566,31 +566,31 @@ watch(() => props.routeId, () => {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 1000;
+    z-index: var(--layer-1000);
 }
 
 .modal-card {
     background: var(--bg-surface);
     padding: 2rem;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     width: 400px;
-    box-shadow: 0 10px 25px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-10-25) var(--palette-black-a10);
 }
 
 .form-label {
     display: block;
     margin-bottom: 0.5rem;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .form-select {
     width: 100%;
     padding: 0.5rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border);
     background: var(--bg-base);
     color: var(--text-primary);

@@ -60,7 +60,7 @@ const iconClass = computed(() => {
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     user-select: none;
     min-width: 130px;
     position: relative;
@@ -86,10 +86,10 @@ const iconClass = computed(() => {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
     background: var(--bg-elevated);
     color: var(--text-secondary);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 /* Content */
@@ -97,23 +97,23 @@ const iconClass = computed(() => {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .kpi-label {
     font-size: var(--font-size-xs);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
+    letter-spacing: var(--letter-spacing-0-05em);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
-    margin-bottom: 2px;
+    margin-bottom: var(--spacing-2px);
 }
 
 .kpi-value {
     font-size: var(--font-size-xl);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
-    transition: color var(--transition-normal);
+    transition: var(--motion-color-normal);
 }
 
 /* Status variants */
@@ -148,7 +148,7 @@ const iconClass = computed(() => {
 .kpi-badge.surveyed.active {
     background: var(--warning-bg);
     border-color: var(--warning);
-    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-amber-563-a20);
 }
 
 .kpi-badge.surveyed .kpi-icon-wrapper {
@@ -169,7 +169,7 @@ const iconClass = computed(() => {
 .kpi-badge.reported.active {
     background: var(--success-bg);
     border-color: var(--success);
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-teal-696-a20);
 }
 
 .kpi-badge.reported .kpi-icon-wrapper {

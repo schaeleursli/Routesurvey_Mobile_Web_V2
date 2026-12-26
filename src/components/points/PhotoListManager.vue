@@ -421,8 +421,8 @@ const saveEditedPhoto = async () => {
     margin: 0 auto;
     aspect-ratio: 4 / 3;
     max-height: 500px;
-    background: var(--bg-elevated, #f4f5f6);
-    border-radius: var(--radius-lg, 12px);
+    background: var(--bg-elevated, var(--palette-slate-39));
+    border-radius: var(--radius-lg, var(--radius-lg));
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -443,159 +443,170 @@ const saveEditedPhoto = async () => {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    background: var(--bg-elevated, #f4f5f6);
+    background: var(--bg-elevated, var(--palette-slate-39));
 }
 
 .carousel-overlay {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 0%);
+    background: var(--palette-black-a0);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s ease;
+    transition: var(--motion-background-200ms);
     pointer-events: none;
 }
 
 .carousel-overlay i {
-    font-size: 2rem;
-    color: rgb(255 255 255 / 0%);
-    transition: color 0.2s ease;
+    font-size: var(--font-size-2rem);
+    color: var(--palette-white-a0);
+    transition: var(--motion-color-200ms);
 }
 
 .carousel-image-wrapper:hover .carousel-overlay {
-    background: rgb(0 0 0 / 30%);
+    background: var(--palette-black-a30);
+}
+
+.carousel-edit-btn i {
+    font-size: var(--font-size-1-1rem);
+}
+
+.carousel-delete-btn i {
+    font-size: var(--font-size-1-1rem);
+}
+
+.carousel-exclude-btn i {
+    font-size: var(--font-size-1-1rem);
+}
+
+.carousel-nav i {
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-bold);
+}
+
+.photo-carousel-empty i {
+    font-size: var(--font-size-3rem);
+    margin-bottom: var(--spacing-sm, 0.5rem);
+    opacity: 0.5;
 }
 
 .carousel-image-wrapper:hover .carousel-overlay i {
-    color: rgb(255 255 255 / 90%);
+    color: var(--palette-white-a90);
 }
 
 .carousel-edit-btn {
     position: absolute;
     top: 12px;
     left: 12px;
-    background: rgb(0 167 225 / 90%);
-    color: white;
+    background: var(--palette-route-blue-a90);
+    color: var(--palette-white);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     width: 40px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 15;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+    z-index: var(--layer-15);
+    transition: var(--motion-all-200ms);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a20);
     backdrop-filter: blur(4px);
 }
 
 .carousel-edit-btn:hover {
-    background: rgb(0 167 225 / 100%);
+    background: var(--palette-route-blue);
     transform: scale(1.1);
-    box-shadow: 0 4px 12px rgb(0 167 225 / 40%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-route-blue-a40);
 }
 
 .carousel-edit-btn:active {
     transform: scale(0.95);
 }
 
-.carousel-edit-btn i {
-    font-size: 1.1rem;
-}
-
 .carousel-delete-btn {
     position: absolute;
     top: 12px;
     right: 12px;
-    background: rgb(220 53 69 / 90%);
-    color: white;
+    background: var(--palette-red-465-s70-a90);
+    color: var(--palette-white);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     width: 40px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 15;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+    z-index: var(--layer-15);
+    transition: var(--motion-all-200ms);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a20);
     backdrop-filter: blur(4px);
 }
 
 .carousel-delete-btn:hover {
-    background: rgb(220 53 69 / 100%);
+    background: var(--palette-red-465-s70);
     transform: scale(1.1);
-    box-shadow: 0 4px 12px rgb(220 53 69 / 40%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-red-465-s70-a40);
 }
 
 .carousel-delete-btn:active {
     transform: scale(0.95);
 }
 
-.carousel-delete-btn i {
-    font-size: 1.1rem;
-}
-
 .carousel-exclude-btn {
     position: absolute;
     top: 12px;
     right: 56px; /* Position to the left of delete button */
-    background: rgb(108 117 125 / 90%); /* Secondary color */
-    color: white;
+    background: var(--palette-slate-543-a90); /* Secondary color */
+    color: var(--palette-white);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     width: 40px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 15;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+    z-index: var(--layer-15);
+    transition: var(--motion-all-200ms);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a20);
     backdrop-filter: blur(4px);
 }
 
 .carousel-exclude-btn:hover {
-    background: rgb(108 117 125 / 100%);
+    background: var(--palette-slate-543);
     transform: scale(1.1);
-    box-shadow: 0 4px 12px rgb(108 117 125 / 40%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-slate-543-a40);
 }
 
 .carousel-exclude-btn.is-excluded {
-    background: rgb(253 126 20 / 90%); /* Orange for active state */
+    background: var(--palette-orange-465-a90); /* Orange for active state */
 }
 
 .carousel-exclude-btn.is-excluded:hover {
-    background: rgb(253 126 20 / 100%);
+    background: var(--palette-orange-465);
 }
 
 .carousel-exclude-btn:active {
     transform: scale(0.95);
 }
 
-.carousel-exclude-btn i {
-    font-size: 1.1rem;
-}
-
 .excluded-badge {
     position: absolute;
     bottom: 12px;
     right: 12px;
-    background: rgb(220 53 69 / 90%);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    z-index: 15;
+    background: var(--palette-red-465-s70-a90);
+    color: var(--palette-white);
+    padding: var(--spacing-2xs) var(--spacing-sm);
+    border-radius: var(--radius-20px);
+    font-size: var(--font-size-0-85rem);
+    font-weight: var(--font-weight-semibold);
+    z-index: var(--layer-15);
     display: flex;
     align-items: center;
     gap: 6px;
-    box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-2-6) var(--palette-black-a20);
     backdrop-filter: blur(4px);
 }
 
@@ -608,33 +619,33 @@ const saveEditedPhoto = async () => {
 }
 
 .delete-confirmation-content .text-muted {
-    color: var(--text-secondary, #6b7280);
-    font-size: 0.9rem;
+    color: var(--text-secondary, var(--palette-slate-539));
+    font-size: var(--font-size-0-9rem);
 }
 
 .carousel-nav {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgb(255 255 255 / 90%);
-    border: 1px solid var(--border, #e5e7eb);
-    border-radius: 50%;
+    background: var(--palette-white-a90);
+    border: 1px solid var(--border, var(--palette-slate-90));
+    border-radius: var(--radius-50pct);
     width: 2.5rem;
     height: 2.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 10;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    z-index: var(--layer-10);
+    transition: var(--motion-all-200ms);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
 }
 
 .carousel-nav:hover {
-    background: var(--accent, #00a7e1);
-    color: white;
-    border-color: var(--accent, #00a7e1);
-    box-shadow: 0 4px 12px rgb(0 167 225 / 30%);
+    background: var(--accent, var(--palette-route-blue));
+    color: var(--palette-white);
+    border-color: var(--accent, var(--palette-route-blue));
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-route-blue-a30);
 }
 
 .carousel-nav--prev {
@@ -643,11 +654,6 @@ const saveEditedPhoto = async () => {
 
 .carousel-nav--next {
     right: var(--spacing-sm, 0.5rem);
-}
-
-.carousel-nav i {
-    font-size: 1.25rem;
-    font-weight: bold;
 }
 
 .carousel-indicators {
@@ -667,21 +673,21 @@ const saveEditedPhoto = async () => {
 .carousel-indicator {
     width: 0.5rem;
     height: 0.5rem;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     border: none;
-    background: var(--border, #e5e7eb);
+    background: var(--border, var(--palette-slate-90));
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     padding: 0;
 }
 
 .carousel-indicator:hover {
-    background: var(--accent-hover, #0090c9);
+    background: var(--accent-hover, var(--palette-sky-606));
     transform: scale(1.2);
 }
 
 .carousel-indicator--active {
-    background: var(--accent, #00a7e1);
+    background: var(--accent, var(--palette-route-blue));
     width: 0.75rem;
     height: 0.75rem;
 }
@@ -715,16 +721,10 @@ const saveEditedPhoto = async () => {
     align-items: center;
     justify-content: center;
     padding: var(--spacing-xl, 3rem);
-    background: var(--bg-elevated, #f4f5f6);
-    border-radius: var(--radius-lg, 12px);
-    border: 2px dashed var(--border, #e5e7eb);
-    color: var(--text-secondary, #6b7280);
-}
-
-.photo-carousel-empty i {
-    font-size: 3rem;
-    margin-bottom: var(--spacing-sm, 0.5rem);
-    opacity: 0.5;
+    background: var(--bg-elevated, var(--palette-slate-39));
+    border-radius: var(--radius-lg, var(--radius-lg));
+    border: 2px dashed var(--border, var(--palette-slate-90));
+    color: var(--text-secondary, var(--palette-slate-539));
 }
 
 .photo-carousel-empty p {
@@ -734,18 +734,13 @@ const saveEditedPhoto = async () => {
 
 @media (width <= 768px) {
     .carousel-container {
-        max-width: 100%;
-        max-height: 250px;
         aspect-ratio: 4 / 3;
+        max-width: 100%;
+        max-height: 400px;
     }
 
     .photo-note-edit {
         max-width: 100%;
-    }
-
-    .carousel-container {
-        max-width: 100%;
-        max-height: 400px;
     }
 
     .carousel-nav {
@@ -754,7 +749,7 @@ const saveEditedPhoto = async () => {
     }
 
     .carousel-nav i {
-        font-size: 1rem;
+        font-size: var(--font-size-1rem);
     }
 
     .carousel-edit-btn {
@@ -765,7 +760,7 @@ const saveEditedPhoto = async () => {
     }
 
     .carousel-edit-btn i {
-        font-size: 1rem;
+        font-size: var(--font-size-1rem);
     }
 
     .carousel-delete-btn {
@@ -776,7 +771,7 @@ const saveEditedPhoto = async () => {
     }
 
     .carousel-delete-btn i {
-        font-size: 1rem;
+        font-size: var(--font-size-1rem);
     }
 }
 

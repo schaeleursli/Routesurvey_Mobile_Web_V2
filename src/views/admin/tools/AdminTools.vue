@@ -72,18 +72,18 @@ const handleRouteImported = () => {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
 }
 
 .tool-info h4 {
     margin: 0;
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .tool-info p {
-    margin: 4px 0 0;
+    margin: var(--spacing-2xs) 0 0;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 </style>

@@ -119,14 +119,14 @@ function runSuite(suiteId) {
 
 .header-content h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--font-size-1-75rem);
   color: var(--color-text);
 }
 
 .subtitle {
   margin: 0.5rem 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .header-actions {
@@ -153,12 +153,12 @@ function runSuite(suiteId) {
   padding: 3rem 1rem;
   color: var(--color-text-secondary);
   border: 1px dashed var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
 
 .empty-state i {
-  font-size: 2rem;
+  font-size: var(--font-size-2rem);
   display: block;
   margin-bottom: 0.5rem;
   opacity: 0.6;
@@ -166,9 +166,9 @@ function runSuite(suiteId) {
 
 .test-suite-card {
   background: var(--color-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
   border: 1px solid var(--color-border);
 }
 
@@ -181,14 +181,14 @@ function runSuite(suiteId) {
 
 .suite-info h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.2rem;
+  font-size: var(--font-size-1-2rem);
   color: var(--color-text);
 }
 
 .suite-info p {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
 }
 
 .suite-stats {
@@ -196,7 +196,7 @@ function runSuite(suiteId) {
   gap: 2rem;
   padding: 1rem;
   background: var(--color-background);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin-bottom: 1rem;
 }
 
@@ -208,11 +208,11 @@ function runSuite(suiteId) {
 
 .stat-label {
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
 }
 
 .stat-value {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text);
 }
 
@@ -236,12 +236,12 @@ function runSuite(suiteId) {
   gap: 1rem;
   padding: 0.75rem 1rem;
   background: var(--color-background);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
 }
 
 .test-status {
-  font-size: 1.2rem;
+  font-size: var(--font-size-1-2rem);
 }
 
 .test-info {
@@ -253,17 +253,17 @@ function runSuite(suiteId) {
 
 .test-name {
   color: var(--color-text);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
 }
 
 .test-error {
   color: var(--color-error);
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
 }
 
 .test-duration {
   color: var(--color-text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   font-variant-numeric: tabular-nums;
 }
 

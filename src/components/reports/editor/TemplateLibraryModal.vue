@@ -437,27 +437,27 @@ function downloadJSON(jsonString: string, filename: string) {
 }
 
 .template-card {
-  border: 1px solid #dee2e6;
-  border-radius: 0.375rem;
-  background: white;
+  border: 1px solid var(--palette-slate-114);
+  border-radius: var(--radius-0-375rem);
+  background: var(--palette-white);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: var(--motion-all-200ms);
 }
 
 .template-card:hover {
-  border-color: #0d6efd;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  border-color: var(--palette-blue-478);
+  box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
 }
 
 .template-card.selected {
-  border-color: #0d6efd;
+  border-color: var(--palette-blue-478);
   border-width: 2px;
-  box-shadow: 0 0 0 0.2rem rgb(13 110 253 / 25%);
+  box-shadow: var(--shadow-offset-0-0-0-0-2rem) var(--palette-blue-478-a25);
 }
 
 .template-card .card-header {
-  background: #f8f9fa;
-  border-bottom: 1px solid #dee2e6;
+  background: var(--palette-slate-24);
+  border-bottom: 1px solid var(--palette-slate-114);
   padding: 0.75rem 1rem;
 }
 
@@ -478,19 +478,19 @@ function downloadJSON(jsonString: string, filename: string) {
 
 .config-preview {
   padding: 0.5rem;
-  background: #f8f9fa;
-  border-radius: 0.25rem;
-  border: 1px solid #e9ecef;
-  font-family: monospace;
-  font-size: 0.75rem;
+  background: var(--palette-slate-24);
+  border-radius: var(--radius-0-25rem);
+  border: 1px solid var(--palette-slate-75);
+  font-family: var(--font-family-monospace);
+  font-size: var(--font-size-0-75rem);
 }
 
 .library-controls {
   position: sticky;
   top: 0;
-  background: white;
-  z-index: 10;
+  background: var(--palette-white);
+  z-index: var(--layer-10);
   padding-bottom: 1rem;
-  border-bottom: 1px solid #dee2e6;
+  border-bottom: 1px solid var(--palette-slate-114);
 }
 </style>

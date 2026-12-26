@@ -131,7 +131,7 @@ function getBlockTypeLabel(type) {
 
 .outline-section {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
@@ -161,9 +161,9 @@ function getBlockTypeLabel(type) {
 }
 
 .section-title {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .section-actions {
@@ -181,9 +181,9 @@ function getBlockTypeLabel(type) {
     align-items: center;
     gap: var(--spacing-sm);
     padding: var(--spacing-sm);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
 .outline-block:hover {
@@ -192,11 +192,11 @@ function getBlockTypeLabel(type) {
 
 .outline-block.selected {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .block-icon {
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     width: 24px;
     text-align: center;
 }
@@ -207,8 +207,8 @@ function getBlockTypeLabel(type) {
 }
 
 .block-title {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     white-space: nowrap;
     overflow: hidden;
@@ -216,24 +216,24 @@ function getBlockTypeLabel(type) {
 }
 
 .outline-block.selected .block-title {
-    color: white;
+    color: var(--palette-white);
 }
 
 .block-type {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
-    margin-top: 2px;
+    margin-top: var(--spacing-2px);
 }
 
 .outline-block.selected .block-type {
-    color: rgb(255 255 255 / 80%);
+    color: var(--palette-white-a80);
 }
 
 .empty-section {
     padding: var(--spacing-md);
     text-align: center;
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     font-style: italic;
 }
 </style>

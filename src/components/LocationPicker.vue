@@ -272,7 +272,7 @@ onUnmounted(() => {
 .search-input-group {
   display: flex;
   border: 1px solid var(--bs-border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -281,7 +281,7 @@ onUnmounted(() => {
   padding: 0.75rem 1rem;
   border: none;
   outline: none;
-  font-size: 1rem;
+  font-size: var(--font-size-1rem);
   background: var(--bs-body-bg);
   color: var(--bs-body-color);
 }
@@ -293,10 +293,10 @@ onUnmounted(() => {
 .search-btn {
   padding: 0.75rem 1rem;
   background: var(--bs-primary);
-  color: white;
+  color: var(--palette-white);
   border: none;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: var(--motion-background-color-200ms);
 }
 
 .search-btn:hover {
@@ -316,18 +316,18 @@ onUnmounted(() => {
   background: var(--bs-body-bg);
   border: 1px solid var(--bs-border-color);
   border-top: none;
-  border-radius: 0 0 8px 8px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
   max-height: 200px;
   overflow-y: auto;
-  z-index: 1000;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+  z-index: var(--layer-1000);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a10);
 }
 
 .search-result-item {
   padding: 0.75rem 1rem;
   cursor: pointer;
   border-bottom: 1px solid var(--bs-border-color);
-  transition: background-color 0.2s;
+  transition: var(--motion-background-color-200ms);
 }
 
 .search-result-item:hover {
@@ -339,19 +339,19 @@ onUnmounted(() => {
 }
 
 .result-name {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: var(--bs-body-color);
   margin-bottom: 0.25rem;
 }
 
 .result-type {
-  font-size: 0.875rem;
+  font-size: var(--font-size-0-875rem);
   color: var(--text-secondary);
 }
 
 .map-container {
   position: relative;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--bs-border-color);
 }
@@ -368,35 +368,35 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  z-index: 1000;
+  z-index: var(--layer-1000);
 }
 
 .location-btn,
 .clear-btn {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--radius-50pct);
   border: none;
-  background: white;
+  background: var(--palette-white);
   color: var(--bs-body-color);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
-  transition: all 0.2s;
+  box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
+  transition: var(--motion-all-200ms);
 }
 
 .location-btn:hover,
 .clear-btn:hover {
   background: var(--bs-primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 .selected-location {
   background: var(--bs-tertiary-bg);
   border: 1px solid var(--bs-border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 1rem;
 }
 
@@ -411,12 +411,12 @@ onUnmounted(() => {
 .coordinates {
   display: flex;
   gap: 1rem;
-  font-size: 0.875rem;
+  font-size: var(--font-size-0-875rem);
   color: var(--text-secondary);
 }
 
 .coordinates span {
-  font-family: monospace;
+  font-family: var(--font-family-monospace);
 }
 
 .coordinates-link {
@@ -424,7 +424,7 @@ onUnmounted(() => {
   text-decoration: none;
   display: flex;
   gap: 1rem;
-  transition: color 0.2s;
+  transition: var(--motion-color-200ms);
 }
 
 .coordinates-link:hover {

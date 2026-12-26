@@ -87,7 +87,7 @@ provide('activeTab', activeTab)
 
 .base-tab-group__tabs::-webkit-scrollbar-thumb {
     background-color: var(--text-secondary);
-    border-radius: 2px;
+    border-radius: var(--radius-2px);
 }
 
 .base-tab-group__tabs::-webkit-scrollbar-thumb:hover {

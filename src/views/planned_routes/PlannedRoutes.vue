@@ -454,7 +454,7 @@ watch(plannedRoutes, (newRoutes) => {
     display: flex;
     gap: 0.25rem;
     background: var(--bg-elevated);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: 0.25rem;
 }
 
@@ -468,7 +468,7 @@ watch(plannedRoutes, (newRoutes) => {
 .routes-list {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
 }
 
@@ -479,10 +479,10 @@ watch(plannedRoutes, (newRoutes) => {
     padding: 0.75rem 1.25rem;
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-size: var(--font-size-0-7rem);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
     color: var(--text-secondary);
 }
 
@@ -519,7 +519,7 @@ watch(plannedRoutes, (newRoutes) => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: var(--spacing-40px);
     color: var(--text-secondary);
 }
 
@@ -528,9 +528,9 @@ watch(plannedRoutes, (newRoutes) => {
     height: 40px;
     border: 4px solid var(--border);
     border-top: 4px solid var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
-    margin-bottom: 16px;
+    margin-bottom: var(--spacing-md);
 }
 
 .empty-state {
@@ -538,7 +538,7 @@ watch(plannedRoutes, (newRoutes) => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px;
+    padding: var(--spacing-60px) var(--spacing-20px);
     text-align: center;
     color: var(--text-secondary);
     height: 100%; /* Center vertically in the grown panel */
@@ -546,18 +546,18 @@ watch(plannedRoutes, (newRoutes) => {
 }
 
 .empty-state i {
-    font-size: 48px;
-    margin-bottom: 16px;
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--spacing-md);
     color: var(--text-tertiary);
 }
 
 .empty-state h3 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--spacing-xs);
     color: var(--text-primary);
 }
 
 .empty-state p {
-    margin: 0 0 20px;
+    margin: 0 0 var(--spacing-20px);
     max-width: 400px;
 }
 
@@ -579,12 +579,12 @@ watch(plannedRoutes, (newRoutes) => {
 .pagination-controls button {
     background: var(--bg-elevated);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 0.5rem 1.1rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
     margin-bottom: 0.5rem;
 }
 
@@ -596,7 +596,7 @@ watch(plannedRoutes, (newRoutes) => {
 
 .page-btn.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--palette-white);
 }
 
 @keyframes spin {
@@ -607,8 +607,8 @@ watch(plannedRoutes, (newRoutes) => {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 40%);
-    z-index: 3000;
+    background: var(--palette-black-a40);
+    z-index: var(--layer-3000);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -616,8 +616,8 @@ watch(plannedRoutes, (newRoutes) => {
 
 .modal-box {
     background: var(--bg-surface);
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 20%);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a20);
     padding: 2.2rem 2.5rem 1.5rem;
     min-width: 320px;
     max-width: 90vw;
@@ -626,8 +626,8 @@ watch(plannedRoutes, (newRoutes) => {
 
 .modal-box h3 {
     margin-bottom: 1rem;
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-3rem);
+    font-weight: var(--font-weight-bold);
     color: var(--error);
 }
 

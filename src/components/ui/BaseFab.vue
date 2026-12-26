@@ -48,35 +48,35 @@ const handleClick = (event) => {
     right: 2rem;
     width: 3.5rem;
     height: 3.5rem;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     border: none;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    z-index: 1000;
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
+    transition: var(--motion-all-300ms-spring);
+    z-index: var(--layer-1000);
 }
 
 .base-fab:hover:not(.base-fab--disabled) {
     transform: scale(1.1) translateY(-2px);
-    box-shadow: 0 8px 16px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-8-16) var(--palette-black-a20);
 }
 
 .base-fab:active:not(.base-fab--disabled) {
     transform: scale(0.95);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a12);
 }
 
 .base-fab__icon {
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
 }
 
 /* Variants */
 .base-fab--primary {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .base-fab--secondary {
@@ -87,12 +87,12 @@ const handleClick = (event) => {
 
 .base-fab--danger {
     background: var(--error);
-    color: white;
+    color: var(--palette-white);
 }
 
 .base-fab--success {
-    background: var(--success, #22c55e); 
-    color: white;
+    background: var(--success, var(--palette-emerald-547));
+    color: var(--palette-white);
 }
 
 .base-fab--disabled {

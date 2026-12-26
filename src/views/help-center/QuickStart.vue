@@ -18,7 +18,7 @@
                 <template #content="slotProps">
                     <Card class="mb-4 step-card transition-all">
                         <template #title>
-                            <span class="step-title" :style="{ color: slotProps.item.color }">
+                            <span class="step-title" :style="ink(slotProps.item.color)">
                                 {{ slotProps.item.title }}
                             </span>
                         </template>
@@ -36,7 +36,7 @@
                                 outlined 
                                 @click="handleAction(slotProps.item)"
                                 v-if="slotProps.item.actionLabel"
-                                :style="{ color: slotProps.item.color, borderColor: slotProps.item.color }"
+                                :style="outlinedInk(slotProps.item.color)"
                             />
                         </template>
                     </Card>
@@ -47,7 +47,7 @@
         <div class="text-center mt-5">
             <div class="completion-card p-4 rounded-4 shadow-sm bg-white d-inline-block">
                 <div class="mb-3">
-                    <i class="bi bi-trophy-fill text-warning" style="font-size: 3rem;"></i>
+                    <i class="bi bi-trophy-fill text-warning empty-state-icon"></i>
                 </div>
                 <h3>Ready to Go?</h3>
                 <p class="text-muted mb-4">You have reviewed the basics. It's time to start your first survey.</p>
@@ -58,6 +58,8 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
+import { ink, outlinedInk } from '@/design-system/paint';
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Timeline from 'primevue/timeline';
@@ -72,7 +74,7 @@ const steps = ref([
         subtitle: 'Step 1: Mobile App',
         description: 'Get the RouteSurvey mobile app from the App Store or Google Play Store. Log in with your corporate credentials.',
         icon: 'bi bi-phone',
-        color: '#007bff',
+        color: paint.blue500,
         actionLabel: 'Get App Links',
         actionIcon: 'bi bi-qr-code'
     },
@@ -81,7 +83,7 @@ const steps = ref([
         subtitle: 'Step 2: Desktop Console',
         description: 'Use this console to create a "Planned Route". Define the start/end points and assign a surveyor.',
         icon: 'bi bi-map',
-        color: '#6f42c1',
+        color: paint.violet492,
         actionLabel: 'Create Plan',
         actionIcon: 'bi bi-plus-lg',
         route: '/plan-route/add'
@@ -91,14 +93,14 @@ const steps = ref([
         subtitle: 'Step 3: Field Work',
         description: 'In the mobile app, open the planned route. Drive the path, record obstacles, capturing photos and measurements.',
         icon: 'bi bi-car-front',
-        color: '#198754'
+        color: paint.teal686
     },
     {
         title: 'Review & Edit',
         subtitle: 'Step 4: Quality Control',
         description: 'Back in the console, review the uploaded survey data. Adjust marker positions and refine notes.',
         icon: 'bi bi-check-circle',
-        color: '#fd7e14',
+        color: paint.orange465,
         actionLabel: 'Go to Reviews',
         actionIcon: 'bi bi-arrow-right',
         route: '/route-manager'
@@ -108,7 +110,7 @@ const steps = ref([
         subtitle: 'Step 5: Delivberable',
         description: 'Generate a professional PDF report with your branding. Share it directly with your client via a secure link.',
         icon: 'bi bi-file-earmark-pdf',
-        color: '#dc3545',
+        color: paint.red465,
         actionLabel: 'View Templates',
         actionIcon: 'bi bi-file-text',
         route: '/admin/templates'
@@ -126,6 +128,10 @@ const handleAction = (item) => {
 </script>
 
 <style scoped>
+.empty-state-icon {
+    font-size: var(--font-size-3rem);
+}
+
 .quick-start-container {
     max-width: 1000px;
     margin: 0 auto;
@@ -138,26 +144,26 @@ const handleAction = (item) => {
     height: 3rem;
     align-items: center;
     justify-content: center;
-    color: #fff;
-    border-radius: 50%;
+    color: var(--palette-white);
+    border-radius: var(--radius-50pct);
     z-index: 1;
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
 }
 
 .step-card {
-    border-radius: 12px;
-    border: 1px solid rgb(0 0 0 / 5%);
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 5%);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--palette-black-a5);
+    box-shadow: var(--shadow-offset-0-4-6-negative-1) var(--palette-black-a5);
 }
 
 .step-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-10-15-negative-3) var(--palette-black-a10);
 }
 
 .step-title {
-    font-weight: 700;
-    font-size: 1.1rem;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-1-1rem);
 }
 
 ::v-deep(.p-timeline-event-content) {

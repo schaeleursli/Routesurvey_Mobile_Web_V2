@@ -92,14 +92,14 @@ const isIconString = computed(() => {
 }
 
 .base-empty-state__icon {
-  font-size: 3rem;
+  font-size: var(--font-size-3rem);
   margin-bottom: var(--spacing-md);
   opacity: 0.5;
   color: var(--text-tertiary);
 }
 
 .base-empty-state__icon-class {
-  font-size: 3rem;
+  font-size: var(--font-size-3rem);
 }
 
 .base-empty-state__content {
@@ -107,14 +107,14 @@ const isIconString = computed(() => {
 }
 
 .base-empty-state__title {
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: var(--font-size-1-125rem);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-primary);
   margin: 0 0 var(--spacing-xs);
 }
 
 .base-empty-state__message {
-  font-size: 0.875rem;
+  font-size: var(--font-size-0-875rem);
   color: var(--text-secondary);
   margin: 0 0 var(--spacing-md);
   line-height: 1.5;

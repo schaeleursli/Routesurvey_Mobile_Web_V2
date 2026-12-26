@@ -542,9 +542,9 @@ const removeSurveyType = (index) => {
 
 .avatar-container {
     display: inline-block;
-    padding: 4px;
+    padding: var(--spacing-2xs);
     background: var(--bg-surface);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     box-shadow: var(--shadow-md);
 }
 
@@ -554,7 +554,7 @@ const removeSurveyType = (index) => {
 
 .profile-identity h2 {
     font-size: var(--font-size-2xl);
-    font-weight: 800;
+    font-weight: var(--font-weight-800);
     color: var(--text-primary);
     margin: 0;
 }
@@ -562,14 +562,14 @@ const removeSurveyType = (index) => {
 .profile-role {
     font-size: var(--font-size-md);
     color: var(--accent);
-    font-weight: 600;
-    margin: 4px 0 0;
+    font-weight: var(--font-weight-semibold);
+    margin: var(--spacing-2xs) 0 0;
 }
 
 .profile-dept {
     font-size: var(--font-size-sm);
     color: var(--text-tertiary);
-    margin: 2px 0 0;
+    margin: var(--spacing-2px) 0 0;
 }
 
 .profile-badges {
@@ -581,7 +581,7 @@ const removeSurveyType = (index) => {
 
 .badge-item {
     background: var(--bg-alt);
-    padding: 4px 8px;
+    padding: var(--spacing-2xs) var(--spacing-xs);
     border-radius: var(--radius-sm);
     font-size: var(--font-size-xs);
     display: flex;
@@ -591,13 +591,13 @@ const removeSurveyType = (index) => {
 
 .badge-label {
     color: var(--text-tertiary);
-    font-size: 10px;
+    font-size: var(--font-size-10px);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .badge-value {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
 }
 
@@ -611,9 +611,9 @@ const removeSurveyType = (index) => {
     font-size: var(--font-size-sm);
     text-transform: uppercase;
     color: var(--text-secondary);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     margin-bottom: var(--spacing-md);
-    letter-spacing: 1px;
+    letter-spacing: var(--letter-spacing-1px);
 }
 
 .contact-grid {
@@ -626,8 +626,8 @@ const removeSurveyType = (index) => {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 4px;
-    margin-left: 2px;
+    margin-top: var(--spacing-2xs);
+    margin-left: var(--spacing-2px);
 }
 
 .same-as-checkbox label {
@@ -669,7 +669,7 @@ const removeSurveyType = (index) => {
 .rs-textarea:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-light-translucent);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--accent-light-translucent);
 }
 
 .helper-text {
@@ -699,19 +699,19 @@ const removeSurveyType = (index) => {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: var(--spacing-xs);
 }
 
 .rs-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
+    padding: var(--spacing-6px) var(--spacing-sm);
     background: var(--accent-surface);
     color: var(--accent-dark);
-    border-radius: 100px;
+    border-radius: var(--radius-100px);
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .rs-chip-accent {
@@ -724,7 +724,7 @@ const removeSurveyType = (index) => {
     background: transparent;
     color: inherit;
     cursor: pointer;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     line-height: 1;
     padding: 0;
     opacity: 0.6;
@@ -743,7 +743,7 @@ const removeSurveyType = (index) => {
     flex: 1;
     border: none;
     background: transparent;
-    padding: 4px 0;
+    padding: var(--spacing-2xs) 0;
     color: var(--text-primary);
 }
 

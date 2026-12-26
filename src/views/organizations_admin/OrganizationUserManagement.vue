@@ -55,11 +55,6 @@
                         <template #cell-userType="{ item }">
                             <StatusIndicator :status="getRoleStatus(item.userType)"
                                 :title="getRoleText(item.userType)" />
-                            <!-- Debug info -->
-                            <!-- <div style="font-size: 10px; color: #666;">
-                                Debug: role={{ item.userType }}, status={{ getRoleStatus(item.userType) }}, text={{
-                                    getRoleText(item.userType) }}
-                            </div> -->
                         </template>
 
                         <template #cell-plan="{ item }">
@@ -1417,7 +1412,7 @@ onUnmounted(() => {
 .organization-user-management__filters {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .organization-user-management__filters-content {
@@ -1449,7 +1444,7 @@ onUnmounted(() => {
 .organization-user-management__table-card {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: visible;
     flex: 1;
     display: flex;
@@ -1470,7 +1465,7 @@ onUnmounted(() => {
 .organization-user-management__table-card :deep(.base-table__cell:last-child) {
     overflow: visible !important;
     position: relative;
-    z-index: 10;
+    z-index: var(--layer-10);
 }
 
 .organization-user-management__table-card :deep(.base-table__row) {
@@ -1492,18 +1487,18 @@ onUnmounted(() => {
 }
 
 .organization-user-management__name {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .organization-user-management__email {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
 }
 
 .organization-user-management__date {
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .organization-user-management__plan-info {
@@ -1516,33 +1511,33 @@ onUnmounted(() => {
     display: inline-flex;
     align-items: center;
     padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 500;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-0-75rem);
+    font-weight: var(--font-weight-medium);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    background: rgb(0 167 225 / 10%);
+    letter-spacing: var(--letter-spacing-0-5px);
+    background: var(--palette-route-blue-a10);
     color: var(--accent);
-    border: 1px solid rgb(0 167 225 / 30%);
+    border: 1px solid var(--palette-route-blue-a30);
 }
 
 .organization-user-management__plan-badge--trial {
-    background: rgb(243 156 18 / 10%);
+    background: var(--palette-amber-488-a10);
     color: var(--warning);
-    border: 1px solid rgb(243 156 18 / 30%);
+    border: 1px solid var(--palette-amber-488-a30);
 }
 
 .organization-user-management__billing-cycle {
     display: flex;
     align-items: center;
     gap: 0.375rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
     color: var(--text-secondary);
 }
 
 .organization-user-management__billing-cycle i {
     color: var(--accent);
-    font-size: 0.7rem;
+    font-size: var(--font-size-0-7rem);
 }
 
 .organization-user-management__actions {
@@ -1566,9 +1561,9 @@ onUnmounted(() => {
     padding: 0;
     border: 1px solid var(--border);
     background: var(--bg-surface);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1582,7 +1577,7 @@ onUnmounted(() => {
 }
 
 .organization-user-management__dropdown-button i {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .organization-user-management__dropdown-menu {
@@ -1591,11 +1586,11 @@ onUnmounted(() => {
     right: 0;
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -1px rgb(0 0 0 / 6%);
-    z-index: 99999;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-stack-0-4-6-negative-1-black-a10);
+    z-index: var(--layer-99999);
     min-width: 160px;
-    margin-top: 4px;
+    margin-top: var(--spacing-2xs);
     overflow: visible;
 }
 
@@ -1603,9 +1598,9 @@ onUnmounted(() => {
     position: fixed !important;
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -1px rgb(0 0 0 / 6%);
-    z-index: 99999;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-stack-0-4-6-negative-1-black-a10);
+    z-index: var(--layer-99999);
     min-width: 160px;
     overflow: visible;
 }
@@ -1616,9 +1611,9 @@ onUnmounted(() => {
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: var(--motion-background-color-200ms);
     color: var(--text-primary);
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     min-height: 32px;
 }
 
@@ -1630,7 +1625,7 @@ onUnmounted(() => {
     width: 14px;
     text-align: center;
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
 }
 
 .organization-user-management__dropdown-option--danger {
@@ -1655,7 +1650,7 @@ onUnmounted(() => {
 }
 
 .organization-user-management__empty i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     margin-bottom: 1rem;
     opacity: 0.5;
 }
@@ -1680,18 +1675,18 @@ onUnmounted(() => {
 .organization-user-management__modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     padding: 1rem;
 }
 
 .organization-user-management__modal {
     background: var(--bg-surface);
-    border-radius: 12px;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 10px 10px -5px rgb(0 0 0 / 4%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-stack-0-20-25-negative-5-black-a10);
     max-width: 600px;
     width: 100%;
     max-height: 90vh;
@@ -1720,8 +1715,8 @@ onUnmounted(() => {
 
 .organization-user-management__modal-title {
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -1751,14 +1746,14 @@ onUnmounted(() => {
     margin-bottom: 1.5rem;
     padding: 0.75rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
 }
 
 .organization-user-management__form-section h4 {
     margin: 0 0 1rem;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     border-bottom: 1px solid var(--border);
     padding-bottom: 0.5rem;
@@ -1767,7 +1762,7 @@ onUnmounted(() => {
 .organization-user-management__user-info {
     background: var(--bg-elevated);
     padding: 1rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     margin-bottom: 1rem;
 }
 
@@ -1833,14 +1828,14 @@ onUnmounted(() => {
 }
 
 .organization-user-management__plan-details-user h4 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0 0 0.5rem;
 }
 
 .organization-user-management__plan-details-email {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
     margin: 0;
 }
@@ -1855,13 +1850,13 @@ onUnmounted(() => {
     text-align: center;
     padding: 1rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
 }
 
 .organization-user-management__plan-details-header h4 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0 0 0.75rem;
 }
@@ -1874,20 +1869,20 @@ onUnmounted(() => {
 }
 
 .organization-user-management__plan-details-price .price {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     color: var(--accent);
 }
 
 .organization-user-management__plan-details-price .period {
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
     color: var(--text-secondary);
 }
 
 .organization-user-management__plan-details-billing {
     padding: 1rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
 }
 
@@ -1901,26 +1896,26 @@ onUnmounted(() => {
 
 .organization-user-management__plan-details-billing-header i {
     color: var(--accent);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
 }
 
 .organization-user-management__plan-details-billing-dates {
     display: flex;
     align-items: center;
     gap: 1rem;
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
     color: var(--text-secondary);
 }
 
 .organization-user-management__plan-details-billing-dates i {
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .organization-user-management__plan-details-status {
     padding: 1rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
 }
 
@@ -1934,7 +1929,7 @@ onUnmounted(() => {
 
 .organization-user-management__plan-details-status-header i {
     color: var(--accent);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
 }
 
 .organization-user-management__plan-details-status-value {
@@ -1953,7 +1948,7 @@ onUnmounted(() => {
 }
 
 .organization-user-management__plan-details-loading i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
     color: var(--accent);
 }
 </style>

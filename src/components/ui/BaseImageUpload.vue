@@ -97,7 +97,7 @@ const handleFileChange = (event) => {
     border-radius: var(--radius-xl);
     object-fit: cover;
     box-shadow: var(--shadow-sm);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .base-image-upload__image--small {
@@ -122,8 +122,8 @@ const handleFileChange = (event) => {
     position: absolute;
     bottom: var(--spacing-xs);
     right: var(--spacing-xs);
-    background-color: rgb(44 62 80 / 70%);
-    color: white;
+    background-color: var(--palette-blue-757-a70);
+    color: var(--palette-white);
     border: none;
     border-radius: var(--radius-full);
     width: 32px;
@@ -134,7 +134,7 @@ const handleFileChange = (event) => {
     cursor: pointer;
     font-size: var(--font-size-sm);
     box-shadow: var(--shadow-md);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .base-image-upload__edit-btn:hover {

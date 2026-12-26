@@ -60,7 +60,7 @@ function toggleTheme() {
   text-decoration: none;
   color: var(--color-text);
   border-radius: var(--radius-md);
-  transition: background var(--transition-fast);
+  transition: var(--motion-background-fast);
 }
 
 .nav-link:hover {
@@ -69,14 +69,14 @@ function toggleTheme() {
 
 .nav-link.router-link-active {
   background: var(--color-primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 .theme-toggle {
   margin-left: auto;
   background: none;
   border: none;
-  font-size: 20px;
+  font-size: var(--font-size-2xl);
   cursor: pointer;
   padding: var(--spacing-sm);
 }

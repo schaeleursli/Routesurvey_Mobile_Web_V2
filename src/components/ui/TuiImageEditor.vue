@@ -7,6 +7,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, onMounted, computed, nextTick, watch } from 'vue';
 import 'tui-color-picker/dist/tui-color-picker.css';
 import 'tui-image-editor/dist/tui-image-editor.css';
@@ -47,37 +48,37 @@ const getThemeColors = () => {
             'common.bisize.width': '251px',
             'common.bisize.height': '21px',
             'common.backgroundImage': 'none',
-            'common.backgroundColor': '#1e1e1e',
+            'common.backgroundColor': paint.gray882,
             'common.border': '0px',
 
             // header
             'header.backgroundImage': 'none',
-            'header.backgroundColor': '#1E293B',
+            'header.backgroundColor': paint.blue825,
             'header.border': '0px',
 
             // load button (hidden but styled)
-            'loadButton.backgroundColor': '#FFFFFF',
-            'loadButton.border': '1px solid #E5E7EB',
-            'loadButton.color': '#1F2937',
+            'loadButton.backgroundColor': paint.white,
+            'loadButton.border': `1px solid ${paint.slate90}`,
+            'loadButton.color': paint.blue831,
             'loadButton.fontFamily': "'Noto Sans', sans-serif",
             'loadButton.fontSize': '12px',
 
             // download button - using accent color
-            'downloadButton.backgroundColor': '#00A7E1',
-            'downloadButton.border': '1px solid #00A7E1',
-            'downloadButton.color': '#fff',
+            'downloadButton.backgroundColor': paint.routeBlue,
+            'downloadButton.border': `1px solid ${paint.routeBlue}`,
+            'downloadButton.color': paint.whiteShort,
             'downloadButton.fontFamily': "'Noto Sans', sans-serif",
             'downloadButton.fontSize': '12px',
 
             // main icons
-            'menu.normalIcon.color': '#8a8a8a',
-            'menu.activeIcon.color': '#e9e9e9',
-            'menu.disabledIcon.color': '#434343',
-            'menu.hoverIcon.color': '#e9e9e9',
+            'menu.normalIcon.color': paint.gray459,
+            'menu.activeIcon.color': paint.gray86,
+            'menu.disabledIcon.color': paint.gray737,
+            'menu.hoverIcon.color': paint.gray86,
 
             // submenu icons
-            'submenu.normalIcon.color': '#8a8a8a',
-            'submenu.activeIcon.color': '#e9e9e9',
+            'submenu.normalIcon.color': paint.gray459,
+            'submenu.activeIcon.color': paint.gray86,
 
             'menu.iconSize.width': '24px',
             'menu.iconSize.height': '24px',
@@ -86,39 +87,39 @@ const getThemeColors = () => {
             'submenu.iconSize.height': '32px',
 
             // submenu primary color
-            'submenu.backgroundColor': '#1e1e1e',
-            'submenu.partition.color': '#3c3c3c',
+            'submenu.backgroundColor': paint.gray882,
+            'submenu.partition.color': paint.gray765,
 
             // submenu labels
-            'submenu.normalLabel.color': '#8a8a8a',
+            'submenu.normalLabel.color': paint.gray459,
             'submenu.normalLabel.fontWeight': 'lighter',
-            'submenu.activeLabel.color': '#fff',
+            'submenu.activeLabel.color': paint.whiteShort,
             'submenu.activeLabel.fontWeight': 'lighter',
 
             // checkbox style
             'checkbox.border': '0px',
-            'checkbox.backgroundColor': '#fff',
+            'checkbox.backgroundColor': paint.whiteShort,
 
             // range style
-            'range.pointer.color': '#fff',
-            'range.bar.color': '#666',
-            'range.subbar.color': '#d1d1d1',
+            'range.pointer.color': paint.whiteShort,
+            'range.bar.color': paint.gray600,
+            'range.subbar.color': paint.gray180,
 
-            'range.disabledPointer.color': '#414141',
-            'range.disabledBar.color': '#282828',
-            'range.disabledSubbar.color': '#414141',
+            'range.disabledPointer.color': paint.gray745,
+            'range.disabledBar.color': paint.gray843,
+            'range.disabledSubbar.color': paint.gray745,
 
-            'range.value.color': '#fff',
+            'range.value.color': paint.whiteShort,
             'range.value.fontWeight': 'lighter',
             'range.value.fontSize': '11px',
-            'range.value.border': '1px solid #353535',
-            'range.value.backgroundColor': '#151515',
-            'range.title.color': '#fff',
+            'range.value.border': `1px solid ${paint.gray792}`,
+            'range.value.backgroundColor': paint.gray918,
+            'range.title.color': paint.whiteShort,
             'range.title.fontWeight': 'lighter',
 
             // colorpicker style
-            'colorpicker.button.border': '1px solid #1e1e1e',
-            'colorpicker.title.color': '#fff',
+            'colorpicker.button.border': `1px solid ${paint.gray882}`,
+            'colorpicker.title.color': paint.whiteShort,
         };
     } else {
         // Light theme - matching app light mode
@@ -127,37 +128,37 @@ const getThemeColors = () => {
             'common.bisize.width': '251px',
             'common.bisize.height': '21px',
             'common.backgroundImage': 'none',
-            'common.backgroundColor': '#F9FAFB',
+            'common.backgroundColor': paint.slate20,
             'common.border': '0px',
 
             // header
             'header.backgroundImage': 'none',
-            'header.backgroundColor': '#FFFFFF',
+            'header.backgroundColor': paint.white,
             'header.border': '0px',
 
             // load button (hidden but styled)
-            'loadButton.backgroundColor': '#FFFFFF',
-            'loadButton.border': '1px solid #E5E7EB',
-            'loadButton.color': '#1F2937',
+            'loadButton.backgroundColor': paint.white,
+            'loadButton.border': `1px solid ${paint.slate90}`,
+            'loadButton.color': paint.blue831,
             'loadButton.fontFamily': "'Noto Sans', sans-serif",
             'loadButton.fontSize': '12px',
 
             // download button - using accent color
-            'downloadButton.backgroundColor': '#00A7E1',
-            'downloadButton.border': '1px solid #00A7E1',
-            'downloadButton.color': '#fff',
+            'downloadButton.backgroundColor': paint.routeBlue,
+            'downloadButton.border': `1px solid ${paint.routeBlue}`,
+            'downloadButton.color': paint.whiteShort,
             'downloadButton.fontFamily': "'Noto Sans', sans-serif",
             'downloadButton.fontSize': '12px',
 
             // main icons
-            'menu.normalIcon.color': '#6B7280',
-            'menu.activeIcon.color': '#1F2937',
-            'menu.disabledIcon.color': '#9CA3AF',
-            'menu.hoverIcon.color': '#1F2937',
+            'menu.normalIcon.color': paint.slate539,
+            'menu.activeIcon.color': paint.blue831,
+            'menu.disabledIcon.color': paint.slate351,
+            'menu.hoverIcon.color': paint.blue831,
 
             // submenu icons
-            'submenu.normalIcon.color': '#6B7280',
-            'submenu.activeIcon.color': '#1F2937',
+            'submenu.normalIcon.color': paint.slate539,
+            'submenu.activeIcon.color': paint.blue831,
 
             'menu.iconSize.width': '24px',
             'menu.iconSize.height': '24px',
@@ -166,39 +167,39 @@ const getThemeColors = () => {
             'submenu.iconSize.height': '32px',
 
             // submenu primary color
-            'submenu.backgroundColor': '#FFFFFF',
-            'submenu.partition.color': '#E5E7EB',
+            'submenu.backgroundColor': paint.white,
+            'submenu.partition.color': paint.slate90,
 
             // submenu labels
-            'submenu.normalLabel.color': '#6B7280',
+            'submenu.normalLabel.color': paint.slate539,
             'submenu.normalLabel.fontWeight': 'normal',
-            'submenu.activeLabel.color': '#1F2937',
+            'submenu.activeLabel.color': paint.blue831,
             'submenu.activeLabel.fontWeight': '500',
 
             // checkbox style
-            'checkbox.border': '1px solid #E5E7EB',
-            'checkbox.backgroundColor': '#FFFFFF',
+            'checkbox.border': `1px solid ${paint.slate90}`,
+            'checkbox.backgroundColor': paint.white,
 
             // range style
-            'range.pointer.color': '#00A7E1',
-            'range.bar.color': '#E5E7EB',
-            'range.subbar.color': '#00A7E1',
+            'range.pointer.color': paint.routeBlue,
+            'range.bar.color': paint.slate90,
+            'range.subbar.color': paint.routeBlue,
 
-            'range.disabledPointer.color': '#9CA3AF',
-            'range.disabledBar.color': '#F4F5F6',
-            'range.disabledSubbar.color': '#9CA3AF',
+            'range.disabledPointer.color': paint.slate351,
+            'range.disabledBar.color': paint.slate39,
+            'range.disabledSubbar.color': paint.slate351,
 
-            'range.value.color': '#1F2937',
+            'range.value.color': paint.blue831,
             'range.value.fontWeight': 'normal',
             'range.value.fontSize': '11px',
-            'range.value.border': '1px solid #E5E7EB',
-            'range.value.backgroundColor': '#FFFFFF',
-            'range.title.color': '#1F2937',
+            'range.value.border': `1px solid ${paint.slate90}`,
+            'range.value.backgroundColor': paint.white,
+            'range.title.color': paint.blue831,
             'range.title.fontWeight': 'normal',
 
             // colorpicker style
-            'colorpicker.button.border': '1px solid #E5E7EB',
-            'colorpicker.title.color': '#1F2937',
+            'colorpicker.button.border': `1px solid ${paint.slate90}`,
+            'colorpicker.title.color': paint.blue831,
         };
     }
 };
@@ -336,59 +337,59 @@ defineExpose({
 .tui-image-editor-wrapper :deep(.tui-image-editor-header-buttons .tui-image-editor-download-btn),
 .tui-image-editor-wrapper :deep(.tui-image-editor-header-buttons button[title*="Download"]),
 .tui-image-editor-wrapper :deep(.tui-image-editor-header-buttons button[title*="download"]) {
-    background: var(--accent, #00A7E1) !important;
-    color: white !important;
+    background: var(--accent, var(--palette-route-blue)) !important;
+    color: var(--palette-white) !important;
     border: none !important;
-    border-radius: var(--radius-md, 6px) !important;
-    padding: var(--spacing-sm, 12px) var(--spacing-md, 16px) !important;
+    border-radius: var(--radius-md, var(--radius-sm)) !important;
+    padding: var(--spacing-sm, var(--spacing-sm)) var(--spacing-md, var(--spacing-md)) !important;
     font-weight: var(--font-weight-medium, 500) !important;
-    transition: all 0.2s ease !important;
+    transition: var(--motion-all-200ms) !important;
 }
 
 .tui-image-editor-wrapper :deep(.tui-image-editor-header-buttons .tui-image-editor-download-btn:hover),
 .tui-image-editor-wrapper :deep(.tui-image-editor-header-buttons button[title*="Download"]:hover),
 .tui-image-editor-wrapper :deep(.tui-image-editor-header-buttons button[title*="download"]:hover) {
-    background: var(--accent-hover, #0090C9) !important;
+    background: var(--accent-hover, var(--palette-sky-606)) !important;
 }
 
 /* Style toolbar/menu to match app theme */
 .tui-image-editor-wrapper :deep(.tui-image-editor-menu) {
-    background: var(--bg-surface, #FFF) !important;
-    border-bottom: 1px solid var(--border, #E5E7EB) !important;
+    background: var(--bg-surface, var(--palette-white)) !important;
+    border-bottom: 1px solid var(--border, var(--palette-slate-90)) !important;
 }
 
 /* Dark mode toolbar */
 [data-bs-theme="dark"] .tui-image-editor-wrapper :deep(.tui-image-editor-menu) {
-    background: var(--bg-surface, #1E293B) !important;
-    border-bottom: 1px solid var(--border, #475569) !important;
+    background: var(--bg-surface, var(--palette-blue-825)) !important;
+    border-bottom: 1px solid var(--border, var(--palette-slate-655)) !important;
 }
 
 /* Menu items */
 .tui-image-editor-wrapper :deep(.tui-image-editor-menu-item) {
-    color: var(--text-secondary, #6B7280) !important;
+    color: var(--text-secondary, var(--palette-slate-539)) !important;
 }
 
 [data-bs-theme="dark"] .tui-image-editor-wrapper :deep(.tui-image-editor-menu-item) {
-    color: var(--text-secondary, #94A3B8) !important;
+    color: var(--text-secondary, var(--palette-slate-349)) !important;
 }
 
 /* Active menu item */
 .tui-image-editor-wrapper :deep(.tui-image-editor-menu-item.active) {
-    color: var(--text-primary, #1F2937) !important;
+    color: var(--text-primary, var(--palette-blue-831)) !important;
 }
 
 [data-bs-theme="dark"] .tui-image-editor-wrapper :deep(.tui-image-editor-menu-item.active) {
-    color: var(--text-primary, #F8FAFC) !important;
+    color: var(--text-primary, var(--palette-blue-20)) !important;
 }
 
 /* Menu item hover */
 .tui-image-editor-wrapper :deep(.tui-image-editor-menu-item:hover) {
-    background: var(--bg-elevated, #F4F5F6) !important;
-    color: var(--text-primary, #1F2937) !important;
+    background: var(--bg-elevated, var(--palette-slate-39)) !important;
+    color: var(--text-primary, var(--palette-blue-831)) !important;
 }
 
 [data-bs-theme="dark"] .tui-image-editor-wrapper :deep(.tui-image-editor-menu-item:hover) {
-    background: var(--bg-elevated, #334155) !important;
-    color: var(--text-primary, #F8FAFC) !important;
+    background: var(--bg-elevated, var(--palette-blue-733)) !important;
+    color: var(--text-primary, var(--palette-blue-20)) !important;
 }
 </style>

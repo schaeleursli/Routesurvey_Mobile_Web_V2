@@ -15,6 +15,14 @@
     --review-drawer-half: 35vh;
     --review-drawer-full: 60vh;
     --review-transition-duration: 200ms;
+    --kpi-empty: var(--palette-red-494);
+    /* Red 600 */
+    --kpi-partial: var(--palette-amber-498);
+    /* Amber 500 */
+    --kpi-complete: var(--palette-emerald-547);
+    /* Green 500 */
+    --kpi-na: var(--palette-slate-351);
+    /* Gray 400 */
 }
 
 /* Main Workspace Container */
@@ -30,14 +38,9 @@
 /* Normal Desktop (1280-1599px): 2-pane + bottom drawer                       */
 /* ========================================================================== */
 
-@media (min-width: 1280px) and (max-width: 1599px) {
+@media (width >= 1280px) and (width <= 1599px) {
     .review-workspace {
-        grid-template-rows: var(--review-topbar-height) 1fr auto;
-        grid-template-columns: 1fr minmax(var(--review-inspector-min-width), 520px);
-        grid-template-areas:
-            "topbar topbar"
-            "map inspector"
-            "drawer drawer";
+        grid-template: "topbar topbar" var(--review-topbar-height) "map inspector" 1fr "drawer drawer" auto / 1fr minmax(var(--review-inspector-min-width), 520px);
     }
 
     .review-workspace__topbar {
@@ -60,7 +63,7 @@
     /* Drawer mode for list */
     .review-workspace__list--drawer {
         position: relative;
-        transition: height var(--review-transition-duration) ease;
+        transition: var(--motion-height-review-transition-duration);
     }
 
     .review-workspace__list--drawer.collapsed {
@@ -80,14 +83,9 @@
 /* Wide Desktop (1600-2239px): 3-pane layout                                  */
 /* ========================================================================== */
 
-@media (min-width: 1600px) and (max-width: 2239px) {
+@media (width >= 1600px) and (width <= 2239px) {
     .review-workspace {
-        grid-template-rows: var(--review-topbar-height) 1fr;
-        grid-template-columns:
-            minmax(640px, 1fr) minmax(var(--review-list-min-width), var(--review-list-max-width)) minmax(420px, var(--review-inspector-max-width));
-        grid-template-areas:
-            "topbar topbar topbar"
-            "map list inspector";
+        grid-template: "topbar topbar topbar" var(--review-topbar-height) "map list inspector" 1fr / minmax(640px, 1fr) minmax(var(--review-list-min-width), var(--review-list-max-width)) minmax(420px, var(--review-inspector-max-width));
     }
 
     .review-workspace__topbar {
@@ -113,14 +111,9 @@
 /* Ultra-wide Desktop (≥2240px): 3-pane with capped inspector                 */
 /* ========================================================================== */
 
-@media (min-width: 2240px) {
+@media (width >= 2240px) {
     .review-workspace {
-        grid-template-rows: var(--review-topbar-height) 1fr;
-        grid-template-columns:
-            minmax(800px, 1fr) minmax(400px, 560px) var(--review-inspector-max-width);
-        grid-template-areas:
-            "topbar topbar topbar"
-            "map list inspector";
+        grid-template: "topbar topbar topbar" var(--review-topbar-height) "map list inspector" 1fr / minmax(800px, 1fr) minmax(400px, 560px) var(--review-inspector-max-width);
     }
 
     .review-workspace__topbar {
@@ -146,13 +139,9 @@
 /* Smaller screens fallback (< 1280px): stacked layout                        */
 /* ========================================================================== */
 
-@media (max-width: 1279px) {
+@media (width <= 1279px) {
     .review-workspace {
-        grid-template-rows: var(--review-topbar-height) 1fr;
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "topbar"
-            "main";
+        grid-template: "topbar" var(--review-topbar-height) "main" 1fr / 1fr;
     }
 
     .review-workspace__topbar {
@@ -185,7 +174,7 @@
     padding: 0 1rem;
     background: var(--bg-surface);
     border-bottom: 1px solid var(--border);
-    z-index: 100;
+    z-index: var(--layer-100);
 }
 
 /* Map Pane */
@@ -230,7 +219,7 @@
 }
 
 .review-workspace__drawer-handle-icon {
-    transition: transform var(--review-transition-duration) ease;
+    transition: var(--motion-transform-review-transition-duration);
 }
 
 .review-workspace__drawer-handle-icon.expanded {
@@ -240,17 +229,6 @@
 /* ========================================================================== */
 /* KPI Color Variables                                                         */
 /* ========================================================================== */
-
-:root {
-    --kpi-empty: #dc2626;
-    /* Red 600 */
-    --kpi-partial: #f59e0b;
-    /* Amber 500 */
-    --kpi-complete: #22c55e;
-    /* Green 500 */
-    --kpi-na: #9ca3af;
-    /* Gray 400 */
-}
 
 /* KPI Icon States */
 .kpi-icon--empty {
@@ -275,7 +253,7 @@
 
 /* Row hover/selection */
 .review-row {
-    transition: background-color 150ms ease;
+    transition: var(--motion-background-color-150ms);
 }
 
 .review-row:hover {
@@ -289,13 +267,13 @@
 /* Map marker selection */
 .review-marker--selected {
     transform: scale(1.05);
-    transition: transform 150ms ease;
+    transition: var(--motion-transform-150ms);
 }
 
 /* Photo viewer fade */
 .photo-viewer-enter-active,
 .photo-viewer-leave-active {
-    transition: opacity 140ms ease;
+    transition: var(--motion-opacity-140ms);
 }
 
 .photo-viewer-enter-from,
@@ -309,14 +287,13 @@
 
 .review-scroll-container {
     flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden auto;
 }
 
 .review-sticky-header {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: var(--layer-10);
     background: var(--bg-surface);
 }
 
@@ -325,6 +302,6 @@
     width: 8px;
     height: 8px;
     background: var(--kpi-partial);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     margin-left: 0.5rem;
 }

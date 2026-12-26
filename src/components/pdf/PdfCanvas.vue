@@ -45,14 +45,21 @@ onUnmounted(() => { cancelled = true; });
 </script>
 
 <style scoped>
-.pdf-canvas-root { position: relative; width: 100%; }
-.pdf-canvas { display: block; width: 100%; height: auto; }
+.pdf-canvas-root {
+    position: relative;
+    width: 100%;
+}
+.pdf-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 .pdf-skeleton {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(0 0 0 / 5%), rgb(0 0 0 / 12%), rgb(0 0 0 / 5%));
+  background: linear-gradient(90deg, var(--palette-black-a5), var(--palette-black-a12), var(--palette-black-a5));
   animation: shimmer 1.2s infinite;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 @keyframes shimmer {

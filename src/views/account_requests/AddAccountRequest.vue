@@ -372,37 +372,37 @@ export default {
 <style scoped>
 .add-account-request {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--palette-blue-341) 0%, var(--palette-violet-535) 100%);
 }
 
 .card {
   border: none;
-  border-radius: 15px;
+  border-radius: var(--radius-15px);
 }
 
 .card-header {
-  border-radius: 15px 15px 0 0 !important;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border-radius: var(--radius-15px) var(--radius-15px) 0 0 !important;
+  background: linear-gradient(135deg, var(--palette-blue-341) 0%, var(--palette-violet-535) 100%) !important;
 }
 
 .form-control:focus,
 .form-select:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 0.2rem rgb(102 126 234 / 25%);
+  border-color: var(--palette-blue-341);
+  box-shadow: var(--shadow-offset-0-0-0-0-2rem) var(--palette-blue-341-a25);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--palette-blue-341) 0%, var(--palette-violet-535) 100%);
   border: none;
-  border-radius: 10px;
-  padding: 12px 24px;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  border-radius: var(--radius-10px);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-weight: var(--font-weight-semibold);
+  transition: var(--motion-all-300ms);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(102 126 234 / 40%);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-blue-341-a40);
 }
 
 .btn-primary:disabled {
@@ -411,24 +411,24 @@ export default {
 }
 
 .form-check-input:checked {
-  background-color: #667eea;
-  border-color: #667eea;
+  background-color: var(--palette-blue-341);
+  border-color: var(--palette-blue-341);
 }
 
 .alert {
-  border-radius: 10px;
+  border-radius: var(--radius-10px);
   border: none;
 }
 
 .modal-content {
-  border-radius: 15px;
+  border-radius: var(--radius-15px);
   border: none;
 }
 
 .modal-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-radius: 15px 15px 0 0;
+  background: linear-gradient(135deg, var(--palette-blue-341) 0%, var(--palette-violet-535) 100%);
+  color: var(--palette-white);
+  border-radius: var(--radius-15px) var(--radius-15px) 0 0;
 }
 
 .modal-header .btn-close {

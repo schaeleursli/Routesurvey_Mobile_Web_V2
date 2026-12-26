@@ -16,6 +16,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, computed, watch } from 'vue';
 import { useSurveyStore } from '@/stores/surveyStore';
 import RouteMapViewer from '@/components/map/RouteMapViewer.vue';
@@ -39,12 +40,12 @@ const store = useSurveyStore();
 const combinedPoints = computed(() => {
     // Transform Points with visual properties
     const styledPoints = store.filteredPoints.map(p => {
-        let color = '#999999'; // Draft (Gray)
+        let color = paint.gray400; // Draft (Gray)
         
         switch (p.workflowStatus) {
-            case 'surveyed': color = '#0F62FE'; break; // Blue
-            case 'reviewed': color = '#FF8800'; break; // Orange
-            case 'ready':    color = '#24A148'; break; // Green
+            case 'surveyed': color = paint.blue473; break; // Blue
+            case 'reviewed': color = paint.amber500S100; break; // Orange
+            case 'ready':    color = paint.emerald614; break; // Green
         }
 
         // Type Icons

@@ -275,7 +275,7 @@ onMounted(async () => {
 
 .page-btn.active {
     background: var(--accent) !important;
-    color: white !important;
+    color: var(--palette-white) !important;
     border-color: var(--accent) !important;
 }
 
@@ -294,9 +294,9 @@ onMounted(async () => {
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
     font-size: var(--font-size-xs);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
     color: var(--text-secondary);
 }
 

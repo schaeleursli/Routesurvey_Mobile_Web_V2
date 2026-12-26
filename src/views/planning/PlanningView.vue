@@ -116,8 +116,12 @@
                                  </div>
                              </div>
 
+                             <p v-if="saveFeedback" :role="saveFeedback.success ? 'status' : 'alert'"
+                                class="alert" :class="saveFeedback.success ? 'alert-success' : 'alert-danger'">
+                                 {{ saveFeedback.message }}
+                             </p>
                              <div class="d-flex gap-2">
-                                 <BaseButton variant="primary" size="large" @click="savePlan">
+                                 <BaseButton variant="primary" size="large" :disabled="isSaving" @click="savePlan">
                                      <PhCheckCircle size="20" class="me-2" /> Confirm Plan
                                  </BaseButton>
                                   <BaseButton variant="secondary" size="large">
@@ -150,6 +154,7 @@
                     v-if="currentStep > 1" 
                     variant="secondary" 
                     @click="prevStep"
+                    :disabled="isSaving"
                     class="me-2"
                 >
                     Back
@@ -170,9 +175,9 @@
 </template>
 
 <script setup>
-import { computed, watch, ref } from 'vue';
+import { computed, watch, ref, onBeforeUnmount } from 'vue';
 import { storeToRefs } from 'pinia';
-import { useRouter } from 'vue-router'; // Add router import
+import { useRouter } from 'vue-router';
 import { usePlanningStore } from '@/stores/planning';
 import { useNotifications } from '@/composables/useNotifications.js';
 
@@ -196,6 +201,7 @@ function nextStep() {
 }
 
 function prevStep() {
+    saveFeedback.value = null;
     if (currentStep.value > 1) currentStep.value--;
 }
 
@@ -214,41 +220,34 @@ watch([cargo, equipment], () => {
 // Notification system
 const { sendSingleNotification } = useNotifications();
 
-// State for saving
 const isSaving = ref(false);
+const saveFeedback = ref(null);
+let redirectTimer;
+
+onBeforeUnmount(() => clearTimeout(redirectTimer));
 
 async function savePlan() {
+    if (isSaving.value) return;
     isSaving.value = true;
+    saveFeedback.value = null;
     try {
         const res = await store.savePlan();
-        if (res.result) {
-           await sendSingleNotification({
-               message: 'Transport Plan confirmed and saved successfully!',
-               type: 'success',
-               timeout: 5000
-           });
-           
-           // Small delay to let user see feedback before navigation
-           setTimeout(() => {
-               router.push({ name: 'PlannedRoutes' });
-           }, 1000);
-        } else {
-           await sendSingleNotification({
-               message: 'Failed to save plan: ' + res.message,
-               type: 'error',
-               timeout: 5000
-           });
-        }
-    } catch (e) {
-        console.error(e);
-        await sendSingleNotification({
-            message: 'An unexpected error occurred while saving.',
-            type: 'error',
-            timeout: 5000
-        });
-    } finally {
+        saveFeedback.value = res.result
+            ? { success: true, message: 'Transport Plan confirmed and saved successfully!' }
+            : { success: false, message: 'Failed to save plan: ' + res.message };
+    } catch (error) {
+        console.error(error);
+        saveFeedback.value = { success: false, message: 'An unexpected error occurred while saving.' };
+    }
+
+    const { success, message } = saveFeedback.value;
+    if (success) {
+        redirectTimer = setTimeout(() => router.push({ name: 'PlannedRoutes' }), 1000);
+    } else {
         isSaving.value = false;
     }
+    // Feedback must remain visible even when the notification service is offline.
+    await sendSingleNotification({ message, type: success ? 'success' : 'error', timeout: 5000 });
 }
 </script>
 
@@ -277,8 +276,8 @@ async function savePlan() {
     display: flex;
     align-items: center;
     color: var(--text-tertiary);
-    font-weight: 500;
-    font-size: 0.9rem;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-0-9rem);
 }
 
 .step-item.active {
@@ -287,20 +286,20 @@ async function savePlan() {
 
 .step-item.current {
     color: var(--accent);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
 }
 
 .step-num {
     width: 24px;
     height: 24px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     background: var(--border);
     color: var(--text-tertiary);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 8px;
-    font-size: 0.8rem;
+    margin-right: var(--spacing-xs);
+    font-size: var(--font-size-0-8rem);
 }
 
 .step-item.active .step-num {
@@ -310,14 +309,14 @@ async function savePlan() {
 
 .step-item.current .step-num {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .step-line {
     width: 40px;
     height: 2px;
     background: var(--border);
-    margin: 0 12px;
+    margin: 0 var(--spacing-sm);
 }
 
 .step-line.active {
@@ -346,27 +345,33 @@ async function savePlan() {
 }
 
 .animate-fade {
-    animation: fadeIn 0.3s ease-out;
+    animation: fade-in 0.3s ease-out;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .center-card {
     background: var(--bg-surface);
     padding: 3rem;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border);
     max-width: 500px;
     margin: 4rem auto;
     width: 100%;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-4-6-negative-1) var(--palette-black-a10);
 }
 
 .map-wrapper {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--border);
     background: var(--bg-surface);
@@ -385,9 +390,9 @@ async function savePlan() {
     box-shadow: none !important; 
     border: none !important;
 }
-.mini-validator :deep(.metric-box) { padding: 4px 8px; }
-.mini-validator :deep(.value) { font-size: 0.9rem; }
-.mini-validator :deep(.label) { font-size: 0.6rem; }
+.mini-validator :deep(.metric-box) { padding: var(--spacing-2xs) var(--spacing-xs); }
+.mini-validator :deep(.value) { font-size: var(--font-size-0-9rem); }
+.mini-validator :deep(.label) { font-size: var(--font-size-0-6rem); }
 .mini-validator :deep(.card-header) { display: none; }
 
 

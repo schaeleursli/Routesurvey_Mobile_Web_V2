@@ -14,7 +14,7 @@ import HelpCenterNav from './HelpCenterNav.vue'
 <style scoped>
 .help-center-layout {
   min-height: 100vh;
-  background: #f8f9fa;
+  background: var(--palette-slate-24);
   padding: 2rem;
 }
 

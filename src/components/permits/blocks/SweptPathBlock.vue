@@ -184,8 +184,8 @@ const toggleMapView = () => {
 
 .block-header h4 {
     margin: 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -193,12 +193,12 @@ const toggleMapView = () => {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 8px;
+    padding: var(--spacing-2xs) var(--spacing-xs);
     background: var(--danger-bg);
     color: var(--danger);
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 600;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
 }
 
 .info-banner {
@@ -207,12 +207,12 @@ const toggleMapView = () => {
     padding: var(--spacing-md);
     background: var(--accent-bg);
     border: 1px solid var(--accent);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     color: var(--accent);
 }
 
 .info-banner i {
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     flex-shrink: 0;
 }
 
@@ -221,13 +221,13 @@ const toggleMapView = () => {
 }
 
 .info-title {
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 4px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-2xs);
 }
 
 .info-message {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     opacity: 0.9;
 }
 
@@ -245,11 +245,11 @@ const toggleMapView = () => {
 
 .segment-item {
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: var(--spacing-md);
     background: var(--bg-elevated);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .segment-item:hover {
@@ -276,8 +276,8 @@ const toggleMapView = () => {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
     color: var(--text-primary);
 }
 
@@ -287,11 +287,11 @@ const toggleMapView = () => {
 }
 
 .clearance-value {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    font-family: monospace;
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-family-monospace);
 }
 
 .clearance-value.safe {
@@ -300,8 +300,8 @@ const toggleMapView = () => {
 }
 
 .clearance-value.tight {
-    background: rgb(255 193 7 / 10%);
-    color: #FFC107;
+    background: var(--palette-amber-486-a10);
+    color: var(--palette-amber-486);
 }
 
 .clearance-value.marginal {
@@ -325,9 +325,9 @@ const toggleMapView = () => {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 12px;
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-xs);
 }
 
 .conflict-item.severity-block {
@@ -352,17 +352,17 @@ const toggleMapView = () => {
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
 }
 
 .meta-item i {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .map-preview {
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
 }
 
@@ -377,23 +377,23 @@ const toggleMapView = () => {
 
 .map-header h5 {
     margin: 0;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .btn-toggle {
     background: none;
     border: 1px solid var(--border);
-    padding: 4px 8px;
-    border-radius: 4px;
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--radius-4px);
     cursor: pointer;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-primary);
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .btn-toggle:hover {
@@ -404,7 +404,7 @@ const toggleMapView = () => {
 
 .map-container {
     height: 300px;
-    transition: height 0.3s;
+    transition: var(--motion-height-300ms);
 }
 
 .map-container.expanded {
@@ -422,14 +422,14 @@ const toggleMapView = () => {
 }
 
 .map-placeholder i {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
     opacity: 0.3;
     margin-bottom: var(--spacing-sm);
 }
 
 .map-placeholder p {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .envelope-legend {
@@ -441,7 +441,7 @@ const toggleMapView = () => {
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .color-box {
@@ -451,14 +451,14 @@ const toggleMapView = () => {
 }
 
 .color-box.inner {
-    background: rgb(76 175 80 / 30%);
+    background: var(--palette-green-508-a30);
 }
 
 .color-box.outer {
-    background: rgb(33 150 243 / 30%);
+    background: var(--palette-sky-459-a30);
 }
 
 .color-box.conflict {
-    background: rgb(244 67 54 / 50%);
+    background: var(--palette-red-416-a50);
 }
 </style>

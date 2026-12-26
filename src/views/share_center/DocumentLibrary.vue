@@ -234,11 +234,11 @@ onUnmounted(() => {
     width: 100%;
     padding: 0.6rem 1rem 0.6rem 2.5rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 0.95rem;
-    transition: border-color 0.2s;
+    font-size: var(--font-size-0-95rem);
+    transition: var(--motion-border-color-200ms);
 }
 
 .search-input:focus {
@@ -256,7 +256,7 @@ onUnmounted(() => {
     display: flex;
     flex-direction: column;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--bg-surface);
     overflow: hidden;
 }
@@ -267,11 +267,11 @@ onUnmounted(() => {
     padding: 1rem 1.5rem;
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .table-row {
@@ -281,7 +281,7 @@ onUnmounted(() => {
     align-items: center;
     border-bottom: 1px solid var(--border);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: var(--motion-background-color-200ms);
 }
 
 .table-row:last-child {
@@ -301,13 +301,13 @@ onUnmounted(() => {
 .doc-icon {
     width: 40px;
     height: 40px;
-    border-radius: 8px;
-    background: rgba(var(--primary-rgb), 0.1);
+    border-radius: var(--radius-md);
+    background: var(--tint-primary-a10);
     color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: var(--font-size-1-2rem);
 }
 
 .doc-info {
@@ -316,24 +316,24 @@ onUnmounted(() => {
 }
 
 .doc-title {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
 }
 
 .doc-subtitle {
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     color: var(--text-secondary);
 }
 
 .version-badge {
     display: inline-flex;
     padding: 0.25rem 0.75rem;
-    border-radius: 20px;
+    border-radius: var(--radius-20px);
     background: var(--bg-elevated);
     color: var(--text-primary);
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-size: var(--font-size-0-85rem);
+    font-weight: var(--font-weight-medium);
     border: 1px solid var(--border);
 }
 
@@ -341,7 +341,7 @@ onUnmounted(() => {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     color: var(--text-secondary);
 }
 
@@ -361,7 +361,7 @@ onUnmounted(() => {
     padding: 0.5rem 1rem;
     border: 1px solid var(--border);
     background: var(--bg-surface);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
 }
 

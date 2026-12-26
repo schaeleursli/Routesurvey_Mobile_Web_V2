@@ -296,46 +296,46 @@ onMounted(() => {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgb(0 0 0 / 60%);
+  background: var(--palette-black-a60);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9999;
-  padding: 20px;
+  z-index: var(--layer-9999);
+  padding: var(--spacing-20px);
 }
 
 .catalog-browser-modal {
-  background: var(--surface-primary, #fff);
-  border-radius: 16px;
+  background: var(--surface-primary, var(--palette-white));
+  border-radius: var(--radius-xl);
   width: 100%;
   max-width: 1200px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 60px rgb(0 0 0 / 30%);
+  box-shadow: var(--shadow-offset-0-20-60) var(--palette-black-a30);
 }
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 28px;
-  border-bottom: 1px solid var(--border-color, #e5e7eb);
+  padding: var(--spacing-lg) var(--spacing-28px);
+  border-bottom: 1px solid var(--border-color, var(--palette-slate-90));
 }
 
 .modal-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--text-primary, #111827);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary, var(--palette-blue-890));
   margin: 0;
 }
 
 .btn-close {
   background: none;
   border: none;
-  font-size: 32px;
+  font-size: var(--font-size-4xl);
   line-height: 1;
-  color: var(--text-tertiary, #9ca3af);
+  color: var(--text-tertiary, var(--palette-slate-351));
   cursor: pointer;
   padding: 0;
   width: 32px;
@@ -343,21 +343,21 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  transition: all 0.2s ease;
+  border-radius: var(--radius-sm);
+  transition: var(--motion-all-200ms);
 }
 
 .btn-close:hover {
-  background: var(--surface-tertiary, #f3f4f6);
-  color: var(--text-primary, #111827);
+  background: var(--surface-tertiary, var(--palette-slate-41));
+  color: var(--text-primary, var(--palette-blue-890));
 }
 
 .modal-toolbar {
   display: flex;
   gap: 16px;
-  padding: 16px 28px;
-  background: var(--surface-secondary, #f9fafb);
-  border-bottom: 1px solid var(--border-color-light, #f3f4f6);
+  padding: var(--spacing-md) var(--spacing-28px);
+  background: var(--surface-secondary, var(--palette-slate-20));
+  border-bottom: 1px solid var(--border-color-light, var(--palette-slate-41));
 }
 
 .search-box {
@@ -367,16 +367,16 @@ onMounted(() => {
 
 .search-input {
   width: 100%;
-  padding: 10px 40px 10px 16px;
-  border: 2px solid var(--border-color, #e5e7eb);
-  border-radius: 8px;
-  font-size: 14px;
-  transition: border-color 0.2s ease;
+  padding: var(--spacing-10px) var(--spacing-40px) var(--spacing-10px) var(--spacing-md);
+  border: 2px solid var(--border-color, var(--palette-slate-90));
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  transition: var(--motion-border-color-200ms);
 }
 
 .search-input:focus {
   outline: none;
-  border-color: var(--primary-color, #3b82f6);
+  border-color: var(--primary-color, var(--palette-blue-402));
 }
 
 .search-icon {
@@ -385,7 +385,7 @@ onMounted(() => {
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  font-size: 18px;
+  font-size: var(--font-size-xl);
 }
 
 .filters {
@@ -395,23 +395,23 @@ onMounted(() => {
 }
 
 .filter-select {
-  padding: 10px 16px;
-  border: 2px solid var(--border-color, #e5e7eb);
-  border-radius: 8px;
-  font-size: 14px;
-  background: white;
+  padding: var(--spacing-10px) var(--spacing-md);
+  border: 2px solid var(--border-color, var(--palette-slate-90));
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  background: var(--palette-white);
   cursor: pointer;
   min-width: 150px;
 }
 
 .btn-clear-selection {
-  padding: 10px 16px;
-  background: var(--warning-bg, #fef3c7);
-  color: var(--warning-color, #92400e);
+  padding: var(--spacing-10px) var(--spacing-md);
+  background: var(--warning-bg, var(--palette-amber-112));
+  color: var(--warning-color, var(--palette-orange-686));
   border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -419,8 +419,8 @@ onMounted(() => {
 .category-tabs {
   display: flex;
   gap: 8px;
-  padding: 16px 28px;
-  border-bottom: 2px solid var(--border-color-light, #f3f4f6);
+  padding: var(--spacing-md) var(--spacing-28px);
+  border-bottom: 2px solid var(--border-color-light, var(--palette-slate-41));
   overflow-x: auto;
 }
 
@@ -428,50 +428,50 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: var(--spacing-10px) var(--spacing-20px);
   background: none;
   border: 2px solid transparent;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-secondary, #6b7280);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-secondary, var(--palette-slate-539));
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
   white-space: nowrap;
 }
 
 .tab-button:hover {
-  background: var(--surface-tertiary, #f3f4f6);
-  color: var(--text-primary, #111827);
+  background: var(--surface-tertiary, var(--palette-slate-41));
+  color: var(--text-primary, var(--palette-blue-890));
 }
 
 .tab-button.is-active {
-  background: var(--primary-bg-subtle, #eff6ff);
-  border-color: var(--primary-color, #3b82f6);
-  color: var(--primary-color, #3b82f6);
+  background: var(--primary-bg-subtle, var(--palette-blue-31));
+  border-color: var(--primary-color, var(--palette-blue-402));
+  color: var(--primary-color, var(--palette-blue-402));
 }
 
 .tab-icon {
-  font-size: 18px;
+  font-size: var(--font-size-xl);
 }
 
 .tab-count {
-  padding: 2px 8px;
-  background: var(--badge-bg, #e5e7eb);
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 700;
+  padding: var(--spacing-2px) var(--spacing-xs);
+  background: var(--badge-bg, var(--palette-slate-90));
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
 }
 
 .tab-button.is-active .tab-count {
-  background: var(--primary-color, #3b82f6);
-  color: white;
+  background: var(--primary-color, var(--palette-blue-402));
+  color: var(--palette-white);
 }
 
 .modal-content {
   flex: 1;
   overflow-y: auto;
-  padding: 24px 28px;
+  padding: var(--spacing-lg) var(--spacing-28px);
   min-height: 400px;
 }
 
@@ -483,17 +483,17 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   min-height: 300px;
-  color: var(--text-secondary, #6b7280);
+  color: var(--text-secondary, var(--palette-slate-539));
 }
 
 .spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid var(--border-color-light, #f3f4f6);
-  border-top-color: var(--primary-color, #3b82f6);
-  border-radius: 50%;
+  border: 4px solid var(--border-color-light, var(--palette-slate-41));
+  border-top-color: var(--primary-color, var(--palette-blue-402));
+  border-radius: var(--radius-50pct);
   animation: spin 1s linear infinite;
-  margin-bottom: 16px;
+  margin-bottom: var(--spacing-md);
 }
 
 @keyframes spin {
@@ -501,19 +501,19 @@ onMounted(() => {
 }
 
 .error-message {
-  color: var(--error-color, #dc2626);
-  margin-bottom: 16px;
+  color: var(--error-color, var(--palette-red-494));
+  margin-bottom: var(--spacing-md);
 }
 
 .btn-retry,
 .btn-clear-filters {
-  padding: 10px 20px;
-  background: var(--primary-color, #3b82f6);
-  color: white;
+  padding: var(--spacing-10px) var(--spacing-20px);
+  background: var(--primary-color, var(--palette-blue-402));
+  color: var(--palette-white);
   border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
 }
 
@@ -527,15 +527,15 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 28px;
-  border-top: 1px solid var(--border-color, #e5e7eb);
-  background: var(--surface-secondary, #f9fafb);
+  padding: var(--spacing-20px) var(--spacing-28px);
+  border-top: 1px solid var(--border-color, var(--palette-slate-90));
+  background: var(--surface-secondary, var(--palette-slate-20));
 }
 
 .footer-info {
-  font-size: 14px;
-  color: var(--text-secondary, #6b7280);
-  font-weight: 500;
+  font-size: var(--font-size-base);
+  color: var(--text-secondary, var(--palette-slate-539));
+  font-weight: var(--font-weight-medium);
 }
 
 .footer-actions {
@@ -544,31 +544,27 @@ onMounted(() => {
 }
 
 .btn {
-  padding: 12px 24px;
+  padding: var(--spacing-sm) var(--spacing-lg);
   border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 600;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-15px);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
 }
 
 .btn-secondary {
-  background: var(--surface-tertiary, #f3f4f6);
-  color: var(--text-primary, #111827);
+  background: var(--surface-tertiary, var(--palette-slate-41));
+  color: var(--text-primary, var(--palette-blue-890));
 }
 
 .btn-secondary:hover {
-  background: var(--surface-quaternary, #e5e7eb);
+  background: var(--surface-quaternary, var(--palette-slate-90));
 }
 
 .btn-primary {
-  background: var(--primary-color, #3b82f6);
-  color: white;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--primary-color-hover, #2563eb);
+  background: var(--primary-color, var(--palette-blue-402));
+  color: var(--palette-white);
 }
 
 .btn-primary:disabled {
@@ -576,10 +572,14 @@ onMounted(() => {
   cursor: not-allowed;
 }
 
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-color-hover, var(--palette-blue-467));
+}
+
 /* Modal Transitions */
 .modal-enter-active,
 .modal-leave-active {
-  transition: opacity 0.3s ease;
+  transition: var(--motion-opacity-300ms);
 }
 
 .modal-enter-from,
@@ -589,7 +589,7 @@ onMounted(() => {
 
 .modal-enter-active .catalog-browser-modal,
 .modal-leave-active .catalog-browser-modal {
-  transition: transform 0.3s ease;
+  transition: var(--motion-transform-300ms);
 }
 
 .modal-enter-from .catalog-browser-modal,

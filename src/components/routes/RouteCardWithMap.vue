@@ -24,7 +24,7 @@
                     <l-tile-layer :url="tileLayerUrl" layer-type="base" />
 
                     <!-- Route Path -->
-                    <l-polyline v-if="routePath.length > 1" :lat-lngs="routePath" :color="'#333B56'" :weight="4"
+                    <l-polyline v-if="routePath.length > 1" :lat-lngs="routePath" :color="paint.routeNavy" :weight="4"
                         :opacity="0.8" />
 
                     <!-- Route Points Markers -->
@@ -115,6 +115,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import { LMap, LTileLayer, LMarker, LPolyline, LIcon } from '@vue-leaflet/vue-leaflet';
 import { normalizeRoutePoints } from '@/utils/routeDataNormalizer';
@@ -354,77 +355,81 @@ onUnmounted(() => {
 <style scoped>
 .route-card-with-map {
     background: var(--bs-body-bg);
-    border: 1px solid var(--bs-border-color);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 1rem;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     position: relative;
     overflow: hidden;
     height: 100%;
     display: flex;
     flex-direction: column;
     cursor: pointer;
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a8);
+    border: 1px solid var(--bs-border-color);
 }
 
 .route-card-with-map:hover {
-    box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
     transform: translateY(-2px);
+    box-shadow: var(--shadow-offset-0-8-24) var(--palette-black-a12);
+    border-color: var(--bs-primary);
 }
 
 .route-status {
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
-    z-index: 10;
+    z-index: var(--layer-10);
 }
 
 .status-badge {
     padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
+    border-radius: var(--radius-20px);
+    font-size: var(--font-size-0-75rem);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a10);
+    font-weight: var(--font-weight-bold);
 }
 
 .status-planned {
-    background: #e3f2fd;
-    color: #1976d2;
+    background: var(--palette-sky-59);
+    color: var(--palette-sky-539);
 }
 
 .status-progress {
-    background: #fff3e0;
-    color: #f57c00;
+    background: var(--palette-amber-61);
+    color: var(--palette-amber-520);
 }
 
 .status-completed {
-    background: #e8f5e8;
-    color: #2e7d32;
+    background: var(--palette-green-65-s39);
+    color: var(--palette-green-665);
 }
 
 .status-reported {
-    background: #f3e5f5;
-    color: #7b1fa2;
+    background: var(--palette-magenta-71);
+    color: var(--palette-purple-622);
 }
 
 .route-title {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-body-color);
     margin: 0 0 0.75rem;
     padding-right: 3.5rem;
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
     text-align: left;
 }
 
 .mini-map-container {
     height: 100px;
     margin-bottom: 0.75rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: var(--bs-tertiary-bg);
     position: relative;
+    border: 1px solid var(--bs-border-color);
+    box-shadow: var(--shadow-offset-inset-0-2-4) var(--palette-black-a6);
 }
 
 .map-placeholder {
@@ -442,7 +447,7 @@ onUnmounted(() => {
     height: 24px;
     border: 3px solid var(--bs-border-color);
     border-top: 3px solid var(--bs-primary);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
 }
 
@@ -470,7 +475,7 @@ onUnmounted(() => {
     align-items: center;
     gap: 0.4rem;
     margin-bottom: 0.4rem;
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     color: var(--bs-body-color);
 }
 
@@ -483,7 +488,7 @@ onUnmounted(() => {
 }
 
 .detail-text {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .edit-description-section {
@@ -496,14 +501,14 @@ onUnmounted(() => {
 
 .edit-description-btn {
     background: var(--bs-primary);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: 0.5rem 1rem;
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-size: var(--font-size-0-85rem);
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -514,11 +519,11 @@ onUnmounted(() => {
 .edit-description-btn:hover {
     background: var(--bs-primary-dark);
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(var(--bs-primary-rgb), 0.3);
+    box-shadow: var(--shadow-offset-0-2-8) var(--tint-bs-primary-a30);
 }
 
 .edit-description-btn i {
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .route-footer-container {
@@ -549,19 +554,19 @@ onUnmounted(() => {
 .client-avatar {
     width: 20px;
     height: 20px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     background: var(--bs-primary);
-    color: white;
+    color: var(--palette-white);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-7rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .client-name {
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-size: var(--font-size-0-8rem);
+    font-weight: var(--font-weight-medium);
     color: var(--bs-body-color);
 }
 
@@ -578,7 +583,7 @@ onUnmounted(() => {
 }
 
 .update-date {
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
     color: var(--bs-secondary);
 }
 
@@ -588,9 +593,9 @@ onUnmounted(() => {
     color: var(--bs-secondary);
     cursor: pointer;
     padding: 0.2rem;
-    border-radius: 3px;
-    transition: all 0.2s;
-    font-size: 0.8rem;
+    border-radius: var(--radius-3px);
+    transition: var(--motion-all-200ms);
+    font-size: var(--font-size-0-8rem);
 }
 
 .edit-btn:hover {
@@ -605,31 +610,31 @@ onUnmounted(() => {
     color: var(--bs-danger);
     cursor: pointer;
     padding: 0.2rem;
-    border-radius: 3px;
-    transition: all 0.2s;
-    font-size: 1.2rem;
+    border-radius: var(--radius-3px);
+    transition: var(--motion-all-200ms);
+    font-size: var(--font-size-1-2rem);
 }
 
 .remove-btn:hover {
-    background: #c82333;
-    border-color: #c82333;
-    color: white;
+    background: var(--palette-red-539);
+    border-color: var(--palette-red-539);
+    color: var(--palette-white);
 }
 
 /* Custom marker styles */
 .custom-icon {
     width: 16px;
     height: 16px;
-    border-radius: 50% 50% 50% 0;
+    border-radius: var(--radius-50pct) var(--radius-50pct) var(--radius-50pct) 0;
     transform: rotate(-45deg);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 8px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 2px solid #fff;
+    color: var(--palette-white);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-8px);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
+    border: 2px solid var(--palette-white);
 }
 
 .custom-icon.start-icon {
@@ -641,24 +646,24 @@ onUnmounted(() => {
 }
 
 .custom-icon.bridge-icon {
-    background: #6f42c1;
+    background: var(--palette-violet-492);
 }
 
 .custom-icon.intersection-icon {
-    background: #fd7e14;
+    background: var(--palette-orange-465);
 }
 
 .custom-icon.overhead-icon {
-    background: #20c997;
+    background: var(--palette-teal-543);
 }
 
 .custom-icon.powerline-icon {
     background: var(--warning);
-    color: #000;
+    color: var(--palette-black);
 }
 
 .custom-icon.road-icon {
-    background: #6c757d;
+    background: var(--palette-slate-543);
 }
 
 .custom-icon.default-icon {
@@ -667,34 +672,15 @@ onUnmounted(() => {
 
 .custom-icon .marker-label {
     transform: rotate(45deg);
-    font-size: 8px;
-    font-weight: bold;
+    font-size: var(--font-size-8px);
+    font-weight: var(--font-weight-bold);
 }
 
 /* Additional styling improvements */
-.route-card-with-map {
-    box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
-    border: 1px solid var(--bs-border-color);
-}
-
-.route-card-with-map:hover {
-    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
-    border-color: var(--bs-primary);
-}
-
-.mini-map-container {
-    border: 1px solid var(--bs-border-color);
-    box-shadow: inset 0 2px 4px rgb(0 0 0 / 6%);
-}
 
 .route-description {
     border-left: 3px solid var(--bs-primary);
     background: linear-gradient(135deg, var(--bs-tertiary-bg) 0%, var(--bs-body-bg) 100%);
-}
-
-.status-badge {
-    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
-    font-weight: 700;
 }
 
 /* Responsive Design */
@@ -704,7 +690,7 @@ onUnmounted(() => {
     }
 
     .route-title {
-        font-size: 1rem;
+        font-size: var(--font-size-1rem);
         margin-bottom: 0.5rem;
         padding-right: 3rem;
     }
@@ -719,12 +705,12 @@ onUnmounted(() => {
     }
 
     .detail-item {
-        font-size: 0.8rem;
+        font-size: var(--font-size-0-8rem);
         margin-bottom: 0.3rem;
     }
 
     .route-description {
-        font-size: 0.8rem;
+        font-size: var(--font-size-0-8rem);
         margin-bottom: 0.5rem;
         padding: 0.4rem;
     }
@@ -736,19 +722,19 @@ onUnmounted(() => {
     .client-avatar {
         width: 18px;
         height: 18px;
-        font-size: 0.65rem;
+        font-size: var(--font-size-0-65rem);
     }
 
     .client-name {
-        font-size: 0.75rem;
+        font-size: var(--font-size-0-75rem);
     }
 
     .update-date {
-        font-size: 0.7rem;
+        font-size: var(--font-size-0-7rem);
     }
 
     .edit-btn {
-        font-size: 0.75rem;
+        font-size: var(--font-size-0-75rem);
         padding: 0.15rem;
     }
 }
@@ -759,7 +745,7 @@ onUnmounted(() => {
     }
 
     .route-title {
-        font-size: 0.95rem;
+        font-size: var(--font-size-0-95rem);
         padding-right: 2.5rem;
     }
 
@@ -775,12 +761,12 @@ onUnmounted(() => {
     }
 
     .detail-item {
-        font-size: 0.75rem;
+        font-size: var(--font-size-0-75rem);
         margin-bottom: 0.2rem;
     }
 
     .route-description {
-        font-size: 0.75rem;
+        font-size: var(--font-size-0-75rem);
         -webkit-line-clamp: 1;
         line-clamp: 1;
     }

@@ -177,17 +177,23 @@ const getPointLabel = (point) => {
 
 <style scoped>
 .segment-selection-example {
-    padding: 20px;
+    padding: var(--spacing-20px);
     max-width: 1200px;
     margin: 0 auto;
 }
 
 .instructions {
-    background: #f8f9fa;
-    padding: 20px;
-    border-radius: 8px;
-    margin-bottom: 20px;
+    background: var(--palette-slate-24);
+    padding: var(--spacing-20px);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-20px);
     border-left: 4px solid var(--accent);
+}
+
+h2,
+h3 {
+    color: var(--palette-gray-800);
+    margin-bottom: var(--spacing-15px);
 }
 
 .instructions h3 {
@@ -196,68 +202,68 @@ const getPointLabel = (point) => {
 }
 
 .instructions ul {
-    margin: 10px 0;
-    padding-left: 20px;
+    margin: var(--spacing-10px) 0;
+    padding-left: var(--spacing-20px);
 }
 
 .instructions li {
-    margin: 5px 0;
+    margin: var(--spacing-5px) 0;
     line-height: 1.5;
 }
 
 .map-section {
-    margin-bottom: 30px;
+    margin-bottom: var(--spacing-30px);
 }
 
 .segment-panel {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+    background: var(--palette-white);
+    border: 1px solid var(--palette-gray-133);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-20px);
+    margin-bottom: var(--spacing-20px);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a10);
 }
 
 .segment-panel h3 {
     margin-top: 0;
-    color: #333;
+    color: var(--palette-gray-800);
     border-bottom: 2px solid var(--accent);
-    padding-bottom: 10px;
+    padding-bottom: var(--spacing-10px);
 }
 
 .segment-status {
-    margin-bottom: 15px;
+    margin-bottom: var(--spacing-15px);
 }
 
 .status-badge {
     display: inline-block;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
+    padding: var(--spacing-2xs) var(--spacing-sm);
+    border-radius: var(--radius-20px);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .status-badge.selected {
-    background: #ff6b35;
-    color: white;
+    background: var(--palette-orange-396);
+    color: var(--palette-white);
 }
 
 .status-badge.hovered {
-    background: #4ecdc4;
-    color: white;
+    background: var(--palette-route-teal);
+    color: var(--palette-white);
 }
 
 .segment-info {
-    margin-bottom: 15px;
+    margin-bottom: var(--spacing-15px);
 }
 
 .info-row {
     display: flex;
     justify-content: space-between;
-    padding: 8px 0;
-    border-bottom: 1px solid #eee;
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid var(--palette-gray-67);
 }
 
 .info-row:last-child {
@@ -265,7 +271,7 @@ const getPointLabel = (point) => {
 }
 
 .info-row strong {
-    color: #333;
+    color: var(--palette-gray-800);
     min-width: 100px;
 }
 
@@ -275,38 +281,38 @@ const getPointLabel = (point) => {
 }
 
 .action-btn {
-    padding: 8px 16px;
+    padding: var(--spacing-xs) var(--spacing-md);
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 14px;
-    transition: background 0.2s;
+    font-size: var(--font-size-base);
+    transition: var(--motion-background-200ms);
 }
 
 .action-btn:hover {
-    background: #0056b3;
+    background: var(--palette-blue-649);
 }
 
 .action-btn:disabled {
-    background: #ccc;
+    background: var(--palette-gray-200);
     cursor: not-allowed;
 }
 
 .controls-section {
-    background: #f8f9fa;
-    padding: 20px;
-    border-radius: 8px;
-    border: 1px solid #ddd;
+    background: var(--palette-slate-24);
+    padding: var(--spacing-20px);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--palette-gray-133);
 }
 
 .controls-section h3 {
     margin-top: 0;
-    color: #333;
+    color: var(--palette-gray-800);
 }
 
 .control-buttons {
@@ -316,32 +322,26 @@ const getPointLabel = (point) => {
 }
 
 .control-btn {
-    padding: 10px 16px;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    padding: var(--spacing-10px) var(--spacing-md);
+    background: var(--palette-white);
+    border: 1px solid var(--palette-gray-133);
+    border-radius: var(--radius-4px);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 14px;
-    transition: all 0.2s;
+    font-size: var(--font-size-base);
+    transition: var(--motion-all-200ms);
 }
 
 .control-btn:hover {
-    background: #f0f0f0;
+    background: var(--palette-gray-59);
     border-color: var(--accent);
 }
 
 .control-btn:disabled {
-    background: #f5f5f5;
-    color: #999;
+    background: var(--palette-gray-39);
+    color: var(--palette-gray-400);
     cursor: not-allowed;
-}
-
-h2,
-h3 {
-    color: #333;
-    margin-bottom: 15px;
 }
 </style>

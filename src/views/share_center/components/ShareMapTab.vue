@@ -271,7 +271,7 @@ watch(() => props.selectedRoute, (route) => {
 }
 
 .loading-spinner i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
     animation: spin 1s linear infinite;
 }
 
@@ -285,7 +285,7 @@ watch(() => props.selectedRoute, (route) => {
 }
 
 .map-preview-placeholder i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     color: var(--text-secondary);
 }
 

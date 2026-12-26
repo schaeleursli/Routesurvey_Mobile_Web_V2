@@ -61,11 +61,11 @@ onUnmounted(() => {
     inset: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    background: rgb(0 0 0 / 90%) !important;
+    background: var(--palette-black-a90) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    z-index: 99999 !important;
+    z-index: var(--layer-99999) !important;
     cursor: pointer !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -99,28 +99,28 @@ onUnmounted(() => {
     position: absolute;
     top: 20px;
     right: 20px;
-    background: rgb(0 0 0 / 70%);
-    color: white;
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     width: 50px;
     height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 20px;
-    transition: all 0.2s ease;
-    z-index: 100000;
+    font-size: var(--font-size-2xl);
+    transition: var(--motion-all-200ms);
+    z-index: var(--layer-100000);
 }
 
 .photo-viewer-close:hover {
-    background: rgb(0 0 0 / 90%);
+    background: var(--palette-black-a90);
     transform: scale(1.1);
 }
 
 .photo-viewer-close:focus {
-    outline: 2px solid white;
+    outline: 2px solid var(--palette-white);
     outline-offset: 2px;
 }
 
@@ -130,11 +130,11 @@ onUnmounted(() => {
     inset: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    background: rgb(0 0 0 / 90%) !important;
+    background: var(--palette-black-a90) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    z-index: 99999 !important;
+    z-index: var(--layer-99999) !important;
     cursor: pointer !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -159,7 +159,7 @@ onUnmounted(() => {
         right: 10px;
         width: 40px;
         height: 40px;
-        font-size: 16px;
+        font-size: var(--font-size-lg);
     }
 }
 </style>

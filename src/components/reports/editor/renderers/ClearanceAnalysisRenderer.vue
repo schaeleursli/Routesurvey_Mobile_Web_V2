@@ -257,36 +257,36 @@ function formatValue(value: number): string {
 }
 
 .stat-label {
-  font-size: 0.75rem;
+  font-size: var(--font-size-0-75rem);
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--letter-spacing-0-5px);
   margin-bottom: 0.25rem;
 }
 
 .stat-value {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: var(--font-size-1-5rem);
+  font-weight: var(--font-weight-semibold);
 }
 
 .clearance-value {
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-family-courier-new);
 }
 
 .table-danger {
-  background-color: #f8d7da;
+  background-color: var(--palette-red-92);
 }
 
 .table-danger:hover {
-  background-color: #f1c2c6;
+  background-color: var(--palette-red-147);
 }
 
 .table-warning {
-  background-color: #fff3cd;
+  background-color: var(--palette-amber-98);
 }
 
 .table-warning:hover {
-  background-color: #ffe69c;
+  background-color: var(--palette-amber-194);
 }
 
 .clearance-reminder {

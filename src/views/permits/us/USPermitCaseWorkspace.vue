@@ -461,12 +461,12 @@ watch(isOutOfSync, (newVal, oldVal) => {
 .btn-back {
     background: none;
     border: none;
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     color: var(--text-secondary);
     cursor: pointer;
     padding: var(--spacing-xs);
-    border-radius: 4px;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-back:hover {
@@ -476,8 +476,8 @@ watch(isOutOfSync, (newVal, oldVal) => {
 
 .header-info h1 {
     margin: 0;
-    font-size: 20px;
-    font-weight: 600;
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -485,7 +485,7 @@ watch(isOutOfSync, (newVal, oldVal) => {
     display: flex;
     gap: var(--spacing-md);
     margin-top: var(--spacing-xs);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
 }
 
@@ -495,16 +495,16 @@ watch(isOutOfSync, (newVal, oldVal) => {
     align-items: center;
     gap: 6px;
     margin-top: var(--spacing-xs);
-    padding: 4px 10px;
+    padding: var(--spacing-2xs) var(--spacing-10px);
     background: var(--info-bg);
     color: var(--info);
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 600;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
 }
 
 .engineering-badge i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .meta-item {
@@ -520,10 +520,10 @@ watch(isOutOfSync, (newVal, oldVal) => {
 }
 
 .status-badge {
-    padding: 6px 16px;
-    border-radius: 16px;
-    font-size: 12px;
-    font-weight: 700;
+    padding: var(--spacing-6px) var(--spacing-md);
+    border-radius: var(--radius-xl);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
 }
 
 .status-badge.status-draft {
@@ -557,19 +557,19 @@ watch(isOutOfSync, (newVal, oldVal) => {
 
 .block-list-panel h3 {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .block-list-item {
     padding: var(--spacing-sm) var(--spacing-md);
     margin-bottom: var(--spacing-xs);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     border: 1px solid transparent;
 }
 
@@ -592,25 +592,25 @@ watch(isOutOfSync, (newVal, oldVal) => {
 }
 
 .not-impl-badge {
-    font-size: 9px;
-    padding: 2px 6px;
+    font-size: var(--font-size-9px);
+    padding: var(--spacing-2px) var(--spacing-6px);
     background: var(--secondary-bg);
     color: var(--text-secondary);
-    border-radius: 4px;
-    font-weight: 700;
+    border-radius: var(--radius-4px);
+    font-weight: var(--font-weight-bold);
 }
 
 .block-title {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
 .lock-icon {
-    font-size: 10px;
+    font-size: var(--font-size-10px);
     color: var(--text-tertiary);
 }
 
@@ -635,11 +635,11 @@ watch(isOutOfSync, (newVal, oldVal) => {
 
 .authority-cards-section h3 {
     margin: 0 0 var(--spacing-sm) 0;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .authority-cards-grid {
@@ -663,7 +663,7 @@ watch(isOutOfSync, (newVal, oldVal) => {
     height: 3rem;
     border: 0.25rem solid currentcolor;
     border-right-color: transparent;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spinner-border 0.75s linear infinite;
 }
 

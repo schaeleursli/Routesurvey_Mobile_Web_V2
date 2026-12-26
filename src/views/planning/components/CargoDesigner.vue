@@ -197,7 +197,7 @@ const cogStyle = computed(() => {
 .schematic-preview {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 1rem;
   height: 400px;
   display: flex;
@@ -209,18 +209,18 @@ const cogStyle = computed(() => {
   justify-content: space-between;
   margin-bottom: 1rem;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .preview-canvas {
   flex: 1;
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 20px 20px;
-  border-radius: 4px;
+  border-radius: var(--radius-4px);
 }
 
 .dims-label {
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
     color: var(--text-secondary);
 }
 </style>

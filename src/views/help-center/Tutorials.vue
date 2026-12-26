@@ -47,6 +47,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, computed } from 'vue';
 import Button from 'primevue/button';
 import Tag from 'primevue/tag';
@@ -70,7 +71,7 @@ const tutorials = ref([
     categoryLabel: 'Basics',
     duration: '3:45',
     views: '1.2k',
-    color: '#e0f2fe',
+    color: paint.sky63,
     icon: 'bi bi-map'
   },
   {
@@ -81,7 +82,7 @@ const tutorials = ref([
     categoryLabel: 'Field Survey',
     duration: '5:12',
     views: '856',
-    color: '#dcfce7',
+    color: paint.emerald75,
     icon: 'bi bi-phone'
   },
   {
@@ -92,7 +93,7 @@ const tutorials = ref([
     categoryLabel: 'Reporting',
     duration: '4:20',
     views: '2.1k',
-    color: '#fee2e2',
+    color: paint.red59,
     icon: 'bi bi-file-pdf'
   },
   {
@@ -103,7 +104,7 @@ const tutorials = ref([
     categoryLabel: 'Basics',
     duration: '2:15',
     views: '543',
-    color: '#f3e8ff',
+    color: paint.violet45,
     icon: 'bi bi-cloud-slash'
   },
   {
@@ -114,7 +115,7 @@ const tutorials = ref([
     categoryLabel: 'Admin',
     duration: '6:30',
     views: '320',
-    color: '#ffedd5',
+    color: paint.amber82,
     icon: 'bi bi-people'
   },
   {
@@ -125,7 +126,7 @@ const tutorials = ref([
     categoryLabel: 'Field Survey',
     duration: '4:50',
     views: '900',
-    color: '#dcfce7',
+    color: paint.emerald75,
     icon: 'bi bi-layers'
   }
 ]);
@@ -161,23 +162,23 @@ function getSeverity(category) {
 }
 
 .tutorial-item {
-    background: white;
-    border-radius: 12px;
+    background: var(--palette-white);
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 1px solid #f0f0f0;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 3%);
+    border: 1px solid var(--palette-gray-59);
+    transition: var(--motion-all-200ms);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a3);
 }
 
 .tutorial-item:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 20px rgb(0 0 0 / 8%);
+    box-shadow: var(--shadow-offset-0-12-20) var(--palette-black-a8);
 }
 
 .video-thumbnail {
     position: relative;
     padding-top: 56.25%; /* 16:9 */
-    background: #000;
+    background: var(--palette-black);
 }
 
 .thumbnail-placeholder {
@@ -192,9 +193,9 @@ function getSeverity(category) {
 }
 
 .category-icon {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     opacity: 0.15;
-    color: #000;
+    color: var(--palette-black);
 }
 
 .play-btn {
@@ -204,31 +205,31 @@ function getSeverity(category) {
     transform: translate(-50%, -50%);
     width: 50px;
     height: 50px;
-    background: rgb(255 255 255 / 90%);
-    border-radius: 50%;
+    background: var(--palette-white-a90);
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--primary-color);
-    font-size: 1.5rem;
-    box-shadow: 0 4px 10px rgb(0 0 0 / 20%);
-    transition: transform 0.2s;
+    font-size: var(--font-size-1-5rem);
+    box-shadow: var(--shadow-offset-0-4-10) var(--palette-black-a20);
+    transition: var(--motion-transform-200ms);
 }
 
 .tutorial-item:hover .play-btn {
     transform: translate(-50%, -50%) scale(1.1);
-    background: white;
+    background: var(--palette-white);
 }
 
 .duration-badge {
     position: absolute;
     bottom: 10px;
     right: 10px;
-    background: rgb(0 0 0 / 70%);
-    color: white;
-    padding: 2px 6px;
-    font-size: 0.75rem;
-    border-radius: 4px;
-    font-weight: 500;
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
+    padding: var(--spacing-2px) var(--spacing-6px);
+    font-size: var(--font-size-0-75rem);
+    border-radius: var(--radius-4px);
+    font-weight: var(--font-weight-medium);
 }
 </style>

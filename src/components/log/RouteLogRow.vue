@@ -60,7 +60,7 @@ const formattedDistance = computed(() => {
   padding: 0 0.75rem;
   cursor: pointer;
   border-bottom: 1px solid var(--border-light);
-  transition: background-color 150ms;
+  transition: var(--motion-background-color-150ms);
 }
 
 .route-log-row:hover {
@@ -70,12 +70,12 @@ const formattedDistance = computed(() => {
 .route-log-row--selected {
   background: var(--bg-selected);
   border-left: 3px solid var(--primary);
-  padding-left: calc(0.75rem - 3px);
+  padding-left: calc(0.75rem - var(--spacing-3px));
 }
 
 .route-log-row__col {
   flex-shrink: 0;
-  font-size: 0.875rem;
+  font-size: var(--font-size-0-875rem);
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -85,7 +85,7 @@ const formattedDistance = computed(() => {
 .route-log-row__col--distance {
   width: 60px;
   font-family: var(--font-mono, monospace);
-  font-size: 0.8rem;
+  font-size: var(--font-size-0-8rem);
   color: var(--text-secondary);
 }
 

@@ -283,7 +283,7 @@ function formatTime(timestamp: string) {
 
 .panel-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--font-size-lg);
 }
 
 .schematic-container {
@@ -309,7 +309,7 @@ function formatTime(timestamp: string) {
 
 .info {
   color: var(--color-text-secondary);
-  font-size: 14px;
+  font-size: var(--font-size-base);
   margin-bottom: var(--spacing-lg);
 }
 
@@ -327,8 +327,8 @@ function formatTime(timestamp: string) {
 }
 
 .control-group label {
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
 }
 
 .form-input {
@@ -346,8 +346,8 @@ function formatTime(timestamp: string) {
   border-radius: var(--radius-md);
   background: var(--color-background);
   color: var(--color-text);
-  font-family: 'Courier New', monospace;
-  font-size: 12px;
+  font-family: var(--font-family-courier-new);
+  font-size: var(--font-size-xs);
 }
 
 .actions {
@@ -362,11 +362,11 @@ function formatTime(timestamp: string) {
 }
 
 .label {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .value {
-  font-family: monospace;
+  font-family: var(--font-family-monospace);
 }
 
 .calc-actions {
@@ -402,12 +402,12 @@ function formatTime(timestamp: string) {
 }
 
 .results-table th {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   background: var(--color-surface);
 }
 
 .results-table tr.overload {
-  background: rgb(255 0 0 / 10%);
+  background: var(--palette-red-500-a10);
 }
 
 .warnings {
@@ -438,24 +438,24 @@ function formatTime(timestamp: string) {
 }
 
 .job-status {
-  padding: 2px 8px;
+  padding: var(--spacing-2px) var(--spacing-sm);
   border-radius: var(--radius-sm);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }
 
 .job-status.completed {
   background: var(--color-success);
-  color: white;
+  color: var(--palette-white);
 }
 
 .job-status.pending {
   background: var(--color-warning);
-  color: white;
+  color: var(--palette-white);
 }
 
 .job-time {
   margin-left: auto;
   color: var(--color-text-secondary);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }
 </style>

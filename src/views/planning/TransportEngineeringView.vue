@@ -72,13 +72,13 @@ function goToPlanning() {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background: #f5f5f5;
+  background: var(--palette-gray-39);
 }
 
 .page-header {
   padding: 1rem 2rem;
-  background: white;
-  border-bottom: 1px solid #e0e0e0;
+  background: var(--palette-white);
+  border-bottom: 1px solid var(--palette-gray-122);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -86,7 +86,7 @@ function goToPlanning() {
 
 .header-content h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--font-size-1-5rem);
 }
 
 .status-strip {
@@ -95,14 +95,14 @@ function goToPlanning() {
 
 .badge {
   padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  border-radius: var(--radius-4px);
+  font-size: var(--font-size-0-85rem);
+  font-weight: var(--font-weight-medium);
 }
 
-.bg-success { background-color: #2e7d32; }
-.bg-warning { background-color: #f57f17; }
-.bg-secondary { background-color: #757575; }
+.bg-success { background-color: var(--palette-green-665); }
+.bg-warning { background-color: var(--palette-orange-475); }
+.bg-secondary { background-color: var(--palette-gray-541); }
 
 .content-scroll {
   flex: 1;
@@ -117,17 +117,17 @@ function goToPlanning() {
 }
 
 .section-card {
-  background: white;
-  border-radius: 8px;
+  background: var(--palette-white);
+  border-radius: var(--radius-md);
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
 }
 
 .section-card h3 {
   margin-bottom: 1.5rem;
-  font-size: 1.1rem;
-  border-bottom: 1px solid #eee;
+  font-size: var(--font-size-1-1rem);
+  border-bottom: 1px solid var(--palette-gray-67);
   padding-bottom: 0.5rem;
-  color: #333;
+  color: var(--palette-gray-800);
 }
 </style>

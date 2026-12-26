@@ -567,7 +567,7 @@ onMounted(async () => {
 .organization-details__info-card {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 1.5rem;
 }
 
@@ -581,7 +581,7 @@ onMounted(async () => {
 .organization-details__info-section h4 {
     margin-bottom: 1rem;
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .organization-details__info-items {
@@ -597,9 +597,9 @@ onMounted(async () => {
 }
 
 .organization-details__info-item label {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .organization-details__info-item span {
@@ -614,18 +614,18 @@ onMounted(async () => {
 .organization-details__description h4 {
     margin-bottom: 0.5rem;
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .organization-details__description p {
     color: var(--text-secondary);
-    line-height: 1.6;
+    line-height: var(--line-height-1-6);
 }
 
 .organization-details__users-card {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
@@ -639,7 +639,7 @@ onMounted(async () => {
 .organization-details__users-header h3 {
     margin: 0;
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .organization-details__users-controls {
@@ -665,7 +665,7 @@ onMounted(async () => {
 .organization-details__user-avatar {
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -683,9 +683,9 @@ onMounted(async () => {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .organization-details__user-info {
@@ -695,18 +695,18 @@ onMounted(async () => {
 }
 
 .organization-details__user-fullname {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
 .organization-details__user-email {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
 }
 
 .organization-details__last-login {
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .organization-details__user-actions {
@@ -726,7 +726,7 @@ onMounted(async () => {
 }
 
 .organization-details__empty-users i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     margin-bottom: 1rem;
     opacity: 0.5;
 }
@@ -745,18 +745,18 @@ onMounted(async () => {
 .organization-details__modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     padding: 1rem;
 }
 
 .organization-details__modal {
     background: var(--bg-surface);
-    border-radius: 12px;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 10px 10px -5px rgb(0 0 0 / 4%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-stack-0-20-25-negative-5-black-a10);
     max-width: 600px;
     width: 100%;
     max-height: 90vh;
@@ -781,8 +781,8 @@ onMounted(async () => {
 
 .organization-details__modal-title {
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -821,7 +821,7 @@ onMounted(async () => {
 .organization-details__assignment-info {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 1rem;
     margin-bottom: 1.5rem;
 }

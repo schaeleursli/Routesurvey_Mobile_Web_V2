@@ -91,10 +91,10 @@ function removeFile() {
 
 <style scoped>
 .pdf-upload-container {
-  border: 1px dashed #ccc;
-  border-radius: 8px;
+  border: 1px dashed var(--palette-gray-200);
+  border-radius: var(--radius-md);
   padding: 1rem;
-  background: #fafafa;
+  background: var(--palette-gray-20);
 }
 
 .upload-header {
@@ -104,13 +104,13 @@ function removeFile() {
 }
 
 .label {
-  font-weight: 600;
-  font-size: 0.9rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-0-9rem);
 }
 
 .subtext {
-  font-size: 0.8rem;
-  color: #666;
+  font-size: var(--font-size-0-8rem);
+  color: var(--palette-gray-600);
 }
 
 .hidden-input {
@@ -121,10 +121,10 @@ function removeFile() {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: white;
+  background: var(--palette-white);
   padding: 0.5rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
+  border: 1px solid var(--palette-gray-122);
+  border-radius: var(--radius-4px);
 }
 
 .file-info {
@@ -139,12 +139,12 @@ function removeFile() {
 }
 
 .filename {
-  font-weight: 500;
-  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-0-9rem);
 }
 
 .upload-date {
-  font-size: 0.75rem;
-  color: #888;
+  font-size: var(--font-size-0-75rem);
+  color: var(--palette-gray-467);
 }
 </style>

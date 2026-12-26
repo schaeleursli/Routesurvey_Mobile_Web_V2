@@ -240,9 +240,9 @@ watch(() => store.filters.type, (val) => {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  transition: background-color 150ms;
+  transition: var(--motion-background-color-150ms);
 }
 
 .topbar-breadcrumb__back:hover {
@@ -250,12 +250,12 @@ watch(() => store.filters.type, (val) => {
 }
 
 .topbar-breadcrumb__title {
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-0-95rem);
 }
 
 .topbar-breadcrumb__count {
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
 }
 
 /* Search */
@@ -276,18 +276,18 @@ watch(() => store.filters.type, (val) => {
 
 .topbar-search__input {
   width: 100%;
-  padding: 6px 32px 6px 36px;
+  padding: var(--spacing-6px) var(--spacing-xl) var(--spacing-6px) var(--spacing-36px);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--bg-input);
-  font-size: 0.875rem;
+  font-size: var(--font-size-0-875rem);
   color: var(--text-primary);
 }
 
 .topbar-search__input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px var(--primary-light);
+  box-shadow: var(--shadow-offset-0-0-0-2) var(--primary-light);
 }
 
 .topbar-search__input::placeholder {
@@ -308,7 +308,7 @@ watch(() => store.filters.type, (val) => {
   background: transparent;
   color: var(--text-tertiary);
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--radius-4px);
 }
 
 .topbar-search__clear:hover {
@@ -325,11 +325,11 @@ watch(() => store.filters.type, (val) => {
 }
 
 .topbar-filter-select {
-  padding: 6px 28px 6px 10px;
+  padding: var(--spacing-6px) var(--spacing-28px) var(--spacing-6px) var(--spacing-10px);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--bg-input);
-  font-size: 0.875rem;
+  font-size: var(--font-size-0-875rem);
   color: var(--text-primary);
   cursor: pointer;
   appearance: none;
@@ -353,14 +353,14 @@ watch(() => store.filters.type, (val) => {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
+  padding: var(--spacing-2xs) var(--spacing-10px);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: transparent;
-  font-size: 0.8rem;
+  font-size: var(--font-size-0-8rem);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 150ms;
+  transition: var(--motion-all-150ms);
   white-space: nowrap;
 }
 
@@ -372,7 +372,7 @@ watch(() => store.filters.type, (val) => {
 .topbar-chip.active {
   background: var(--kpi-partial);
   border-color: var(--kpi-partial);
-  color: white;
+  color: var(--palette-white);
 }
 
 /* Spacer */
@@ -384,7 +384,7 @@ watch(() => store.filters.type, (val) => {
 .topbar-view-toggle {
   display: flex;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
@@ -398,7 +398,7 @@ watch(() => store.filters.type, (val) => {
   background: var(--bg-surface);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 150ms;
+  transition: var(--motion-all-150ms);
 }
 
 .topbar-view-btn:first-child {
@@ -411,7 +411,7 @@ watch(() => store.filters.type, (val) => {
 
 .topbar-view-btn.active {
   background: var(--primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 /* Sync Status */
@@ -419,9 +419,9 @@ watch(() => store.filters.type, (val) => {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.8rem;
+  padding: var(--spacing-2xs) var(--spacing-10px);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-0-8rem);
   color: var(--text-secondary);
 }
 
@@ -450,20 +450,20 @@ watch(() => store.filters.type, (val) => {
   display: none;
 }
 
-@media (min-width: 1400px) {
+@media (width >= 1400px) {
   .topbar-sync__label {
     display: inline;
   }
 }
 
 /* Responsive: hide gap chips on narrow screens */
-@media (max-width: 1400px) {
+@media (width <= 1400px) {
   .topbar-gap-chips {
     display: none;
   }
 }
 
-@media (max-width: 1200px) {
+@media (width <= 1200px) {
   .topbar-search {
     flex: 0 1 200px;
     min-width: 140px;

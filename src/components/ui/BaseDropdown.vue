@@ -123,7 +123,7 @@ defineExpose({
     cursor: pointer;
     min-width: 220px;
     gap: var(--spacing-lg);
-    transition: border-color var(--transition-normal);
+    transition: var(--motion-border-color-normal);
 }
 
 .base-dropdown__selected:hover {
@@ -146,10 +146,10 @@ defineExpose({
 }
 
 .base-dropdown__arrow {
-    font-size: 1.2rem;
+    font-size: var(--font-size-1-2rem);
     color: var(--text-secondary);
     margin-left: var(--spacing-md);
-    transition: transform var(--transition-normal);
+    transition: var(--motion-transform-normal);
 }
 
 .base-dropdown__list {
@@ -161,7 +161,7 @@ defineExpose({
     border: 1.5px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
-    z-index: 10;
+    z-index: var(--layer-10);
     max-height: 320px;
     overflow-y: auto;
     margin-top: var(--spacing-2xs);
@@ -184,7 +184,7 @@ defineExpose({
 .base-dropdown__spinner {
     border: 2px solid var(--bg-elevated);
     border-top: 2px solid var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     width: 16px;
     height: 16px;
     animation: spin 1s linear infinite;

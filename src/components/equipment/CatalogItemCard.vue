@@ -145,35 +145,35 @@ const formatWeight = (kg) => {
 
 <style scoped>
 .catalog-item-card {
-  background: var(--surface-secondary, #fff);
-  border: 2px solid var(--border-color, #e5e7eb);
-  border-radius: 8px;
-  padding: 16px;
+  background: var(--surface-secondary, var(--palette-white));
+  border: 2px solid var(--border-color, var(--palette-slate-90));
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
   position: relative;
 }
 
 .catalog-item-card:hover {
-  border-color: var(--primary-color, #3b82f6);
-  box-shadow: 0 4px 12px rgb(59 130 246 / 10%);
+  border-color: var(--primary-color, var(--palette-blue-402));
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-blue-402-a10);
   transform: translateY(-2px);
 }
 
 .catalog-item-card.is-selected {
-  border-color: var(--primary-color, #3b82f6);
-  background: var(--primary-bg-subtle, #eff6ff);
+  border-color: var(--primary-color, var(--palette-blue-402));
+  background: var(--primary-bg-subtle, var(--palette-blue-31));
 }
 
 .catalog-item-card.is-compact {
-  padding: 12px;
+  padding: var(--spacing-sm);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 12px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .badges {
@@ -184,70 +184,70 @@ const formatWeight = (kg) => {
 
 .badge {
   display: inline-block;
-  padding: 4px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  border-radius: var(--radius-4px);
+  font-size: var(--font-size-11px);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--letter-spacing-0-02em);
 }
 
 .badge-category {
-  background: var(--badge-bg, #f3f4f6);
-  color: var(--badge-color, #374151);
+  background: var(--badge-bg, var(--palette-slate-41));
+  color: var(--badge-color, var(--palette-slate-733));
 }
 
 .badge-tractor {
-  background: #e3f2fd;
-  color: #1976d2;
+  background: var(--palette-sky-59);
+  color: var(--palette-sky-539);
 }
 
 .badge-module {
-  background: #f3e5f5;
-  color: #7b1fa2;
+  background: var(--palette-magenta-71);
+  color: var(--palette-purple-622);
 }
 
 .badge-spmt {
-  background: #fff3e0;
-  color: #e65100;
+  background: var(--palette-amber-61);
+  color: var(--palette-orange-549);
 }
 
 .badge-assembly_preset {
-  background: #e8f5e9;
-  color: #388e3c;
+  background: var(--palette-green-65);
+  color: var(--palette-green-612);
 }
 
 .badge-region {
   background: transparent;
-  padding: 2px 6px;
-  font-size: 16px;
+  padding: var(--spacing-2px) var(--spacing-6px);
+  font-size: var(--font-size-lg);
 }
 
 .selected-indicator {
-  color: var(--primary-color, #3b82f6);
-  font-size: 20px;
+  color: var(--primary-color, var(--palette-blue-402));
+  font-size: var(--font-size-2xl);
 }
 
 .card-body {
-  margin-bottom: 12px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .item-name {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-primary, #111827);
-  margin: 0 0 8px;
-  line-height: 1.4;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary, var(--palette-blue-890));
+  margin: 0 0 var(--spacing-xs);
+  line-height: var(--line-height-1-4);
 }
 
 .item-meta {
-  font-size: 13px;
-  color: var(--text-secondary, #6b7280);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary, var(--palette-slate-539));
 }
 
 .manufacturer {
-  margin-bottom: 8px;
-  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+  font-weight: var(--font-weight-medium);
 }
 
 .specs-preview {
@@ -262,48 +262,48 @@ const formatWeight = (kg) => {
 }
 
 .spec-label {
-  color: var(--text-tertiary, #9ca3af);
+  color: var(--text-tertiary, var(--palette-slate-351));
   min-width: 80px;
 }
 
 .spec-value {
-  color: var(--text-secondary, #6b7280);
-  font-weight: 500;
+  color: var(--text-secondary, var(--palette-slate-539));
+  font-weight: var(--font-weight-medium);
 }
 
 .spec-highlight .spec-value {
-  color: var(--primary-color, #3b82f6);
-  font-weight: 600;
+  color: var(--primary-color, var(--palette-blue-402));
+  font-weight: var(--font-weight-semibold);
 }
 
 .card-footer {
-  padding-top: 12px;
-  border-top: 1px solid var(--border-color-light, #f3f4f6);
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--border-color-light, var(--palette-slate-41));
 }
 
 .btn-select {
   width: 100%;
-  padding: 8px 16px;
-  background: var(--primary-color, #3b82f6);
-  color: white;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: var(--primary-color, var(--palette-blue-402));
+  color: var(--palette-white);
   border: none;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: var(--motion-background-200ms);
 }
 
 .btn-select:hover {
-  background: var(--primary-color-hover, #2563eb);
+  background: var(--primary-color-hover, var(--palette-blue-467));
 }
 
 .is-selected .btn-select {
-  background: var(--success-color, #10b981);
+  background: var(--success-color, var(--palette-teal-606));
 }
 
 .is-selected .btn-select:hover {
-  background: var(--success-color-hover, #059669);
+  background: var(--success-color-hover, var(--palette-teal-696));
 }
 
 .is-compact .card-body {
@@ -311,7 +311,7 @@ const formatWeight = (kg) => {
 }
 
 .is-compact .item-name {
-  font-size: 14px;
-  margin-bottom: 4px;
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-2xs);
 }
 </style>

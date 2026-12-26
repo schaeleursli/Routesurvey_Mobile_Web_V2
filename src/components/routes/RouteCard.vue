@@ -191,12 +191,12 @@ const createReport = () => {
 <style scoped>
 .route-card {
     background: var(--bg-surface);
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a5);
     margin-bottom: 1rem !important;
     padding: 0;
     overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: var(--motion-all-300ms-smooth);
     width: 100%;
     box-sizing: border-box;
     border: 1px solid var(--border);
@@ -204,13 +204,13 @@ const createReport = () => {
 
 .route-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+    box-shadow: var(--shadow-offset-0-8-24) var(--palette-black-a8);
     border-color: var(--accent);
 }
 
 .route-card.selected {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 20%), 0 8px 24px rgb(0 167 225 / 15%);
+    box-shadow: var(--shadow-stack-0-0-0-2-route-blue-a20);
 }
 
 .route-header-row {
@@ -219,10 +219,10 @@ const createReport = () => {
     padding: 1.25rem 2rem;
     background: var(--bg-surface); /* Clean look */
     border-bottom: 1px solid transparent; /* Hidden by default */
-    font-weight: 500;
-    font-size: 1.05rem;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-1-05rem);
     color: var(--text-primary);
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
 .route-card:has(.route-details) .route-header-row {
@@ -245,14 +245,14 @@ const createReport = () => {
     height: 20px;
     cursor: pointer;
     accent-color: var(--accent);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
 .route-title {
     flex: 2;
     color: var(--text-primary);
-    font-weight: 700;
-    font-size: 1.1rem;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-1-1rem);
 }
 
 .route-start,
@@ -261,21 +261,21 @@ const createReport = () => {
     flex: 1;
     text-align: center;
     color: var(--text-secondary);
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: var(--font-size-0-95rem);
+    font-weight: var(--font-weight-medium);
 }
 
 .toggle-details-btn {
     background: transparent;
     color: var(--accent);
     border: 1px solid var(--accent);
-    border-radius: 99px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    border-radius: var(--radius-99px);
+    font-size: var(--font-size-0-9rem);
+    font-weight: var(--font-weight-semibold);
     padding: 0.4rem 1.25rem;
     cursor: pointer;
     margin-left: 1.5rem;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     box-shadow: none;
     outline: none;
     display: flex;
@@ -284,7 +284,7 @@ const createReport = () => {
 
 .toggle-details-btn:hover {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .route-details {
@@ -299,7 +299,7 @@ const createReport = () => {
     margin-bottom: 2rem;
     padding: 1.5rem;
     background: var(--bg-elevated);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border);
 }
 
@@ -311,7 +311,7 @@ const createReport = () => {
 .route-summary-center {
     text-align: center;
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
@@ -321,16 +321,16 @@ const createReport = () => {
 .route-address {
     margin-top: 0.75rem;
     color: var(--text-primary);
-    font-size: 1rem;
-    line-height: 1.4;
+    font-size: var(--font-size-1rem);
+    line-height: var(--line-height-1-4);
 }
 
 .route-address strong {
     color: var(--text-secondary);
-    font-weight: 600;
-    font-size: 0.85rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-0-85rem);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
     display: block;
     margin-bottom: 0.25rem;
 }
@@ -338,9 +338,9 @@ const createReport = () => {
 .badge {
     display: inline-flex;
     padding: 0.4em 0.8em;
-    font-size: 0.9em;
-    font-weight: 700;
-    border-radius: 8px;
+    font-size: var(--font-size-0-9em);
+    font-weight: var(--font-weight-bold);
+    border-radius: var(--radius-md);
     background: var(--bg-elevated);
     color: var(--text-primary);
     margin-bottom: 0.5rem;
@@ -349,7 +349,7 @@ const createReport = () => {
 }
 
 .badge-km {
-    background: rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a10);
     color: var(--accent);
     border: 1px solid transparent;
 }
@@ -372,24 +372,24 @@ const createReport = () => {
 .report-card {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 1.25rem;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a4);
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .report-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 16px rgb(0 0 0 / 8%);
+    box-shadow: var(--shadow-offset-0-8-16) var(--palette-black-a8);
     border-color: var(--accent);
 }
 
 .report-title {
-    font-weight: 700;
-    font-size: 1.05rem;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-1-05rem);
     margin-bottom: 0.25rem;
     display: flex;
     align-items: center;
@@ -399,12 +399,12 @@ const createReport = () => {
 
 .report-title i {
     color: var(--text-tertiary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .report-meta {
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -418,7 +418,7 @@ const createReport = () => {
 
 .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 0.3s;
+    transition: var(--motion-opacity-300ms);
 }
 
 .fade-enter-from,
@@ -428,7 +428,7 @@ const createReport = () => {
 
 @media (width <= 900px) {
     .route-card {
-        border-radius: 12px;
+        border-radius: var(--radius-lg);
     }
 
     .route-header-row {

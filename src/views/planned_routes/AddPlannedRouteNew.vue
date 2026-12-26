@@ -438,13 +438,13 @@ const handleCancel = () => {
 .route-viewer-header h5 {
     margin: 0 0 0.25rem;
     color: var(--bs-body-color);
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .route-viewer-header .text-muted {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .main-content {
@@ -486,7 +486,7 @@ const handleCancel = () => {
     flex-shrink: 0;
     position: sticky;
     bottom: 0;
-    z-index: 10;
+    z-index: var(--layer-10);
 }
 
 .footer-actions {
@@ -501,7 +501,7 @@ const handleCancel = () => {
     position: relative;
     background: var(--bs-tertiary-bg);
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--bs-border-color);
     overflow: hidden;
 }
@@ -509,27 +509,27 @@ const handleCancel = () => {
 .map-container :deep(.leaflet-container) {
     height: 100% !important;
     width: 100% !important;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .map-container :deep(.leaflet-map-pane),
 .map-container :deep(.leaflet-tile-pane),
 .map-container :deep(.leaflet-overlay-pane) {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .map-container :deep(.leaflet-control-container) {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .elevated-card {
     background: var(--bs-body-bg);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 10%), 0 2px 4px rgb(0 0 0 / 6%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-stack-0-4-12-black-a10);
     border: 1px solid var(--bs-border-color);
     padding: 2rem;
     margin-bottom: 1.5rem;
-    transition: all 0.3s ease;
+    transition: var(--motion-all-300ms);
 }
 
 .planned-route-form {
@@ -540,7 +540,7 @@ const handleCancel = () => {
 
 .form-section {
     border: 1px solid var(--bs-border-color);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 1.5rem;
     background: var(--bs-body-bg);
     margin-bottom: 1.5rem;
@@ -549,8 +549,8 @@ const handleCancel = () => {
 .form-section h3 {
     margin: 0 0 1rem;
     color: var(--bs-body-color);
-    font-size: 1.2rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-2rem);
+    font-weight: var(--font-weight-semibold);
     border-bottom: 2px solid var(--bs-primary);
     padding-bottom: 0.5rem;
 }
@@ -558,8 +558,8 @@ const handleCancel = () => {
 .section-description {
     margin: 0 0 1rem;
     color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.4;
+    font-size: var(--font-size-0-95rem);
+    line-height: var(--line-height-1-4);
 }
 
 .form-group {
@@ -574,26 +574,26 @@ const handleCancel = () => {
 }
 
 .form-group label {
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--bs-body-color);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
 }
 
 .form-control {
     width: 100%;
     padding: 0.7rem 1rem;
     border: 1px solid var(--bs-border-color);
-    border-radius: 8px;
-    font-size: 1rem;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-1rem);
     background: var(--bs-body-bg);
     color: var(--bs-body-color);
-    transition: border-color 0.2s;
+    transition: var(--motion-border-color-200ms);
 }
 
 .form-control:focus {
     outline: none;
     border-color: var(--bs-primary);
-    box-shadow: 0 0 0 0.2rem rgb(0 123 255 / 25%);
+    box-shadow: var(--shadow-offset-0-0-0-0-2rem) var(--palette-blue-500-a25);
 }
 
 .form-control::placeholder {
@@ -604,7 +604,7 @@ const handleCancel = () => {
     margin-top: 1rem;
     padding: 1rem;
     background: var(--bs-tertiary-bg);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--bs-border-color);
 }
 
@@ -622,7 +622,7 @@ const handleCancel = () => {
 
 .summary-item strong {
     color: var(--bs-body-color);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .summary-item span {
@@ -639,7 +639,7 @@ const handleCancel = () => {
     align-items: center;
     gap: 0.5rem;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .loading-spinner-small {
@@ -647,7 +647,7 @@ const handleCancel = () => {
     height: 16px;
     border: 2px solid transparent;
     border-top: 2px solid currentcolor;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
 }
 
@@ -660,8 +660,8 @@ const handleCancel = () => {
 .address-details h4 {
     margin: 0 0 0.5rem;
     color: var(--bs-body-color);
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .address-item {
@@ -676,14 +676,14 @@ const handleCancel = () => {
     display: block;
     margin-bottom: 0.25rem;
     color: var(--bs-body-color);
-    font-weight: 600;
-    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-0-9rem);
 }
 
 .address-breakdown {
     color: var(--text-secondary);
-    font-size: 0.85rem;
-    line-height: 1.4;
+    font-size: var(--font-size-0-85rem);
+    line-height: var(--line-height-1-4);
     padding-left: 0.5rem;
     border-left: 2px solid var(--bs-border-color);
 }
@@ -706,14 +706,14 @@ const handleCancel = () => {
 .section-header h3 {
     margin: 0;
     color: var(--bs-body-color);
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .section-header i {
     color: var(--text-secondary);
-    font-size: 1rem;
-    transition: transform 0.2s ease;
+    font-size: var(--font-size-1rem);
+    transition: var(--motion-transform-200ms);
 }
 
 /* Info Row Styles */
@@ -732,7 +732,7 @@ const handleCancel = () => {
 
 .info-row span:first-child {
     color: var(--bs-body-color);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     min-width: 120px;
 }
 
@@ -752,11 +752,11 @@ const handleCancel = () => {
 .btn {
     padding: 0.75rem 1.5rem;
     border: none;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 1rem;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-1rem);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -769,7 +769,7 @@ const handleCancel = () => {
 
 .btn-primary {
     background: var(--bs-primary);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -779,7 +779,7 @@ const handleCancel = () => {
 
 .btn-secondary {
     background: var(--bs-secondary);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-secondary:hover {
@@ -792,7 +792,7 @@ const handleCancel = () => {
     height: 16px;
     border: 2px solid transparent;
     border-top: 2px solid currentcolor;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
 }
 
@@ -901,11 +901,11 @@ const handleCancel = () => {
     }
 
     .route-viewer-header h5 {
-        font-size: 1.1rem;
+        font-size: var(--font-size-1-1rem);
     }
 
     .route-viewer-header .text-muted {
-        font-size: 0.85rem;
+        font-size: var(--font-size-0-85rem);
     }
 
     .map-container {

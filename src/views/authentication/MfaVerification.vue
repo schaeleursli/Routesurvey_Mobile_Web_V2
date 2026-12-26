@@ -210,18 +210,18 @@ const goBack = () => {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: linear-gradient(135deg, var(--palette-slate-24) 0%, var(--palette-slate-75) 100%);
     padding: 1rem;
 }
 
 .mfa-verification-card {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+    background: var(--palette-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-offset-0-8-24) var(--palette-black-a10);
     width: 100%;
     max-width: 420px;
     padding: 2.5rem;
-    animation: slideUp 0.5s ease-out;
+    animation: slide-up 0.5s ease-out;
 }
 
 .mfa-verification-header {
@@ -232,23 +232,23 @@ const goBack = () => {
 .logo {
     width: 120px;
     margin-bottom: 1.5rem;
-    animation: fadeIn 0.5s ease-out;
+    animation: fade-in 0.5s ease-out;
 }
 
 .mfa-verification-header h1 {
-    color: #333;
-    font-size: 1.75rem;
+    color: var(--palette-gray-800);
+    font-size: var(--font-size-1-75rem);
     margin-bottom: 0.5rem;
-    animation: fadeIn 0.5s ease-out 0.2s backwards;
+    animation: fade-in 0.5s ease-out 0.2s backwards;
 }
 
 .mfa-verification-header p {
-    color: #666;
-    animation: fadeIn 0.5s ease-out 0.3s backwards;
+    color: var(--palette-gray-600);
+    animation: fade-in 0.5s ease-out 0.3s backwards;
 }
 
 .verification-form {
-    animation: fadeIn 0.5s ease-out 0.4s backwards;
+    animation: fade-in 0.5s ease-out 0.4s backwards;
 }
 
 .form-group {
@@ -258,8 +258,8 @@ const goBack = () => {
 .form-group label {
     display: block;
     margin-bottom: 0.5rem;
-    color: #333;
-    font-weight: 500;
+    color: var(--palette-gray-800);
+    font-weight: var(--font-weight-medium);
 }
 
 .input-wrapper {
@@ -271,25 +271,25 @@ const goBack = () => {
 .input-wrapper i {
     position: absolute;
     left: 1rem;
-    color: #666;
+    color: var(--palette-gray-600);
 }
 
 input[type="text"] {
     width: 100%;
     padding: 0.75rem 1rem 0.75rem 2.5rem;
-    border: 2px solid #e9ecef;
-    border-radius: 8px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    border: 2px solid var(--palette-slate-75);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-1rem);
+    transition: var(--motion-all-300ms);
     text-align: center;
-    letter-spacing: 0.5rem;
-    font-weight: 600;
+    letter-spacing: var(--letter-spacing-0-5rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgb(0 174 239 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--palette-sky-531-a10);
 }
 
 .form-group.error input {
@@ -298,7 +298,7 @@ input:focus {
 
 .error-message {
     color: var(--error);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     margin-top: 0.5rem;
     display: block;
     animation: shake 0.5s ease-in-out;
@@ -309,59 +309,59 @@ input:focus {
 }
 
 .backup-code-section details {
-    border: 1px solid #e9ecef;
-    border-radius: 8px;
+    border: 1px solid var(--palette-slate-75);
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
 .backup-code-section summary {
     padding: 1rem;
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
     cursor: pointer;
-    font-weight: 500;
-    color: #666;
-    transition: background 0.3s ease;
+    font-weight: var(--font-weight-medium);
+    color: var(--palette-gray-600);
+    transition: var(--motion-background-300ms);
 }
 
 .backup-code-section summary:hover {
-    background: #e9ecef;
+    background: var(--palette-slate-75);
 }
 
 .backup-code-form {
     padding: 1rem;
-    background: white;
+    background: var(--palette-white);
 }
 
 .verify-btn {
     width: 100%;
     padding: 0.875rem;
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 500;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: var(--motion-all-300ms);
     margin-top: 1rem;
 }
 
-.verify-btn:hover:not(:disabled) {
-    background: #0095d4;
-    transform: translateY(-1px);
+.verify-btn:disabled {
+    background: var(--palette-gray-200);
+    cursor: not-allowed;
 }
 
-.verify-btn:disabled {
-    background: #ccc;
-    cursor: not-allowed;
+.verify-btn:hover:not(:disabled) {
+    background: var(--palette-sky-584);
+    transform: translateY(-1px);
 }
 
 .loader {
     width: 20px;
     height: 20px;
-    border: 2px solid #fff;
+    border: 2px solid var(--palette-white);
     border-bottom-color: transparent;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: inline-block;
     animation: rotation 1s linear infinite;
 }
@@ -374,13 +374,13 @@ input:focus {
 .back-link {
     color: var(--accent);
     text-decoration: none;
-    font-size: 0.875rem;
-    transition: color 0.3s ease;
+    font-size: var(--font-size-0-875rem);
+    transition: var(--motion-color-300ms);
     cursor: pointer;
 }
 
 .back-link:hover {
-    color: #0095d4;
+    color: var(--palette-sky-584);
 }
 
 .back-link i {
@@ -390,46 +390,46 @@ input:focus {
 .error-display {
     margin-top: 1rem;
     padding: 1rem;
-    background: #f8d7da;
-    border: 1px solid #f5c6cb;
-    border-radius: 8px;
-    color: #721c24;
+    background: var(--palette-red-92);
+    border: 1px solid var(--palette-red-131);
+    border-radius: var(--radius-md);
+    color: var(--palette-red-722);
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    animation: fadeIn 0.3s ease-out;
+    animation: fade-in 0.3s ease-out;
 }
 
 .error-display i {
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
 }
 
 .help-section {
     margin-top: 2rem;
     padding: 1rem;
-    background: #e3f2fd;
-    border-radius: 8px;
+    background: var(--palette-sky-59);
+    border-radius: var(--radius-md);
     text-align: left;
 }
 
 .help-section h4 {
-    color: #1976d2;
+    color: var(--palette-sky-539);
     margin-bottom: 0.5rem;
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
 }
 
 .help-section ul {
     margin: 0;
     padding-left: 1.5rem;
-    color: #1976d2;
-    font-size: 0.875rem;
+    color: var(--palette-sky-539);
+    font-size: var(--font-size-0-875rem);
 }
 
 .help-section li {
     margin-bottom: 0.25rem;
 }
 
-@keyframes slideUp {
+@keyframes slide-up {
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -441,7 +441,7 @@ input:focus {
     }
 }
 
-@keyframes fadeIn {
+@keyframes fade-in {
     from {
         opacity: 0;
     }
@@ -482,12 +482,12 @@ input:focus {
     }
 
     .mfa-verification-header h1 {
-        font-size: 1.5rem;
+        font-size: var(--font-size-1-5rem);
     }
 
     input[type="text"] {
-        letter-spacing: 0.25rem;
-        font-size: 0.875rem;
+        letter-spacing: var(--letter-spacing-0-25rem);
+        font-size: var(--font-size-0-875rem);
     }
 }
 </style>

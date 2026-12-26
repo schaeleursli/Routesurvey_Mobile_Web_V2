@@ -174,8 +174,8 @@ const getSafetyClass = (factor) => {
 
 .block-header h4 {
     margin: 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -183,12 +183,12 @@ const getSafetyClass = (factor) => {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 8px;
+    padding: var(--spacing-2xs) var(--spacing-xs);
     background: var(--warning-bg);
     color: var(--warning);
-    border-radius: 4px;
-    font-size: 12px;
-    font-weight: 600;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
 }
 
 .warning-banner {
@@ -197,12 +197,12 @@ const getSafetyClass = (factor) => {
     padding: var(--spacing-md);
     background: var(--warning-bg);
     border: 1px solid var(--warning);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     color: var(--warning);
 }
 
 .warning-banner i {
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     flex-shrink: 0;
 }
 
@@ -211,13 +211,13 @@ const getSafetyClass = (factor) => {
 }
 
 .warning-title {
-    font-weight: 600;
-    font-size: 14px;
-    margin-bottom: 4px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-2xs);
 }
 
 .warning-message {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     opacity: 0.9;
 }
 
@@ -229,7 +229,7 @@ const getSafetyClass = (factor) => {
 
 .analysis-panel {
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: var(--spacing-md);
     background: var(--bg-elevated);
 }
@@ -244,14 +244,14 @@ const getSafetyClass = (factor) => {
 }
 
 .panel-header i {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     color: var(--accent);
 }
 
 .panel-header h5 {
     margin: 0;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -267,7 +267,7 @@ const getSafetyClass = (factor) => {
     justify-content: space-between;
     align-items: center;
     padding: var(--spacing-xs) 0;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .data-row.highlight {
@@ -277,19 +277,19 @@ const getSafetyClass = (factor) => {
 
 .data-row .label {
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .data-row .value {
     color: var(--text-primary);
-    font-weight: 600;
-    font-family: monospace;
+    font-weight: var(--font-weight-semibold);
+    font-family: var(--font-family-monospace);
 }
 
 .safety-factor {
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-size: 14px;
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-base);
 }
 
 .safety-factor.excellent {
@@ -298,8 +298,8 @@ const getSafetyClass = (factor) => {
 }
 
 .safety-factor.good {
-    background: rgb(76 175 80 / 10%);
-    color: #4CAF50;
+    background: var(--palette-green-508-a10);
+    color: var(--palette-green-508);
 }
 
 .safety-factor.marginal {
@@ -324,11 +324,11 @@ const getSafetyClass = (factor) => {
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
 }
 
 .meta-item i {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 </style>

@@ -43,29 +43,29 @@ const statusIcon = computed(() => config.value.icon);
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: var(--spacing-2px) var(--spacing-xs);
+  border-radius: var(--radius-4px);
+  font-size: var(--font-size-0-75rem);
+  font-weight: var(--font-weight-medium);
 }
 
 .status-badge--draft {
-  background: rgba(107, 114, 128, 0.1);
-  color: #6b7280;
+  background: var(--palette-slate-539-a10);
+  color: var(--palette-slate-539);
 }
 
 .status-badge--surveyed {
-  background: rgba(59, 130, 246, 0.1);
-  color: #3b82f6;
+  background: var(--palette-blue-402-a10);
+  color: var(--palette-blue-402);
 }
 
 .status-badge--reviewed {
-  background: rgba(245, 158, 11, 0.1);
-  color: #f59e0b;
+  background: var(--palette-amber-498-a10);
+  color: var(--palette-amber-498);
 }
 
 .status-badge--ready {
-  background: rgba(34, 197, 94, 0.1);
-  color: #22c55e;
+  background: var(--palette-emerald-547-a10);
+  color: var(--palette-emerald-547);
 }
 </style>

@@ -142,17 +142,17 @@ const handleSave = () => {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 18%);
-    z-index: 3000;
+    background: var(--palette-black-a18);
+    z-index: var(--layer-3000);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .modal-box {
-    background: var(--bs-body-bg, #fff);
-    border-radius: 16px;
-    box-shadow: 0 4px 32px rgb(0 0 0 / 18%);
+    background: var(--bs-body-bg, var(--palette-white));
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-offset-0-4-32) var(--palette-black-a18);
     min-width: 500px;
     max-width: 90vw;
     max-height: 90vh;
@@ -169,20 +169,20 @@ const handleSave = () => {
 
 .modal-header h3 {
     margin: 0;
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-3rem);
+    font-weight: var(--font-weight-bold);
     color: var(--bs-body-color);
 }
 
 .close-btn {
     background: none;
     border: none;
-    font-size: 1.2rem;
+    font-size: var(--font-size-1-2rem);
     color: var(--bs-body-color);
     cursor: pointer;
     padding: 0.5rem;
-    border-radius: 8px;
-    transition: background 0.2s;
+    border-radius: var(--radius-md);
+    transition: var(--motion-background-200ms);
 }
 
 .close-btn:hover {
@@ -211,23 +211,23 @@ const handleSave = () => {
 }
 
 .info-item label {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-body-color);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .form-control {
     padding: 0.75rem;
     border: 1px solid var(--bs-border-color);
-    border-radius: 8px;
-    font-size: 0.9rem;
-    transition: border-color 0.2s;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-0-9rem);
+    transition: var(--motion-border-color-200ms);
 }
 
 .form-control:focus {
     outline: none;
     border-color: var(--bs-primary);
-    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+    box-shadow: var(--shadow-offset-0-0-0-0-2rem) var(--tint-bs-primary-a25);
 }
 
 .form-control:disabled {
@@ -263,11 +263,11 @@ textarea.form-control {
 
 .btn {
     padding: 0.7rem 1.5rem;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
     border: none;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -275,16 +275,16 @@ textarea.form-control {
 
 .btn-primary {
     background: var(--bs-primary);
-    color: white;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: var(--bs-primary-dark);
+    color: var(--palette-white);
 }
 
 .btn-primary:disabled {
     background: var(--bs-secondary);
     cursor: not-allowed;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--bs-primary-dark);
 }
 
 .btn-secondary {

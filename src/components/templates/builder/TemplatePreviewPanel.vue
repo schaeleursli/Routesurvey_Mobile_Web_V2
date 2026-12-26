@@ -38,7 +38,7 @@
                              <h4 :class="{'h5': template?.snapshot?.orientation === 'landscape', 'text-secondary': isSectionEmpty(section), 'text-primary': !isSectionEmpty(section)}">
                                 {{ idx + 1 }}. {{ section.title }}
                              </h4>
-                             <span v-if="section.required" class="badge bg-primary rounded-pill small" style="font-size: 0.6em; vertical-align: middle;">Required</span>
+                             <span v-if="section.required" class="badge bg-primary rounded-pill small required-badge">Required</span>
                              <span v-if="isSectionEmpty(section)" class="badge bg-light text-muted border small ms-2">No data yet</span>
                         </div>
                         <div class="placeholder-lines mt-2" v-if="!isSectionEmpty(section)">
@@ -106,11 +106,16 @@ const pageDimensions = computed(() => {
 </script>
 
 <style scoped>
+.required-badge {
+    font-size: var(--font-size-0-6em);
+    vertical-align: middle;
+}
+
 .preview-content {
-    background-color: #f0f2f5; 
+    background-color: var(--palette-slate-49);
 }
 .document-page {
-    background: white;
-    transition: all 0.3s ease;
+    background: var(--palette-white);
+    transition: var(--motion-all-300ms);
 }
 </style>

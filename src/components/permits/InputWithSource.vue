@@ -43,12 +43,12 @@ defineProps({
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 4px;
+    margin-bottom: var(--spacing-2xs);
 }
 
 .input-header label {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -56,17 +56,17 @@ defineProps({
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-top: 4px;
-    padding: 4px 8px;
+    margin-top: var(--spacing-2xs);
+    padding: var(--spacing-2xs) var(--spacing-xs);
     background: var(--warning-bg);
     border: 1px solid var(--warning);
-    border-radius: 4px;
-    font-size: 11px;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-11px);
     color: var(--warning);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .override-warning i {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 </style>

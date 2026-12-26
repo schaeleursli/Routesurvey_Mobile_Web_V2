@@ -144,14 +144,14 @@ const formatTravelWindows = (windows) => {
 
 .state-addenda-block h4 {
     margin: 0 0 var(--spacing-xs) 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .description {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
 }
 
@@ -166,7 +166,7 @@ const formatTravelWindows = (windows) => {
 }
 
 .empty-state i {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
     opacity: 0.3;
 }
 
@@ -183,7 +183,7 @@ const formatTravelWindows = (windows) => {
 
 .jurisdiction-panel {
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: var(--bg-elevated);
 }
@@ -205,25 +205,25 @@ const formatTravelWindows = (windows) => {
 
 .panel-header h5 {
     margin: 0;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--font-size-15px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .jurisdiction-code {
-    font-size: 11px;
-    padding: 2px 6px;
+    font-size: var(--font-size-11px);
+    padding: var(--spacing-2px) var(--spacing-6px);
     background: var(--accent-bg);
     color: var(--accent);
-    border-radius: 4px;
-    font-weight: 700;
+    border-radius: var(--radius-4px);
+    font-weight: var(--font-weight-bold);
 }
 
 .status-indicator {
-    font-size: 11px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    font-weight: 600;
+    font-size: var(--font-size-11px);
+    padding: var(--spacing-2xs) var(--spacing-xs);
+    border-radius: var(--radius-4px);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
 }
 
@@ -249,7 +249,7 @@ const formatTravelWindows = (windows) => {
     gap: var(--spacing-sm);
     padding: var(--spacing-sm);
     background: var(--bg-base);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .requirement-icon {
@@ -257,11 +257,11 @@ const formatTravelWindows = (windows) => {
     height: 32px;
     background: var(--accent-bg);
     color: var(--accent);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     flex-shrink: 0;
 }
 
@@ -270,25 +270,25 @@ const formatTravelWindows = (windows) => {
 }
 
 .requirement-title {
-    font-weight: 600;
-    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
-    margin-bottom: 2px;
+    margin-bottom: var(--spacing-2px);
 }
 
 .requirement-value {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
 }
 
 .documents-list {
-    margin: 4px 0 0;
-    padding-left: 20px;
-    font-size: 12px;
+    margin: var(--spacing-2xs) 0 0;
+    padding-left: var(--spacing-20px);
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
 }
 
 .documents-list li {
-    margin-bottom: 2px;
+    margin-bottom: var(--spacing-2px);
 }
 </style>

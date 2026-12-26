@@ -104,15 +104,15 @@ watch(isDarkMode, () => {
     position: fixed;
     top: var(--spacing-lg);
     right: var(--spacing-lg);
-    z-index: 1000;
+    z-index: var(--layer-1000);
 }
 
 .theme-toggle-btn {
     backdrop-filter: blur(10px);
-    background: rgb(255 255 255 / 90%);
+    background: var(--palette-white-a90);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-md);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .theme-toggle-btn:hover {
@@ -121,7 +121,7 @@ watch(isDarkMode, () => {
 }
 
 .dark-mode .theme-toggle-btn {
-    background: rgb(30 41 59 / 90%);
+    background: var(--palette-blue-825-a90);
     border-color: var(--border);
 }
 
@@ -163,8 +163,8 @@ watch(isDarkMode, () => {
     color: var(--text-secondary);
     text-decoration: none;
     font-size: var(--font-size-sm);
-    font-weight: 500;
-    transition: color var(--transition-fast);
+    font-weight: var(--font-weight-medium);
+    transition: var(--motion-color-fast);
 }
 
 .footer-link:hover {

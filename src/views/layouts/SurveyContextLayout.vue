@@ -122,16 +122,16 @@ onMounted(() => {
 }
 
 .context-label {
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
     color: var(--text-secondary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .survey-title {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-bold);
     margin: 0;
     color: var(--text-primary);
 }
@@ -150,8 +150,8 @@ onMounted(() => {
     color: var(--text-secondary);
     text-decoration: none;
     border-bottom: 2px solid transparent;
-    transition: all 0.2s;
-    font-weight: 500;
+    transition: var(--motion-all-200ms);
+    font-weight: var(--font-weight-medium);
 }
 
 .survey-tab:hover {

@@ -42,6 +42,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, onMounted, onUnmounted, watch, nextTick, markRaw } from 'vue';
 import {
     PhArrowCounterClockwise, PhArrowClockwise, PhTrash,
@@ -74,9 +75,9 @@ const canUndo = ref(false);
 const canRedo = ref(false);
 const textInput = ref('');
 const textSize = ref(24);
-const textColor = ref('#000000');
+const textColor = ref(paint.black);
 const brushWidth = ref(5);
-const brushColor = ref('#000000');
+const brushColor = ref(paint.black);
 const isDrawing = ref(false);
 const cropRect = ref(null);
 const history = ref([]);
@@ -144,7 +145,7 @@ onMounted(async () => {
     canvas.value = new fabric.Canvas(canvasRef.value, {
         width: canvasWidth.value,
         height: canvasHeight.value,
-        backgroundColor: '#ffffff',
+        backgroundColor: paint.white,
         isDrawingMode: false,
         preserveObjectStacking: true,
         skipTargetFind: false,
@@ -447,8 +448,8 @@ const setupEventListeners = () => {
                     obj.set({
                         hasControls: true,
                         hasBorders: true,
-                        borderColor: '#3b82f6',
-                        cornerColor: '#3b82f6',
+                        borderColor: paint.blue402,
+                        cornerColor: paint.blue402,
                         cornerSize: 10,
                         transparentCorners: false
                     });
@@ -466,8 +467,8 @@ const setupEventListeners = () => {
                     obj.set({
                         hasControls: true,
                         hasBorders: true,
-                        borderColor: '#3b82f6',
-                        cornerColor: '#3b82f6',
+                        borderColor: paint.blue402,
+                        cornerColor: paint.blue402,
                         cornerSize: 10,
                         transparentCorners: false
                     });
@@ -631,8 +632,8 @@ const startRectangle = (options) => {
                 evented: true,
                 hasControls: true,
                 hasBorders: true,
-                borderColor: '#3b82f6',
-                cornerColor: '#3b82f6',
+                borderColor: paint.blue402,
+                cornerColor: paint.blue402,
                 cornerSize: 10,
                 transparentCorners: false,
                 originX: 'center',
@@ -723,8 +724,8 @@ const startCircle = (options) => {
                 evented: true,
                 hasControls: true,
                 hasBorders: true,
-                borderColor: '#3b82f6',
-                cornerColor: '#3b82f6',
+                borderColor: paint.blue402,
+                cornerColor: paint.blue402,
                 cornerSize: 10,
                 transparentCorners: false,
                 originX: 'center',
@@ -807,8 +808,8 @@ const startArrow = (options) => {
                 evented: true,
                 hasControls: true,
                 hasBorders: true,
-                borderColor: '#3b82f6',
-                cornerColor: '#3b82f6',
+                borderColor: paint.blue402,
+                cornerColor: paint.blue402,
                 cornerSize: 10,
                 transparentCorners: false,
                 strokeWidth: brushWidth.value,
@@ -847,8 +848,8 @@ const startCrop = (options) => {
         top: pointer.y,
         width: 0,
         height: 0,
-        fill: 'rgba(0,0,0,0.3)',
-        stroke: '#000000',
+        fill: paint.blackAlpha30Short,
+        stroke: paint.black,
         strokeWidth: 2,
         selectable: false,
         evented: false,
@@ -939,8 +940,8 @@ const addText = () => {
         fontFamily: 'Arial',
         hasControls: true,
         hasBorders: true,
-        borderColor: '#3b82f6',
-        cornerColor: '#3b82f6',
+        borderColor: paint.blue402,
+        cornerColor: paint.blue402,
         cornerSize: 10,
         transparentCorners: false
     });
@@ -1056,8 +1057,8 @@ const restoreState = () => {
                 obj.set({
                     hasControls: true,
                     hasBorders: true,
-                    borderColor: '#3b82f6',
-                    cornerColor: '#3b82f6',
+                    borderColor: paint.blue402,
+                    cornerColor: paint.blue402,
                     cornerSize: 10,
                     transparentCorners: false
                 });
@@ -1213,7 +1214,12 @@ defineExpose({
     justify-content: center;
     min-width: 36px;
     height: 36px;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
+}
+
+.tool-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .tool-btn:hover:not(:disabled) {
@@ -1223,13 +1229,8 @@ defineExpose({
 
 .tool-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
-}
-
-.tool-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
 }
 
 .editor-canvas-container {
@@ -1258,7 +1259,7 @@ defineExpose({
 
 /* Ensure Fabric.js controls are visible */
 .editor-canvas-container :deep(.upper-canvas) {
-    z-index: 10;
+    z-index: var(--layer-10);
     pointer-events: auto;
 }
 
@@ -1291,7 +1292,7 @@ defineExpose({
 .color-input {
     width: 50px;
     height: 36px;
-    padding: 2px;
+    padding: var(--spacing-2px);
 }
 
 .form-range {
@@ -1301,15 +1302,15 @@ defineExpose({
 
 .btn {
     padding: 0.375rem 0.75rem;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     border: 1px solid;
     cursor: pointer;
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .btn-primary {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
@@ -1320,7 +1321,7 @@ defineExpose({
 
 .btn-secondary {
     background: var(--text-secondary);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--text-secondary);
 }
 
@@ -1331,7 +1332,7 @@ defineExpose({
 
 .btn-sm {
     padding: 0.25rem 0.5rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .form-control {

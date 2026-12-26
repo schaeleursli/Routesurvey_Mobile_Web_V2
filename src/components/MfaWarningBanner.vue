@@ -117,11 +117,11 @@ defineExpose({
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
-    border-top: 2px solid #f39c12;
-    z-index: 1050;
-    animation: slideUp 0.5s ease-out;
-    box-shadow: 0 -4px 20px rgb(243 156 18 / 20%);
+    background: linear-gradient(135deg, var(--palette-amber-98) 0%, var(--palette-amber-173) 100%);
+    border-top: 2px solid var(--palette-amber-488);
+    z-index: var(--layer-1050);
+    animation: slide-up 0.5s ease-out;
+    box-shadow: var(--shadow-offset-0-negative-4-20) var(--palette-amber-488-a20);
 }
 
 .warning-content {
@@ -134,8 +134,8 @@ defineExpose({
 }
 
 .warning-icon {
-    font-size: 1.5rem;
-    color: #f39c12;
+    font-size: var(--font-size-1-5rem);
+    color: var(--palette-amber-488);
     flex-shrink: 0;
 }
 
@@ -145,15 +145,15 @@ defineExpose({
 
 .warning-text h4 {
     margin: 0 0 0.25rem;
-    color: #856404;
-    font-size: 1rem;
-    font-weight: 600;
+    color: var(--palette-amber-731);
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .warning-text p {
     margin: 0;
-    color: #856404;
-    font-size: 0.875rem;
+    color: var(--palette-amber-731);
+    font-size: var(--font-size-0-875rem);
     opacity: 0.9;
 }
 
@@ -168,18 +168,18 @@ defineExpose({
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1rem;
-    background: #f39c12;
-    color: white;
+    background: var(--palette-amber-488);
+    color: var(--palette-white);
     border: none;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    font-weight: 500;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-0-875rem);
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: var(--motion-all-300ms);
 }
 
 .setup-btn:hover {
-    background: #e67e22;
+    background: var(--palette-orange-482);
     transform: translateY(-1px);
 }
 
@@ -189,20 +189,20 @@ defineExpose({
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
     background: transparent;
-    color: #856404;
-    border: 1px solid #f39c12;
-    border-radius: 6px;
-    font-size: 0.875rem;
+    color: var(--palette-amber-731);
+    border: 1px solid var(--palette-amber-488);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-0-875rem);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: var(--motion-all-300ms);
 }
 
 .dismiss-btn:hover {
-    background: rgb(243 156 18 / 10%);
-    color: #856404;
+    background: var(--palette-amber-488-a10);
+    color: var(--palette-amber-731);
 }
 
-@keyframes slideUp {
+@keyframes slide-up {
     from {
         transform: translateY(100%);
         opacity: 0;
@@ -239,17 +239,17 @@ defineExpose({
     }
 
     .warning-text h4 {
-        font-size: 0.9rem;
+        font-size: var(--font-size-0-9rem);
     }
 
     .warning-text p {
-        font-size: 0.8rem;
+        font-size: var(--font-size-0-8rem);
     }
 
     .setup-btn,
     .dismiss-btn {
         padding: 0.4rem 0.75rem;
-        font-size: 0.8rem;
+        font-size: var(--font-size-0-8rem);
     }
 }
 </style>

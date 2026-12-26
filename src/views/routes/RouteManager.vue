@@ -241,6 +241,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, onMounted, onUnmounted, inject, watch, nextTick } from 'vue';
 import { useSearchContext } from "@/composables/useSearchContext";
 import { useRouter } from 'vue-router';
@@ -606,7 +607,7 @@ const initializeMap = async (route) => {
 
             // Draw route path
             const routeLine = L.polyline(coordinates, {
-                color: '#00A7E1',
+                color: paint.routeBlue,
                 weight: 3,
                 opacity: 0.8
             }).addTo(map);
@@ -658,7 +659,7 @@ const initializeMap = async (route) => {
             console.log('Found routePath data:', routeData.routePath.length, 'points');
             // Draw route path using routePath coordinates
             const routeLine = L.polyline(routeData.routePath, {
-                color: '#00A7E1',
+                color: paint.routeBlue,
                 weight: 3,
                 opacity: 0.8
             }).addTo(map);
@@ -711,7 +712,7 @@ const initializeMap = async (route) => {
             // Fallback: try pointsData format
             const coordinates = routeData.pointsData.map(point => [point.lat, point.lng]);
             const polyline = L.polyline(coordinates, {
-                color: '#00A7E1',
+                color: paint.routeBlue,
                 weight: 3,
                 opacity: 0.8
             }).addTo(map);
@@ -875,17 +876,17 @@ onUnmounted(() => {
 <style scoped>
 /* Design System CSS Variables */
 :root {
-    --bg-base: #F9FAFB;
-    --bg-surface: #FFF;
-    --bg-elevated: #F4F5F6;
-    --text-primary: #1F2937;
-    --text-secondary: #6B7280;
-    --accent: #00A7E1;
-    --accent-hover: #0090C9;
-    --border: #E5E7EB;
-    --success: #00B386;
-    --warning: #F39C12;
-    --error: #E83E8C;
+    --bg-base: var(--palette-slate-20);
+    --bg-surface: var(--palette-white);
+    --bg-elevated: var(--palette-slate-39);
+    --text-primary: var(--palette-blue-831);
+    --text-secondary: var(--palette-slate-539);
+    --accent: var(--palette-route-blue);
+    --accent-hover: var(--palette-sky-606);
+    --border: var(--palette-slate-90);
+    --success: var(--palette-teal-649);
+    --warning: var(--palette-amber-488);
+    --error: var(--palette-rose-424);
 
     /* Spacing Scale */
     --spacing-2xs: 4px;
@@ -899,12 +900,12 @@ onUnmounted(() => {
 
 /* Dark mode overrides */
 [data-bs-theme="dark"] {
-    --bg-base: #0F172A;
-    --bg-surface: #1E293B;
-    --bg-elevated: #334155;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --border: #475569;
+    --bg-base: var(--palette-blue-888);
+    --bg-surface: var(--palette-blue-825);
+    --bg-elevated: var(--palette-blue-733);
+    --text-primary: var(--palette-blue-20);
+    --text-secondary: var(--palette-slate-349);
+    --border: var(--palette-slate-655);
 }
 
 .route-manager-page {
@@ -924,20 +925,13 @@ onUnmounted(() => {
 }
 
 .page-title {
-    font-size: 48px;
-    font-weight: 700;
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
     margin: 0;
-    letter-spacing: -0.5%;
+    letter-spacing: var(--letter-spacing-negative-0-5pct);
 }
 
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-}
-
-/* Header Actions */
 .header-actions {
     display: flex;
     justify-content: space-between;
@@ -945,6 +939,8 @@ onUnmounted(() => {
     gap: var(--spacing-md);
     width: 100%;
 }
+
+/* Header Actions */
 
 /* View Toggle */
 .view-toggle {
@@ -976,7 +972,7 @@ onUnmounted(() => {
 }
 
 .empty-state i {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     margin-bottom: var(--spacing-md);
     color: var(--text-secondary);
 }
@@ -984,14 +980,14 @@ onUnmounted(() => {
 .empty-state h3 {
     margin: 0 0 var(--spacing-sm) 0;
     color: var(--text-primary);
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
 }
 
 .empty-state p {
     margin: 0 0 var(--spacing-lg) 0;
     max-width: 400px;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 /* Error State */
@@ -1006,7 +1002,7 @@ onUnmounted(() => {
 }
 
 .error-state i {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     margin-bottom: var(--spacing-md);
     color: var(--error);
 }
@@ -1014,15 +1010,15 @@ onUnmounted(() => {
 .error-state h3 {
     margin: 0 0 var(--spacing-sm) 0;
     color: var(--error);
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
 }
 
 .error-state p {
     margin: 0 0 var(--spacing-lg) 0;
     max-width: 400px;
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 /* Routes Grid */
@@ -1064,10 +1060,10 @@ onUnmounted(() => {
     justify-content: center;
     width: 20px;
     height: 20px;
-    border-radius: 50%;
-    font-size: 12px;
-    font-weight: bold;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+    border-radius: var(--radius-50pct);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a20);
 }
 
 :deep(.marker-icon) {
@@ -1076,40 +1072,40 @@ onUnmounted(() => {
     justify-content: center;
     width: 20px;
     height: 20px;
-    border-radius: 50%;
-    font-size: 12px;
-    font-weight: bold;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+    border-radius: var(--radius-50pct);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a20);
 }
 
 :deep(.start-marker .marker-content) {
     background: var(--success);
-    color: white;
+    color: var(--palette-white);
 }
 
 :deep(.end-marker .marker-content) {
     background: var(--error);
-    color: white;
+    color: var(--palette-white);
 }
 
 :deep(.start-icon) {
     background: var(--success);
-    color: white;
+    color: var(--palette-white);
 }
 
 :deep(.end-icon) {
     background: var(--error);
-    color: white;
+    color: var(--palette-white);
 }
 
 :deep(.marker-popup) {
-    font-size: 14px;
-    line-height: 1.4;
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-1-4);
 }
 
 :deep(.marker-popup strong) {
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 /* Route Card Styles */
@@ -1122,14 +1118,14 @@ onUnmounted(() => {
 }
 
 .route-title {
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
     flex: 1;
     min-width: 0;
     margin: 0;
-    letter-spacing: 0%;
+    letter-spacing: var(--letter-spacing-0pct);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1165,7 +1161,6 @@ onUnmounted(() => {
     width: 100%;
 }
 
-
 .btn-icon {
     width: auto;
     min-width: 40px;
@@ -1175,16 +1170,16 @@ onUnmounted(() => {
     justify-content: center;
 }
 
-
 .location-section {
     margin-bottom: var(--spacing-md);
 }
 
 .location-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--spacing-sm);
     margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-0-8rem);
 }
 
 .location-item:last-child {
@@ -1193,7 +1188,7 @@ onUnmounted(() => {
 
 .location-item i {
     margin-top: 0.125rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .location-details {
@@ -1205,11 +1200,11 @@ onUnmounted(() => {
 }
 
 .location-text {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-primary);
-    line-height: 1.3;
-    word-break: break-word;
-    font-weight: 400;
+    line-height: var(--line-height-1-3);
+    overflow-wrap: anywhere;
+    font-weight: var(--font-weight-normal);
 }
 
 .distance-info {
@@ -1217,8 +1212,8 @@ onUnmounted(() => {
     align-items: center;
     gap: var(--spacing-xs);
     color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 400;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
 }
 
 .update-time {
@@ -1226,17 +1221,17 @@ onUnmounted(() => {
     align-items: center;
     gap: var(--spacing-xs);
     color: var(--text-secondary);
-    font-size: 13px;
-    font-weight: 400;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
 }
 
 .status-badge {
     padding: var(--spacing-2xs) var(--spacing-sm);
     border-radius: var(--radius-xl);
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: var(--font-size-0-75rem);
+    font-weight: var(--font-weight-medium);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .status-badge.planned {
@@ -1269,34 +1264,27 @@ onUnmounted(() => {
 
 /* Table Styles */
 .route-name {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .client-info {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .client-info i {
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
 }
 
 .location-info {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2xs);
-}
-
-.location-item {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    font-size: 0.8rem;
 }
 
 .action-buttons {
@@ -1316,21 +1304,21 @@ onUnmounted(() => {
 }
 
 .no-routes-content i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     margin-bottom: var(--spacing-sm);
 }
 
 .no-routes-content span {
-    font-size: 16px;
-    font-weight: 500;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
 .no-routes-content p {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     margin: 0;
     color: var(--text-secondary);
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
 }
 
 /* Responsive Design */
@@ -1353,11 +1341,13 @@ onUnmounted(() => {
     }
 
     .page-title {
-        font-size: 32px;
+        font-size: var(--font-size-4xl);
     }
 
     .header-actions {
         justify-content: space-between;
+        flex-direction: column;
+        align-items: stretch;
         gap: var(--spacing-sm);
     }
 
@@ -1390,12 +1380,6 @@ onUnmounted(() => {
         justify-content: center;
         flex-wrap: wrap;
     }
-
-    .header-actions {
-        flex-direction: column;
-        align-items: stretch;
-        gap: var(--spacing-sm);
-    }
 }
 
 @media (width <= 480px) {
@@ -1404,7 +1388,7 @@ onUnmounted(() => {
     }
 
     .page-title {
-        font-size: 24px;
+        font-size: var(--font-size-3xl);
     }
 
     .header-actions {
@@ -1417,10 +1401,6 @@ onUnmounted(() => {
 
     .map-container {
         height: 160px;
-    }
-
-    .header-actions {
-        gap: var(--spacing-xs);
     }
 }
 </style>

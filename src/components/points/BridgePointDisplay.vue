@@ -286,8 +286,8 @@ defineExpose({
 .section-title {
     display: flex;
     align-items: center;
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-primary);
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
@@ -307,18 +307,18 @@ defineExpose({
 }
 
 .info-item label {
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-875rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-secondary);
     margin-bottom: 0.25rem;
 }
 
 .info-value {
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     color: var(--bs-body-color);
     padding: 0.5rem;
     background: var(--bs-tertiary-bg);
-    border-radius: 0.375rem;
+    border-radius: var(--radius-0-375rem);
     border: 1px solid var(--bs-border-color);
     min-height: 2.5rem;
     display: flex;
@@ -332,14 +332,14 @@ defineExpose({
 .span-item {
     background: var(--bs-tertiary-bg);
     border: 1px solid var(--bs-border-color);
-    border-radius: 0.5rem;
+    border-radius: var(--radius-0-5rem);
     padding: 1rem;
     margin-bottom: 1rem;
 }
 
 .span-title {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-primary);
     margin-bottom: 0.75rem;
     padding-bottom: 0.5rem;
@@ -359,8 +359,8 @@ defineExpose({
 }
 
 .span-info label {
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-8rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-secondary);
     margin-bottom: 0.25rem;
 }
@@ -399,22 +399,22 @@ defineExpose({
     width: 100px;
     height: 100px;
     object-fit: cover;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-0-5rem);
     border: 2px solid var(--bs-primary);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .photo-thumbnail:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 8px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-4-8) var(--palette-black-a20);
 }
 
 .photo-note {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     color: var(--bs-secondary);
     margin-top: 0.5rem;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 
@@ -422,8 +422,8 @@ defineExpose({
     width: 100%;
     padding: 0.5rem;
     border: 1px solid var(--bs-border-color);
-    border-radius: 0.375rem;
-    font-size: 0.9rem;
+    border-radius: var(--radius-0-375rem);
+    font-size: var(--font-size-0-9rem);
     background: var(--bs-body-bg);
     color: var(--bs-body-color);
 }
@@ -431,7 +431,7 @@ defineExpose({
 .form-control:focus {
     border-color: var(--bs-primary);
     outline: none;
-    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+    box-shadow: var(--shadow-offset-0-0-0-0-2rem) var(--tint-bs-primary-a25);
 }
 
 .action-buttons {
@@ -449,7 +449,7 @@ defineExpose({
 }
 
 .photo-note-input {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     padding: 0.25rem 0.5rem;
 }
 
@@ -457,16 +457,16 @@ defineExpose({
 .btn {
     padding: 0.5rem 1rem;
     border: none;
-    border-radius: 0.375rem;
-    font-size: 0.9rem;
-    font-weight: 500;
+    border-radius: var(--radius-0-375rem);
+    font-size: var(--font-size-0-9rem);
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .btn-primary {
     background-color: var(--bs-primary);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-primary:hover {
@@ -475,7 +475,7 @@ defineExpose({
 
 .btn-secondary {
     background-color: var(--bs-secondary);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-secondary:hover {

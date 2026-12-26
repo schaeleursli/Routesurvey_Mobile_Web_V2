@@ -42,8 +42,8 @@ defineEmits<{
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgb(0 0 0 / 50%);
-  z-index: 1000;
+  background: var(--palette-black-a50);
+  z-index: var(--layer-1000);
   display: flex;
   align-items: stretch;
 }
@@ -53,7 +53,7 @@ defineEmits<{
   height: 100%;
   display: flex;
   flex-direction: column;
-  box-shadow: -4px 0 12px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-negative-4-0-12) var(--palette-black-a10);
 }
 
 .drawer-content.right {
@@ -74,19 +74,19 @@ defineEmits<{
 
 .drawer-header h3 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 600;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
 }
 
 .close-button {
   background: none;
   border: none;
-  font-size: 20px;
+  font-size: var(--font-size-2xl);
   cursor: pointer;
   color: var(--color-text-secondary);
   padding: var(--spacing-sm);
   line-height: 1;
-  transition: color var(--transition-fast);
+  transition: var(--motion-color-fast);
 }
 
 .close-button:hover {
@@ -102,12 +102,12 @@ defineEmits<{
 /* Transitions */
 .drawer-enter-active,
 .drawer-leave-active {
-  transition: opacity 0.3s ease;
+  transition: var(--motion-opacity-300ms);
 }
 
 .drawer-enter-active .drawer-content,
 .drawer-leave-active .drawer-content {
-  transition: transform 0.3s ease;
+  transition: var(--motion-transform-300ms);
 }
 
 .drawer-enter-from,

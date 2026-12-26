@@ -106,14 +106,14 @@ const handleSignup = async () => {
     display: flex;
     align-items: center;
     text-align: center;
-    color: var(--text-tertiary, #888);
-    font-size: 0.8rem;
+    color: var(--text-tertiary, var(--palette-gray-467));
+    font-size: var(--font-size-0-8rem);
     margin: 1.5rem 0;
 }
 .divider::before, .divider::after {
     content: '';
     flex: 1;
-    border-bottom: 1px solid var(--border, #eee);
+    border-bottom: 1px solid var(--border, var(--palette-gray-67));
 }
 .divider span {
     padding: 0 1rem;
@@ -124,8 +124,8 @@ const handleSignup = async () => {
     gap: 1rem;
 }
 .link {
-    color: var(--accent, #0f62fe);
+    color: var(--accent, var(--palette-blue-473));
     text-decoration: none;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 </style>

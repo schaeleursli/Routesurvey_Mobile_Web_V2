@@ -164,7 +164,7 @@ const downloadSurveyData = async (format) => {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .export-option:hover {
@@ -187,7 +187,7 @@ const downloadSurveyData = async (format) => {
     width: 2.5rem;
     height: 2.5rem;
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-radius: var(--radius-lg);
     font-size: var(--font-size-lg);
 }

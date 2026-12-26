@@ -664,7 +664,7 @@ onMounted(async () => {
 
 .plan-card__badge {
     background: var(--success);
-    color: white;
+    color: var(--palette-white);
     padding: var(--spacing-xs) var(--spacing-sm);
     border-radius: var(--radius-full);
     font-size: var(--font-size-sm);
@@ -783,14 +783,14 @@ onMounted(async () => {
     padding: var(--spacing-sm) var(--spacing-md);
     font-size: var(--font-size-base);
     color: var(--text-primary);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     outline: none;
     width: 100%;
 }
 
 .form-control:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--palette-route-blue-a10);
 }
 
 .form-text {

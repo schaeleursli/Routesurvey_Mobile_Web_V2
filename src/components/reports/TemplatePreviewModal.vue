@@ -113,8 +113,8 @@ const formatDate = (date) => {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgb(0 0 0 / 50%);
-    z-index: 2000;
+    background: var(--palette-black-a50);
+    z-index: var(--layer-2000);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -178,7 +178,7 @@ const formatDate = (date) => {
 }
 
 .preview-placeholder i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     margin-bottom: var(--spacing-sm);
 }
 
@@ -198,7 +198,7 @@ const formatDate = (date) => {
     display: flex;
     gap: var(--spacing-md);
     margin-top: var(--spacing-sm);
-    font-size: 0.9em;
+    font-size: var(--font-size-0-9em);
     color: var(--text-secondary);
 }
 
@@ -207,12 +207,12 @@ const formatDate = (date) => {
     padding: var(--spacing-sm);
     flex-direction: column;
     gap: var(--spacing-md);
-    background: #f8f9fa; /* Light grey background for document feel */
+    background: var(--palette-slate-24); /* Light grey background for document feel */
 }
 
 /* Dark mode adjustment */
 [data-bs-theme="dark"] .preview-image-container.has-multiple {
-    background: #1a1d20;
+    background: var(--palette-slate-886);
 }
 
 .carousel-main {
@@ -247,13 +247,13 @@ const formatDate = (date) => {
     border: 1px solid var(--border-color);
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s;
-    z-index: 2;
+    transition: var(--motion-all-200ms);
+    z-index: var(--layer-2);
     color: var(--text-primary);
     position: absolute;
     top: 50%;
@@ -264,7 +264,7 @@ const formatDate = (date) => {
 
 .carousel-nav:hover {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
     transform: translateY(-50%) scale(1.1);
 }
@@ -281,7 +281,7 @@ const formatDate = (date) => {
     display: flex;
     gap: var(--spacing-sm);
     overflow-x: auto;
-    padding: 2px;
+    padding: var(--spacing-2px);
     max-width: 100%;
 }
 
@@ -293,7 +293,7 @@ const formatDate = (date) => {
     cursor: pointer;
     border: 2px solid transparent;
     opacity: 0.6;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .thumbnail-item.active {

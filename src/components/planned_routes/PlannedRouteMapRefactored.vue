@@ -83,7 +83,7 @@
 
                 <!-- Fallback single route path for when no segments are available -->
                 <l-polyline v-if="routePath.length > 1 && segments.length === 0" :lat-lngs="routePath"
-                    :color="'#333B56'" :weight="6" @click="editing ? onRouteClick : null" />
+                    :color="paint.routeNavy" :weight="6" @click="editing ? onRouteClick : null" />
             </l-map>
 
             <!-- Minimap -->
@@ -166,7 +166,7 @@
 
                     <!-- Fallback single route path -->
                     <l-polyline v-if="routePath.length > 1 && segments.length === 0" :lat-lngs="routePath"
-                        :color="'#333B56'" :weight="2" :opacity="0.6" />
+                        :color="paint.routeNavy" :weight="2" :opacity="0.6" />
                 </l-map>
             </div>
 
@@ -177,7 +177,7 @@
                 <div class="map-controls-top-right collapsible-controls">
                     <div class="collapsible-trigger">
                         <button type="button" class="style-btn active-trigger" :title="t('changeMapStyle')">
-                            <i v-if="mapStyle === 'blue'" class="bi bi-droplet-fill" style="color: #00bcd4;"></i>
+                            <i v-if="mapStyle === 'blue'" class="bi bi-droplet-fill water-icon"></i>
                             <i v-else-if="mapStyle === 'dark'" class="bi bi-moon-stars-fill"></i>
                             <i v-else-if="mapStyle === 'light'" class="bi bi-brightness-high-fill"></i>
                             <i v-else-if="mapStyle === 'satellite'" class="bi bi-image"></i>
@@ -187,7 +187,7 @@
                     <div class="collapsible-content">
                         <button type="button" class="style-btn" :class="{ active: mapStyle === 'blue' }"
                             @click="setMapStyle('blue')" :title="t('brandBlue') || 'Brand Blue'">
-                            <i class="bi bi-droplet-fill" style="color: #00bcd4;"></i>
+                            <i class="bi bi-droplet-fill water-icon"></i>
                         </button>
                         <button type="button" class="style-btn" :class="{ active: mapStyle === 'dark' }"
                             @click="setMapStyle('dark')" :title="t('darkMode') || 'Dark Mode'">
@@ -472,6 +472,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { LMap, LTileLayer, LMarker, LPolyline, LIcon } from '@vue-leaflet/vue-leaflet';
@@ -710,8 +711,8 @@ const {
     cleanup: cleanupRadius,
     refresh: refreshRadius
 } = useCursorRadius(mapRef, waypointMode, waypointRadius, {
-    fillColor: '#ff8c00',
-    color: '#ff8c00',
+    fillColor: paint.amber500,
+    color: paint.amber500,
     fillOpacity: 0.1,
     opacity: 0.8
 });
@@ -1585,6 +1586,10 @@ defineExpose({
 </script>
 
 <style scoped>
+.water-icon {
+    color: var(--palette-cyan-584);
+}
+
 /* Blue Map Theme Filter */
 
 /* This transforms the black/grey CARTO Dark Matter tiles into a deep "Logo Blue" */
@@ -1594,7 +1599,7 @@ defineExpose({
 
 /* Ensure map controls and markers stay on top and aren't affected by the filter if they were inside (they aren't, but good practice) */
 .map-container {
-    background-color: #0b1121;
+    background-color: var(--palette-blue-914);
 
     /* Match deep blue background */
 }
@@ -1602,37 +1607,37 @@ defineExpose({
 /* POI Icons Styling */
 .custom-icon.poi-icon {
     background-color: var(--primary);
-    color: white;
-    border-radius: 50%;
+    color: var(--palette-white);
+    border-radius: var(--radius-50pct);
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 2px solid white;
-    transition: all 0.2s ease;
+    font-size: var(--font-size-xs);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
+    border: 2px solid var(--palette-white);
+    transition: var(--motion-all-200ms);
 }
 
 .custom-icon.poi-icon.selected {
     transform: scale(1.2);
-    box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.4);
-    z-index: 1000;
+    box-shadow: var(--shadow-offset-0-0-0-4) var(--tint-primary-a40);
+    z-index: var(--layer-1000);
 }
 
 /* Danger / Critical POI Styling */
 .custom-icon.poi-icon.type-danger,
 .custom-icon.poi-icon.type-warning {
-    background-color: #dc3545;
+    background-color: var(--palette-red-465-s70);
 
     /* Bootstrap Danger Red */
-    border-color: #fff;
+    border-color: var(--palette-white);
 }
 
 .custom-icon.poi-icon.type-danger.selected,
 .custom-icon.poi-icon.type-warning.selected {
-    box-shadow: 0 0 0 4px rgb(220 53 69 / 40%);
+    box-shadow: var(--shadow-offset-0-0-0-4) var(--palette-red-465-s70-a40);
 }
 
 /* Map Style Buttons Update */
@@ -1640,10 +1645,10 @@ defineExpose({
     display: flex;
     flex-direction: column;
     gap: 5px;
-    background: white;
-    padding: 5px;
-    border-radius: 4px;
-    box-shadow: 0 1px 5px rgb(0 0 0 / 20%);
+    background: var(--palette-white);
+    padding: var(--spacing-5px);
+    border-radius: var(--radius-4px);
+    box-shadow: var(--shadow-offset-0-1-5) var(--palette-black-a20);
 }
 
 .style-btn {
@@ -1655,23 +1660,23 @@ defineExpose({
     border: none;
     background: transparent;
     cursor: pointer;
-    border-radius: 4px;
-    color: #6c757d;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    color: var(--palette-slate-543);
+    transition: var(--motion-all-200ms);
 }
 
 .style-btn:hover {
-    background-color: #f8f9fa;
-    color: #333;
+    background-color: var(--palette-slate-24);
+    color: var(--palette-gray-800);
 }
 
 .style-btn.active {
     background-color: var(--primary);
-    color: white;
+    color: var(--palette-white);
 }
 
 .style-btn.active i {
-    color: white !important;
+    color: var(--palette-white) !important;
 }
 
 /* Minimap container fix */
@@ -1681,10 +1686,10 @@ defineExpose({
     right: 20px;
     width: 200px;
     height: 150px;
-    z-index: 400;
-    border: 2px solid white;
-    box-shadow: 0 4px 6px rgb(0 0 0 / 30%);
-    border-radius: 8px;
+    z-index: var(--layer-400);
+    border: 2px solid var(--palette-white);
+    box-shadow: var(--shadow-offset-0-4-6) var(--palette-black-a30);
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 </style>
@@ -1700,10 +1705,8 @@ defineExpose({
     width: 100%;
     height: 100%;
     position: relative;
-
-    /* border-radius: 12px 12px 0 0; */
     overflow: hidden;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a4);
     border: 1px solid var(--bs-border-color);
 
     /* Ensure proper resize handling */
@@ -1765,14 +1768,14 @@ defineExpose({
 
 /* Force background colors for marker types - matching RouteMapViewer.vue */
 :global(.leaflet-marker-icon .custom-icon.start-end) {
-    background-color: #333B56 !important;
-    border: 3px solid #333B56 !important;
-    color: white !important;
+    background-color: var(--palette-route-navy) !important;
+    border: 3px solid var(--palette-route-navy) !important;
+    color: var(--palette-white) !important;
     width: 32px !important;
     height: 32px !important;
-    border-radius: 50% !important;
+    border-radius: var(--radius-50pct) !important;
     transform: none !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
     padding: 0 !important;
     margin: 0 !important;
     outline: none !important;
@@ -1791,9 +1794,9 @@ defineExpose({
     transform: translate(-50%, -50%);
     width: 18px;
     height: 18px;
-    background-color: #333B56;
-    border-radius: 50%;
-    z-index: 10;
+    background-color: var(--palette-route-navy);
+    border-radius: var(--radius-50pct);
+    z-index: var(--layer-10);
     pointer-events: none;
 }
 
@@ -1806,7 +1809,7 @@ defineExpose({
     width: 24px !important;
     height: 24px !important;
     position: relative;
-    z-index: 2;
+    z-index: var(--layer-2);
 }
 
 :deep(.leaflet-marker-shadow) {
@@ -1816,18 +1819,17 @@ defineExpose({
 .custom-icon:not(.start-end) {
     width: 24px;
     height: 24px;
-    border-radius: 50% 50% 50% 0;
+    border-radius: var(--radius-50pct) var(--radius-50pct) var(--radius-50pct) 0;
     transform: rotate(-45deg);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 12px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 2px solid #fff;
+    color: var(--palette-white);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-xs);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
+    border: 2px solid var(--palette-white);
 }
-
 
 /* Start point has green border to differentiate from end point */
 .custom-marker-icon .custom-icon.start-end.start-icon,
@@ -1836,14 +1838,14 @@ defineExpose({
 }
 
 .custom-marker-icon .custom-icon.start-end {
-    background-color: #333B56 !important;
-    border: 3px solid #333B56 !important;
-    color: white !important;
+    background-color: var(--palette-route-navy) !important;
+    border: 3px solid var(--palette-route-navy) !important;
+    color: var(--palette-white) !important;
     width: 32px !important;
     height: 32px !important;
-    border-radius: 50% !important;
+    border-radius: var(--radius-50pct) !important;
     transform: none !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
     padding: 0 !important;
     margin: 0 !important;
     outline: none !important;
@@ -1857,17 +1859,11 @@ defineExpose({
     transform: translate(-50%, -50%);
     width: 18px;
     height: 18px;
-
-    /* background-color: #333B56; */
-    background-color: white;
-
-    /* color: #333B56; */
-    border-radius: 50%;
-    z-index: 10;
+    background-color: var(--palette-white);
+    border-radius: var(--radius-50pct);
+    z-index: var(--layer-10);
     pointer-events: none;
-
-    /* border: 5px solid #333B56; */
-    border: 3px solid white;
+    border: 3px solid var(--palette-white);
 }
 
 .custom-marker-icon .custom-icon.start-end img {
@@ -1880,7 +1876,7 @@ defineExpose({
     width: 24px !important;
     height: 24px !important;
     position: relative;
-    z-index: 2;
+    z-index: var(--layer-2);
 }
 
 .inner-dot {
@@ -1890,11 +1886,9 @@ defineExpose({
     transform: translate(-50%, -50%);
     width: 10px;
     height: 10px;
-
-    /* background-color: white; */
-    background-color: #333B56;
-    border-radius: 50%;
-    z-index: 10;
+    background-color: var(--palette-route-navy);
+    border-radius: var(--radius-50pct);
+    z-index: var(--layer-10);
     pointer-events: none;
 }
 
@@ -1909,27 +1903,27 @@ defineExpose({
 
 .waypoint-icon.selected {
     background: var(--warning);
-    border: 3px solid #fff;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%);
+    border: 3px solid var(--palette-white);
+    box-shadow: var(--shadow-segment-selected);
 }
 
 .poi-icon {
-    background: #6f42c1;
+    background: var(--palette-violet-492);
 }
 
 .poi-icon.selected {
     background: var(--warning);
-    border: 3px solid #fff;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%);
+    border: 3px solid var(--palette-white);
+    box-shadow: var(--shadow-segment-selected);
 }
 
 .route-marker-icon {
-    background: #6c757d;
+    background: var(--palette-slate-543);
 }
 
 .custom-icon i {
-    color: white;
-    font-size: 12px;
+    color: var(--palette-white);
+    font-size: var(--font-size-xs);
     transform: rotate(45deg);
     position: relative;
     z-index: 1;
@@ -1945,11 +1939,11 @@ defineExpose({
 }
 
 .waypoint-index {
-    color: white;
-    font-size: 11px;
-    font-weight: 900;
+    color: var(--palette-white);
+    font-size: var(--font-size-11px);
+    font-weight: var(--font-weight-900);
     line-height: 1;
-    text-shadow: 1px 1px 2px rgb(0 0 0 / 50%);
+    text-shadow: 1px 1px 2px var(--palette-black-a50);
     position: relative;
     z-index: 1;
 }
@@ -1959,12 +1953,21 @@ defineExpose({
     animation: pulse 1.5s ease-in-out infinite;
 }
 
+.loading-spinner {
+    border: 3px solid var(--palette-gray-47);
+    border-top: 3px solid var(--palette-sky-469);
+    border-radius: var(--radius-50pct);
+    width: 15px;
+    height: 15px;
+    animation: spin 1s linear infinite;
+}
+
 .custom-icon.loading .loading-spinner {
     width: 12px;
     height: 12px;
-    border: 2px solid rgb(255 255 255 / 30%);
-    border-top: 2px solid white;
-    border-radius: 50%;
+    border: 2px solid var(--palette-white-a30);
+    border-top: 2px solid var(--palette-white);
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
     transform: rotate(45deg);
 }
@@ -1973,8 +1976,8 @@ defineExpose({
 .end-icon.loading .loading-spinner {
     width: 16px;
     height: 16px;
-    border: 3px solid rgb(255 255 255 / 30%);
-    border-top: 3px solid white;
+    border: 3px solid var(--palette-white-a30);
+    border-top: 3px solid var(--palette-white);
 }
 
 @keyframes pulse {
@@ -1999,21 +2002,21 @@ defineExpose({
 }
 
 .marker-label {
-    color: white;
-    font-size: 16px;
-    font-weight: 900;
+    color: var(--palette-white);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-900);
     transform: rotate(45deg);
     position: relative;
     z-index: 1;
-    text-shadow: 1px 1px 2px rgb(0 0 0 / 50%);
+    text-shadow: 1px 1px 2px var(--palette-black-a50);
 }
 
 .map-controls {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 1000;
-    padding: 5px;
+    z-index: var(--layer-1000);
+    padding: var(--spacing-5px);
 }
 
 .map-controls>div {
@@ -2052,8 +2055,8 @@ defineExpose({
     pointer-events: all;
     cursor: pointer;
     color: var(--text-primary);
-    transition: all var(--transition-normal);
-    margin: 1px;
+    transition: var(--motion-all-normal);
+    margin: var(--spacing-1px);
 }
 
 .control-btn:hover {
@@ -2063,7 +2066,7 @@ defineExpose({
 
 .control-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
@@ -2074,7 +2077,7 @@ defineExpose({
     right: 1rem;
     display: flex;
     gap: 0.5rem;
-    z-index: 1000;
+    z-index: var(--layer-1000);
 }
 
 /* Style button styles - now using design system variables */
@@ -2085,7 +2088,7 @@ defineExpose({
     border-radius: var(--radius-md);
     font-size: var(--font-size-sm);
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     color: var(--text-primary);
     display: flex;
     align-items: center;
@@ -2098,7 +2101,7 @@ defineExpose({
 
 .style-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
@@ -2106,7 +2109,7 @@ defineExpose({
     position: absolute;
     bottom: 1rem;
     left: 1rem;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
@@ -2122,7 +2125,7 @@ defineExpose({
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     white-space: nowrap;
     color: var(--text-primary);
 }
@@ -2144,7 +2147,7 @@ defineExpose({
 
 .clear-route-btn {
     background: var(--danger);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--danger);
 }
 
@@ -2158,7 +2161,7 @@ defineExpose({
     position: absolute;
     bottom: calc(150px + 1rem + 0.5rem);
     right: 1rem;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
@@ -2175,7 +2178,7 @@ defineExpose({
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     white-space: nowrap;
 }
 
@@ -2186,7 +2189,7 @@ defineExpose({
 
 .poi-mode-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
@@ -2221,7 +2224,7 @@ defineExpose({
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     white-space: nowrap;
 }
 
@@ -2241,16 +2244,10 @@ defineExpose({
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all var(--transition-normal);
-    font-size: 14px;
+    transition: var(--motion-all-normal);
+    font-size: var(--font-size-base);
     color: var(--text-primary);
-    margin: 5px;
-}
-
-.undo-btn:hover:not(:disabled),
-.redo-btn:hover:not(:disabled) {
-    background: var(--bg-elevated);
-    transform: translateY(-1px);
+    margin: var(--spacing-5px);
 }
 
 .undo-btn:disabled,
@@ -2263,9 +2260,29 @@ defineExpose({
     transform: none;
 }
 
+.undo-btn:hover:not(:disabled),
+.redo-btn:hover:not(:disabled) {
+    background: var(--bg-elevated);
+    transform: translateY(-1px);
+}
+
 .undo-btn i,
 .redo-btn i {
     color: inherit;
+}
+
+.context-menu-item i {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.minimap-icon i {
+    font-size: var(--font-size-8px) !important;
+}
+
+.poi-mode-indicator.route-not-established i {
+    color: var(--palette-white);
 }
 
 .undo-btn:hover:not(:disabled) i,
@@ -2277,14 +2294,14 @@ defineExpose({
     position: absolute;
     bottom: 10px;
     right: 10px;
-    z-index: 1000;
-    background: rgb(255 255 255 / 95%);
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 10px;
+    z-index: var(--layer-1000);
+    background: var(--palette-white-a95);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-10px);
     display: flex;
     gap: 20px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .info-item {
@@ -2295,24 +2312,15 @@ defineExpose({
 }
 
 .info-item strong {
-    color: #666;
+    color: var(--palette-gray-600);
 }
 
 .loading-route {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #666;
-    font-size: 12px;
-}
-
-.loading-spinner {
-    border: 3px solid #f3f3f3;
-    border-top: 3px solid #3498db;
-    border-radius: 50%;
-    width: 15px;
-    height: 15px;
-    animation: spin 1s linear infinite;
+    color: var(--palette-gray-600);
+    font-size: var(--font-size-xs);
 }
 
 .waypoint-mode-indicator {
@@ -2320,16 +2328,16 @@ defineExpose({
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
-    background: rgb(0 0 0 / 70%);
-    color: white;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 12px;
+    z-index: var(--layer-1000);
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
+    padding: var(--spacing-5px) var(--spacing-10px);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 5px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
 }
 
 .waypoint-addition-indicator {
@@ -2337,16 +2345,16 @@ defineExpose({
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
-    background: rgb(0 0 0 / 70%);
-    color: white;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 12px;
+    z-index: var(--layer-1000);
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
+    padding: var(--spacing-5px) var(--spacing-10px);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 5px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
 }
 
 .poi-mode-indicator {
@@ -2354,50 +2362,45 @@ defineExpose({
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
-    background: rgb(111 66 193 / 90%);
-    color: white;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 12px;
+    z-index: var(--layer-1000);
+    background: var(--palette-violet-492-a90);
+    color: var(--palette-white);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 5px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 2px solid #6f42c1;
-    animation: poiModePulse 2s ease-in-out infinite;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
+    border: 2px solid var(--palette-violet-492);
+    animation: poi-mode-pulse 2s ease-in-out infinite;
 }
 
-@keyframes poiModePulse {
+@keyframes poi-mode-pulse {
     0%,
     100% {
-        background: rgb(111 66 193 / 90%);
-        border-color: #6f42c1;
+        background: var(--palette-violet-492-a90);
+        border-color: var(--palette-violet-492);
     }
 
     50% {
-        background: rgb(111 66 193 / 100%);
+        background: var(--palette-violet-492);
         border-color: var(--warning);
-        box-shadow: 0 0 10px rgb(255 193 7 / 50%);
+        box-shadow: var(--shadow-offset-0-0-10) var(--palette-amber-486-a50);
     }
 }
 
 .poi-mode-indicator.route-not-established {
-    background: rgb(220 53 69 / 90%);
+    background: var(--palette-red-465-s70-a90);
     border-color: var(--error);
     animation: none;
 }
-
-.poi-mode-indicator.route-not-established i {
-    color: #fff;
-}
-
 
 .location-search {
     position: absolute;
     top: 1rem;
     left: calc(1rem + 40px + 0.5rem);
-    z-index: 1000;
+    z-index: var(--layer-1000);
     width: 300px;
     max-width: calc(100% - 20px);
 }
@@ -2408,15 +2411,15 @@ defineExpose({
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a10);
 }
 
 .search-input {
     flex: 1;
-    padding: 8px 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
     border: none;
     outline: none;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     background: transparent;
     color: var(--text-primary);
 }
@@ -2427,16 +2430,11 @@ defineExpose({
 
 .search-btn {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    padding: 8px 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
     cursor: pointer;
-    transition: all var(--transition-normal);
-}
-
-.search-btn:hover:not(:disabled) {
-    background: var(--accent-dark, var(--accent));
-    opacity: 0.9;
+    transition: var(--motion-all-normal);
 }
 
 .search-btn:disabled {
@@ -2444,6 +2442,11 @@ defineExpose({
     color: var(--text-disabled);
     cursor: not-allowed;
     opacity: 0.6;
+}
+
+.search-btn:hover:not(:disabled) {
+    background: var(--accent-dark, var(--accent));
+    opacity: 0.9;
 }
 
 .search-results {
@@ -2457,15 +2460,15 @@ defineExpose({
     border-radius: 0 0 var(--radius-md) var(--radius-md);
     max-height: 200px;
     overflow-y: auto;
-    z-index: 1001;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+    z-index: var(--layer-1001);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a10);
 }
 
 .search-result-item {
-    padding: 8px 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
     cursor: pointer;
     border-bottom: 1px solid var(--border);
-    transition: background var(--transition-normal);
+    transition: var(--motion-background-normal);
     color: var(--text-primary);
 }
 
@@ -2478,14 +2481,14 @@ defineExpose({
 }
 
 .result-name {
-    font-weight: 500;
-    font-size: 14px;
-    margin-bottom: 2px;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-2px);
     color: var(--text-primary);
 }
 
 .result-type {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-secondary, var(--text-disabled));
 }
 
@@ -2496,7 +2499,7 @@ defineExpose({
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
-    z-index: 10000;
+    z-index: var(--layer-10000);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2xs);
@@ -2513,7 +2516,7 @@ defineExpose({
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-normal);
     color: var(--text-primary);
-    transition: background-color var(--transition-fast);
+    transition: var(--motion-background-color-fast);
     border-bottom: 1px solid var(--border);
 }
 
@@ -2539,36 +2542,30 @@ defineExpose({
     background-color: transparent;
 }
 
-.context-menu-item i {
-    font-size: var(--font-size-sm);
-    color: var(--text-secondary);
-    flex-shrink: 0;
-}
-
 .selection-indicator {
     position: absolute;
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
-    background: rgb(0 0 0 / 70%);
-    color: white;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 12px;
+    z-index: var(--layer-1000);
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
+    padding: var(--spacing-5px) var(--spacing-10px);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 5px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
 }
 
 .delete-btn {
     background: none;
     border: none;
-    color: white;
+    color: var(--palette-white);
     cursor: pointer;
     padding: 0;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .delete-btn:hover {
@@ -2580,17 +2577,17 @@ defineExpose({
     top: 60px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
-    background: rgb(0 0 0 / 70%);
-    color: white;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 12px;
+    z-index: var(--layer-1000);
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 5px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 1px solid #fff;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
+    border: 1px solid var(--palette-white);
 }
 
 .segment-info-content {
@@ -2606,17 +2603,17 @@ defineExpose({
 }
 
 .segment-info-header strong {
-    color: white;
-    font-size: 14px;
+    color: var(--palette-white);
+    font-size: var(--font-size-base);
 }
 
 .close-btn {
     background: none;
     border: none;
-    color: white;
+    color: var(--palette-white);
     cursor: pointer;
     padding: 0;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .close-btn:hover {
@@ -2630,33 +2627,37 @@ defineExpose({
 }
 
 .segment-detail {
-    color: #eee;
-    font-size: 12px;
+    color: var(--palette-gray-67);
+    font-size: var(--font-size-xs);
 }
 
 .route-segment {
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     cursor: pointer;
+    filter: drop-shadow(0 0 2px var(--palette-black-a10));
 }
 
 .route-segment:hover {
     opacity: 1 !important;
+    filter: drop-shadow(0 0 4px var(--palette-blue-500-a30));
 }
 
 .route-segment.selected {
     border: 3px solid var(--warning);
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-segment-selected);
     opacity: 1 !important;
+    animation: segment-pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px var(--palette-orange-396-a40));
 }
 
 .route-segment.hovered {
     opacity: 1 !important;
     border: 3px solid var(--accent);
-    box-shadow: 0 0 0 2px var(--accent), 0 2px 8px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-segment-hover);
 }
 
 /* Add a subtle animation for segment selection */
-@keyframes segmentPulse {
+@keyframes segment-pulse {
     0% {
         opacity: 0.8;
     }
@@ -2670,85 +2671,70 @@ defineExpose({
     }
 }
 
-.route-segment.selected {
-    animation: segmentPulse 2s ease-in-out infinite;
-}
-
 /* Improve click feedback */
 .route-segment:active {
     transform: scale(0.98);
-    transition: transform 0.1s ease;
+    transition: var(--motion-transform-100ms);
 }
 
 /* Add a subtle glow effect for better visibility */
-.route-segment {
-    filter: drop-shadow(0 0 2px rgb(0 0 0 / 10%));
-}
-
-.route-segment:hover {
-    filter: drop-shadow(0 0 4px rgb(0 123 255 / 30%));
-}
-
-.route-segment.selected {
-    filter: drop-shadow(0 0 6px rgb(255 107 53 / 40%));
-}
 
 /* Special styling for snapped segments */
 .route-segment.snapped {
-    filter: drop-shadow(0 0 4px rgb(40 167 69 / 30%));
+    filter: drop-shadow(0 0 4px var(--palette-emerald-594-a30));
 }
 
 .route-segment.snapped:hover {
-    filter: drop-shadow(0 0 6px rgb(40 167 69 / 50%));
+    filter: drop-shadow(0 0 6px var(--palette-emerald-594-a50));
 }
 
 .segment-actions {
     display: flex;
     gap: 5px;
-    margin-top: 10px;
+    margin-top: var(--spacing-10px);
 }
 
 .segment-action-btn {
-    background: rgb(255 255 255 / 90%);
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 5px 10px;
-    font-size: 12px;
+    background: var(--palette-white-a90);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-4px);
+    padding: var(--spacing-5px) var(--spacing-10px);
+    font-size: var(--font-size-xs);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
     white-space: nowrap;
 }
 
 .segment-action-btn:hover {
-    background: rgb(255 255 255 / 100%);
+    background: var(--palette-white);
 }
 
 .segment-action-btn:disabled {
-    background: #ccc;
+    background: var(--palette-gray-200);
     cursor: not-allowed;
 }
 
 .snap-btn {
-    background: rgb(40 167 69 / 90%);
-    color: white;
+    background: var(--palette-emerald-594-a90);
+    color: var(--palette-white);
     border-color: var(--success);
 }
 
 .snap-btn:hover {
-    background: rgb(40 167 69 / 100%);
+    background: var(--palette-emerald-594);
 }
 
 .snapped {
     color: var(--success);
-    font-weight: bold;
+    font-weight: var(--font-weight-bold);
 }
 
 .straight {
-    color: #6c757d;
-    font-weight: bold;
+    color: var(--palette-slate-543);
+    font-weight: var(--font-weight-bold);
 }
 
 /* Modal styles */
@@ -2758,17 +2744,17 @@ defineExpose({
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 10000;
+    z-index: var(--layer-10000);
 }
 
 .modal-content {
     background: var(--bs-body-bg);
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
+    border-radius: var(--radius-0-5rem);
+    box-shadow: var(--shadow-offset-0-4-6) var(--palette-black-a10);
     max-width: 500px;
     width: 90%;
     max-height: 90vh;
@@ -2786,14 +2772,14 @@ defineExpose({
 .modal-title {
     margin: 0;
     color: var(--bs-body-color);
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .btn-close {
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
     color: var(--bs-secondary-color);
     cursor: pointer;
     padding: 0;
@@ -2802,8 +2788,8 @@ defineExpose({
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    transition: all 0.2s;
+    border-radius: var(--radius-50pct);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-close:hover {
@@ -2828,13 +2814,12 @@ defineExpose({
     position: absolute;
     bottom: 1rem;
     left: 1rem;
-    z-index: 1001;
+    z-index: var(--layer-1001);
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     pointer-events: all;
 }
-
 
 /* Minimap styling */
 .minimap-container {
@@ -2843,10 +2828,10 @@ defineExpose({
     right: 1rem;
     width: 200px;
     height: 150px;
-    z-index: 1001;
+    z-index: var(--layer-1001);
     border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
     border: 2px solid var(--border);
     background: var(--bg-surface);
     pointer-events: all;
@@ -2855,7 +2840,6 @@ defineExpose({
     margin-bottom: 0;
     margin-right: 0;
 }
-
 
 .minimap-container :deep(.l-map) {
     width: 100% !important;
@@ -2884,37 +2868,33 @@ defineExpose({
 }
 
 .minimap-icon {
-    font-size: 8px !important;
+    font-size: var(--font-size-8px) !important;
 }
 
 .minimap-icon .marker-label {
-    font-size: 10px !important;
+    font-size: var(--font-size-10px) !important;
 }
 
 .minimap-icon .waypoint-index {
-    font-size: 8px !important;
-}
-
-.minimap-icon i {
-    font-size: 8px !important;
+    font-size: var(--font-size-8px) !important;
 }
 
 /* Cursor radius circle styling */
 :deep(.cursor-radius-circle) {
     pointer-events: none !important;
-    z-index: 500 !important;
+    z-index: var(--layer-500) !important;
 }
 
 :deep(.cursor-radius-circle path) {
     pointer-events: none !important;
-    transition: opacity 0.2s ease-in-out;
+    transition: var(--motion-opacity-200ms-ease-in-out);
 }
 
 /* Custom cursor radius overlay styling */
 :deep(.cursor-radius-circle-overlay) {
     pointer-events: none !important;
-    z-index: 1000 !important;
-    transition: opacity 0.1s ease-in-out;
+    z-index: var(--layer-1000) !important;
+    transition: var(--motion-opacity-100ms-ease-in-out);
 }
 
 @media (width <= 768px) {
@@ -2928,7 +2908,7 @@ defineExpose({
     .route-info {
         flex-direction: column;
         gap: 5px;
-        font-size: 11px;
+        font-size: var(--font-size-11px);
     }
 
     .route-actions {
@@ -2936,8 +2916,8 @@ defineExpose({
     }
 
     .action-btn {
-        font-size: 11px;
-        padding: 4px 8px;
+        font-size: var(--font-size-11px);
+        padding: var(--spacing-2xs) var(--spacing-xs);
     }
 
     /* Ensure mobile scrolling works properly */
@@ -2999,7 +2979,6 @@ defineExpose({
         left: 0.5rem;
     }
 
-
     /* Minimap responsive styles */
     .minimap-container {
         width: 150px;
@@ -3027,8 +3006,8 @@ defineExpose({
 }
 
 .collapsible-trigger {
-    z-index: 20;
-    transition: all 0.2s ease;
+    z-index: var(--layer-20);
+    transition: var(--motion-all-200ms);
 }
 
 .collapsible-content {
@@ -3039,15 +3018,15 @@ defineExpose({
     flex-direction: column;
     gap: 8px;
     background: var(--bg-surface);
-    padding: 4px;
+    padding: var(--spacing-2xs);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-md);
     opacity: 0;
     visibility: hidden;
     transform: scale(0.95);
     transform-origin: top right;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 10;
+    transition: var(--motion-all-200ms-ease-out-expo);
+    z-index: var(--layer-10);
     width: 40px; /* Match button width */
 }
 
@@ -3057,7 +3036,7 @@ defineExpose({
     opacity: 1;
     visibility: visible;
     transform: scale(1);
-    padding-top: 44px; /* Space for the trigger button */
+    padding-top: var(--spacing-44px); /* Space for the trigger button */
 }
 
 /* Hide trigger background when expanded to blend with content */

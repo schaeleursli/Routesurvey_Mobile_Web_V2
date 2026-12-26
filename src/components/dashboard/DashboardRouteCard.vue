@@ -32,7 +32,7 @@
           <l-polyline 
             v-if="routePath.length > 1" 
             :lat-lngs="routePath" 
-            :color="'#00A7E1'" 
+            :color="paint.routeBlue"
             :weight="3"
             :opacity="0.9"
           />
@@ -176,6 +176,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { LMap, LTileLayer, LMarker, LPolyline, LIcon } from '@vue-leaflet/vue-leaflet'
 import { useUnits } from '@/composables/useUnits'
@@ -413,7 +414,7 @@ onMounted(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  transition: all var(--transition-normal);
+  transition: var(--motion-all-normal);
   height: 100%;
   position: relative;
   overflow: hidden;
@@ -428,7 +429,7 @@ onMounted(() => {
 
 .dashboard-route-card.selected {
   border: 2px solid var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-focus-ring);
+  box-shadow: var(--shadow-offset-0-0-0-4) var(--accent-focus-ring);
 }
 
 /* Mini Map Preview */
@@ -451,15 +452,21 @@ onMounted(() => {
 .map-loading-pulse {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: var(--radius-50pct);
   background: var(--accent);
   opacity: 0.3;
   animation: pulse 1.5s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scale(0.8); opacity: 0.3; }
-  50% { transform: scale(1.2); opacity: 0.6; }
+  0%, 100% {
+      transform: scale(0.8);
+      opacity: 0.3;
+  }
+  50% {
+      transform: scale(1.2);
+      opacity: 0.6;
+  }
 }
 
 .mini-map {
@@ -475,20 +482,20 @@ onMounted(() => {
   position: absolute;
   bottom: 8px;
   right: 8px;
-  background: rgb(0 0 0 / 60%);
-  color: white;
+  background: var(--palette-black-a60);
+  color: var(--palette-white);
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   opacity: 0;
   transform: scale(0.9);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: var(--motion-all-200ms-standard);
   backdrop-filter: blur(4px);
-  z-index: 1000;
+  z-index: var(--layer-1000);
 }
 
 .card-map-preview:hover .map-overlay {
@@ -500,23 +507,23 @@ onMounted(() => {
 .map-marker {
   width: 24px;
   height: 24px;
-  border-radius: 50%;
+  border-radius: var(--radius-50pct);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: white;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 30%);
-  border: 2px solid white;
+  font-size: var(--font-size-0-7rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--palette-white);
+  box-shadow: var(--shadow-offset-0-2-6) var(--palette-black-a30);
+  border: 2px solid var(--palette-white);
 }
 
 .start-marker {
-  background: linear-gradient(135deg, #00B48A 0%, #00A7E1 100%);
+  background: linear-gradient(135deg, var(--palette-teal-647) 0%, var(--palette-route-blue) 100%);
 }
 
 .end-marker {
-  background: linear-gradient(135deg, #DC3545 0%, #FF6B6B 100%);
+  background: linear-gradient(135deg, var(--palette-red-465-s70) 0%, var(--palette-red-290) 100%);
 }
 
 /* Header */
@@ -541,12 +548,12 @@ onMounted(() => {
   cursor: pointer;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
-  font-size: 1.1rem;
+  transition: var(--motion-all-200ms);
+  font-size: var(--font-size-1-1rem);
 }
 
 .select-btn:hover {
@@ -556,7 +563,7 @@ onMounted(() => {
 
 .select-btn.active {
   color: var(--accent);
-  background: rgb(0 167 225 / 10%);
+  background: var(--palette-route-blue-a10);
 }
 
 .route-info {
@@ -565,24 +572,24 @@ onMounted(() => {
 }
 
 .route-title {
-  font-size: 1.1rem;
-  font-weight: 700;
+  font-size: var(--font-size-1-1rem);
+  font-weight: var(--font-weight-bold);
   color: var(--text-primary);
   margin: 0 0 0.35rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-1-3);
 }
 
 .route-meta {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.75rem;
+  font-size: var(--font-size-0-75rem);
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .route-date {
@@ -592,29 +599,49 @@ onMounted(() => {
 
 .route-date i {
   margin-right: 0.4rem;
-  font-size: 0.75rem;
+  font-size: var(--font-size-0-75rem);
   color: var(--text-tertiary);
 }
 
 /* Status Badge */
 .status-badge {
-  font-size: 0.70rem; /* Slightly larger for readability */
-  font-weight: 700;
+  font-size: var(--font-size-0-70rem); /* Slightly larger for readability */
+  font-weight: var(--font-weight-bold);
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-full);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--letter-spacing-0-05em);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   height: 24px;
 }
 
-.status-planned { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border); }
-.status-surveyed { background: var(--accent-surface); color: var(--accent); border: 1px solid var(--accent-focus-ring); }
-.status-manual { background: var(--warning-bg); color: var(--warning); border: 1px solid rgba(217, 119, 6, 0.2); }
-.status-reported { background: var(--success-bg); color: var(--success); border: 1px solid rgba(5, 150, 105, 0.2); }
-.status-shared { background: #F3E8FF; color: #7C3AED; border: 1px solid rgba(124, 58, 237, 0.2); } /* Violet for shared */
+.status-planned {
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+.status-surveyed {
+    background: var(--accent-surface);
+    color: var(--accent);
+    border: 1px solid var(--accent-focus-ring);
+}
+.status-manual {
+    background: var(--warning-bg);
+    color: var(--warning);
+    border: 1px solid var(--palette-amber-563-a20);
+}
+.status-reported {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid var(--palette-teal-696-a20);
+}
+.status-shared {
+    background: var(--palette-violet-45);
+    color: var(--palette-violet-422);
+    border: 1px solid var(--palette-violet-422-a20);
+} /* Violet for shared */
 
 /* Body - Grid Layout */
 .card-body {
@@ -657,48 +684,48 @@ onMounted(() => {
 .point-badge {
   width: 24px;
   height: 24px;
-  border-radius: 50%;
+  border-radius: var(--radius-50pct);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: white;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 15%);
+  font-size: var(--font-size-0-7rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--palette-white);
+  box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a15);
 }
 
 .start-badge {
-  background: linear-gradient(135deg, #00B48A 0%, #00A7E1 100%);
+  background: linear-gradient(135deg, var(--palette-teal-647) 0%, var(--palette-route-blue) 100%);
 }
 
 .end-badge {
-  background: linear-gradient(135deg, #DC3545 0%, #FF6B6B 100%);
+  background: linear-gradient(135deg, var(--palette-red-465-s70) 0%, var(--palette-red-290) 100%);
 }
 
 .connector-line {
   width: 2px;
   height: 100%;
-  background: linear-gradient(to bottom, #00B48A 0%, #DC3545 100%);
+  background: linear-gradient(to bottom, var(--palette-teal-647) 0%, var(--palette-red-465-s70) 100%);
   opacity: 0.3;
-  border-radius: 1px;
+  border-radius: var(--radius-1px);
 }
 
 .location-address {
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .distance-pill {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-size: 0.7rem;
-  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-2px) var(--spacing-xs);
+  font-size: var(--font-size-0-7rem);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -707,7 +734,7 @@ onMounted(() => {
 }
 
 .distance-pill i {
-  font-size: 0.7rem;
+  font-size: var(--font-size-0-7rem);
   color: var(--accent);
 }
 
@@ -737,9 +764,9 @@ onMounted(() => {
   padding: 0;
   cursor: pointer;
   color: var(--text-tertiary);
-  transition: all 0.2s;
+  transition: var(--motion-all-200ms);
   position: relative;
-  z-index: 2;
+  z-index: var(--layer-2);
   width: 48px;
 }
 
@@ -747,40 +774,40 @@ onMounted(() => {
   transform: translateY(-2px);
 }
 
+.step-label {
+  font-size: var(--font-size-0-6rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-tertiary);
+  transition: var(--motion-all-200ms);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-0-02em);
+}
+
 .action-step:hover .step-label {
   color: var(--text-primary);
 }
 
 .step-icon {
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   display: flex;
   align-items: center;
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border-radius: var(--radius-50pct);
   background: var(--bg-surface);
   border: 2px solid var(--border);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: var(--motion-all-300ms-smooth);
   color: var(--text-secondary);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 5%);
-}
-
-.step-label {
-  font-size: 0.6rem;
-  font-weight: 600;
-  color: var(--text-tertiary);
-  transition: all 0.2s;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a5);
 }
 
 /* Step States */
 .action-step.completed .step-icon {
   background: var(--success);
   border-color: var(--success);
-  color: white;
-  box-shadow: 0 4px 10px rgb(0 180 138 / 25%);
+  color: var(--palette-white);
+  box-shadow: var(--shadow-offset-0-4-10) var(--palette-teal-647-a25);
 }
 
 .action-step.completed .step-label {
@@ -790,14 +817,14 @@ onMounted(() => {
 .action-step.active .step-icon {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
-  box-shadow: 0 4px 12px rgb(0 167 225 / 30%);
+  color: var(--palette-white);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-route-blue-a30);
   transform: scale(1.1);
 }
 
 .action-step.active .step-label {
   color: var(--accent);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .action-step.next .step-icon {
@@ -820,9 +847,9 @@ onMounted(() => {
   margin-top: -1.1rem;
   z-index: 1;
   position: relative;
-  border-radius: 2px;
-  margin-left: 4px;
-  margin-right: 4px;
+  border-radius: var(--radius-2px);
+  margin-left: var(--spacing-2xs);
+  margin-right: var(--spacing-2xs);
 }
 
 .step-connector.active {
@@ -836,7 +863,7 @@ onMounted(() => {
   }
   
   .route-title {
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
   }
   
   .action-step {
@@ -844,7 +871,7 @@ onMounted(() => {
   }
   
   .step-label {
-    font-size: 0.55rem;
+    font-size: var(--font-size-0-55rem);
   }
 }
 </style>

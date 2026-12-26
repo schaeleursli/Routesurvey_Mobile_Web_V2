@@ -51,11 +51,11 @@ const handleSubmit = () => {
 .users-admin__modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1050;
+    z-index: var(--layer-1050);
     padding: var(--spacing-lg);
     backdrop-filter: blur(4px);
 }
@@ -68,8 +68,8 @@ const handleSubmit = () => {
     flex-direction: column;
     overflow: hidden;
     background: var(--bg-surface);
-    border-radius: 12px;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 10%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-offset-0-20-25-negative-5) var(--palette-black-a10);
 }
 
 .users-admin__modal--small {
@@ -87,8 +87,8 @@ const handleSubmit = () => {
 
 .users-admin__modal-title {
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 

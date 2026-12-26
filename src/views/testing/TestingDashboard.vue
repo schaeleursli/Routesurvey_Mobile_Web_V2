@@ -129,14 +129,14 @@ function formatTime(timestamp) {
 
 .header-content h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--font-size-1-75rem);
   color: var(--color-text);
 }
 
 .subtitle {
   margin: 0.5rem 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .content-scroll {
@@ -154,17 +154,17 @@ function formatTime(timestamp) {
 
 .feature-card {
   background: var(--color-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
   border: 1px solid var(--color-border);
 }
 
 .feature-card:not(.info-card):hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
   border-color: var(--color-primary);
 }
 
@@ -175,41 +175,41 @@ function formatTime(timestamp) {
 .card-icon {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 1rem;
-  font-size: 1.5rem;
-  color: white;
+  font-size: var(--font-size-1-5rem);
+  color: var(--palette-white);
 }
 
 .card-icon.e2e {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--palette-blue-341) 0%, var(--palette-violet-535) 100%);
 }
 
 .card-icon.visual {
-  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  background: linear-gradient(135deg, var(--palette-magenta-220) 0%, var(--palette-red-349) 100%);
 }
 
 .card-icon.api {
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  background: linear-gradient(135deg, var(--palette-sky-347) 0%, var(--palette-cyan-502) 100%);
 }
 
 .card-icon.coverage {
-  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  background: linear-gradient(135deg, var(--palette-emerald-412) 0%, var(--palette-teal-402) 100%);
 }
 
 .feature-card h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.1rem;
+  font-size: var(--font-size-1-1rem);
   color: var(--color-text);
 }
 
 .feature-card p {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   line-height: 1.5;
 }
 
@@ -229,15 +229,15 @@ function formatTime(timestamp) {
 
 .section-card {
   background: var(--color-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
   border: 1px solid var(--color-border);
 }
 
 .section-card h3 {
   margin: 0 0 1.5rem;
-  font-size: 1.1rem;
+  font-size: var(--font-size-1-1rem);
   color: var(--color-text);
 }
 
@@ -248,7 +248,7 @@ function formatTime(timestamp) {
 }
 
 .empty-state i {
-  font-size: 3rem;
+  font-size: var(--font-size-3rem);
   margin-bottom: 1rem;
   opacity: 0.3;
 }
@@ -256,7 +256,7 @@ function formatTime(timestamp) {
 .empty-note {
   display: inline-block;
   margin-top: 0.25rem;
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   color: var(--color-text-secondary);
 }
 
@@ -272,7 +272,7 @@ function formatTime(timestamp) {
   align-items: center;
   padding: 1rem;
   background: var(--color-background);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
 }
 
@@ -283,20 +283,20 @@ function formatTime(timestamp) {
 }
 
 .run-name {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   color: var(--color-text);
 }
 
 .run-time {
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   color: var(--color-text-secondary);
 }
 
 .badge {
   padding: 0.25rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-0-85rem);
+  font-weight: var(--font-weight-medium);
   text-transform: uppercase;
 }
 

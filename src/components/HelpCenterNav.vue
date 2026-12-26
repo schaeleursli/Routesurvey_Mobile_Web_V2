@@ -20,32 +20,32 @@ const navItems = [
 
 <style scoped>
 .help-center-nav {
-  background: white;
+  background: var(--palette-white);
   padding: 1rem;
   margin-bottom: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a10);
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
 .nav-item {
-  color: #666;
+  color: var(--palette-gray-600);
   text-decoration: none;
   padding: 0.5rem 1rem;
-  border-radius: 4px;
-  transition: all 0.2s;
+  border-radius: var(--radius-4px);
+  transition: var(--motion-all-200ms);
 }
 
 .nav-item:hover {
-  background: #f8f9fa;
+  background: var(--palette-slate-24);
   color: var(--accent);
 }
 
 .nav-item.active {
   background: var(--accent);
-  color: white;
+  color: var(--palette-white);
 }
 
 @media (width <= 768px) {

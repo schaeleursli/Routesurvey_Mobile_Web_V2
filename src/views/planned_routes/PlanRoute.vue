@@ -223,6 +223,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, computed, onMounted, inject, watch, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
@@ -471,7 +472,7 @@ const initializeMap = async (routeId, routeData) => {
                 if (route.routePath && route.routePath.length > 0) {
                     // Add route path
                     const routeLine = L.polyline(route.routePath, {
-                        color: '#00A7E1',
+                        color: paint.routeBlue,
                         weight: 3,
                         opacity: 0.8
                     }).addTo(map);
@@ -589,11 +590,11 @@ onMounted(async () => {
 }
 
 .page-title {
-    font-size: 48px;
-    font-weight: 700;
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
     margin: 0;
-    letter-spacing: -0.5%;
+    letter-spacing: var(--letter-spacing-negative-0-5pct);
 }
 
 .header-actions {
@@ -607,7 +608,7 @@ onMounted(async () => {
     display: flex;
     gap: var(--spacing-2xs);
     background: var(--bg-elevated);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: var(--spacing-2xs);
 }
 
@@ -632,7 +633,7 @@ onMounted(async () => {
 }
 
 .empty-state i {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     margin-bottom: var(--spacing-md);
     color: var(--text-secondary);
 }
@@ -640,14 +641,14 @@ onMounted(async () => {
 .empty-state h3 {
     margin: 0 0 var(--spacing-sm) 0;
     color: var(--text-primary);
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
 }
 
 .empty-state p {
     margin: 0 0 var(--spacing-lg) 0;
     max-width: 400px;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 /* Error State */
@@ -662,7 +663,7 @@ onMounted(async () => {
 }
 
 .error-state i {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     margin-bottom: var(--spacing-md);
     color: var(--error);
 }
@@ -670,15 +671,15 @@ onMounted(async () => {
 .error-state h3 {
     margin: 0 0 var(--spacing-sm) 0;
     color: var(--error);
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
 }
 
 .error-state p {
     margin: 0 0 var(--spacing-lg) 0;
     max-width: 400px;
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 /* Routes Grid */
@@ -692,7 +693,7 @@ onMounted(async () => {
 .map-container {
     height: 200px;
     margin-bottom: var(--spacing-md);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--border);
     position: relative;
@@ -701,7 +702,7 @@ onMounted(async () => {
 .map-container .leaflet-container {
     height: 100%;
     width: 100%;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 /* Custom Marker Styles */
@@ -715,14 +716,14 @@ onMounted(async () => {
 :deep(.marker-content) {
     width: 20px;
     height: 20px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    color: white;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 2px solid white;
+    font-size: var(--font-size-xs);
+    color: var(--palette-white);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
+    border: 2px solid var(--palette-white);
 }
 
 :deep(.start-marker .marker-content) {
@@ -735,20 +736,20 @@ onMounted(async () => {
 
 /* Leaflet popup styling */
 :deep(.leaflet-popup-content-wrapper) {
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
 }
 
 :deep(.leaflet-popup-content) {
-    margin: 8px 12px;
-    font-size: 14px;
-    line-height: 1.4;
+    margin: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-1-4);
 }
 
 :deep(.leaflet-popup-tip) {
-    background: white;
+    background: var(--palette-white);
     border: none;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a10);
 }
 
 /* Route Card Styles */
@@ -761,14 +762,14 @@ onMounted(async () => {
 }
 
 .route-title {
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
     flex: 1;
     min-width: 0;
     margin: 0;
-    letter-spacing: 0%;
+    letter-spacing: var(--letter-spacing-0pct);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -790,10 +791,11 @@ onMounted(async () => {
 }
 
 .location-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--spacing-sm);
     margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-0-8rem);
 }
 
 .location-item:last-child {
@@ -802,7 +804,7 @@ onMounted(async () => {
 
 .location-item i {
     margin-top: 0.125rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .location-details {
@@ -814,11 +816,11 @@ onMounted(async () => {
 }
 
 .location-text {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-primary);
-    line-height: 1.3;
-    word-break: break-word;
-    font-weight: 400;
+    line-height: var(--line-height-1-3);
+    overflow-wrap: anywhere;
+    font-weight: var(--font-weight-normal);
 }
 
 .distance-info {
@@ -826,8 +828,8 @@ onMounted(async () => {
     align-items: center;
     gap: var(--spacing-xs);
     color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 400;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
 }
 
 .update-time {
@@ -835,36 +837,36 @@ onMounted(async () => {
     align-items: center;
     gap: var(--spacing-xs);
     color: var(--text-secondary);
-    font-size: 13px;
-    font-weight: 400;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
 }
 
 .status-badge {
     padding: var(--spacing-2xs) var(--spacing-sm);
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 500;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-0-75rem);
+    font-weight: var(--font-weight-medium);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .status-badge.planned {
-    background: rgb(243 156 18 / 20%);
+    background: var(--palette-amber-488-a20);
     color: var(--warning);
 }
 
 .status-badge.surveyed {
-    background: rgb(0 179 134 / 20%);
+    background: var(--palette-teal-649-a20);
     color: var(--success);
 }
 
 .status-badge.reported {
-    background: rgb(0 167 225 / 20%);
+    background: var(--palette-route-blue-a20);
     color: var(--accent);
 }
 
 .status-badge.shared {
-    background: rgb(232 62 140 / 20%);
+    background: var(--palette-rose-424-a20);
     color: var(--error);
 }
 
@@ -878,34 +880,27 @@ onMounted(async () => {
 
 /* Table Styles */
 .route-name {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .client-info {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .client-info i {
     color: var(--text-secondary);
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
 }
 
 .location-info {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2xs);
-}
-
-.location-item {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    font-size: 0.8rem;
 }
 
 /* Pagination Controls - Now handled by BasePagination component */
@@ -921,21 +916,21 @@ onMounted(async () => {
 }
 
 .no-routes-content i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     margin-bottom: var(--spacing-sm);
 }
 
 .no-routes-content span {
-    font-size: 16px;
-    font-weight: 500;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
 .no-routes-content p {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     margin: 0;
     color: var(--text-secondary);
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
 }
 
 /* Responsive Design */
@@ -952,7 +947,7 @@ onMounted(async () => {
     }
 
     .page-title {
-        font-size: 32px;
+        font-size: var(--font-size-4xl);
     }
 
     .header-actions {
@@ -990,7 +985,7 @@ onMounted(async () => {
     }
 
     .page-title {
-        font-size: 24px;
+        font-size: var(--font-size-3xl);
     }
 
     .header-actions {

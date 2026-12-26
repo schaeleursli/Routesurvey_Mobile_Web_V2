@@ -50,7 +50,7 @@
 
 <script setup>
 import { reactive, watch } from 'vue'
-import { BaseFormField } from '@/components/ui'
+import BaseFormField from './BaseFormField.vue'
 
 const props = defineProps({
     modelValue: {

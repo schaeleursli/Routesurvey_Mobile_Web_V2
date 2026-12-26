@@ -31,7 +31,7 @@ defineProps({
 <style scoped>
 .onboarding-shell {
     min-height: 100vh;
-    /* background: var(--bg-base, #f8f9fa); Remove bg to show animation */
+    /* Keep the background transparent for the animation. */
     display: flex;
     flex-direction: column;
     position: relative;
@@ -40,16 +40,16 @@ defineProps({
 
 .progress-bar-container {
     height: 4px;
-    background: var(--bg-alt, #e2e8f0);
+    background: var(--bg-alt, var(--palette-blue-86));
     width: 100%;
     position: relative;
-    z-index: 10;
+    z-index: var(--layer-10);
 }
 
 .progress-bar {
     height: 100%;
-    background: var(--accent, #0f62fe);
-    transition: width 0.3s ease;
+    background: var(--accent, var(--palette-blue-473));
+    transition: var(--motion-width-300ms);
 }
 
 .content-wrapper {
@@ -63,17 +63,17 @@ defineProps({
     margin: 0 auto;
     width: 100%;
     position: relative;
-    z-index: 10;
+    z-index: var(--layer-10);
 }
 
 .footer-nav {
     padding: 2rem;
-    background: var(--bg-surface, #fff);
-    border-top: 1px solid var(--border, #e2e8f0);
+    background: var(--bg-surface, var(--palette-white));
+    border-top: 1px solid var(--border, var(--palette-blue-86));
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: relative;
-    z-index: 10;
+    z-index: var(--layer-10);
 }
 </style>

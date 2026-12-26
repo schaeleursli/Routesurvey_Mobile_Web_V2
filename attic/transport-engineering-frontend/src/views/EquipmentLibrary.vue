@@ -172,13 +172,13 @@ select {
   border-radius: var(--radius-lg);
   padding: var(--spacing-md);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: var(--motion-all-fast);
   background: var(--color-surface);
 }
 
 .catalog-card:hover {
   border-color: var(--color-primary);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
 }
 
 .card-header {
@@ -190,15 +190,15 @@ select {
 
 .card-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--font-size-lg);
 }
 
 .category-badge {
-  padding: 2px 8px;
+  padding: var(--spacing-2px) var(--spacing-sm);
   background: var(--color-primary);
-  color: white;
+  color: var(--palette-white);
   border-radius: var(--radius-sm);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }
 
 .card-body {
@@ -207,7 +207,7 @@ select {
 
 .description {
   color: var(--color-text-secondary);
-  font-size: 14px;
+  font-size: var(--font-size-base);
 }
 
 .card-footer {
@@ -216,20 +216,20 @@ select {
 }
 
 .status-badge {
-  padding: 4px 8px;
+  padding: var(--spacing-2xs) var(--spacing-sm);
   border-radius: var(--radius-sm);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
 }
 
 .published {
   background: var(--color-success);
-  color: white;
+  color: var(--palette-white);
 }
 
 .draft {
   background: var(--color-warning);
-  color: white;
+  color: var(--palette-white);
 }
 
 .import-form {
@@ -245,8 +245,8 @@ select {
 }
 
 .form-group label {
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
 }
 
 .form-input {

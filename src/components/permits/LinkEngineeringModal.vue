@@ -221,7 +221,7 @@ onMounted(() => {
 .link-engineering-modal {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -230,19 +230,19 @@ onMounted(() => {
 .modal-overlay {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
 }
 
 .modal-content {
     position: relative;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     width: 650px;
     max-width: 90vw;
     max-height: 85vh;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-4-20) var(--palette-black-a30);
 }
 
 .modal-header {
@@ -255,7 +255,7 @@ onMounted(() => {
 
 .modal-header h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     color: var(--text-primary);
 }
 
@@ -264,15 +264,15 @@ onMounted(() => {
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     padding: 0;
     width: 32px;
     height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-close:hover {
@@ -287,7 +287,7 @@ onMounted(() => {
 
 .description {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
     line-height: 1.5;
 }
@@ -307,7 +307,7 @@ onMounted(() => {
     height: 40px;
     border: 3px solid var(--border);
     border-top-color: var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 0.8s linear infinite;
 }
 
@@ -316,7 +316,7 @@ onMounted(() => {
 }
 
 .error-state i {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
     color: var(--danger);
 }
 
@@ -331,24 +331,24 @@ onMounted(() => {
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .search-input {
     width: 100%;
-    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) 38px;
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-38px);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
-    transition: all 0.2s;
+    font-size: var(--font-size-base);
+    transition: var(--motion-all-200ms);
 }
 
 .search-input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-bg);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--accent-bg);
 }
 
 .calc-jobs-list {
@@ -363,10 +363,10 @@ onMounted(() => {
 .calc-job-item {
     padding: var(--spacing-md);
     border: 2px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--bg-surface);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .calc-job-item:hover {
@@ -393,8 +393,8 @@ onMounted(() => {
     justify-content: center;
     background: var(--accent-bg);
     color: var(--accent);
-    border-radius: 8px;
-    font-size: 20px;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-2xl);
     flex-shrink: 0;
 }
 
@@ -403,16 +403,16 @@ onMounted(() => {
 }
 
 .job-name {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    margin-bottom: 4px;
+    margin-bottom: var(--spacing-2xs);
 }
 
 .job-meta {
     display: flex;
     gap: var(--spacing-sm);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
 }
 
@@ -423,10 +423,10 @@ onMounted(() => {
 }
 
 .job-status {
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: 700;
+    padding: var(--spacing-2xs) var(--spacing-10px);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-11px);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
 }
 
@@ -444,19 +444,19 @@ onMounted(() => {
 .detail-row {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
-    font-size: 13px;
+    padding: var(--spacing-6px) 0;
+    font-size: var(--font-size-sm);
 }
 
 .detail-row .label {
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .detail-row .value {
     color: var(--text-primary);
-    font-family: monospace;
-    font-size: 12px;
+    font-family: var(--font-family-monospace);
+    font-size: var(--font-size-xs);
 }
 
 .data-tags {
@@ -466,12 +466,12 @@ onMounted(() => {
 }
 
 .data-tag {
-    padding: 3px 8px;
+    padding: var(--spacing-3px) var(--spacing-xs);
     background: var(--info-bg);
     color: var(--info);
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 600;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-11px);
+    font-weight: var(--font-weight-semibold);
 }
 
 .empty-state {
@@ -480,7 +480,7 @@ onMounted(() => {
 }
 
 .empty-state i {
-    font-size: 64px;
+    font-size: var(--font-size-64px);
     color: var(--text-tertiary);
     margin-bottom: var(--spacing-md);
 }
@@ -491,7 +491,7 @@ onMounted(() => {
 }
 
 .empty-state .hint {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-tertiary);
     margin-top: var(--spacing-xs);
 }
@@ -502,13 +502,13 @@ onMounted(() => {
     padding: var(--spacing-sm) var(--spacing-md);
     background: var(--info-bg);
     border: 1px solid var(--info);
-    border-radius: 6px;
-    font-size: 13px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
 }
 
 .warning-box i {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     color: var(--info);
     flex-shrink: 0;
 }
@@ -525,11 +525,11 @@ onMounted(() => {
 .btn-secondary,
 .btn-primary {
     padding: var(--spacing-xs) var(--spacing-md);
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -548,16 +548,16 @@ onMounted(() => {
 .btn-primary {
     background: var(--accent);
     border: 1px solid var(--accent);
-    color: white;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: var(--accent-hover);
+    color: var(--palette-white);
 }
 
 .btn-primary:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
 }
 </style>
 
@@ -565,7 +565,7 @@ onMounted(() => {
 .link-engineering-modal {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -574,16 +574,16 @@ onMounted(() => {
 .modal-overlay {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
 }
 
 .modal-content {
     position: relative;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     width: 500px;
     max-width: 90vw;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-4-20) var(--palette-black-a30);
 }
 
 .modal-header {
@@ -596,7 +596,7 @@ onMounted(() => {
 
 .modal-header h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     color: var(--text-primary);
 }
 
@@ -605,14 +605,14 @@ onMounted(() => {
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     padding: 0;
     width: 32px;
     height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .btn-close:hover {
@@ -625,7 +625,7 @@ onMounted(() => {
 
 .description {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
 }
 
@@ -635,8 +635,8 @@ onMounted(() => {
 
 .calc-job-selector label {
     display: block;
-    font-weight: 600;
-    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
     margin-bottom: var(--spacing-xs);
     color: var(--text-primary);
 }
@@ -645,35 +645,35 @@ onMounted(() => {
     width: 100%;
     padding: var(--spacing-xs) var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .calc-job-details {
     padding: var(--spacing-md);
     background: var(--bg-surface);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     margin-bottom: var(--spacing-md);
 }
 
 .calc-job-details h4 {
     margin: 0 0 var(--spacing-sm) 0;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-primary);
 }
 
 .detail-row {
     display: flex;
     justify-content: space-between;
-    padding: 4px 0;
-    font-size: 13px;
+    padding: var(--spacing-2xs) 0;
+    font-size: var(--font-size-sm);
 }
 
 .detail-row .label {
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .detail-row .value {
@@ -682,12 +682,12 @@ onMounted(() => {
 
 .data-tag {
     display: inline-block;
-    padding: 2px 6px;
+    padding: var(--spacing-2px) var(--spacing-6px);
     background: var(--accent-bg);
     color: var(--accent);
-    border-radius: 4px;
-    font-size: 11px;
-    margin-left: 4px;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-11px);
+    margin-left: var(--spacing-2xs);
 }
 
 .warning-box {
@@ -696,13 +696,13 @@ onMounted(() => {
     padding: var(--spacing-sm) var(--spacing-md);
     background: var(--accent-bg);
     border: 1px solid var(--accent);
-    border-radius: 6px;
-    font-size: 13px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
     color: var(--accent);
 }
 
 .warning-box i {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     flex-shrink: 0;
 }
 
@@ -717,11 +717,11 @@ onMounted(() => {
 .btn-secondary,
 .btn-primary {
     padding: var(--spacing-xs) var(--spacing-md);
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 4px;
@@ -740,15 +740,15 @@ onMounted(() => {
 .btn-primary {
     background: var(--accent);
     border: 1px solid var(--accent);
-    color: white;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: var(--accent-hover);
+    color: var(--palette-white);
 }
 
 .btn-primary:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
 }
 </style>

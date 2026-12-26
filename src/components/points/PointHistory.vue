@@ -64,14 +64,14 @@ const getActionClass = (action) => {
 <style scoped>
 .point-history {
     background: var(--bg-secondary); /* Assuming css var exists, or verify in design system */
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 1rem;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .history-title {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     margin-bottom: 1rem;
     color: var(--text-primary);
     border-bottom: 1px solid var(--border);
@@ -98,7 +98,7 @@ const getActionClass = (action) => {
 .history-entry {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: 0.75rem;
     position: relative;
     border-left: 3px solid var(--accent);
@@ -108,11 +108,11 @@ const getActionClass = (action) => {
     display: flex;
     justify-content: space-between;
     margin-bottom: 0.5rem;
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
 }
 
 .entry-user {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -126,11 +126,11 @@ const getActionClass = (action) => {
 
 .action-badge {
     text-transform: uppercase;
-    font-size: 0.7rem;
-    padding: 2px 6px;
-    border-radius: 4px;
-    color: white;
-    font-weight: bold;
+    font-size: var(--font-size-0-7rem);
+    padding: var(--spacing-2px) var(--spacing-6px);
+    border-radius: var(--radius-4px);
+    color: var(--palette-white);
+    font-weight: var(--font-weight-bold);
 }
 
 .entry-changes {
@@ -140,7 +140,7 @@ const getActionClass = (action) => {
 }
 
 .change-item {
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     color: var(--text-secondary);
     padding-left: 0.5rem;
     border-left: 1px solid var(--border);
@@ -148,8 +148,8 @@ const getActionClass = (action) => {
 }
 
 /* Fallback colors if vars are missing */
-.bg-success { background-color: #28a745; }
-.bg-primary { background-color: #0d6efd; }
-.bg-danger { background-color: #dc3545; }
-.bg-secondary { background-color: #6c757d; }
+.bg-success { background-color: var(--palette-emerald-594); }
+.bg-primary { background-color: var(--palette-blue-478); }
+.bg-danger { background-color: var(--palette-red-465-s70); }
+.bg-secondary { background-color: var(--palette-slate-543); }
 </style>

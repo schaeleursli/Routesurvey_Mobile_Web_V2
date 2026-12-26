@@ -113,11 +113,11 @@ function statusBadgeClass(status) {
 <style scoped>
 .template-card {
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: var(--motion-transform-200ms-box-shadow-200ms);
 }
 .template-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 .5rem 1rem rgb(0 0 0 / 15%)!important;
+    box-shadow: var(--shadow-offset-0-5rem-1rem) var(--palette-black-a15)!important;
     border-color: var(--primary-color);
 }
 .text-truncate-2 {

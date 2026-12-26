@@ -137,7 +137,7 @@ const getStatusIcon = (status) => {
 .bulk-progress-modal {
     position: fixed;
     inset: 0;
-    z-index: 1001;
+    z-index: var(--layer-1001);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -146,19 +146,19 @@ const getStatusIcon = (status) => {
 .modal-overlay {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
 }
 
 .modal-content {
     position: relative;
     background: var(--bg-elevated);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     width: 600px;
     max-width: 90vw;
     max-height: 80vh;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a30);
 }
 
 .modal-header {
@@ -171,7 +171,7 @@ const getStatusIcon = (status) => {
 
 .modal-header h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     color: var(--text-primary);
 }
 
@@ -180,15 +180,15 @@ const getStatusIcon = (status) => {
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     padding: 0;
     width: 32px;
     height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-close:hover {
@@ -208,7 +208,7 @@ const getStatusIcon = (status) => {
 .progress-bar-container {
     height: 8px;
     background: var(--bg-surface);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     overflow: hidden;
     margin-bottom: var(--spacing-xs);
 }
@@ -216,11 +216,11 @@ const getStatusIcon = (status) => {
 .progress-bar-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--accent), var(--accent-hover));
-    transition: width 0.3s ease;
+    transition: var(--motion-width-300ms);
 }
 
 .progress-text {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
     text-align: center;
 }
@@ -239,7 +239,7 @@ const getStatusIcon = (status) => {
     gap: var(--spacing-sm);
     padding: var(--spacing-sm);
     background: var(--bg-surface);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     border-left: 3px solid;
 }
 
@@ -256,8 +256,8 @@ const getStatusIcon = (status) => {
 }
 
 .result-icon {
-    font-size: 20px;
-    margin-top: 2px;
+    font-size: var(--font-size-2xl);
+    margin-top: var(--spacing-2px);
 }
 
 .result-item.status-success .result-icon {
@@ -277,14 +277,14 @@ const getStatusIcon = (status) => {
 }
 
 .result-case-id {
-    font-size: 12px;
-    font-family: monospace;
+    font-size: var(--font-size-xs);
+    font-family: var(--font-family-monospace);
     color: var(--text-secondary);
-    margin-bottom: 2px;
+    margin-bottom: var(--spacing-2px);
 }
 
 .result-message {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
 }
 
@@ -292,7 +292,7 @@ const getStatusIcon = (status) => {
     margin-top: var(--spacing-md);
     padding: var(--spacing-md);
     background: var(--bg-surface);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .summary-stats {
@@ -305,12 +305,12 @@ const getStatusIcon = (status) => {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
 }
 
 .stat i {
-    font-size: 18px;
+    font-size: var(--font-size-xl);
 }
 
 .stat.success {
@@ -334,14 +334,14 @@ const getStatusIcon = (status) => {
 
 .btn-primary {
     padding: var(--spacing-xs) var(--spacing-lg);
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     background: var(--accent);
     border: none;
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-primary:hover {
@@ -353,7 +353,7 @@ const getStatusIcon = (status) => {
     align-items: center;
     gap: var(--spacing-sm);
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .spinner {
@@ -361,7 +361,7 @@ const getStatusIcon = (status) => {
     height: 20px;
     border: 2px solid var(--border);
     border-top-color: var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 0.8s linear infinite;
 }
 

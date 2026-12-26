@@ -217,7 +217,7 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-@import '@/styles/layout/review-workspace.css';
+@import url('@/styles/layout/review-workspace.css');
 
 .review-workspace__empty-state {
   display: flex;

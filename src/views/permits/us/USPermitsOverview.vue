@@ -52,8 +52,8 @@
 }
 
 .page-header h1 {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     margin-bottom: 0.5rem;
     color: var(--text-primary);
 }
@@ -65,8 +65,8 @@
 }
 
 .info-card h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     margin-bottom: 1rem;
     color: var(--text-primary);
     display: flex;

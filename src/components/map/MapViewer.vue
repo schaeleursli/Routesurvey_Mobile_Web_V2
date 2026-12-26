@@ -93,6 +93,7 @@
 </template>
 
 <script>
+import { paint } from '@/design-system/paint';
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { LMap, LTileLayer, LMarker, LIcon, LPolyline, LPopup } from '@vue-leaflet/vue-leaflet'
 import L from 'leaflet'
@@ -122,7 +123,7 @@ export default {
         },
         routeColor: {
             type: String,
-            default: '#333B56'
+            default: paint.routeNavy
         },
         routeWeight: {
             type: Number,
@@ -386,59 +387,58 @@ export default {
 
 /* Custom marker styles - following RouteViewerNew structure */
 .custom-icon:not(.route-point) {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #333B56;
-    font-weight: bold;
-    font-size: 12px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 3px solid #333B56;
-    background-color: #f8f9fa;
+    color: var(--palette-route-navy);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-xs);
+    background-color: var(--palette-slate-24) !important;
+    border-radius: var(--radius-50pct) !important;
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
+    border: 3px solid var(--palette-route-navy) !important;
 }
 
 .start-end {
-    background-color: #333B56 !important;
-    border: 2px solid #333B56 !important;
-    color: white !important;
+    background-color: var(--palette-route-navy) !important;
+    border: 2px solid var(--palette-route-navy) !important;
+    color: var(--palette-white) !important;
     width: 32px !important;
     height: 32px !important;
-    padding: 3px !important;
+    padding: var(--spacing-3px) !important;
 }
 
 .start-end img {
     filter: brightness(0) invert(1);
-    padding: 2px !important;
-    border-radius: 2px !important;
+    padding: var(--spacing-2px) !important;
+    border-radius: var(--radius-2px) !important;
 }
 
 .survey-point {
-    background-color: #f8f9fa !important;
-    border: 3px solid #333B56 !important;
-    color: #333B56 !important;
-    padding: 3px !important;
+    background-color: var(--palette-slate-24) !important;
+    border: 3px solid var(--palette-route-navy) !important;
+    color: var(--palette-route-navy) !important;
+    padding: var(--spacing-3px) !important;
 }
-
 
 .survey-point img {
     max-width: 18px !important;
     max-height: 18px !important;
     object-fit: contain !important;
     background: transparent !important;
-    padding: 2px !important;
-    border-radius: 2px !important;
+    padding: var(--spacing-2px) !important;
+    border-radius: var(--radius-2px) !important;
 }
 
 .custom-icon i {
-    color: #333B56 !important;
-    font-size: 12px !important;
+    color: var(--palette-route-navy) !important;
+    font-size: var(--font-size-xs) !important;
     position: relative !important;
     z-index: 1 !important;
-    padding: 2px !important;
-    border-radius: 2px !important;
+    padding: var(--spacing-2px) !important;
+    border-radius: var(--radius-2px) !important;
 }
 
 /* Hide default Leaflet marker styling */
@@ -463,34 +463,22 @@ export default {
     background: transparent !important;
 }
 
-.custom-icon:not(.route-point) {
-    background-color: #f8f9fa !important;
-    border-radius: 50% !important;
-    width: 30px !important;
-    height: 30px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
-    border: 3px solid #333B56 !important;
-}
-
 /* Popup styles - always black text for better readability */
 .point-popup {
     min-width: 200px;
     max-width: 300px;
-    color: #000 !important;
+    color: var(--palette-black) !important;
 }
 
 .popup-header {
     margin-bottom: var(--spacing-xs);
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--palette-gray-200);
     padding-bottom: var(--spacing-xs);
 }
 
 .popup-header h6 {
     margin: 0;
-    color: #000 !important;
+    color: var(--palette-black) !important;
     font-weight: var(--font-weight-semibold);
     font-size: var(--font-size-base);
 }
@@ -499,38 +487,36 @@ export default {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2xs);
-    color: #000 !important;
+    color: var(--palette-black) !important;
 }
 
 .popup-info {
     font-size: var(--font-size-sm);
-    line-height: 1.4;
-    color: #000 !important;
+    line-height: var(--line-height-1-4);
+    color: var(--palette-black) !important;
 }
 
 .popup-info strong {
-    color: #000 !important;
+    color: var(--palette-black) !important;
     font-weight: var(--font-weight-semibold);
 }
 
 .popup-actions {
     margin-top: var(--spacing-xs);
     padding-top: var(--spacing-xs);
-    border-top: 1px solid #ccc;
+    border-top: 1px solid var(--palette-gray-200);
 }
 
-
 .coordinates-link {
-    color: #06c !important;
+    color: var(--palette-blue-600) !important;
     text-decoration: none;
-    transition: color var(--transition-fast);
+    transition: var(--motion-color-fast);
 }
 
 .coordinates-link:hover {
-    color: #049 !important;
+    color: var(--palette-blue-700-s100) !important;
     text-decoration: underline;
 }
-
 
 /* Responsive adjustments */
 @media (width <= 700px) {

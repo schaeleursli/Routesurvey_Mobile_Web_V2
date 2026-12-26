@@ -129,12 +129,12 @@ function formatLoad(kg) {
     padding: var(--spacing-xl);
     background: var(--bg-elevated);
     border: 2px dashed var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: var(--text-secondary);
 }
 
 .no-data-state i {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
     margin-bottom: var(--spacing-md);
     opacity: 0.5;
 }
@@ -144,14 +144,14 @@ function formatLoad(kg) {
 }
 
 .no-data-state .hint {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-tertiary);
 }
 
 .axle-sheet {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
@@ -166,8 +166,8 @@ function formatLoad(kg) {
 
 .sheet-header h4 {
     margin: 0;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--font-size-15px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -175,10 +175,10 @@ function formatLoad(kg) {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 12px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: var(--spacing-2xs) var(--spacing-sm);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
 }
 
 .source-badge.source-engineering {
@@ -204,11 +204,11 @@ function formatLoad(kg) {
     background: var(--bg-base);
     padding: var(--spacing-sm) var(--spacing-md);
     text-align: left;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
     border-bottom: 2px solid var(--border);
 }
 
@@ -222,19 +222,19 @@ function formatLoad(kg) {
 
 .axle-table tbody td {
     padding: var(--spacing-sm) var(--spacing-md);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .group-name {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
 .spacing-cell,
 .load-cell {
     color: var(--text-primary);
-    font-family: Monaco, 'Courier New', monospace;
-    font-size: 13px;
+    font-family: var(--font-family-monaco);
+    font-size: var(--font-size-sm);
 }
 
 .axle-table tfoot .total-row {
@@ -244,12 +244,12 @@ function formatLoad(kg) {
 
 .axle-table tfoot td {
     padding: var(--spacing-sm) var(--spacing-md);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .total-load {
-    font-family: Monaco, 'Courier New', monospace;
-    font-size: 15px;
+    font-family: var(--font-family-monaco);
+    font-size: var(--font-size-15px);
     color: var(--accent);
 }
 
@@ -260,11 +260,11 @@ function formatLoad(kg) {
     padding: var(--spacing-sm) var(--spacing-md);
     background: var(--warning-bg);
     color: var(--warning);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     border-top: 1px solid var(--warning);
 }
 
 .manual-override-warning i {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 </style>

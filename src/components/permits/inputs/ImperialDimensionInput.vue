@@ -105,8 +105,8 @@ const formattedValue = computed(() => {
 
 .input-label {
     display: block;
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
     margin-bottom: var(--spacing-xs);
     color: var(--text-primary);
 }
@@ -130,15 +130,15 @@ const formattedValue = computed(() => {
 }
 
 .unit-label {
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
     min-width: 20px;
 }
 
 .formatted-value {
     margin-top: var(--spacing-xs);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
     font-style: italic;
 }
@@ -146,11 +146,11 @@ const formattedValue = computed(() => {
 .form-control {
     padding: var(--spacing-xs) var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
-    transition: border-color 0.2s;
+    font-size: var(--font-size-base);
+    transition: var(--motion-border-color-200ms);
 }
 
 .form-control:focus {

@@ -444,12 +444,12 @@ onUnmounted(() => {
     box-shadow: var(--shadow-lg);
     max-height: 320px;
     overflow: hidden;
-    z-index: 1000;
-    animation: dropdownSlide var(--transition-normal) ease-out;
+    z-index: var(--layer-1000);
+    animation: dropdown-slide var(--transition-normal) ease-out;
     margin-top: var(--spacing-2xs);
 }
 
-@keyframes dropdownSlide {
+@keyframes dropdown-slide {
     from {
         opacity: 0;
         transform: translateY(-10px);
@@ -488,12 +488,12 @@ onUnmounted(() => {
 
 .user-options::-webkit-scrollbar-track {
     background: var(--bg-elevated);
-    border-radius: 3px;
+    border-radius: var(--radius-3px);
 }
 
 .user-options::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-3px);
 }
 
 .user-options::-webkit-scrollbar-thumb:hover {
@@ -508,7 +508,7 @@ onUnmounted(() => {
     margin: var(--spacing-2xs);
     border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     border: 1px solid transparent;
     position: relative;
 }
@@ -524,7 +524,7 @@ onUnmounted(() => {
     background: var(--accent-surface);
     border-color: var(--accent);
     color: var(--accent);
-    box-shadow: 0 2px 12px var(--accent-focus-ring);
+    box-shadow: var(--shadow-offset-0-2-12) var(--accent-focus-ring);
 }
 
 .user-option.selected::before {
@@ -535,7 +535,7 @@ onUnmounted(() => {
     bottom: 0;
     width: 3px;
     background: var(--accent);
-    border-radius: 0 2px 2px 0;
+    border-radius: 0 var(--radius-2px) var(--radius-2px) 0;
 }
 
 .user-info {
@@ -548,7 +548,7 @@ onUnmounted(() => {
     color: var(--text-primary);
     margin-bottom: var(--spacing-2xs);
     font-size: var(--font-size-sm);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -560,7 +560,7 @@ onUnmounted(() => {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
 }
 
 .user-id {
@@ -580,12 +580,12 @@ onUnmounted(() => {
     align-items: center;
     gap: var(--spacing-sm);
     padding: var(--spacing-md);
-    background: linear-gradient(135deg, rgb(0 179 134 / 10%), rgb(0 179 134 / 5%));
+    background: linear-gradient(135deg, var(--palette-teal-649-a10), var(--palette-teal-649-a5));
     border: 1px solid var(--success);
     border-radius: var(--radius-lg);
     margin-top: var(--spacing-sm);
     font-size: var(--font-size-sm);
-    box-shadow: 0 2px 8px rgb(0 179 134 / 10%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-teal-649-a10);
     position: relative;
     overflow: hidden;
 }

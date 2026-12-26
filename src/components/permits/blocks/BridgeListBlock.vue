@@ -151,8 +151,8 @@ const handleUpdate = () => {
 
 .bridge-list-block h4 {
     margin: 0 0 var(--spacing-sm) 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -165,22 +165,22 @@ const handleUpdate = () => {
 
 .section-description {
     margin: 0;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
 }
 
 .btn-add {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
     padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .btn-add:hover {
@@ -191,9 +191,9 @@ const handleUpdate = () => {
     text-align: center;
     padding: var(--spacing-lg);
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     border: 1px dashed var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .bridges-list {
@@ -204,7 +204,7 @@ const handleUpdate = () => {
 
 .bridge-item {
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: var(--spacing-md);
     background: var(--bg-elevated);
 }
@@ -217,9 +217,9 @@ const handleUpdate = () => {
 }
 
 .bridge-number {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .btn-remove {
@@ -227,15 +227,15 @@ const handleUpdate = () => {
     border: none;
     color: var(--danger);
     cursor: pointer;
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     padding: 0;
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-remove:hover {
@@ -258,8 +258,8 @@ const handleUpdate = () => {
 }
 
 .field-group label {
-    font-weight: 600;
-    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
     margin-bottom: var(--spacing-xs);
     color: var(--text-primary);
 }
@@ -267,11 +267,11 @@ const handleUpdate = () => {
 .form-control {
     padding: var(--spacing-xs) var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
-    transition: border-color 0.2s;
+    font-size: var(--font-size-base);
+    transition: var(--motion-border-color-200ms);
 }
 
 .form-control:focus {
@@ -296,8 +296,8 @@ const handleUpdate = () => {
     padding: var(--spacing-xs) var(--spacing-sm);
     background: var(--danger-bg);
     color: var(--danger);
-    border-radius: 4px;
-    font-size: 12px;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 4px;

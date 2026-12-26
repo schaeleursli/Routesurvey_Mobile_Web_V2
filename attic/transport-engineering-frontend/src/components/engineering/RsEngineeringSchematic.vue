@@ -161,16 +161,16 @@ function selectModule(moduleId: string) {
   height: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: white;
+  background: var(--palette-white);
 }
 
 .dark .schematic-svg {
-  background: #1a1a1a;
+  background: var(--palette-gray-898);
 }
 
 .clickable {
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: var(--motion-opacity-200ms);
 }
 
 .clickable:hover {

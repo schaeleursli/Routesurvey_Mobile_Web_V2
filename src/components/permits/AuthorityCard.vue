@@ -107,14 +107,14 @@ const formatDays = (days) => {
 <style scoped>
 .authority-card {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--bg-surface);
     overflow: hidden;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .authority-card:hover {
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
 }
 
 .card-header {
@@ -128,29 +128,29 @@ const formatDays = (days) => {
 
 .authority-info h4 {
     margin: 0;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--font-size-15px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .authority-label {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .blocking-badge {
     background: var(--danger);
-    color: white;
+    color: var(--palette-white);
     width: 24px;
     height: 24px;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
 }
 
 .card-body {
@@ -161,23 +161,23 @@ const formatDays = (days) => {
     display: flex;
     justify-content: space-between;
     margin-bottom: var(--spacing-xs);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .detail-row .label {
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .detail-row .value {
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .escort-level {
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 11px;
+    padding: var(--spacing-2px) var(--spacing-xs);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-11px);
 }
 
 .escort-level.escort-none {

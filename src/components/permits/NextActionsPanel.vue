@@ -120,21 +120,21 @@ const getIcon = (type) => {
 .next-actions-panel {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: var(--spacing-md);
     margin-bottom: var(--spacing-md);
 }
 
 .next-actions-panel h4 {
     margin: 0 0 var(--spacing-sm) 0;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--font-size-15px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .no-actions {
     color: var(--text-secondary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     text-align: center;
     padding: var(--spacing-md) 0;
     margin: 0;
@@ -152,9 +152,9 @@ const getIcon = (type) => {
     gap: var(--spacing-sm);
     padding: var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .action-item:hover {
@@ -173,11 +173,11 @@ const getIcon = (type) => {
 .action-icon {
     width: 32px;
     height: 32px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .priority-high .action-icon {
@@ -195,19 +195,19 @@ const getIcon = (type) => {
 }
 
 .action-title {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    margin-bottom: 2px;
+    margin-bottom: var(--spacing-2px);
 }
 
 .action-description {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
 }
 
 .action-arrow {
     color: var(--text-tertiary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 </style>

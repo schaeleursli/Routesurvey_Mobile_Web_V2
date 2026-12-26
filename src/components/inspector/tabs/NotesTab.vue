@@ -50,18 +50,18 @@ function handleInput() {
 }
 
 .notes-tab__label {
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: var(--font-size-0-85rem);
+  font-weight: var(--font-weight-medium);
   color: var(--text-secondary);
 }
 
 .notes-tab__textarea {
   width: 100%;
-  padding: 12px;
+  padding: var(--spacing-sm);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: var(--bg-input);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   color: var(--text-primary);
   resize: vertical;
   min-height: 120px;
@@ -78,7 +78,7 @@ function handleInput() {
 }
 
 .notes-tab__hint {
-  font-size: 0.8rem;
+  font-size: var(--font-size-0-8rem);
   color: var(--text-tertiary);
   margin: 0;
 }

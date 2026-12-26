@@ -53,34 +53,34 @@ const tooltip = computed(() => {
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 10px;
-    font-weight: 700;
+    padding: var(--spacing-2px) var(--spacing-6px);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-10px);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--letter-spacing-0-3px);
 }
 
 .source-engineering {
-    background: rgb(33 150 243 / 10%);
-    color: #2196F3;
+    background: var(--palette-sky-459-a10);
+    color: var(--palette-sky-459);
 }
 
 .source-manual {
-    background: rgb(156 39 176 / 10%);
-    color: #9C27B0;
+    background: var(--palette-magenta-578-a10);
+    color: var(--palette-magenta-578);
 }
 
 .source-calculated {
-    background: rgb(76 175 80 / 10%);
-    color: #4CAF50;
+    background: var(--palette-green-508-a10);
+    color: var(--palette-green-508);
 }
 
 .source-chip i {
-    font-size: 10px;
+    font-size: var(--font-size-10px);
 }
 
 .source-label {
-    font-size: 9px;
+    font-size: var(--font-size-9px);
 }
 </style>

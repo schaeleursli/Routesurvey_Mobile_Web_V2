@@ -322,6 +322,8 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
+import { reportStyles } from '@/design-system/reportStyles';
 import { ref, watch, nextTick, onMounted, onBeforeUnmount, computed } from 'vue';
 import { MASLUtility } from '@/utils/masl_utility';
 import BaseModal from '@/components/ui/BaseModal.vue';
@@ -2028,7 +2030,7 @@ function showResizeHandles(imgElement) {
 
     // Get computed styles for colors
     const computedStyle = window.getComputedStyle(document.documentElement);
-    const accentColor = computedStyle.getPropertyValue('--accent').trim() || '#00A7E1';
+    const accentColor = computedStyle.getPropertyValue('--accent').trim() || paint.routeBlue;
 
     // Create resize handles container - use fixed positioning from the start
     const handlesContainer = document.createElement('div');
@@ -2044,7 +2046,7 @@ function showResizeHandles(imgElement) {
     handlesContainer.style.pointerEvents = 'none';
     handlesContainer.style.border = `2px solid ${accentColor}`;
     handlesContainer.style.borderRadius = '4px';
-    handlesContainer.style.boxShadow = '0 0 0 1px rgba(255, 255, 255, 0.5)';
+    handlesContainer.style.boxShadow = `0 0 0 1px ${paint.whiteAlpha50}`;
     handlesContainer.style.boxSizing = 'border-box';
     handlesContainer.style.margin = '0';
     handlesContainer.style.padding = '0';
@@ -2052,7 +2054,7 @@ function showResizeHandles(imgElement) {
     handlesContainer.style.visibility = 'visible';
     handlesContainer.style.display = 'block';
     handlesContainer.style.opacity = '1';
-    handlesContainer.style.backgroundColor = 'rgba(255, 0, 0, 0.1)'; // Temporary: light red background for debugging
+    handlesContainer.style.backgroundColor = paint.red500Alpha10; // Temporary: light red background for debugging
 
     // Create corner handles
     const corners = ['nw', 'ne', 'sw', 'se'];
@@ -2063,8 +2065,8 @@ function showResizeHandles(imgElement) {
 
         // Get computed styles for colors (inside loop to ensure we have the values)
         const computedStyle = window.getComputedStyle(document.documentElement);
-        const accentColor = computedStyle.getPropertyValue('--accent').trim() || '#00A7E1';
-        const bgSurface = computedStyle.getPropertyValue('--bg-surface').trim() || '#FFFFFF';
+        const accentColor = computedStyle.getPropertyValue('--accent').trim() || paint.routeBlue;
+        const bgSurface = computedStyle.getPropertyValue('--bg-surface').trim() || paint.white;
 
         // Set inline styles for handles - make them larger and more visible
         handle.style.position = 'absolute';
@@ -2076,7 +2078,7 @@ function showResizeHandles(imgElement) {
         handle.style.pointerEvents = 'all';
         handle.style.cursor = corner === 'nw' || corner === 'se' ? 'nwse-resize' : 'nesw-resize';
         handle.style.zIndex = '10001';
-        handle.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.4)';
+        handle.style.boxShadow = `0 2px 8px ${paint.blackAlpha40}`;
         handle.style.transition = 'all 0.2s ease';
         handle.style.visibility = 'visible';
         handle.style.display = 'block';
@@ -2103,11 +2105,11 @@ function showResizeHandles(imgElement) {
         // Hover effect
         handle.addEventListener('mouseenter', () => {
             handle.style.transform = 'scale(1.2)';
-            handle.style.boxShadow = '0 3px 6px rgba(0, 0, 0, 0.3)';
+            handle.style.boxShadow = `0 3px 6px ${paint.blackAlpha30}`;
         });
         handle.addEventListener('mouseleave', () => {
             handle.style.transform = 'scale(1)';
-            handle.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.2)';
+            handle.style.boxShadow = `0 2px 4px ${paint.blackAlpha20}`;
         });
 
         handlesContainer.appendChild(handle);
@@ -2474,7 +2476,7 @@ function setupTableHandlers() {
                 dragOverCell.style.webkitUserSelect = '';
             }
             dragOverCell = cell;
-            cell.style.backgroundColor = 'rgba(0, 123, 255, 0.2)';
+            cell.style.backgroundColor = paint.blue500Alpha20;
         } else if (dragOverCell) {
             // Left the cell, remove highlight
             dragOverCell.style.backgroundColor = '';
@@ -3152,7 +3154,7 @@ function makeImagesInline(htmlContent) {
                 }
                 // Image should be block to respect dimensions, preserve existing styles
                 const existingImgStyle = img.getAttribute('style') || '';
-                img.style.cssText = existingImgStyle + (existingImgStyle ? ' ' : '') + 'display: block !important; max-width: 100% !important; height: auto !important; padding: 10px !important;';
+                img.style.cssText = existingImgStyle + (existingImgStyle ? ' ' : '') + reportStyles.image;
             });
         }
     });
@@ -4373,11 +4375,11 @@ function generateTOC(sectionsData) {
     const sections = sectionsData.sections || [];
 
     if (!sections || sections.length === 0) {
-        return '<div data-toc-marker="true" style="margin: 1.5em 0; padding: 1.5em; border: none; border-radius: 8px; background: transparent; page-break-inside: avoid;"><h2 style="margin: 0 0 1em 0; padding-bottom: 0.75em; font-weight: 700; font-size: 1.5em; color: inherit; border-bottom: 1px solid transparent; text-transform: uppercase; letter-spacing: 0.5px;">Table of Contents</h2><p style="margin: 0.5em 0; color: inherit; font-style: italic; text-align: center; padding: 1em; opacity: 0.7;">No sections found in document.</p></div><div style="page-break-after: always;"></div>';
+        return reportStyles.emptyContents;
     }
 
     // Inline styles for TOC container - transparent to blend with theme
-    const containerStyle = 'margin: 1.5em 0; padding: 1.5em; border: none; border-radius: 8px; background: transparent; page-break-inside: avoid;';
+    const containerStyle = reportStyles.contentsBox;
 
     // Inline styles for TOC title - transparent to blend with theme
     const titleStyle = 'margin: 0 0 1em 0; padding-bottom: 0.75em; font-weight: 700; font-size: 1.5em; color: inherit; border-bottom: 1px solid transparent; text-transform: uppercase; letter-spacing: 0.5px;';
@@ -4386,7 +4388,7 @@ function generateTOC(sectionsData) {
     const listStyle = 'list-style: none; padding: 0; margin: 0;';
 
     // Inline styles for TOC item - transparent borders
-    const itemStyle = 'display: flex; align-items: center; padding: 0.75em 0.5em; margin: 0.25em 0; border-bottom: 1px solid transparent; transition: background-color 0.2s ease; border-radius: 4px;';
+    const itemStyle = reportStyles.contentsItem;
 
     // Inline styles for section title - inherit color
     const sectionTitleStyle = 'font-size: 1em; font-weight: 500; color: inherit; line-height: 1.5;';
@@ -4397,7 +4399,7 @@ function generateTOC(sectionsData) {
 
     sections.forEach((section, sectionIndex) => {
         const itemStyleWithLast = sectionIndex === sections.length - 1
-            ? itemStyle.replace('border-bottom: 1px solid #e0e0e0;', 'border-bottom: none;')
+            ? itemStyle.replace(`border-bottom: 1px solid ${paint.gray122};`, 'border-bottom: none;')
             : itemStyle;
 
         tocHTML += `<li class="toc-item" style="${itemStyleWithLast}">`;
@@ -4718,7 +4720,7 @@ function fixTableStructure(table, rows, cols, editorRootParam = null) {
 
     // Create new table with correct structure (no headers)
     const newTable = document.createElement('table');
-    newTable.style.cssText = 'border-collapse: collapse; width: 100%; margin: 1em 0; border: 1px solid var(--border, #ddd); display: table !important; table-layout: auto;';
+    newTable.style.cssText = reportStyles.table;
     newTable.setAttribute('data-quill-table', 'true');
     newTable.setAttribute('data-table-rows', rows.toString());
     newTable.setAttribute('data-table-cols', cols.toString());
@@ -4732,7 +4734,7 @@ function fixTableStructure(table, rows, cols, editorRootParam = null) {
         tr.style.cssText = 'display: table-row !important;';
         for (let c = 0; c < cols; c++) {
             const td = document.createElement('td');
-            td.style.cssText = 'border: 1px solid var(--border, #ddd); padding: 8px; min-width: 100px; display: table-cell !important;';
+            td.style.cssText = reportStyles.cell;
             td.contentEditable = 'true';
             td.setAttribute('data-cell-index', c.toString());
             td.setAttribute('data-cell-row', r.toString());
@@ -4849,7 +4851,7 @@ async function confirmTableInsert() {
 
         // Build table HTML - create elements in memory first to verify structure
         const table = document.createElement('table');
-        table.style.cssText = 'border-collapse: collapse; width: 100%; margin: 1em 0; border: 1px solid var(--border, #ddd); display: table !important; table-layout: auto;';
+        table.style.cssText = reportStyles.table;
 
         // Create tbody with ALL rows (no header row)
         const tbody = document.createElement('tbody');
@@ -4860,7 +4862,7 @@ async function confirmTableInsert() {
             // Create ALL columns for this row
             for (let c = 0; c < cols; c++) {
                 const td = document.createElement('td');
-                td.style.cssText = 'border: 1px solid var(--border, #ddd); padding: 8px; min-width: 100px; display: table-cell !important;';
+                td.style.cssText = reportStyles.cell;
                 td.contentEditable = 'true';
                 td.setAttribute('data-cell-index', c.toString());
                 td.setAttribute('data-cell-row', r.toString());
@@ -5088,7 +5090,7 @@ async function confirmTableInsert() {
 
                 // Recreate the table with proper structure (no headers)
                 const fixedTable = document.createElement('table');
-                fixedTable.style.cssText = 'border-collapse: collapse; width: 100%; margin: 1em 0; border: 1px solid var(--border, #ddd); display: table !important; table-layout: auto;';
+                fixedTable.style.cssText = reportStyles.table;
                 fixedTable.setAttribute('data-quill-table', 'true');
                 fixedTable.setAttribute('data-table-rows', rows.toString());
                 fixedTable.setAttribute('data-table-cols', cols.toString());
@@ -5101,7 +5103,7 @@ async function confirmTableInsert() {
                     tr.style.cssText = 'display: table-row !important;';
                     for (let c = 0; c < cols; c++) {
                         const td = document.createElement('td');
-                        td.style.cssText = 'border: 1px solid var(--border, #ddd); padding: 8px; min-width: 100px; display: table-cell !important;';
+                        td.style.cssText = reportStyles.cell;
                         td.contentEditable = 'true';
                         td.setAttribute('data-cell-index', c.toString());
                         td.setAttribute('data-cell-row', r.toString());
@@ -6068,7 +6070,7 @@ async function confirmImageResize() {
 <style scoped>
 .rich-text-editor {
     border: 1px solid var(--border);
-    border-radius: var(--radius-md, 4px);
+    border-radius: var(--radius-md, var(--radius-4px));
     background: var(--bg-surface);
     overflow: hidden;
 }
@@ -6087,7 +6089,7 @@ async function confirmImageResize() {
 
 :deep(.ql-container) {
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-primary);
     background: var(--bg-surface);
     min-height: 200px;
@@ -6100,6 +6102,9 @@ async function confirmImageResize() {
     padding: var(--spacing-sm);
     color: var(--text-primary);
     background: var(--bg-surface);
+    position: relative;
+    user-select: text;
+    cursor: text;
 }
 
 :deep(.ql-editor.ql-blank::before) {
@@ -6164,7 +6169,7 @@ async function confirmImageResize() {
 :deep(.ql-toolbar .ql-picker-options) {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     box-shadow: var(--shadow-md);
 }
 
@@ -6193,7 +6198,7 @@ async function confirmImageResize() {
 
 :deep(.ql-container)::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-3px);
 }
 
 :deep(.ql-container)::-webkit-scrollbar-thumb:hover {
@@ -6203,6 +6208,7 @@ async function confirmImageResize() {
 /* Content styling */
 :deep(.ql-editor p) {
     margin: 0 0 0.5em;
+    min-height: 1em;
 }
 
 :deep(.ql-editor p:last-child) {
@@ -6232,7 +6238,7 @@ async function confirmImageResize() {
 :deep(.ql-editor table:has(img) td),
 :deep(.ql-editor table[style*="inline-table"] td) {
     display: table-cell !important;
-    padding: 5px !important;
+    padding: var(--spacing-5px) !important;
     border: none !important;
     vertical-align: middle !important;
 }
@@ -6258,7 +6264,7 @@ async function confirmImageResize() {
 /* Inline image wrapper - force inline display */
 :deep(.ql-editor .inline-image-wrapper) {
     display: inline-block !important;
-    margin: 0 5px !important;
+    margin: 0 var(--spacing-5px) !important;
     vertical-align: middle !important;
     line-height: 0 !important;
 }
@@ -6311,7 +6317,12 @@ async function confirmImageResize() {
     max-width: 100% !important;
     height: auto !important;
     margin: 0 !important;
-    padding: 10px !important;
+    padding: var(--spacing-10px) !important;
+    cursor: pointer;
+    transition: var(--motion-all-200ms);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    position: relative;
 }
 
 /* Remove block-level spacing for image containers */
@@ -6351,7 +6362,7 @@ async function confirmImageResize() {
 }
 
 :deep(.ql-editor a:hover) {
-    color: var(--accent-hover, #09c);
+    color: var(--accent-hover, var(--palette-sky-600));
 }
 
 /* Additional dark mode support for Quill editor */
@@ -6435,7 +6446,7 @@ async function confirmImageResize() {
     display: inline-grid;
     grid-template-columns: repeat(10, 1fr);
     gap: 2px;
-    padding: 6px;
+    padding: var(--spacing-6px);
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -6453,14 +6464,14 @@ async function confirmImageResize() {
     background: var(--bg-surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    transition: all 0.15s ease;
+    transition: var(--motion-all-150ms);
     cursor: pointer;
     position: relative;
 }
 
 .grid-cell:hover {
     transform: scale(1.1);
-    z-index: 2;
+    z-index: var(--layer-2);
 }
 
 .grid-cell.selected {
@@ -6480,8 +6491,8 @@ async function confirmImageResize() {
     background: var(--accent);
     border-color: var(--accent);
     opacity: 1;
-    box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
-    z-index: 3;
+    box-shadow: var(--shadow-focus-outer);
+    z-index: var(--layer-3);
 }
 
 .grid-cell.selected.hovered {
@@ -6528,7 +6539,7 @@ async function confirmImageResize() {
     width: 100%;
     margin: 1em 0;
     display: table !important;
-    border: 1px solid var(--border, #ddd);
+    border: 1px solid var(--border, var(--palette-gray-133));
     table-layout: auto;
 }
 
@@ -6545,13 +6556,14 @@ async function confirmImageResize() {
 :deep(.ql-editor table td),
 :deep(.ql-editor table th) {
     position: relative;
-    padding: 8px;
-    border: 1px solid var(--border, #ddd);
+    padding: var(--spacing-xs);
+    border: 1px solid var(--border, var(--palette-gray-133));
     min-width: 100px;
     display: table-cell !important;
     vertical-align: top;
     overflow-wrap: break-word;
     white-space: normal;
+    cursor: text;
 }
 
 :deep(.ql-editor table td[contenteditable="true"]),
@@ -6568,8 +6580,8 @@ async function confirmImageResize() {
 }
 
 :deep(.ql-editor table thead th) {
-    background-color: var(--bg-elevated, #f2f2f2);
-    font-weight: 600;
+    background-color: var(--bg-elevated, var(--palette-gray-51));
+    font-weight: var(--font-weight-semibold);
 }
 
 :deep(.ql-editor table tbody td) {
@@ -6577,14 +6589,6 @@ async function confirmImageResize() {
 }
 
 /* Allow normal editing outside tables */
-:deep(.ql-editor) {
-    position: relative;
-    user-select: text;
-}
-
-:deep(.ql-editor p) {
-    min-height: 1em;
-}
 
 /* Ensure tables can be selected and deleted */
 :deep(.ql-editor table) {
@@ -6592,14 +6596,6 @@ async function confirmImageResize() {
 }
 
 /* Make sure clicking outside table works */
-:deep(.ql-editor) {
-    cursor: text;
-}
-
-:deep(.ql-editor table td),
-:deep(.ql-editor table th) {
-    cursor: text;
-}
 
 /* Table button styling - using non-ql class to avoid Quill format detection */
 :deep(.custom-table-btn) {
@@ -6612,7 +6608,7 @@ async function confirmImageResize() {
     border: none;
     background: transparent;
     padding: 0;
-    margin: 0 2px;
+    margin: 0 var(--spacing-2px);
 }
 
 :deep(.custom-table-btn svg) {
@@ -6645,7 +6641,7 @@ async function confirmImageResize() {
     border: none;
     background: transparent;
     padding: 0;
-    margin: 0 2px;
+    margin: 0 var(--spacing-2px);
 }
 
 :deep(.custom-image-btn svg) {
@@ -6701,7 +6697,12 @@ async function confirmImageResize() {
     cursor: pointer;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
+}
+
+.mode-tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .mode-tab:hover:not(:disabled) {
@@ -6712,11 +6713,6 @@ async function confirmImageResize() {
 .mode-tab.active {
     color: var(--accent);
     border-bottom-color: var(--accent);
-}
-
-.mode-tab:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
 }
 
 .image-mode-content {
@@ -6737,7 +6733,7 @@ async function confirmImageResize() {
     padding: var(--spacing-lg);
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     background: var(--bg-elevated);
 }
 
@@ -6798,7 +6794,7 @@ async function confirmImageResize() {
     border-radius: var(--radius-sm);
     overflow: hidden;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .photo-item:hover {
@@ -6808,7 +6804,7 @@ async function confirmImageResize() {
 
 .photo-item.selected {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(var(--accent-rgb, 0, 153, 204), 0.2);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--tint-accent-sky-600-a20);
 }
 
 .photo-item img {
@@ -6822,10 +6818,10 @@ async function confirmImageResize() {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to top, rgb(0 0 0 / 70%), transparent);
+    background: linear-gradient(to top, var(--palette-black-a70), transparent);
     padding: var(--spacing-xs);
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: var(--motion-opacity-200ms);
 }
 
 .photo-item:hover .photo-overlay {
@@ -6833,7 +6829,7 @@ async function confirmImageResize() {
 }
 
 .photo-note {
-    color: white;
+    color: var(--palette-white);
     font-size: var(--font-size-xs);
     margin: 0;
     white-space: nowrap;
@@ -6916,17 +6912,10 @@ async function confirmImageResize() {
 }
 
 /* Make images in editor clickable */
-:deep(.ql-editor img) {
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 2px solid transparent;
-    border-radius: var(--radius-sm);
-    position: relative;
-}
 
 :deep(.ql-editor img:hover) {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(var(--accent-rgb, 0, 153, 204), 0.1);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--tint-accent-sky-600-a10);
     transform: scale(1.02);
 }
 
@@ -6939,7 +6928,7 @@ async function confirmImageResize() {
     margin: 1.5em 0;
     padding: 1.5em;
     border: none;
-    border-radius: var(--radius-md, 8px);
+    border-radius: var(--radius-md, var(--radius-md));
     background: transparent;
     break-inside: avoid;
 }
@@ -6947,12 +6936,12 @@ async function confirmImageResize() {
 :deep(.toc-title) {
     margin: 0 0 1em;
     padding-bottom: 0.75em;
-    font-weight: 700;
-    font-size: 1.5em;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-1-5em);
     color: var(--text-primary);
     border-bottom: 1px solid transparent;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 :deep(.toc-empty) {
@@ -6977,8 +6966,8 @@ async function confirmImageResize() {
     padding: 0.75em 0.5em;
     margin: 0.25em 0;
     border-bottom: 1px solid transparent;
-    transition: background-color 0.2s ease;
-    border-radius: var(--radius-sm, 4px);
+    transition: var(--motion-background-color-200ms);
+    border-radius: var(--radius-sm, var(--radius-4px));
 }
 
 :deep(.toc-item:last-child) {
@@ -6993,8 +6982,8 @@ async function confirmImageResize() {
 
 :deep(.toc-section-title) {
     flex: 1;
-    font-size: 1em;
-    font-weight: 500;
+    font-size: var(--font-size-1em);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     line-height: 1.5;
     padding-right: 1em;
@@ -7002,8 +6991,8 @@ async function confirmImageResize() {
 
 :deep(.toc-page-range) {
     color: var(--text-secondary);
-    font-size: 0.9em;
-    font-weight: 600;
+    font-size: var(--font-size-0-9em);
+    font-weight: var(--font-weight-semibold);
     white-space: nowrap;
     min-width: fit-content;
     padding-left: 1em;
@@ -7015,10 +7004,10 @@ async function confirmImageResize() {
 :deep(.resize-handles-container) {
     position: absolute;
     pointer-events: none;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     border: 2px solid var(--accent);
     border-radius: var(--radius-sm);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 50%);
+    box-shadow: var(--shadow-offset-0-0-0-1) var(--palette-white-a50);
 }
 
 /* Resize handles */
@@ -7028,17 +7017,17 @@ async function confirmImageResize() {
     height: 12px;
     background: var(--accent);
     border: 2px solid var(--bg-surface);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     pointer-events: all;
     cursor: nwse-resize;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
-    transition: all 0.2s ease;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a20);
+    transition: var(--motion-all-200ms);
 }
 
 :deep(.resize-handle:hover) {
     transform: scale(1.2);
     background: var(--accent-hover, var(--accent));
-    box-shadow: 0 3px 6px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-3-6) var(--palette-black-a30);
 }
 
 :deep(.resize-handle-nw) {
@@ -7073,70 +7062,70 @@ async function confirmImageResize() {
     gap: 4px;
     min-width: 28px;
     height: 28px;
-    padding: 0 8px;
+    padding: 0 var(--spacing-xs);
     background: transparent;
-    border: 1px solid var(--border, #ddd);
-    border-radius: 4px;
+    border: 1px solid var(--border, var(--palette-gray-133));
+    border-radius: var(--radius-4px);
     cursor: pointer;
-    transition: all 0.2s ease;
-    color: var(--text-secondary, #666);
+    transition: var(--motion-all-200ms);
+    color: var(--text-secondary, var(--palette-gray-600));
     user-select: none;
     position: relative;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     white-space: nowrap;
 }
 
 .auto-parse-toggle:hover {
-    background: var(--bg-elevated, #f5f5f5);
-    border-color: var(--accent, #09c);
-    color: var(--accent, #09c);
+    background: var(--bg-elevated, var(--palette-gray-39));
+    border-color: var(--accent, var(--palette-sky-600));
+    color: var(--accent, var(--palette-sky-600));
     transform: scale(1.05);
 }
 
 .auto-parse-toggle.active {
-    background: var(--accent, #09c);
-    border-color: var(--accent, #09c);
-    color: white;
-    box-shadow: 0 2px 4px rgb(0 153 204 / 30%);
+    background: var(--accent, var(--palette-sky-600));
+    border-color: var(--accent, var(--palette-sky-600));
+    color: var(--palette-white);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-sky-600-a30);
 }
 
 .auto-parse-toggle.active:hover {
-    background: var(--accent-hover, #08b);
-    border-color: var(--accent-hover, #08b);
+    background: var(--accent-hover, var(--palette-sky-633));
+    border-color: var(--accent-hover, var(--palette-sky-633));
     transform: scale(1.05);
-    box-shadow: 0 2px 6px rgb(0 153 204 / 40%);
+    box-shadow: var(--shadow-offset-0-2-6) var(--palette-sky-600-a40);
 }
 
 .auto-parse-toggle i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     line-height: 1;
 }
 
 .auto-parse-toggle span {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     line-height: 1;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 /* Custom Editor Styles */
 .custom-editor {
     border: 1px solid var(--border);
-    border-radius: var(--radius-md, 4px);
+    border-radius: var(--radius-md, var(--radius-4px));
     background: var(--bg-surface);
     position: relative;
 }
 
 .custom-editor.drag-over {
-    border-color: var(--accent, #09c);
+    border-color: var(--accent, var(--palette-sky-600));
     background: var(--bg-elevated);
-    box-shadow: 0 0 0 2px rgb(0 153 204 / 20%);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-sky-600-a20);
 }
 
 .custom-toolbar {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs, 8px);
-    padding: var(--spacing-xs, 8px);
+    padding: var(--spacing-xs, var(--spacing-xs));
     border-bottom: 1px solid var(--border);
     background: var(--bg-elevated);
     flex-wrap: wrap;
@@ -7146,7 +7135,7 @@ async function confirmImageResize() {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs, 4px);
-    padding: 0 var(--spacing-xs, 4px);
+    padding: 0 var(--spacing-xs, var(--spacing-2xs));
     border-right: 1px solid var(--border);
 }
 
@@ -7163,9 +7152,9 @@ async function confirmImageResize() {
     padding: 0;
     background: transparent;
     border: 1px solid transparent;
-    border-radius: var(--radius-sm, 4px);
+    border-radius: var(--radius-sm, var(--radius-4px));
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     color: var(--text-secondary);
 }
 
@@ -7180,14 +7169,34 @@ async function confirmImageResize() {
 }
 
 .toolbar-btn.active {
-    background: var(--accent, #09c);
-    color: white;
-    border-color: var(--accent, #09c);
+    background: var(--accent, var(--palette-sky-600));
+    color: var(--palette-white);
+    border-color: var(--accent, var(--palette-sky-600));
 }
 
 .toolbar-btn.active:hover {
-    background: var(--accent-hover, #08b);
-    border-color: var(--accent-hover, #08b);
+    background: var(--accent-hover, var(--palette-sky-633));
+    border-color: var(--accent-hover, var(--palette-sky-633));
+}
+
+.toolbar-select {
+    padding: var(--spacing-xs, var(--spacing-2xs)) var(--spacing-sm, var(--spacing-xs));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm, var(--radius-4px));
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm, 13px);
+    cursor: pointer;
+}
+
+.toolbar-color {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm, var(--radius-4px));
+    cursor: pointer;
+    padding: 0;
+    background: var(--bg-surface);
 }
 
 .toolbar-btn:disabled,
@@ -7199,30 +7208,20 @@ async function confirmImageResize() {
 }
 
 .toolbar-btn-secondary {
-    background: var(--bs-secondary-bg, #e9ecef);
-    border-color: var(--bs-border-color, #dee2e6);
-    color: var(--bs-secondary, #6c757d);
+    background: var(--bs-secondary-bg, var(--palette-slate-75));
+    border-color: var(--bs-border-color, var(--palette-slate-114));
+    color: var(--bs-secondary, var(--palette-slate-543));
 }
 
 .toolbar-btn-secondary:hover {
-    background: var(--bs-secondary, #6c757d);
-    border-color: var(--bs-secondary, #6c757d);
-    color: white;
+    background: var(--bs-secondary, var(--palette-slate-543));
+    border-color: var(--bs-secondary, var(--palette-slate-543));
+    color: var(--palette-white);
 }
 
 .toolbar-btn-secondary:active {
-    background: var(--bs-secondary-dark, #5a6268);
-    border-color: var(--bs-secondary-dark, #5a6268);
-}
-
-.toolbar-select {
-    padding: var(--spacing-xs, 4px) var(--spacing-sm, 8px);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm, 4px);
-    background: var(--bg-surface);
-    color: var(--text-primary);
-    font-size: var(--font-size-sm, 13px);
-    cursor: pointer;
+    background: var(--bs-secondary-dark, var(--palette-slate-620));
+    border-color: var(--bs-secondary-dark, var(--palette-slate-620));
 }
 
 .toolbar-select:focus {
@@ -7230,32 +7229,22 @@ async function confirmImageResize() {
     border-color: var(--accent);
 }
 
-.toolbar-color {
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm, 4px);
-    cursor: pointer;
-    padding: 0;
-    background: var(--bg-surface);
-}
-
 /* Visual selection span (like Stack Overflow example) */
 .editor-selected {
-    background-color: dodgerblue;
-    color: white;
+    background-color: var(--palette-sky-441);
+    color: var(--palette-white);
 }
 
 [data-bs-theme="dark"] .editor-selected {
-    background-color: #06c;
-    color: white;
+    background-color: var(--palette-blue-600);
+    color: var(--palette-white);
 }
 
 .custom-editor-content {
     min-height: 200px;
     max-height: 400px;
     overflow: auto;
-    padding: var(--spacing-sm, 12px);
+    padding: var(--spacing-sm, var(--spacing-sm));
     outline: none;
     background: var(--bg-surface);
     color: var(--text-primary);
@@ -7263,7 +7252,7 @@ async function confirmImageResize() {
     overflow-wrap: break-word;
     text-align: left;
     direction: ltr;
-    transition: background-color 0.2s, border-color 0.2s;
+    transition: var(--motion-background-color-200ms-border-color-200ms);
 }
 
 .custom-editor-content:focus {
@@ -7271,7 +7260,7 @@ async function confirmImageResize() {
 }
 
 .custom-editor-content.locked {
-    background: var(--bg-elevated, #f5f5f5);
+    background: var(--bg-elevated, var(--palette-gray-39));
     cursor: not-allowed;
     opacity: 0.8;
     user-select: none;
@@ -7284,8 +7273,8 @@ async function confirmImageResize() {
 
 .custom-editor-content.drag-over {
     background: var(--bg-elevated);
-    border: 2px dashed var(--accent, #09c);
-    border-radius: 4px;
+    border: 2px dashed var(--accent, var(--palette-sky-600));
+    border-radius: var(--radius-4px);
 }
 
 /* Ensure proper cursor alignment */
@@ -7339,7 +7328,7 @@ async function confirmImageResize() {
 .custom-editor-content table td,
 .custom-editor-content table th {
     border: 1px solid var(--border);
-    padding: var(--spacing-sm, 8px);
+    padding: var(--spacing-sm, var(--spacing-xs));
     background: var(--bg-surface);
     color: var(--text-primary);
 }

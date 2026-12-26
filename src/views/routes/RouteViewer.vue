@@ -57,8 +57,6 @@ const routeData = ref(null);
 const routeGeometry = ref([]); // The polyline path
 const initialItemsJSON = ref(''); // For dirty checking
 
-// Computed
-
 // Initialization
 onMounted(async () => {
     const id = route.params.id;
@@ -84,7 +82,6 @@ onMounted(async () => {
             
             // Separate Geometry and Items
             routeGeometry.value = allPoints.filter(p => p.type === 'route_point');
-            allPoints.filter(p => p.type !== 'route_point');
             
             // Calculate Distances (using route utils)
             const calculatedPoints = routeUtils.calculateRoutePointsDistances(allPoints);
@@ -105,8 +102,6 @@ onMounted(async () => {
         isLoading.value = false;
     }
 });
-
-// Save Functionality
 
 onUnmounted(() => {
     // Clear store or reset?
@@ -142,14 +137,14 @@ onUnmounted(() => {
 }
 
 .route-title {
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-bold);
     margin: 0;
     color: var(--text-primary);
 }
 
 .header-meta {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     color: var(--text-secondary);
     display: flex;
     gap: 0.5rem;

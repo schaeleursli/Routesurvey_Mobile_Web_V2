@@ -439,25 +439,24 @@ const isRouteSelected = (route) => {
 }
 
 .page-title {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
 
     /* Display Heading from design system */
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
     margin: 0 0 0.5rem;
-    letter-spacing: -0.5%;
+    letter-spacing: var(--letter-spacing-negative-0-5pct);
 }
 
 .page-subtitle {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 
     /* Body Text from design system */
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
     color: var(--text-secondary);
     margin: 0;
-    letter-spacing: 0%;
+    letter-spacing: var(--letter-spacing-0pct);
 }
-
 
 /* Onboarding styles moved to component */
 
@@ -472,26 +471,26 @@ const isRouteSelected = (route) => {
 .summary-card {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 1.5rem;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
+    transition: var(--motion-transform-200ms-box-shadow-200ms);
 }
 
 .summary-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
 }
 
 .summary-card--active {
     border: 2px solid var(--accent) !important;
-    background: rgb(0 167 225 / 5%) !important;
-    box-shadow: 0 4px 12px rgb(0 167 225 / 20%) !important;
+    background: var(--palette-route-blue-a5) !important;
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-route-blue-a20) !important;
 }
 
 .summary-card--active:hover {
-    background: rgb(0 167 225 / 10%) !important;
-    box-shadow: 0 6px 16px rgb(0 167 225 / 30%) !important;
+    background: var(--palette-route-blue-a10) !important;
+    box-shadow: var(--shadow-offset-0-6-16) var(--palette-route-blue-a30) !important;
 }
 
 .card-header {
@@ -503,13 +502,13 @@ const isRouteSelected = (route) => {
 
 .card-header h3,
 .card-header h4 {
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
 
     /* Panel Title from design system */
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0;
-    letter-spacing: 0%;
+    letter-spacing: var(--letter-spacing-0pct);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -520,20 +519,20 @@ const isRouteSelected = (route) => {
     display: flex;
     align-items: center;
     gap: var(--spacing-2xs);
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-7rem);
+    font-weight: var(--font-weight-semibold);
     padding: var(--spacing-2xs) var(--spacing-xs);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .change-indicator.positive {
     color: var(--success);
-    background: rgb(0 179 134 / 10%);
+    background: var(--palette-teal-649-a10);
 }
 
 .change-indicator.negative {
     color: var(--error);
-    background: rgb(232 62 140 / 10%);
+    background: var(--palette-rose-424-a10);
 }
 
 .change-indicator.neutral {
@@ -542,19 +541,19 @@ const isRouteSelected = (route) => {
 }
 
 .card-value {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
     margin-bottom: var(--spacing-xs);
 }
 
 .card-description {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 
     /* Small/Label from design system */
     color: var(--text-secondary);
-    line-height: 1.3;
-    font-weight: 400;
+    line-height: var(--line-height-1-3);
+    font-weight: var(--font-weight-normal);
 }
 
 /* Routes Section - Now handled by BasePanel component */
@@ -586,12 +585,12 @@ const isRouteSelected = (route) => {
     align-items: center;
     gap: var(--spacing-xs);
     padding: var(--spacing-xs) var(--spacing-sm);
-    background: rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a10);
     border: 1px solid var(--accent);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     color: var(--accent);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
     visibility: visible !important;
     opacity: 1 !important;
     cursor: default;
@@ -600,7 +599,7 @@ const isRouteSelected = (route) => {
 }
 
 .active-filter-badge i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 /* Ensure header content is visible in BasePanel */
@@ -627,7 +626,7 @@ const isRouteSelected = (route) => {
     display: flex;
     gap: var(--spacing-2xs);
     background: var(--bg-elevated);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: var(--spacing-2xs);
 }
 
@@ -640,9 +639,9 @@ const isRouteSelected = (route) => {
     border: none;
     background: transparent;
     color: var(--text-secondary);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .view-btn:hover {
@@ -652,11 +651,11 @@ const isRouteSelected = (route) => {
 
 .view-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .view-btn i {
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
 }
 
 .routes-search {
@@ -681,7 +680,7 @@ const isRouteSelected = (route) => {
     .kpi-group {
         width: 100%;
         overflow-x: auto;
-        padding-bottom: 4px;
+        padding-bottom: var(--spacing-2xs);
         margin-right: 0;
         margin-bottom: var(--spacing-sm);
         justify-content: flex-start;
@@ -703,18 +702,18 @@ const isRouteSelected = (route) => {
 .routes-search-input {
     padding: var(--spacing-xs) var(--spacing-md) var(--spacing-xs) var(--spacing-2xl);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     width: 100%;
-    transition: border-color 0.2s;
+    transition: var(--motion-border-color-200ms);
 }
 
 .routes-search-input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-route-blue-a10);
 }
 
 /* Routes Table */
@@ -758,16 +757,16 @@ const isRouteSelected = (route) => {
 }
 
 .route-title {
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
 
     /* Panel Title from design system */
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
     flex: 1;
     min-width: 0;
     margin: 0;
-    letter-spacing: 0%;
+    letter-spacing: var(--letter-spacing-0pct);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -790,6 +789,13 @@ const isRouteSelected = (route) => {
     margin-bottom: 1rem;
 }
 
+.location-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-0-8rem);
+}
+
 .route-card .location-item {
     display: flex;
     align-items: flex-start;
@@ -803,7 +809,7 @@ const isRouteSelected = (route) => {
 
 .route-card .location-item i {
     margin-top: 0.125rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .location-details {
@@ -815,23 +821,23 @@ const isRouteSelected = (route) => {
 }
 
 .location-label {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 
     /* Small/Label from design system */
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.2%;
+    letter-spacing: var(--letter-spacing-0-2pct);
 }
 
 .location-text {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 
     /* Small/Label from design system */
     color: var(--text-primary);
-    line-height: 1.3;
-    word-break: break-word;
-    font-weight: 400;
+    line-height: var(--line-height-1-3);
+    overflow-wrap: anywhere;
+    font-weight: var(--font-weight-normal);
 }
 
 .card-footer {
@@ -842,15 +848,32 @@ const isRouteSelected = (route) => {
     border-top: 1px solid var(--bs-border-color);
 }
 
+.distance-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--text-secondary);
+}
+
 .route-card .distance-info {
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 
     /* Small/Label from design system */
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
+}
+
+.update-time {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+
+    /* Small/Label from design system */
+    line-height: var(--line-height-1-2);
+    white-space: nowrap;
+    font-weight: var(--font-weight-normal);
 }
 
 .route-card .update-time {
@@ -858,25 +881,25 @@ const isRouteSelected = (route) => {
     align-items: center;
     gap: var(--spacing-xs);
     color: var(--text-secondary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 
     /* Small/Label from design system */
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
 }
 
 .route-card .update-time i {
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
 }
 
 .route-card--last-viewed {
     border-left: 4px solid var(--accent) !important;
-    background: rgb(0 167 225 / 5%) !important;
-    box-shadow: 0 4px 12px rgb(0 167 225 / 15%) !important;
+    background: var(--palette-route-blue-a5) !important;
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-route-blue-a15) !important;
 }
 
 .route-card--last-viewed:hover {
-    background: rgb(0 167 225 / 10%) !important;
-    box-shadow: 0 8px 24px rgb(0 167 225 / 20%) !important;
+    background: var(--palette-route-blue-a10) !important;
+    box-shadow: var(--shadow-offset-0-8-24) var(--palette-route-blue-a20) !important;
 }
 
 .table-header {
@@ -886,12 +909,12 @@ const isRouteSelected = (route) => {
     padding: 1rem 1.5rem;
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
-    font-weight: 600;
-    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
 
     /* Small/Label from design system */
     text-transform: uppercase;
-    letter-spacing: 0.2%;
+    letter-spacing: var(--letter-spacing-0-2pct);
     color: var(--text-secondary);
 }
 
@@ -906,7 +929,7 @@ const isRouteSelected = (route) => {
     gap: var(--spacing-md);
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--border);
-    transition: background-color 0.2s;
+    transition: var(--motion-background-color-200ms);
 }
 
 .table-row:hover {
@@ -915,13 +938,13 @@ const isRouteSelected = (route) => {
 
 .clickable-row {
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .clickable-row:hover {
-    background: rgb(0 167 225 / 5%);
+    background: var(--palette-route-blue-a5);
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
 }
 
 .table-row:last-child {
@@ -931,11 +954,11 @@ const isRouteSelected = (route) => {
 .table-cell {
     display: flex;
     align-items: center;
-    font-size: 14px;
+    font-size: var(--font-size-base);
 
     /* Small/Label from design system */
     color: var(--text-primary);
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
 }
 
 .table-cell.sortable {
@@ -951,7 +974,7 @@ const isRouteSelected = (route) => {
 }
 
 .route-name {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
@@ -959,13 +982,6 @@ const isRouteSelected = (route) => {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2xs);
-}
-
-.location-item {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    font-size: 0.8rem;
 }
 
 .start-location {
@@ -976,55 +992,38 @@ const isRouteSelected = (route) => {
     color: var(--error);
 }
 
-.distance-info {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-    color: var(--text-secondary);
-}
-
 .status-badge {
     padding: var(--spacing-2xs) var(--spacing-sm);
-    border-radius: 12px;
-    font-size: 0.75rem;
-    font-weight: 500;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-0-75rem);
+    font-weight: var(--font-weight-medium);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .status-badge.surveyed {
-    background: rgb(0 179 134 / 20%);
+    background: var(--palette-teal-649-a20);
     color: var(--success);
 }
 
 .status-badge.reported {
-    background: rgb(0 167 225 / 20%);
+    background: var(--palette-route-blue-a20);
     color: var(--accent);
 }
 
 .status-badge.planned {
-    background: rgb(243 156 18 / 20%);
+    background: var(--palette-amber-488-a20);
     color: var(--warning);
 }
 
 .status-badge.shared {
-    background: rgb(232 62 140 / 20%);
+    background: var(--palette-rose-424-a20);
     color: var(--error);
-}
-
-.update-time {
-    color: var(--text-secondary);
-    font-size: 13px;
-
-    /* Small/Label from design system */
-    line-height: 1.2;
-    white-space: nowrap;
-    font-weight: 400;
 }
 
 .update-time span {
     display: block;
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 /* Responsive Design */
@@ -1083,8 +1082,8 @@ const isRouteSelected = (route) => {
 
     .table-cell::before {
         content: attr(data-label);
-        font-weight: 600;
-        font-size: 0.75rem;
+        font-weight: var(--font-weight-semibold);
+        font-size: var(--font-size-0-75rem);
         text-transform: uppercase;
         color: var(--bs-secondary);
         margin-bottom: 0.25rem;
@@ -1111,14 +1110,13 @@ const isRouteSelected = (route) => {
 
 /* Loading and Error States handled by Base components */
 
-
 /* No Routes State handled by BaseEmptyState */
 
 /* Routes List Standardized Styles */
 .routes-list {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
 }
 
@@ -1129,10 +1127,10 @@ const isRouteSelected = (route) => {
     padding: 0.75rem 1.25rem;
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
-    font-size: 0.7rem;
-    font-weight: 700;
+    font-size: var(--font-size-0-7rem);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
     color: var(--text-secondary);
 }
 

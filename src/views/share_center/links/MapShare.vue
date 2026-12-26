@@ -314,11 +314,11 @@ onMounted(() => {
 .password-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 70%);
+    background: var(--palette-black-a70);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     padding: var(--spacing-lg);
 }
 
@@ -333,16 +333,16 @@ onMounted(() => {
 }
 
 .password-header i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     color: var(--accent);
     margin-bottom: var(--spacing-md);
 }
 
 .password-header h3 {
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
     margin: 0 0 var(--spacing-xs) 0;
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .password-header p {
@@ -374,21 +374,21 @@ onMounted(() => {
 }
 
 .status-icon {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     color: var(--error);
 }
 
 .status-content h3 {
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
     margin: 0;
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .status-content p {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
 }
 
 /* Map Section */
@@ -427,14 +427,14 @@ onMounted(() => {
 
 .info-label {
     font-size: var(--font-size-sm);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
-    letter-spacing: 0.2%;
+    letter-spacing: var(--letter-spacing-0-2pct);
 }
 
 .info-value {
     font-size: var(--font-size-base);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -466,7 +466,7 @@ onMounted(() => {
     }
 
     .status-icon {
-        font-size: 3rem;
+        font-size: var(--font-size-3rem);
     }
 }
 
@@ -480,11 +480,11 @@ onMounted(() => {
     }
 
     .status-content h3 {
-        font-size: 1.25rem;
+        font-size: var(--font-size-1-25rem);
     }
 
     .status-content p {
-        font-size: 1rem;
+        font-size: var(--font-size-1rem);
     }
 }
 </style>

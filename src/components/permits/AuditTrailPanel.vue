@@ -101,7 +101,7 @@ onMounted(() => {
     flex-direction: column;
     height: 100%;
     background: var(--bg-base);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .panel-header {
@@ -114,8 +114,8 @@ onMounted(() => {
 
 .panel-header h3 {
     margin: 0;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     display: flex;
     align-items: center;
@@ -128,14 +128,14 @@ onMounted(() => {
 }
 
 .filter-select {
-    padding: 6px 12px;
-    border-radius: 6px;
+    padding: var(--spacing-6px) var(--spacing-sm);
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .filter-select:hover {
@@ -145,27 +145,27 @@ onMounted(() => {
 .filter-select:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-bg);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--accent-bg);
 }
 
 .btn-refresh {
-    padding: 6px 12px;
-    border-radius: 6px;
+    padding: var(--spacing-6px) var(--spacing-sm);
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border);
     background: var(--bg-surface);
     color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.2s;
-}
-
-.btn-refresh:hover:not(:disabled) {
-    background: var(--bg-elevated);
-    color: var(--accent);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-refresh:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.btn-refresh:hover:not(:disabled) {
+    background: var(--bg-elevated);
+    color: var(--accent);
 }
 
 .btn-refresh i.spinning {
@@ -189,24 +189,24 @@ onMounted(() => {
 
 .btn-load-more {
     padding: var(--spacing-xs) var(--spacing-lg);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
-}
-
-.btn-load-more:hover:not(:disabled) {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
+    transition: var(--motion-all-200ms);
 }
 
 .btn-load-more:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.btn-load-more:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--palette-white);
 }
 </style>

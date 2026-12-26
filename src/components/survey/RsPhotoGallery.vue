@@ -140,8 +140,8 @@ const downloadPhoto = () => { console.log('Downloading...', currentPhotoUrl.valu
     position: relative;
     width: 100%;
     aspect-ratio: 16/9;
-    background-color: #000;
-    border-radius: 8px;
+    background-color: var(--palette-black);
+    border-radius: var(--radius-md);
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -172,53 +172,66 @@ const downloadPhoto = () => { console.log('Downloading...', currentPhotoUrl.valu
     top: 0;
     left: 0;
     right: 0;
-    padding: 8px 12px;
-    background: linear-gradient(to bottom, rgb(0 0 0 / 60%), transparent);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: linear-gradient(to bottom, var(--palette-black-a60), transparent);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: white;
+    color: var(--palette-white);
 }
 
-.photo-index { font-size: 0.8rem; font-weight: 600; }
+.photo-index {
+    font-size: var(--font-size-0-8rem);
+    font-weight: var(--font-weight-semibold);
+}
 
-.photo-actions { display: flex; gap: 8px; }
+.photo-actions {
+    display: flex;
+    gap: 8px;
+}
 
 .btn-icon {
-    background: rgb(0 0 0 / 40%);
+    background: var(--palette-black-a40);
     border: none;
-    color: white;
+    color: var(--palette-white);
     width: 28px;
     height: 28px;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.btn-icon:hover { background: rgb(0 0 0 / 70%); }
-.btn-icon:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-icon:hover { background: var(--palette-black-a70); }
+.btn-icon:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
 /* Navigation Buttons */
 .nav-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     border: none;
-    color: white;
+    color: var(--palette-white);
     width: 32px;
     height: 48px;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
-.nav-btn:hover:not(:disabled) { background: rgb(0 0 0 / 80%); }
-.nav-btn:disabled { opacity: 0.3; cursor: default; }
+.nav-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.nav-btn:hover:not(:disabled) { background: var(--palette-black-a80); }
 .nav-btn.prev { left: 8px; }
 .nav-btn.next { right: 8px; }
 
@@ -227,19 +240,19 @@ const downloadPhoto = () => { console.log('Downloading...', currentPhotoUrl.valu
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: var(--spacing-2xs);
 }
 
 .thumb-item {
     width: 60px;
     height: 60px;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     overflow: hidden;
     cursor: pointer;
     border: 2px solid transparent;
     opacity: 0.6;
     flex-shrink: 0;
-    background: #000;
+    background: var(--palette-black);
 }
 
 .thumb-item.active {
@@ -264,21 +277,31 @@ const downloadPhoto = () => { console.log('Downloading...', currentPhotoUrl.valu
     height: 100%;
 }
 
-.empty-state i { font-size: 2rem; margin-bottom: 8px; opacity: 0.5; }
-.empty-state p { margin: 0; font-size: 0.9rem; }
-.sub-text { font-size: 0.75rem; opacity: 0.7; margin-top: 4px; }
-
+.empty-state i {
+    font-size: var(--font-size-2rem);
+    margin-bottom: var(--spacing-xs);
+    opacity: 0.5;
+}
+.empty-state p {
+    margin: 0;
+    font-size: var(--font-size-0-9rem);
+}
+.sub-text {
+    font-size: var(--font-size-0-75rem);
+    opacity: 0.7;
+    margin-top: var(--spacing-2xs);
+}
 
 /* Fullscreen Modal */
 .fullscreen-modal {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 90%);
-    z-index: 9999;
+    background: var(--palette-black-a90);
+    z-index: var(--layer-9999);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: var(--spacing-20px);
 }
 
 .close-fs {
@@ -287,8 +310,8 @@ const downloadPhoto = () => { console.log('Downloading...', currentPhotoUrl.valu
     right: 20px;
     background: none;
     border: none;
-    color: white;
-    font-size: 1.5rem;
+    color: var(--palette-white);
+    font-size: var(--font-size-1-5rem);
     cursor: pointer;
 }
 
@@ -300,6 +323,6 @@ const downloadPhoto = () => { console.log('Downloading...', currentPhotoUrl.valu
 .fs-content img {
     max-width: 100%;
     max-height: 90vh;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 50%);
+    box-shadow: var(--shadow-offset-0-4-20) var(--palette-black-a50);
 }
 </style>

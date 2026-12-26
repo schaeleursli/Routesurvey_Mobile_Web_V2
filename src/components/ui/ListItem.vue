@@ -84,7 +84,7 @@ const handleClick = (event) => {
     gap: 0.75rem;
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--border);
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .list-item--clickable {
@@ -92,13 +92,13 @@ const handleClick = (event) => {
 }
 
 .list-item--clickable:hover {
-    background: rgb(0 167 225 / 5%);
+    background: var(--palette-route-blue-a5);
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
 }
 
 .list-item--active {
-    background: rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a10);
     border-left: 3px solid var(--accent);
 }
 
@@ -118,24 +118,24 @@ const handleClick = (event) => {
 }
 
 .list-item__title {
-    font-size: 16px;
-    font-weight: 500;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     margin-bottom: 0.25rem;
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
 }
 
 .list-item__subtitle {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
     margin-bottom: 0.25rem;
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
 }
 
 .list-item__description {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
     margin-bottom: 0.5rem;
 }
 
@@ -157,30 +157,30 @@ const handleClick = (event) => {
 
 .status-badge {
     padding: 0.25rem 0.75rem;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 500;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
     text-transform: uppercase;
-    letter-spacing: 0.2%;
+    letter-spacing: var(--letter-spacing-0-2pct);
 }
 
 .status-badge--surveyed {
-    background: rgb(0 179 134 / 20%);
+    background: var(--palette-teal-649-a20);
     color: var(--success);
 }
 
 .status-badge--reported {
-    background: rgb(0 167 225 / 20%);
+    background: var(--palette-route-blue-a20);
     color: var(--accent);
 }
 
 .status-badge--planned {
-    background: rgb(243 156 18 / 20%);
+    background: var(--palette-amber-488-a20);
     color: var(--warning);
 }
 
 .status-badge--shared {
-    background: rgb(232 62 140 / 20%);
+    background: var(--palette-rose-424-a20);
     color: var(--error);
 }
 

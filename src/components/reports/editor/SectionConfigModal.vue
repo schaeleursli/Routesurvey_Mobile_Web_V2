@@ -560,19 +560,19 @@ function handleTemplateApply(template: ConfigTemplate) {
 
 .multiselect-options::-webkit-scrollbar-track,
 .section-config-form::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
+  background: var(--palette-gray-55);
+  border-radius: var(--radius-4px);
 }
 
 .multiselect-options::-webkit-scrollbar-thumb,
 .section-config-form::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 4px;
+  background: var(--palette-gray-467);
+  border-radius: var(--radius-4px);
 }
 
 .multiselect-options::-webkit-scrollbar-thumb:hover,
 .section-config-form::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--palette-gray-667);
 }
 
 /* Reduced motion support */
@@ -593,6 +593,6 @@ kbd {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   color: var(--text-primary);
-  box-shadow: 0 1px 0 var(--border);
+  box-shadow: var(--shadow-offset-0-1-0) var(--border);
 }
 </style>

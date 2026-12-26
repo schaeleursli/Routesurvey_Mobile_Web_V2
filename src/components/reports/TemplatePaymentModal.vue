@@ -76,6 +76,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, computed, inject, onUnmounted, nextTick, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SubscriptionPlansController from '@/controllers/subscription_plans/subscription_plans_controller';
@@ -149,20 +150,20 @@ const initializeCardElement = async () => {
         const isDarkTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark';
         const themeColors = isDarkTheme ? {
             colorPrimary: 'var(--accent)',
-            colorBackground: '#212529',
-            colorText: '#e9ecef',
+            colorBackground: paint.slate855,
+            colorText: paint.slate75,
             colorDanger: 'var(--error)',
-            colorSuccess: '#198754',
-            colorBorder: 'rgba(255, 255, 255, 0.1)',
-            colorPlaceholder: '#6c757d'
+            colorSuccess: paint.teal686,
+            colorBorder: paint.whiteAlpha10,
+            colorPlaceholder: paint.slate543
         } : {
             colorPrimary: 'var(--accent)',
-            colorBackground: '#ffffff',
-            colorText: '#212529',
+            colorBackground: paint.white,
+            colorText: paint.slate855,
             colorDanger: 'var(--error)',
-            colorSuccess: '#198754',
-            colorBorder: '#dee2e6',
-            colorPlaceholder: '#6c757d'
+            colorSuccess: paint.teal686,
+            colorBorder: paint.slate114,
+            colorPlaceholder: paint.slate543
         };
 
         elements.value = stripe.value.elements({
@@ -323,11 +324,11 @@ onUnmounted(() => {
 .payment-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1050;
+    z-index: var(--layer-1050);
     backdrop-filter: blur(5px);
 }
 
@@ -351,7 +352,7 @@ onUnmounted(() => {
 .template-preview {
     width: 80px;
     height: 80px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -373,7 +374,7 @@ onUnmounted(() => {
 }
 
 .template-placeholder i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
 }
 
 .template-details {
@@ -385,14 +386,14 @@ onUnmounted(() => {
 
 .template-details h5 {
     margin: 0 0 0.5rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .template-details p {
     margin: 0 0 0.5rem;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .template-price-display {
@@ -402,8 +403,8 @@ onUnmounted(() => {
 }
 
 .template-price-display .price {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--accent);
 }
 
@@ -414,7 +415,7 @@ onUnmounted(() => {
 .secure-payment {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -428,39 +429,39 @@ onUnmounted(() => {
 .stripe-card-element {
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--bg-surface);
     min-height: 40px;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .stripe-card-element:focus-within {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-route-blue-a10);
 }
 
 .payment-status {
     text-align: center;
     margin-bottom: 1rem;
     padding: 0.5rem;
-    border-radius: 8px;
-    background: rgb(255 255 255 / 10%);
+    border-radius: var(--radius-md);
+    background: var(--palette-white-a10);
 }
 
 .payment-status i {
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
     margin-right: 0.5rem;
 }
 
 .payment-status .text-success {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--success);
 }
 
 .payment-status .text-info {
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-medium);
     color: var(--accent);
 }
 
@@ -472,7 +473,7 @@ onUnmounted(() => {
 }
 
 .alert {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     margin-bottom: 1rem;
 }
 

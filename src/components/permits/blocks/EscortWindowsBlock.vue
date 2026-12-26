@@ -170,8 +170,8 @@ const handleUpdate = () => {
 
 .escort-windows-block h4 {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -179,7 +179,7 @@ const handleUpdate = () => {
     margin-bottom: var(--spacing-lg);
     padding: var(--spacing-md);
     background: var(--bg-elevated);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
 .summary-item {
@@ -189,19 +189,19 @@ const handleUpdate = () => {
 }
 
 .summary-item .label {
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
     color: var(--text-primary);
 }
 
 .form-control {
     padding: var(--spacing-xs) var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
-    transition: border-color 0.2s;
+    font-size: var(--font-size-base);
+    transition: var(--motion-border-color-200ms);
 }
 
 .form-control.inline {
@@ -241,23 +241,23 @@ const handleUpdate = () => {
 
 .section-header h5 {
     margin: 0;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .btn-add {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
     padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .btn-add:hover {
@@ -268,9 +268,9 @@ const handleUpdate = () => {
     text-align: center;
     padding: var(--spacing-lg);
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     border: 1px dashed var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .windows-list {
@@ -281,7 +281,7 @@ const handleUpdate = () => {
 
 .window-item {
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: var(--spacing-md);
     background: var(--bg-elevated);
 }
@@ -294,9 +294,9 @@ const handleUpdate = () => {
 }
 
 .window-title {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .btn-remove {
@@ -304,15 +304,15 @@ const handleUpdate = () => {
     border: none;
     color: var(--danger);
     cursor: pointer;
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     padding: 0;
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-remove:hover {
@@ -327,8 +327,8 @@ const handleUpdate = () => {
 
 .field-group label {
     display: block;
-    font-weight: 600;
-    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
     margin-bottom: var(--spacing-xs);
     color: var(--text-primary);
 }
@@ -346,9 +346,9 @@ const handleUpdate = () => {
     width: 32px;
     height: 32px;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .day-checkbox input {
@@ -356,8 +356,8 @@ const handleUpdate = () => {
 }
 
 .day-checkbox span {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
 }
 
@@ -367,7 +367,7 @@ const handleUpdate = () => {
 }
 
 .day-checkbox.active span {
-    color: white;
+    color: var(--palette-white);
 }
 
 .time-fields {

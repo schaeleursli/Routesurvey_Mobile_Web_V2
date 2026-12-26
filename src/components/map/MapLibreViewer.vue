@@ -283,6 +283,6 @@ watch(() => props.routePoints, () => {
 .map-libre-viewer {
     width: 100%;
     height: 100%;
-    background-color: #0F1116; /* Fallback */
+    background-color: var(--palette-slate-927); /* Fallback */
 }
 </style>

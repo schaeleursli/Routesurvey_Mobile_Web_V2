@@ -132,14 +132,14 @@ defineExpose({
 .form-control {
     width: 100%;
     padding: 0.5rem 0.7rem;
-    border-radius: 12px;
-    border: 1px solid #444857;
-    font-size: 1rem;
-    transition: border 0.18s;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--palette-slate-696);
+    font-size: var(--font-size-1rem);
+    transition: var(--motion-border-180ms);
 }
 
 .form-control:focus {
-    border: 1.5px solid #09f;
+    border: 1.5px solid var(--palette-sky-500);
     outline: none;
 }
 
@@ -154,7 +154,7 @@ defineExpose({
     flex: 1;
     width: auto;
     min-width: 0;
-    border-radius: 6px 0 0 6px;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
     border-right: none;
 }
 
@@ -164,13 +164,13 @@ defineExpose({
     align-items: center;
     justify-content: center;
     padding: 0.5rem 0.75rem;
-    font-size: 14px;
-    font-weight: 400;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
     color: var(--text-primary);
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-left: none;
-    border-radius: 0 6px 6px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     white-space: nowrap;
     flex-shrink: 0;
     text-transform: uppercase;
@@ -214,30 +214,30 @@ defineExpose({
 
 .btn {
     border: none;
-    border-radius: 22px;
+    border-radius: var(--radius-22px);
     padding: 0.5rem 1.5rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: background 0.18s, color 0.18s;
+    transition: var(--motion-background-180ms-color-180ms);
 }
 
 .btn-primary {
-    background: #09f;
-    color: #fff;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+    background: var(--palette-sky-500);
+    color: var(--palette-white);
+    box-shadow: var(--shadow-offset-0-1-4) var(--palette-black-a8);
 }
 
 .btn-secondary {
-    background: #2d3748;
-    color: #f3f6fa;
+    background: var(--palette-blue-771);
+    color: var(--palette-blue-33-s41);
 }
 
 .btn-primary:hover {
-    background: #007ad6;
+    background: var(--palette-sky-580);
 }
 
 .btn-secondary:hover {
-    background: #23272f;
+    background: var(--palette-slate-839-s15);
 }
 
 .photos-section-top {
@@ -251,22 +251,22 @@ defineExpose({
     }
 
     .form-control {
-        font-size: 0.95rem;
+        font-size: var(--font-size-0-95rem);
         padding: 0.45rem 0.6rem;
     }
 
     .input-group-text {
-        font-size: 12px;
+        font-size: var(--font-size-xs);
         padding: 0.45rem 0.6rem;
     }
 }
 
 .section-title {
     color: var(--accent);
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
     margin-bottom: var(--spacing-md, 1rem);
     border-bottom: 2px solid var(--border);
     padding-bottom: 0.5rem;

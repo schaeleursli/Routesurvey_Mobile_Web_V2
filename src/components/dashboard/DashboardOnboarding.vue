@@ -34,11 +34,11 @@ const navigateToGuide = () => {
 
 <style scoped>
 .onboarding-widget {
-    background: linear-gradient(135deg, #e0faff 0%, #fff 100%);
-    border: 1px solid #bce3eb;
-    border-radius: 12px;
+    background: linear-gradient(135deg, var(--palette-cyan-61) 0%, var(--palette-white) 100%);
+    border: 1px solid var(--palette-sky-171);
+    border-radius: var(--radius-lg);
     padding: 1.5rem;
-    box-shadow: 0 4px 12px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-route-blue-a10);
 }
 
 .onboarding-content {
@@ -52,14 +52,14 @@ const navigateToGuide = () => {
 .onboarding-icon {
     width: 60px;
     height: 60px;
-    background: white;
-    border-radius: 50%;
+    background: var(--palette-white);
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--accent);
-    font-size: 1.75rem;
-    box-shadow: 0 4px 10px rgb(0 0 0 / 5%);
+    font-size: var(--font-size-1-75rem);
+    box-shadow: var(--shadow-offset-0-4-10) var(--palette-black-a5);
 }
 
 .onboarding-text {
@@ -68,7 +68,7 @@ const navigateToGuide = () => {
 
 .onboarding-text h3 {
     margin: 0 0 0.25rem;
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
     color: var(--text-primary);
 }
 
@@ -87,10 +87,10 @@ const navigateToGuide = () => {
     background: none;
     border: none;
     color: var(--text-secondary);
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
     cursor: pointer;
     padding: 0.5rem;
-    transition: color 0.2s;
+    transition: var(--motion-color-200ms);
 }
 
 .dismiss-btn:hover {

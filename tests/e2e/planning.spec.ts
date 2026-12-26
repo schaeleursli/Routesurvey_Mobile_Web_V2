@@ -1,95 +1,108 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import fleet from '../../src/data/fm01.json' with { type: 'json' };
 
-test.describe('Transport Engineering Planning Flow', () => {
+test.use({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });
 
-    test.beforeEach(async ({ page }) => {
-        // Prevent Service Workers (MSW) from interfering
-        await page.addInitScript(() => {
-            if (window.navigator && window.navigator.serviceWorker) {
-                window.navigator.serviceWorker.register = () => Promise.reject(new Error('Blocked by Test'));
-                window.navigator.serviceWorker.getRegistrations().then(regs => {
-                    regs.forEach(reg => reg.unregister());
-                });
-            }
-        });
-
-        // Mock API responses
-        await page.route('**/PlannedRoutes/AddPlannedRoute', async route => {
-            await route.fulfill({
-                json: { result: true, message: 'Plan Saved', data: { id: 123 } }
-            });
-        });
-
-        // Mock Auth Cookie
-        await page.context().addCookies([{
-            name: 'l_t',
-            value: 'mock_token',
-            domain: 'localhost',
-            path: '/'
-        }]);
-
-        await page.goto('/planning');
+test.beforeEach(async ({ page, baseURL }) => {
+    const url = new URL(baseURL!).origin;
+    await page.context().addCookies([
+        { name: 'l_t', value: 'planning-fixture', url },
+        { name: 'login_user_id', value: '123', url }
+    ]);
+    await page.addInitScript(() => {
+        localStorage.setItem('disclaimerAcceptedVersion', '2026-01-30-v1');
     });
+    await page.route('**/Users/GetUserData/123', route => route.fulfill({
+        json: { result: true, userData: { id: 123, role: 'Admin', firstName: 'Test' } }
+    }));
+    await page.route('**/Users/IsUserTrailExpired/*', route => route.fulfill({
+        json: { result: true, data: false, remainingDays: 30 }
+    }));
+    await page.route('**/SubscriptionPlans/GetActiveSubscription', route => route.fulfill({
+        json: { result: true, data: { planData: JSON.stringify({ name: 'Pro', features: ['planning'] }) } }
+    }));
+    await page.route('**/PlannedRoutes/AddPlannedRoute', route => route.fulfill({
+        json: { result: true, message: 'Plan Saved', data: { id: 123 } }
+    }));
+    await page.route('**/Notifications/SendSingleNotification', route => route.fulfill({ json: { result: true } }));
+    await page.route('**/Notifications/GetNotificationsForUser/*', route => route.fulfill({ json: { result: true, data: [] } }));
+    await page.route('**/PlannedRoutes/GetUserPlannedRoutes/*', route => route.fulfill({ json: { result: true, data: [] } }));
+    await page.goto('/planning');
+    await page.getByPlaceholder('e.g. Shell').fill('Test Client');
+    await nextStep(page);
+    await page.getByPlaceholder('e.g. Siemens Transformer T-101').fill('Test Cargo X');
+    const fields = page.locator('.cargo-designer input[type=number]');
+    for (const [index, value] of ['45000', '8', '3.5', '3.8'].entries()) {
+        await fields.nth(index).fill(value);
+    }
+    await nextStep(page);
+});
 
-    test('Complete Planning Wizard Flow', async ({ page }) => {
-        // Step 1: Context interactions
-        await expect(page.locator('h3')).toContainText('Project Context');
+async function nextStep(page: Page) {
+    await page.getByRole('button', { name: 'Next Step' }).click();
+}
 
-        // Use Mock Data immediately to fill all steps
-        await page.click('button:has-text("Dev: Mock Data")');
-        await page.waitForTimeout(500); // Allow reactivity
+async function review(page: Page) {
+    await nextStep(page);
+    await expect(page.locator('.map-wrapper')).toBeVisible();
+    await nextStep(page);
+    await expect(page.getByText('Engineering Summary')).toBeVisible();
+    await expect(page.getByText('Gross Weight', { exact: true })).toBeVisible();
+}
 
-        // Verify Step 1 Data filled
-        await expect(page.locator('input[placeholder="e.g. Shell"]')).toHaveValue('MegaCorp Engineering');
-
-        // Proceed to Step 2
-        await page.click('button:has-text("Next Step")');
-
-        // Step 2: Cargo (Verify header + step indicator)
-        await page.waitForTimeout(500);
-        await expect(page.locator('.step-item.current .step-num')).toHaveText('2');
-        // Verify we can move forward (implies validation passed)
-        await page.click('button:has-text("Next Step")');
-
-        // Step 3: Equipment
-        await page.waitForTimeout(500);
-        await expect(page.locator('.step-item.current .step-num')).toHaveText('3');
-        await page.click('button:has-text("Next Step")');
-
-        // Step 4: Route (Map)
-        await page.waitForTimeout(1000);
-        await expect(page.locator('.map-wrapper')).toBeVisible();
-
-        console.log('DEBUG: Step 4 Active. Map Visible.');
-
-        // Wait for map to settle (mock data should have provided route)
-        await page.waitForTimeout(2000);
-
-        // Direct navigation to Step 5 (Review) via header
-        // This bypasses potential map overlay issues
-        await page.click('.step-item:has-text("5")');
-
-        console.log('DEBUG: Clicked Step 5 Indicator.');
-
-        // Step 5: Review
-        await page.waitForTimeout(1000);
-
-        console.log('DEBUG: Checking Step 5 content...');
-        const bodyText = await page.locator('body').innerText();
-        console.log('DEBUG: Body Text Snapshot:', bodyText.substring(0, 500)); // Log first 500 chars
-
-
-        // Step 5: Review
-        await page.waitForTimeout(1000);
-
-        await expect(page.locator('h4').or(page.locator('text=Engineering Check')).first()).toBeVisible();
-        await expect(page.locator('text=GROSS WEIGHT')).toBeVisible();
-
-        // Save
-        await page.click('button:has-text("Confirm Plan")');
-
-        // Notification check
-        await expect(page.locator('.p-toast-message-content')).toContainText('Transport Plan confirmed');
+test('manual dimensions persist and confirmation submits the reviewed cargo', async ({ page }) => {
+    await page.getByPlaceholder('e.g. Goldhofer THP/SL').fill('Test Trailer A');
+    for (const [label, value] of [['Tare (kg)', '15000'], ['Deck Length (m)', '12.5'],
+        ['Deck Height (m)', '1.2'], ['Width (m)', '2.5']]) {
+        await page.getByText(label, { exact: true }).locator('..').locator('input').fill(value);
+    }
+    for (const reload of [false, true]) {
+        if (reload) {
+            await page.reload();
+            await expect(page.getByPlaceholder('e.g. Shell')).toHaveValue('Test Client');
+            await nextStep(page);
+            await nextStep(page);
+        }
+        await review(page);
+        const summary = page.locator('.review-dashboard');
+        for (const text of ['Test Cargo X', 'Test Trailer A', '5.00 m', '3.50 m', '60.0 t']) {
+            await expect(summary).toContainText(text);
+        }
+    }
+    const submitted = page.waitForRequest('**/PlannedRoutes/AddPlannedRoute');
+    await page.getByRole('button', { name: 'Confirm Plan' }).click();
+    expect(JSON.parse((await submitted).postDataJSON().Data)).toMatchObject({
+        ClientName: 'Test Client', CargoType: 'Test Cargo X', CargoWeight: 45000
     });
+    await expect(page.getByRole('status').filter({ hasText: 'Transport Plan confirmed' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Confirm Plan' })).toBeDisabled();
+    await expect(page).toHaveURL(/\/planned-routes$/);
+});
 
+test('opens FM-03 without changing the draft and preserves HOLD after applying a reference', async ({ page }) => {
+    const trailer = page.getByPlaceholder('e.g. Goldhofer THP/SL');
+    await trailer.fill('Original trailer');
+    const key = 'MO-NA-6';
+    await page.getByLabel(/Faymonville · FM-01/).selectOption(key);
+    const link = page.getByTestId('fm03');
+    const href = new URL(await link.evaluate((a: HTMLAnchorElement) => a.href));
+    expect(Object.fromEntries(new URLSearchParams(href.hash.slice(1)))).toEqual({ key, source: fleet.sourceSha256 });
+    const opened = page.waitForEvent('popup');
+    await link.click();
+    const calculator = await opened;
+    await expect(calculator.locator('#basis')).toContainText(key + ' · HOLD');
+    await calculator.close();
+    await expect(trailer).toHaveValue('Original trailer');
+    await page.getByRole('button', { name: 'Replace trailer and clear previous evidence' }).click();
+    await expect(page.getByText('Applied · MO-NA-6 · Engineering HOLD')).toBeVisible();
+    await review(page);
+    await expect(page.locator('.engineering-validator')).toContainText('FM-01 HOLD');
+    await expect(page.locator('.metric-box .value').first()).toHaveText('Unknown');
+    const submissions: string[] = [];
+    page.on('request', request => {
+        if (request.url().endsWith('/PlannedRoutes/AddPlannedRoute')) submissions.push(request.url());
+    });
+    await page.getByRole('button', { name: 'Confirm Plan' }).click();
+    await expect(page.getByRole('alert').filter({ hasText: 'Failed to save plan' })).toContainText('OEM reference only');
+    expect(submissions).toEqual([]);
 });

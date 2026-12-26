@@ -131,9 +131,9 @@ const handleCta = (tip) => {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     backdrop-filter: blur(4px);
-    z-index: 9999;
+    z-index: var(--layer-9999);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -143,9 +143,9 @@ const handleCta = (tip) => {
 .tips-container {
     width: 100%;
     max-width: 480px;
-    background: var(--bg-surface, #fff);
-    border-radius: 16px;
-    box-shadow: 0 10px 40px rgb(0 0 0 / 20%);
+    background: var(--bg-surface, var(--palette-white));
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-offset-0-10-40) var(--palette-black-a20);
     padding: 2rem;
     position: relative;
     overflow: hidden;
@@ -159,19 +159,19 @@ const handleCta = (tip) => {
 }
 
 .pack-title {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-tertiary, #888);
-    font-weight: 600;
+    letter-spacing: var(--letter-spacing-1px);
+    color: var(--text-tertiary, var(--palette-gray-467));
+    font-weight: var(--font-weight-semibold);
 }
 
 .close-btn {
     background: none;
     border: none;
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
     cursor: pointer;
-    color: var(--text-secondary, #666);
+    color: var(--text-secondary, var(--palette-gray-600));
 }
 
 .carousel-viewport {
@@ -186,28 +186,28 @@ const handleCta = (tip) => {
 }
 
 .tip-icon {
-    font-size: 3rem;
-    color: var(--accent, #0f62fe);
+    font-size: var(--font-size-3rem);
+    color: var(--accent, var(--palette-blue-473));
     margin-bottom: 1.5rem;
     opacity: 0.9;
 }
 
 .mastery-icon {
-    color: var(--success, #28a745);
+    color: var(--success, var(--palette-emerald-594));
 }
 
 .tip-title {
-    font-size: 1.75rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-75rem);
+    font-weight: var(--font-weight-bold);
     margin-bottom: 1rem;
-    line-height: 1.2;
-    color: var(--text-primary, #111);
+    line-height: var(--line-height-1-2);
+    color: var(--text-primary, var(--palette-gray-933));
 }
 
 .tip-body {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    color: var(--text-secondary, #444);
+    font-size: var(--font-size-1-125rem);
+    line-height: var(--line-height-1-6);
+    color: var(--text-secondary, var(--palette-gray-733));
     margin-bottom: 2rem;
     max-width: 90%;
     margin-left: auto;
@@ -219,24 +219,24 @@ const handleCta = (tip) => {
 }
 
 .cta-btn {
-    background: white;
-    border: 1px solid var(--border, #ddd);
+    background: var(--palette-white);
+    border: 1px solid var(--border, var(--palette-gray-133));
     padding: 0.75rem 1.5rem;
-    border-radius: 50px;
-    font-weight: 600;
+    border-radius: var(--radius-50px);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     color: var(--text-primary);
 }
 
 .cta-btn:hover {
-    border-color: var(--accent, #0f62fe);
-    color: var(--accent, #0f62fe);
+    border-color: var(--accent, var(--palette-blue-473));
+    color: var(--accent, var(--palette-blue-473));
 }
 
 .cta-btn.primary {
-    background: var(--accent, #0f62fe);
-    color: white;
+    background: var(--accent, var(--palette-blue-473));
+    color: var(--palette-white);
     border: none;
 }
 
@@ -255,24 +255,24 @@ const handleCta = (tip) => {
 .dot {
     width: 8px;
     height: 8px;
-    border-radius: 50%;
-    background: var(--bg-alt, #eee);
+    border-radius: var(--radius-50pct);
+    background: var(--bg-alt, var(--palette-gray-67));
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .dot.active {
-    background: var(--accent, #0f62fe);
+    background: var(--accent, var(--palette-blue-473));
     transform: scale(1.2);
 }
 
 .dot.completed {
-    background: var(--text-tertiary, #aaa);
+    background: var(--text-tertiary, var(--palette-gray-333));
 }
 
 .mastery-dot {
     margin-left: 0.5rem;
-    background: var(--success, #28a745);
+    background: var(--success, var(--palette-emerald-594));
     opacity: 0.3;
 }
 .mastery-dot.active {
@@ -286,19 +286,15 @@ const handleCta = (tip) => {
 
 .nav-btn {
     background: none;
-    border: 1px solid var(--border, #eee);
+    border: 1px solid var(--border, var(--palette-gray-67));
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s;
-}
-
-.nav-btn:hover:not(:disabled) {
-    background: var(--bg-alt, #eee);
+    transition: var(--motion-all-200ms);
 }
 
 .nav-btn:disabled {
@@ -306,10 +302,14 @@ const handleCta = (tip) => {
     cursor: not-allowed;
 }
 
+.nav-btn:hover:not(:disabled) {
+    background: var(--bg-alt, var(--palette-gray-67));
+}
+
 /* Transitions */
 .fade-slide-enter-active,
 .fade-slide-leave-active {
-  transition: all 0.3s ease;
+  transition: var(--motion-all-300ms);
 }
 
 .fade-slide-enter-from {

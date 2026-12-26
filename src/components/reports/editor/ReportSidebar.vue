@@ -217,7 +217,7 @@ function handleSectionKeydown(event: KeyboardEvent, section: ReportSection) {
   background: var(--bg-surface);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: var(--layer-10);
 }
 
 .sidebar-content {
@@ -246,7 +246,7 @@ function handleSectionKeydown(event: KeyboardEvent, section: ReportSection) {
   margin-bottom: var(--spacing-2xs);
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: var(--motion-all-fast);
   user-select: none;
 }
 
@@ -272,7 +272,7 @@ function handleSectionKeydown(event: KeyboardEvent, section: ReportSection) {
   color: var(--text-secondary);
   margin-right: var(--spacing-md);
   opacity: 0.3; 
-  transition: opacity var(--transition-fast);
+  transition: var(--motion-opacity-fast);
   display: flex;
   align-items: center;
 }
@@ -313,13 +313,13 @@ function handleSectionKeydown(event: KeyboardEvent, section: ReportSection) {
 .section-item:focus {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--accent-surface);
+  box-shadow: var(--shadow-offset-0-0-0-4) var(--accent-surface);
 }
 
 .section-item:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--accent-surface);
+  box-shadow: var(--shadow-offset-0-0-0-4) var(--accent-surface);
 }
 
 /* Reduced motion support */

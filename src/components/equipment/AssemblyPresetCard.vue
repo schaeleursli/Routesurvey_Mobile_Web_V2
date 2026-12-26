@@ -120,12 +120,12 @@ const getBlockIcon = (role) => {
 
 <style scoped>
 .assembly-preset-card {
-  background: linear-gradient(135deg, var(--surface-secondary, #fff) 0%, var(--surface-tertiary, #f9fafb) 100%);
-  border: 2px solid var(--border-color, #e5e7eb);
-  border-radius: 12px;
-  padding: 20px;
+  background: linear-gradient(135deg, var(--surface-secondary, var(--palette-white)) 0%, var(--surface-tertiary, var(--palette-slate-20)) 100%);
+  border: 2px solid var(--border-color, var(--palette-slate-90));
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-20px);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: var(--motion-all-300ms);
   position: relative;
   overflow: hidden;
 }
@@ -137,9 +137,9 @@ const getBlockIcon = (role) => {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(90deg, var(--palette-blue-402), var(--palette-violet-337));
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: var(--motion-opacity-300ms);
 }
 
 .assembly-preset-card:hover::before {
@@ -147,56 +147,56 @@ const getBlockIcon = (role) => {
 }
 
 .assembly-preset-card:hover {
-  border-color: var(--primary-color, #3b82f6);
-  box-shadow: 0 8px 24px rgb(59 130 246 / 15%);
+  border-color: var(--primary-color, var(--palette-blue-402));
+  box-shadow: var(--shadow-offset-0-8-24) var(--palette-blue-402-a15);
   transform: translateY(-4px);
 }
 
 .assembly-preset-card.has-assist {
-  border-color: #8b5cf6;
+  border-color: var(--palette-violet-337);
 }
 
 .assembly-preset-card.has-assist::before {
-  background: linear-gradient(90deg, #8b5cf6, #ec4899);
+  background: linear-gradient(90deg, var(--palette-violet-337), var(--palette-rose-396));
 }
 
 .assembly-preset-card.is-compact {
-  padding: 16px;
+  padding: var(--spacing-md);
 }
 
 .preset-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 12px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .preset-name {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-primary, #111827);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary, var(--palette-blue-890));
   margin: 0;
   flex: 1;
-  line-height: 1.3;
+  line-height: var(--line-height-1-3);
 }
 
 .region-badge {
-  font-size: 20px;
+  font-size: var(--font-size-2xl);
   line-height: 1;
 }
 
 .preset-description {
-  font-size: 14px;
-  color: var(--text-secondary, #6b7280);
-  margin-bottom: 16px;
+  font-size: var(--font-size-base);
+  color: var(--text-secondary, var(--palette-slate-539));
+  margin-bottom: var(--spacing-md);
   line-height: 1.5;
 }
 
 .preset-visual {
-  background: var(--surface-primary, #f9fafb);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
+  background: var(--surface-primary, var(--palette-slate-20));
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
 }
 
 .component-chain {
@@ -212,47 +212,47 @@ const getBlockIcon = (role) => {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 8px 12px;
-  background: var(--surface-secondary, #fff);
-  border: 2px solid var(--border-color-light, #e5e7eb);
-  border-radius: 6px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--surface-secondary, var(--palette-white));
+  border: 2px solid var(--border-color-light, var(--palette-slate-90));
+  border-radius: var(--radius-sm);
   min-width: 50px;
 }
 
 .role-tractor {
-  border-color: #3b82f6;
-  background: #eff6ff;
+  border-color: var(--palette-blue-402);
+  background: var(--palette-blue-31);
 }
 
 .role-module,
 .role-gooseneck,
 .role-deck,
 .role-bogie {
-  border-color: #7b1fa2;
-  background: #f3e5f5;
+  border-color: var(--palette-purple-622);
+  background: var(--palette-magenta-71);
 }
 
 .role-assist {
-  border-color: #8b5cf6;
-  background: #f5f3ff;
+  border-color: var(--palette-violet-337);
+  background: var(--palette-violet-24);
 }
 
 .block-icon {
-  font-size: 20px;
+  font-size: var(--font-size-2xl);
   line-height: 1;
 }
 
 .block-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-tertiary, #9ca3af);
+  font-size: var(--font-size-11px);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-tertiary, var(--palette-slate-351));
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--letter-spacing-0-05em);
 }
 
 .assist-indicator {
   position: relative;
-  padding-left: 16px;
+  padding-left: var(--spacing-md);
 }
 
 .assist-indicator::before {
@@ -261,16 +261,16 @@ const getBlockIcon = (role) => {
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  color: var(--text-tertiary, #9ca3af);
-  font-size: 16px;
+  color: var(--text-tertiary, var(--palette-slate-351));
+  font-size: var(--font-size-lg);
 }
 
 .preset-meta {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 16px;
-  font-size: 13px;
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-sm);
 }
 
 .component-count {
@@ -279,13 +279,13 @@ const getBlockIcon = (role) => {
 }
 
 .meta-label {
-  color: var(--text-tertiary, #9ca3af);
-  font-weight: 500;
+  color: var(--text-tertiary, var(--palette-slate-351));
+  font-weight: var(--font-weight-medium);
 }
 
 .meta-value {
-  color: var(--text-secondary, #6b7280);
-  font-weight: 600;
+  color: var(--text-secondary, var(--palette-slate-539));
+  font-weight: var(--font-weight-semibold);
 }
 
 .use-case-tags {
@@ -296,12 +296,12 @@ const getBlockIcon = (role) => {
 
 .use-case-tag {
   display: inline-block;
-  padding: 4px 10px;
-  background: var(--info-bg, #e0f2fe);
-  color: var(--info-color, #0369a1);
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
+  padding: var(--spacing-2xs) var(--spacing-10px);
+  background: var(--info-bg, var(--palette-sky-63));
+  color: var(--info-color, var(--palette-sky-678));
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-11px);
+  font-weight: var(--font-weight-semibold);
   text-transform: capitalize;
 }
 
@@ -309,37 +309,37 @@ const getBlockIcon = (role) => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-  border: 1px solid #c4b5fd;
-  border-radius: 8px;
-  color: #7c3aed;
-  font-weight: 700;
-  font-size: 12px;
+  padding: var(--spacing-6px) var(--spacing-sm);
+  background: linear-gradient(135deg, var(--palette-violet-24) 0%, var(--palette-violet-45-s91) 100%);
+  border: 1px solid var(--palette-violet-149);
+  border-radius: var(--radius-md);
+  color: var(--palette-violet-422);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xs);
   align-self: flex-start;
 }
 
 .assist-badge .icon {
-  font-size: 14px;
+  font-size: var(--font-size-base);
 }
 
 .btn-apply {
   width: 100%;
-  padding: 12px 20px;
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  color: white;
+  padding: var(--spacing-sm) var(--spacing-20px);
+  background: linear-gradient(135deg, var(--palette-blue-402) 0%, var(--palette-blue-467) 100%);
+  color: var(--palette-white);
   border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: 700;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-15px);
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgb(59 130 246 / 20%);
+  transition: var(--motion-all-200ms);
+  box-shadow: var(--shadow-offset-0-2-8) var(--palette-blue-402-a20);
 }
 
 .btn-apply:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  box-shadow: 0 4px 12px rgb(59 130 246 / 30%);
+  background: linear-gradient(135deg, var(--palette-blue-467) 0%, var(--palette-blue-520) 100%);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-blue-402-a30);
   transform: translateY(-1px);
 }
 
@@ -348,25 +348,25 @@ const getBlockIcon = (role) => {
 }
 
 .has-assist .btn-apply {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-}
-
-.has-assist .btn-apply:hover {
-  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-}
-
-.is-compact .preset-visual {
-  padding: 12px;
-  margin-bottom: 12px;
-}
-
-.is-compact .component-block {
-  padding: 6px 10px;
-  min-width: 40px;
+  background: linear-gradient(135deg, var(--palette-violet-337) 0%, var(--palette-violet-422) 100%);
 }
 
 .is-compact .btn-apply {
-  padding: 10px 16px;
-  font-size: 14px;
+  padding: var(--spacing-10px) var(--spacing-md);
+  font-size: var(--font-size-base);
+}
+
+.has-assist .btn-apply:hover {
+  background: linear-gradient(135deg, var(--palette-violet-422) 0%, var(--palette-violet-496) 100%);
+}
+
+.is-compact .preset-visual {
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.is-compact .component-block {
+  padding: var(--spacing-6px) var(--spacing-10px);
+  min-width: 40px;
 }
 </style>

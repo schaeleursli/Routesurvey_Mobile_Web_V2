@@ -51,18 +51,18 @@ const spinnerClass = computed(() => {
 <style scoped>
 /* Design System CSS Variables */
 :root {
-    --bg-base: #F9FAFB;
-    --bg-surface: #FFF;
-    --bg-elevated: #F4F5F6;
-    --text-primary: #1F2937;
-    --text-secondary: #6B7280;
-    --accent: #00A7E1;
-    --accent-hover: #0090C9;
-    --border: #E5E7EB;
-    --success: #00B386;
-    --warning: #F39C12;
-    --error: #E83E8C;
-    --info: #3B82F6;
+    --bg-base: var(--palette-slate-20);
+    --bg-surface: var(--palette-white);
+    --bg-elevated: var(--palette-slate-39);
+    --text-primary: var(--palette-blue-831);
+    --text-secondary: var(--palette-slate-539);
+    --accent: var(--palette-route-blue);
+    --accent-hover: var(--palette-sky-606);
+    --border: var(--palette-slate-90);
+    --success: var(--palette-teal-649);
+    --warning: var(--palette-amber-488);
+    --error: var(--palette-rose-424);
+    --info: var(--palette-blue-402);
 
     /* Spacing Scale */
     --spacing-2xs: 4px;
@@ -76,12 +76,12 @@ const spinnerClass = computed(() => {
 
 /* Dark mode overrides */
 [data-bs-theme="dark"] {
-    --bg-base: #0F172A;
-    --bg-surface: #1E293B;
-    --bg-elevated: #334155;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --border: #475569;
+    --bg-base: var(--palette-blue-888);
+    --bg-surface: var(--palette-blue-825);
+    --bg-elevated: var(--palette-blue-733);
+    --text-primary: var(--palette-blue-20);
+    --text-secondary: var(--palette-slate-349);
+    --border: var(--palette-slate-655);
 }
 
 .loading-indicator {
@@ -91,8 +91,8 @@ const spinnerClass = computed(() => {
     justify-content: center;
     gap: var(--spacing-md);
     color: var(--text-secondary);
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
 }
 
 .loading-indicator.inline {
@@ -110,27 +110,27 @@ const spinnerClass = computed(() => {
 /* Size variants */
 .loading-indicator.small {
     gap: var(--spacing-xs);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .loading-indicator.medium {
     gap: var(--spacing-md);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .loading-indicator.large {
     gap: var(--spacing-lg);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .loading-indicator.xlarge {
     gap: var(--spacing-xl);
-    font-size: 18px;
+    font-size: var(--font-size-xl);
 }
 
 /* Spinner Styles */
 .spinner {
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
 }
 
@@ -143,13 +143,13 @@ const spinnerClass = computed(() => {
     width: 8px;
     height: 8px;
     background: var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: dots 1.4s ease-in-out infinite both;
 }
 
 .spinner.pulse {
     background: var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: pulse 1.5s ease-in-out infinite;
 }
 
@@ -286,19 +286,19 @@ const spinnerClass = computed(() => {
 /* Responsive adjustments */
 @media (width <= 768px) {
     .loading-indicator {
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .loading-indicator.small {
-        font-size: 11px;
+        font-size: var(--font-size-11px);
     }
 
     .loading-indicator.large {
-        font-size: 15px;
+        font-size: var(--font-size-15px);
     }
 
     .loading-indicator.xlarge {
-        font-size: 16px;
+        font-size: var(--font-size-lg);
     }
 }
 </style>

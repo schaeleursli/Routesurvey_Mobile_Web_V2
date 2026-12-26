@@ -196,14 +196,14 @@ onUnmounted(() => {
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: 11000; /* Above everything */
+    z-index: var(--layer-11000); /* Above everything */
     pointer-events: none; /* Let clicks pass unless on interactive elements */
 }
 
 .backdrop {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 40%);
+    background: var(--palette-black-a40);
     pointer-events: auto; /* Block clicks on page while modal/tour is active */
 }
 
@@ -215,14 +215,14 @@ onUnmounted(() => {
     width: 100%;
     max-width: 480px;
     pointer-events: auto;
-    z-index: 11002;
+    z-index: var(--layer-11002);
 }
 
 .modal-content {
-    background: var(--bg-surface, #fff);
-    border-radius: 16px;
+    background: var(--bg-surface, var(--palette-white));
+    border-radius: var(--radius-xl);
     padding: 2rem;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 10px 10px -5px rgb(0 0 0 / 4%);
+    box-shadow: var(--shadow-stack-0-20-25-negative-5-black-a10);
 }
 
 .modal-header {
@@ -231,17 +231,17 @@ onUnmounted(() => {
 }
 
 .modal-header h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-bold);
     margin-top: 1rem;
-    color: var(--text-primary, #333);
+    color: var(--text-primary, var(--palette-gray-800));
 }
 
 .modal-body {
     text-align: center;
     margin-bottom: 2rem;
-    color: var(--text-secondary, #666);
-    line-height: 1.6;
+    color: var(--text-secondary, var(--palette-gray-600));
+    line-height: var(--line-height-1-6);
 }
 
 .modal-footer {
@@ -252,16 +252,15 @@ onUnmounted(() => {
 .onboarding-tooltip {
     position: fixed;
     width: 300px;
-    background: rgba(255, 255, 255, 0.85);
+    background: var(--palette-white-a85);
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 12px;
+    border: 1px solid var(--palette-white-a50);
+    border-radius: var(--radius-lg);
     padding: 1.25rem;
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 0 0 1px rgb(0 0 0 / 5%);
+    box-shadow: var(--shadow-stack-0-10-15-negative-3-black-a10);
     pointer-events: auto;
-    z-index: 11002;
-    transition: all 0.3s ease;
+    z-index: var(--layer-11002);
+    transition: var(--motion-all-300ms);
 }
 
 .tooltip-header {
@@ -272,19 +271,19 @@ onUnmounted(() => {
 }
 
 .tooltip-header h4 {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     margin: 0;
     color: var(--text-primary);
 }
 
 .step-counter {
-    font-size: 0.75rem;
-    color: var(--text-tertiary, #999);
+    font-size: var(--font-size-0-75rem);
+    color: var(--text-tertiary, var(--palette-gray-400));
 }
 
 .tooltip-content p {
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     color: var(--text-secondary);
     line-height: 1.5;
     margin-bottom: 1.25rem;
@@ -297,17 +296,20 @@ onUnmounted(() => {
 
 /* Buttons */
 .btn-primary, .btn-sm-primary {
-    background: var(--accent, #0f62fe);
-    color: white;
+    background: var(--accent, var(--palette-blue-473));
+    color: var(--palette-white);
     border: none;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: filter 0.2s;
+    transition: var(--motion-filter-200ms);
 }
 
 .btn-primary { padding: 0.75rem 1.5rem; }
-.btn-sm-primary { padding: 0.5rem 1rem; font-size: 0.875rem; }
+.btn-sm-primary {
+    padding: 0.5rem 1rem;
+    font-size: var(--font-size-0-875rem);
+}
 .btn-primary:hover { filter: brightness(1.1); }
 
 .btn-ghost, .btn-sm-ghost {
@@ -315,29 +317,35 @@ onUnmounted(() => {
     color: var(--text-secondary);
     border: none;
     cursor: pointer;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 .btn-ghost:hover, .btn-sm-ghost:hover { color: var(--text-primary); }
 
 .flex-spacer { flex: 1; }
 
 /* Animation */
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translate(-50%, -45%); }
-    to { opacity: 1; transform: translate(-50%, -50%); }
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
 }
-.fade-in-up { animation: fadeInUp 0.3s ease-out forwards; }
+.fade-in-up { animation: fade-in-up 0.3s ease-out forwards; }
 
-.fade-in { animation: fadeIn 0.3s ease-out; }
+.fade-in { animation: fade-in 0.3s ease-out; }
 
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* Tooltip Arrows (Simple CSS - refine as needed) */
 .tooltip-arrow {
     position: absolute;
     width: 12px;
     height: 12px;
-    background: var(--bg-surface, #fff);
+    background: var(--bg-surface, var(--palette-white));
     transform: rotate(45deg);
 }
 
@@ -361,27 +369,27 @@ onUnmounted(() => {
     position: fixed;
     width: 24px;
     height: 24px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     background: var(--accent);
     transform: translate(-50%, -50%);
     pointer-events: none;
-    z-index: 11001; /* Above overlay, below tooltip */
-    box-shadow: 0 0 0 0 rgba(15, 98, 254, 0.7);
+    z-index: var(--layer-11001); /* Above overlay, below tooltip */
+    box-shadow: var(--shadow-offset-0-0-0-0) var(--palette-blue-473-a70);
     animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
     0% {
         transform: translate(-50%, -50%) scale(0.95);
-        box-shadow: 0 0 0 0 rgba(15, 98, 254, 0.7);
+        box-shadow: var(--shadow-offset-0-0-0-0) var(--palette-blue-473-a70);
     }
     70% {
         transform: translate(-50%, -50%) scale(1);
-        box-shadow: 0 0 0 20px rgba(15, 98, 254, 0);
+        box-shadow: var(--shadow-offset-0-0-0-20) var(--palette-blue-473-a0);
     }
     100% {
         transform: translate(-50%, -50%) scale(0.95);
-        box-shadow: 0 0 0 0 rgba(15, 98, 254, 0);
+        box-shadow: var(--shadow-offset-0-0-0-0) var(--palette-blue-473-a0);
     }
 }
 </style>

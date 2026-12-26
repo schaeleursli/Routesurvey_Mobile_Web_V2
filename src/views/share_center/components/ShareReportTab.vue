@@ -316,7 +316,7 @@ watch(() => props.selectedRoute, (route) => {
     width: 100%;
     position: relative;
     overflow: hidden;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .report-preview-area:hover {
@@ -340,7 +340,7 @@ watch(() => props.selectedRoute, (route) => {
     background: var(--bg-surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     cursor: pointer;
 }
 
@@ -351,8 +351,8 @@ watch(() => props.selectedRoute, (route) => {
 
 .report-generation-item.selected {
     border-color: var(--accent);
-    background: rgb(0 167 225 / 5%);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a5);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-route-blue-a10);
 }
 
 .report-generation-item:last-child {

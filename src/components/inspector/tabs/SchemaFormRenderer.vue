@@ -124,10 +124,10 @@ function handleDimensionUpdate(key: string, value: number | string | boolean | n
 }
 
 .schema-form__section-title {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: var(--font-size-0-8rem);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--letter-spacing-0-05em);
   color: var(--text-tertiary);
   margin: 0;
   padding-bottom: 0.5rem;
@@ -141,17 +141,17 @@ function handleDimensionUpdate(key: string, value: number | string | boolean | n
 }
 
 .schema-form__label {
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: var(--font-size-0-85rem);
+  font-weight: var(--font-weight-medium);
   color: var(--text-secondary);
 }
 
 .schema-form__select {
-  padding: 8px 12px;
+  padding: var(--spacing-xs) var(--spacing-sm);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--bg-input);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   color: var(--text-primary);
   cursor: pointer;
 }
@@ -170,7 +170,7 @@ function handleDimensionUpdate(key: string, value: number | string | boolean | n
 .schema-form__no-dims {
   padding: 1rem;
   background: var(--bg-surface-2);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   text-align: center;
 }
 </style>

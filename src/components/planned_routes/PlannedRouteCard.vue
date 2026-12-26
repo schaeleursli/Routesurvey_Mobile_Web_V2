@@ -120,18 +120,18 @@ const editPlannedRoute = () => {
 <style scoped>
 .route-card {
     background: var(--bs-body-bg);
-    border-radius: 18px;
-    box-shadow: 0 2px 16px rgb(0 0 0 / 7%);
+    border-radius: var(--radius-18px);
+    box-shadow: var(--shadow-offset-0-2-16) var(--palette-black-a7);
     margin-bottom: 1.1rem !important;
     padding: 0;
     overflow: hidden;
-    transition: box-shadow 0.2s;
+    transition: var(--motion-box-shadow-200ms);
     width: 100%;
     box-sizing: border-box;
 }
 
 .route-card:hover {
-    box-shadow: 0 4px 32px rgb(0 0 0 / 12%);
+    box-shadow: var(--shadow-offset-0-4-32) var(--palette-black-a12);
 }
 
 .route-header-row {
@@ -141,8 +141,8 @@ const editPlannedRoute = () => {
     gap: 1.2rem;
     background: var(--bs-body-bg);
     border-bottom: 1px solid var(--bs-border-color);
-    font-weight: 600;
-    font-size: 1.13rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-1-13rem);
     color: var(--bs-body-color);
     overflow-x: auto;
 }
@@ -150,7 +150,7 @@ const editPlannedRoute = () => {
 .route-title {
     flex: 2;
     min-width: 180px;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
 }
 
 .route-start,
@@ -166,19 +166,19 @@ const editPlannedRoute = () => {
 }
 
 .toggle-details-btn {
-    background: #e3e7f0;
+    background: var(--palette-blue-84);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 0.6rem 1.4rem;
-    font-weight: 600;
-    color: #222;
+    font-weight: var(--font-weight-semibold);
+    color: var(--palette-gray-867);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
     white-space: nowrap;
 }
 
 .toggle-details-btn:hover {
-    background: #d1d8e6;
+    background: var(--palette-blue-139);
 }
 
 .route-details {
@@ -206,21 +206,21 @@ const editPlannedRoute = () => {
 
 .badge {
     padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-0-9rem);
+    font-weight: var(--font-weight-semibold);
     text-align: center;
 }
 
 .badge-km {
     background: var(--bs-primary);
-    color: white;
+    color: var(--palette-white);
 }
 
 .route-address {
-    font-size: 0.95rem;
+    font-size: var(--font-size-0-95rem);
     color: var(--text-secondary);
-    line-height: 1.4;
+    line-height: var(--line-height-1-4);
 }
 
 .route-actions {
@@ -233,16 +233,16 @@ const editPlannedRoute = () => {
 .btn {
     padding: 0.6rem 1.2rem;
     border: none;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
-    font-size: 0.95rem;
+    transition: var(--motion-all-200ms);
+    font-size: var(--font-size-0-95rem);
 }
 
 .btn-primary {
     background: var(--bs-primary);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-primary:hover {
@@ -260,7 +260,7 @@ const editPlannedRoute = () => {
 
 .btn-danger {
     background: var(--bs-danger);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-danger:hover {
@@ -275,15 +275,15 @@ const editPlannedRoute = () => {
 
 .notes-section {
     background: var(--bs-body-bg);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 1rem;
     border: 1px solid var(--bs-border-color);
 }
 
 .notes-section h4 {
     margin: 0 0 0.5rem;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-body-color);
 }
 
@@ -291,12 +291,12 @@ const editPlannedRoute = () => {
     margin: 0;
     color: var(--text-secondary);
     line-height: 1.5;
-    font-size: 0.95rem;
+    font-size: var(--font-size-0-95rem);
 }
 
 .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 0.3s ease;
+    transition: var(--motion-opacity-300ms);
 }
 
 .fade-enter-from,
@@ -307,46 +307,46 @@ const editPlannedRoute = () => {
 /* Responsive Styles */
 @media (width <= 900px) {
     .route-header-row {
-        font-size: 1rem;
+        font-size: var(--font-size-1rem);
         padding: 0.7rem;
         gap: 0.5rem;
     }
 
     .route-title {
         min-width: 120px;
-        font-size: 0.98rem;
+        font-size: var(--font-size-0-98rem);
     }
 
     .route-start,
     .route-end,
     .route-time {
         min-width: 90px;
-        font-size: 0.98rem;
+        font-size: var(--font-size-0-98rem);
     }
 }
 
 @media (width <= 600px) {
     .route-header-row {
-        font-size: 0.95rem;
+        font-size: var(--font-size-0-95rem);
         padding: 0.5rem 0.3rem;
         gap: 0.3rem;
     }
 
     .route-title {
         min-width: 90px;
-        font-size: 0.93rem;
+        font-size: var(--font-size-0-93rem);
     }
 
     .route-start,
     .route-end,
     .route-time {
         min-width: 70px;
-        font-size: 0.93rem;
+        font-size: var(--font-size-0-93rem);
     }
 
     .toggle-details-btn {
         padding: 0.4rem 0.7rem;
-        font-size: 0.95rem;
+        font-size: var(--font-size-0-95rem);
     }
 
     .route-details {

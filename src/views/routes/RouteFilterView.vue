@@ -82,7 +82,7 @@
                 <div v-if="selectedRoutesData.length === 0 && drawnRoute.length === 0 && interpolatedPoints.length === 0"
                     class="no-routes">
                     <div class="text-center py-4">
-                        <i class="bi bi-route text-muted" style="font-size: 3rem;"></i>
+                        <i class="bi bi-route text-muted empty-state-icon"></i>
                         <p class="text-muted mt-2">No routes selected</p>
                         <p class="text-muted small">Select routes from the main routes page to get started</p>
                     </div>
@@ -111,7 +111,7 @@
                         :description="formatDistance(calculateDrawnRouteDistance())"
                         class="route-list-item drawing-route">
                         <template #icon>
-                            <div class="route-color-indicator" style="background-color: #ff1493;"></div>
+                            <div class="route-color-indicator original-route"></div>
                         </template>
                     </ListItem>
 
@@ -121,7 +121,7 @@
                         :description="formatDistance(calculateInterpolatedRouteDistance())"
                         class="route-list-item interpolated-route">
                         <template #icon>
-                            <div class="route-color-indicator" style="background-color: #4ecdc4;"></div>
+                            <div class="route-color-indicator interpolated-route"></div>
                         </template>
                     </ListItem>
                 </div>
@@ -194,7 +194,7 @@
 
                         <!-- Interpolated route polyline -->
                         <l-polyline v-if="interpolatedPoints.length > 1"
-                            :lat-lngs="interpolatedPoints.map(point => [point.lat, point.lng])" color="#4ecdc4"
+                            :lat-lngs="interpolatedPoints.map(point => [point.lat, point.lng])" :color="paint.routeTeal"
                             :weight="4" :opacity="0.9" :fill="false" />
 
                         <!-- Interpolated route markers -->
@@ -236,12 +236,12 @@
                         </l-marker>
 
                         <!-- Drawn route polyline -->
-                        <l-polyline v-if="drawnRoute.length > 1" :lat-lngs="drawnRoute" color="#00bfff" :weight="3"
+                        <l-polyline v-if="drawnRoute.length > 1" :lat-lngs="drawnRoute" :color="paint.sky500" :weight="3"
                             :opacity="0.9" :fill="false" dash-array="10,5" />
 
                         <!-- Performance indicator -->
                         <div v-if="drawnRoute.length > 0"
-                            style="position: absolute; top: 10px; left: 10px; background: rgb(255 255 255 / 90%); padding: var(--spacing-xs); border-radius: var(--radius-sm); font-size: 12px; z-index: 1000;">
+                            class="drawing-count">
                             Drawing: {{ drawnRoute.length }} points
                         </div>
 
@@ -300,6 +300,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, onMounted, computed, inject, nextTick, onUnmounted, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { LMap, LTileLayer, LMarker, LPolyline, LIcon, LPopup } from '@vue-leaflet/vue-leaflet';
@@ -333,8 +334,8 @@ const selectedRouteIds = ref([]);
 
 // Route colors for differentiation
 const routeColors = [
-    '#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6',
-    '#1abc9c', '#e67e22', '#34495e', '#f1c40f', '#e91e63'
+    paint.red429, paint.sky469, paint.emerald510, paint.amber488, paint.purple469,
+    paint.teal580, paint.orange482, paint.blue714, paint.amber498S89, paint.rose484
 ];
 
 const mapOptions = computed(() => ({
@@ -533,8 +534,8 @@ const {
     cleanup: cleanupRadius,
     refresh: refreshRadius
 } = useCursorRadius(mapRef, drawingMode, interpolationThreshold, {
-    fillColor: '#00bfff',
-    color: '#00bfff',
+    fillColor: paint.sky500,
+    color: paint.sky500,
     fillOpacity: 0.1,
     opacity: 0.8
 });
@@ -1067,6 +1068,30 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.drawing-count {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--palette-white-a90);
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    z-index: var(--layer-1000);
+}
+
+.empty-state-icon {
+    font-size: var(--font-size-3rem);
+}
+
+.original-route {
+    background-color: var(--palette-route-pink);
+}
+
+.interpolated-route {
+    background-color: var(--palette-route-teal);
+    border-left: 4px solid var(--palette-route-teal);
+}
+
 .route-filter-view {
     height: 100vh;
     width: 100%;
@@ -1097,8 +1122,10 @@ onUnmounted(() => {
 
 .main-panel :deep(.base-panel__content) {
     padding: 1.25rem;
-    overflow: visible;
     min-height: auto;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
 }
 
 .main-panel :deep(.base-panel__body) {
@@ -1106,10 +1133,17 @@ onUnmounted(() => {
 }
 
 /* Ensure routes section is not constrained by panel */
-.main-panel :deep(.base-panel__content) {
-    overflow: visible !important;
-    max-height: none !important;
-    height: auto !important;
+
+/* Routes Section */
+
+.routes-section {
+    margin-top: 1.5rem;
+
+    /* border-top: 1px solid var(--border); */
+    padding: 1.5rem 0;
+    overflow: visible;
+    max-height: none;
+    min-height: 200px;
 }
 
 .main-panel :deep(.base-panel__content) .routes-section {
@@ -1162,8 +1196,8 @@ onUnmounted(() => {
 }
 
 .threshold-label {
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-875rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0;
     white-space: nowrap;
@@ -1174,23 +1208,23 @@ onUnmounted(() => {
     padding: 0.25rem 0.5rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     background: var(--bg-surface);
     color: var(--text-primary);
     text-align: center;
-    transition: border-color 0.2s ease;
+    transition: var(--motion-border-color-200ms);
 }
 
 .threshold-input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 25%);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-route-blue-a25);
 }
 
 .threshold-unit {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .threshold-presets {
@@ -1201,25 +1235,14 @@ onUnmounted(() => {
 
 .preset-active {
     background-color: var(--accent) !important;
-    color: white !important;
+    color: var(--palette-white) !important;
     border-color: var(--accent) !important;
 }
 
 .threshold-help {
     margin-left: 0.5rem;
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
     color: var(--text-secondary);
-}
-
-/* Routes Section */
-.routes-section {
-    margin-top: 1.5rem;
-
-    /* border-top: 1px solid var(--border); */
-    padding: 1.5rem 0;
-    overflow: visible;
-    max-height: none;
-    min-height: 200px;
 }
 
 /* Routes List */
@@ -1246,7 +1269,7 @@ onUnmounted(() => {
 }
 
 .route-notes {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
     font-style: italic;
     display: flex;
@@ -1262,11 +1285,7 @@ onUnmounted(() => {
 
 /* Special route types */
 .drawing-route {
-    border-left: 4px solid #ff1493;
-}
-
-.interpolated-route {
-    border-left: 4px solid #4ecdc4;
+    border-left: 4px solid var(--palette-route-pink);
 }
 
 /* Map Section */
@@ -1278,13 +1297,26 @@ onUnmounted(() => {
     overflow: visible;
 }
 
+/* Map Container */
+
+.map-container {
+    flex: 1;
+    position: relative;
+    min-height: 400px;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-offset-0-4-6-negative-1) var(--palette-black-a10);
+}
+
 .map-section .map-container {
-    height: 500px;
     width: 100%;
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid var(--border);
     background: var(--bg-surface);
+    height: 500px !important;
+    min-height: 500px !important;
+    flex: none;
 }
 
 .map-section .map-container :deep(.leaflet-container) {
@@ -1299,8 +1331,6 @@ onUnmounted(() => {
     color: var(--text-secondary);
 }
 
-
-
 .drawing-actions {
     display: flex;
     gap: 0.75rem;
@@ -1309,17 +1339,7 @@ onUnmounted(() => {
 
 .drawing-mode-active {
     background-color: var(--accent) !important;
-    color: white !important;
-}
-
-/* Map Container */
-.map-container {
-    flex: 1;
-    position: relative;
-    min-height: 400px;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%);
+    color: var(--palette-white) !important;
 }
 
 .map-container:focus {
@@ -1327,11 +1347,6 @@ onUnmounted(() => {
 }
 
 /* Override for map inside panel */
-.map-section .map-container {
-    height: 500px !important;
-    min-height: 500px !important;
-    flex: none;
-}
 
 .l-map {
     height: 100% !important;
@@ -1369,19 +1384,19 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .legend-title i {
     color: var(--accent);
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
 }
 
 .legend-toggle-icon {
     color: var(--text-secondary);
-    font-size: 1rem;
-    transition: transform 0.2s ease;
+    font-size: var(--font-size-1rem);
+    transition: var(--motion-transform-200ms);
 }
 
 .legend-content {
@@ -1394,8 +1409,8 @@ onUnmounted(() => {
 
 .legend-section h4 {
     margin: 0 0 1rem;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -1419,11 +1434,11 @@ onUnmounted(() => {
 .legend-color {
     width: 20px;
     height: 20px;
-    border-radius: 50%;
-    border: 2px solid white;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+    border-radius: var(--radius-50pct);
+    border: 2px solid var(--palette-white);
+    box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a20);
     flex-shrink: 0;
-    margin-top: 2px;
+    margin-top: var(--spacing-2px);
 }
 
 .legend-info {
@@ -1432,18 +1447,37 @@ onUnmounted(() => {
 }
 
 .legend-info .legend-title {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    font-size: 0.95rem;
+    font-size: var(--font-size-0-95rem);
     margin-bottom: 0.5rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
+.detail-item i {
+    color: var(--accent);
+    font-size: var(--font-size-0-8rem);
+    width: 12px;
+}
+
+.legend-notes i {
+    color: var(--accent);
+    font-size: var(--font-size-0-8rem);
+    margin-top: var(--spacing-1px);
+}
+
+.custom-icon i {
+    color: var(--palette-route-navy);
+    font-size: var(--font-size-xs);
+    position: relative;
+    z-index: 1;
+}
+
 .legend-info .legend-title i {
     color: var(--accent);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .legend-details {
@@ -1455,21 +1489,15 @@ onUnmounted(() => {
 
 .detail-item {
     color: var(--text-secondary);
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     display: flex;
     align-items: center;
     gap: 0.4rem;
 }
 
-.detail-item i {
-    color: var(--accent);
-    font-size: 0.8rem;
-    width: 12px;
-}
-
 .legend-notes {
     margin-top: 0.5rem;
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     color: var(--text-secondary);
     display: flex;
     align-items: flex-start;
@@ -1480,41 +1508,51 @@ onUnmounted(() => {
     border-left: 3px solid var(--accent);
 }
 
-.legend-notes i {
-    color: var(--accent);
-    font-size: 0.8rem;
-    margin-top: 1px;
-}
-
 /* Custom marker styles - following PlannedRouteMapRefactored structure */
 .custom-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
 
     /* Circular instead of teardrop */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #333B56;
-    font-weight: bold;
-    font-size: 12px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 2px solid #333B56;
-    background-color: #f8f9fa;
 
     /* Light gray background */
+    background-color: var(--palette-slate-24) !important;
+
+    /* Light gray background */
+    border-radius: var(--radius-50pct) !important;
+
+    /* Circular instead of teardrop */
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--palette-route-navy) !important;
+    font-weight: var(--font-weight-bold) !important;
+    font-size: var(--font-size-xs) !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
+    border: 1px solid var(--palette-route-navy) !important;
 }
 
 /* Start and end point markers - solid dark blue */
 .custom-icon.start-end {
-    background-color: #333B56 !important;
 
     /* Solid dark blue background */
-    border: 1px solid #333B56 !important;
-    color: white !important;
+    background-color: var(--palette-route-navy) !important;
+
+    /* Solid dark blue background */
+    border: 0.25px solid var(--palette-route-navy) !important;
+    color: var(--palette-white) !important;
     width: 32px !important;
     height: 32px !important;
+}
+
+.transparent-marker img {
+    background: transparent !important;
+}
+
+/* Target any potential white backgrounds */
+
+:deep(.leaflet-marker-icon) img {
+    background: transparent !important;
 }
 
 .custom-icon.start-end img {
@@ -1525,13 +1563,13 @@ onUnmounted(() => {
 
 /* Survey point markers */
 .custom-icon.survey-point {
-    background-color: #f8f9fa !important;
+    background-color: var(--palette-slate-24) !important;
 
     /* Light gray background */
-    border: 1px solid #333B56 !important;
+    border: 1px solid var(--palette-route-navy) !important;
 
     /* Dark blue border */
-    color: #333B56 !important;
+    color: var(--palette-route-navy) !important;
 }
 
 .custom-icon.survey-point img {
@@ -1541,21 +1579,10 @@ onUnmounted(() => {
     background: transparent !important;
 }
 
-.custom-icon i {
-    color: #333B56;
-    font-size: 12px;
-    position: relative;
-    z-index: 1;
-}
-
 .transparent-marker {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-}
-
-.transparent-marker img {
-    background: transparent !important;
 }
 
 /* Override Leaflet's default marker styling using :deep() like PlannedRouteMapRefactored */
@@ -1599,45 +1626,13 @@ onUnmounted(() => {
     box-shadow: none !important;
 }
 
-/* Target any potential white backgrounds */
-:deep(.leaflet-marker-icon) img {
-    background: transparent !important;
-}
-
 :deep(.leaflet-marker-icon) div {
     background: transparent !important;
 }
 
 /* Ensure our custom icons don't inherit any unwanted backgrounds */
-.custom-icon {
-    background-color: #f8f9fa !important;
-
-    /* Light gray background */
-    border-radius: 50% !important;
-
-    /* Circular instead of teardrop */
-    width: 30px !important;
-    height: 30px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #333B56 !important;
-    font-weight: bold !important;
-    font-size: 12px !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
-    border: 1px solid #333B56 !important;
-}
 
 /* Start and end point markers - solid dark blue */
-.custom-icon.start-end {
-    background-color: #333B56 !important;
-
-    /* Solid dark blue background */
-    border: 0.25px solid #333B56 !important;
-    color: white !important;
-    width: 32px !important;
-    height: 32px !important;
-}
 
 .route-popup {
     padding: 0.5rem;
@@ -1646,46 +1641,44 @@ onUnmounted(() => {
 .route-popup h4 {
     margin: 0 0 0.5rem;
     color: var(--bs-body-color);
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
 }
 
 .route-popup p {
     margin: 0.3rem 0;
     color: var(--bs-secondary-color);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
-
-
 
 /* Drawn point markers */
 .custom-icon.drawn-point {
-    background-color: #ff1493 !important;
-    border: 1px solid #ff1493 !important;
-    color: white !important;
+    background-color: var(--palette-route-pink) !important;
+    border: 1px solid var(--palette-route-pink) !important;
+    color: var(--palette-white) !important;
     width: 16px !important;
     height: 16px !important;
-    font-size: 8px !important;
+    font-size: var(--font-size-8px) !important;
 }
 
 .custom-icon.drawn-point i {
-    color: white !important;
-    font-size: 8px !important;
+    color: var(--palette-white) !important;
+    font-size: var(--font-size-8px) !important;
 }
 
 /* Interpolated point markers */
 .custom-icon.interpolated-point {
-    background-color: #4ecdc4 !important;
-    border: 2px solid #4ecdc4 !important;
-    color: white !important;
+    background-color: var(--palette-route-teal) !important;
+    border: 2px solid var(--palette-route-teal) !important;
+    color: var(--palette-white) !important;
     width: 30px !important;
     height: 30px !important;
-    font-size: 12px !important;
-    box-shadow: 0 2px 8px rgb(78 205 196 / 40%) !important;
+    font-size: var(--font-size-xs) !important;
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-route-teal-a40) !important;
 }
 
 .custom-icon.interpolated-point i {
-    color: white !important;
-    font-size: 12px !important;
+    color: var(--palette-white) !important;
+    font-size: var(--font-size-xs) !important;
 }
 
 .custom-icon.interpolated-point img {
@@ -1702,20 +1695,20 @@ onUnmounted(() => {
 .interpolated-popup h5 {
     margin: 0 0 0.5rem;
     color: var(--bs-body-color);
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .interpolated-popup p {
     margin: 0.3rem 0;
     color: var(--bs-secondary-color);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 /* Drawing mode active button */
 .btn.active {
     background-color: var(--bs-primary) !important;
-    color: white !important;
+    color: var(--palette-white) !important;
 }
 
 /* Responsive adjustments */
@@ -1797,11 +1790,11 @@ onUnmounted(() => {
     }
 
     .route-title {
-        font-size: 0.875rem;
+        font-size: var(--font-size-0-875rem);
     }
 
     .detail-item {
-        font-size: 0.8rem;
+        font-size: var(--font-size-0-8rem);
     }
 }
 
@@ -1809,8 +1802,8 @@ onUnmounted(() => {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
-    z-index: 9999;
+    background: var(--palette-black-a50);
+    z-index: var(--layer-9999);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1821,7 +1814,7 @@ onUnmounted(() => {
     max-width: 500px;
     width: 90vw;
     position: relative;
-    z-index: 10000;
+    z-index: var(--layer-10000);
 }
 
 .form-group {
@@ -1831,9 +1824,9 @@ onUnmounted(() => {
 .form-label {
     display: block;
     margin-bottom: 0.5rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .form-input,
@@ -1842,22 +1835,22 @@ onUnmounted(() => {
     padding: 0.75rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     background: var(--bg-surface);
     color: var(--text-primary);
-    transition: border-color 0.2s ease;
+    transition: var(--motion-border-color-200ms);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 80px;
 }
 
 .form-input:focus,
 .form-textarea:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 25%);
-}
-
-.form-textarea {
-    resize: vertical;
-    min-height: 80px;
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-route-blue-a25);
 }
 
 .modal-actions {
@@ -1869,30 +1862,30 @@ onUnmounted(() => {
 /* Cursor radius circle styling */
 :deep(.cursor-radius-circle) {
     pointer-events: none !important;
-    z-index: 500 !important;
+    z-index: var(--layer-500) !important;
 }
 
 :deep(.cursor-radius-circle path) {
     pointer-events: none !important;
-    transition: opacity 0.2s ease-in-out;
+    transition: var(--motion-opacity-200ms-ease-in-out);
 }
 
 /* Custom cursor radius overlay styling */
 :deep(.cursor-radius-circle-overlay) {
     pointer-events: none !important;
-    z-index: 1000 !important;
-    transition: opacity 0.1s ease-in-out;
+    z-index: var(--layer-1000) !important;
+    transition: var(--motion-opacity-100ms-ease-in-out);
 }
 
 /* New styles for map-save-dialog */
 .map-save-dialog {
     position: absolute;
-    z-index: 9999;
+    z-index: var(--layer-9999);
 
     /* Ensure it's above all map layers */
     padding: var(--spacing-md);
     border-radius: var(--radius-xl);
-    box-shadow: 0 8px 25px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-8-25) var(--palette-black-a30);
     border: 1px solid var(--bs-border-color);
     max-width: 350px;
     width: 90%;
@@ -1904,26 +1897,26 @@ onUnmounted(() => {
     /* Add subtle background overlay */
     background: linear-gradient(135deg,
             var(--bs-body-bg) 0%,
-            rgba(var(--bs-body-bg-rgb), 0.95) 100%);
+            var(--tint-bs-body-bg-a95) 100%);
 }
 
 .save-dialog-content {
-    padding: 10px;
+    padding: var(--spacing-10px);
 }
 
 .dialog-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: var(--spacing-15px);
     border-bottom: 1px solid var(--bs-border-color);
-    padding-bottom: 10px;
+    padding-bottom: var(--spacing-10px);
 }
 
 .dialog-header h3 {
     margin: 0;
-    font-size: 1.2rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-2rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-body-color);
 }
 
@@ -1931,17 +1924,17 @@ onUnmounted(() => {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 15px;
-    padding-top: 10px;
+    margin-top: var(--spacing-15px);
+    padding-top: var(--spacing-10px);
 
     /* border-top: 1px solid var(--bs-border-color); */
 }
 
 .dialog-actions .btn {
-    padding: var(--spacing-xs) 15px;
-    font-size: 0.9rem;
+    padding: var(--spacing-xs) var(--spacing-15px);
+    font-size: var(--font-size-0-9rem);
     border-radius: var(--radius-md);
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .dialog-actions .btn-secondary {
@@ -1956,7 +1949,7 @@ onUnmounted(() => {
 
 .dialog-actions .btn-primary {
     background: var(--bs-primary);
-    color: white;
+    color: var(--palette-white);
     border: 1px solid var(--bs-primary);
 }
 

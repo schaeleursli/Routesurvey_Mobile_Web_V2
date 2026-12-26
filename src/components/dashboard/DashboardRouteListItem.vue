@@ -1,5 +1,8 @@
 <template>
-  <div class="route-list-item" :class="{ 'selected': isSelected }" @click="emit('navigate', route)">
+  <div class="route-list-item" :class="{ selected: isSelected, selectable }" @click="emit('navigate', route)">
+    <input v-if="selectable" type="checkbox" class="form-check-input mx-auto"
+           :aria-label="`Select ${route.name}`" :checked="isSelected"
+           @click.stop @change="emit('select', route)" />
     <!-- Left: Route Info -->
     <div class="route-info">
       <h4 class="route-title">{{ route.name }}</h4>
@@ -62,6 +65,7 @@ const props = defineProps({
     type: Object,
     required: true
   },
+  selectable: Boolean,
   isSelected: {
     type: Boolean,
     default: false
@@ -131,8 +135,12 @@ const getTooltip = (addr) => {
   padding: 0.875rem 1.25rem;
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border);
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
   cursor: pointer;
+}
+
+.route-list-item.selectable {
+  grid-template-columns: 40px 1.5fr 2.5fr 0.8fr 0.8fr 1fr;
 }
 
 .route-list-item:hover {
@@ -140,7 +148,7 @@ const getTooltip = (addr) => {
 }
 
 .route-list-item.selected {
-  background: rgb(0 167 225 / 8%);
+  background: var(--palette-route-blue-a8);
   border-left: 3px solid var(--accent);
 }
 
@@ -159,8 +167,8 @@ const getTooltip = (addr) => {
 }
 
 .route-title {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: var(--font-size-0-95rem);
+  font-weight: var(--font-weight-bold);
   color: var(--text-primary);
   margin: 0;
   white-space: nowrap;
@@ -171,17 +179,17 @@ const getTooltip = (addr) => {
 .route-date {
   display: flex;
   align-items: center;
-  font-size: 0.75rem;
+  font-size: var(--font-size-0-75rem);
   color: var(--text-secondary);
   gap: 0.35rem;
   flex-shrink: 0; /* Prevent date from shrinking */
   background: var(--bg-elevated); /* Optional: add subtle background pill? User said "better dynamic alignment" */
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: var(--spacing-2px) var(--spacing-xs);
+  border-radius: var(--radius-sm);
 }
 
 .route-date i {
-  font-size: 0.7rem;
+  font-size: var(--font-size-0-7rem);
 }
 
 /* Location Timeline */
@@ -207,37 +215,37 @@ const getTooltip = (addr) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-  border-radius: 50%;
-  color: white;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  font-size: var(--font-size-0-7rem);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--radius-50pct);
+  color: var(--palette-white);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
 }
 
 .start-badge {
-  background: linear-gradient(135deg, #00B48A 0%, #00A7E1 100%);
+  background: linear-gradient(135deg, var(--palette-teal-647) 0%, var(--palette-route-blue) 100%);
 }
 
 .end-badge {
-  background: linear-gradient(135deg, #DC3545 0%, #FF6B6B 100%);
+  background: linear-gradient(135deg, var(--palette-red-465-s70) 0%, var(--palette-red-290) 100%);
 }
 
 .connector-line {
   width: 32px;
   height: 2px;
-  background: linear-gradient(to right, #00B48A, #DC3545);
-  border-radius: 2px;
+  background: linear-gradient(to right, var(--palette-teal-647), var(--palette-red-465-s70));
+  border-radius: var(--radius-2px);
   flex-shrink: 0;
   opacity: 0.4;
 }
 
 .location-address {
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 /* Distance */
@@ -249,10 +257,10 @@ const getTooltip = (addr) => {
 .distance-pill {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 3px 10px;
-  font-size: 0.7rem;
-  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-3px) var(--spacing-10px);
+  font-size: var(--font-size-0-7rem);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
@@ -261,7 +269,7 @@ const getTooltip = (addr) => {
 }
 
 .distance-pill i {
-  font-size: 0.7rem;
+  font-size: var(--font-size-0-7rem);
   color: var(--accent);
   opacity: 1;
 }
@@ -273,20 +281,40 @@ const getTooltip = (addr) => {
 }
 
 .status-badge {
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: var(--font-size-0-65rem);
+  font-weight: var(--font-weight-bold);
   padding: 0.25rem 0.6rem;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--letter-spacing-0-05em);
   white-space: nowrap;
 }
 
-.status-planned { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border); }
-.status-surveyed { background: rgb(0 167 225 / 10%); color: var(--accent); border: 1px solid rgb(0 167 225 / 20%); }
-.status-manual { background: rgb(255 193 7 / 10%); color: #ffc107; border: 1px solid rgb(255 193 7 / 20%); }
-.status-reported { background: rgb(0 180 138 / 10%); color: var(--success); border: 1px solid rgb(0 180 138 / 20%); }
-.status-shared { background: rgb(111 66 193 / 10%); color: #6f42c1; border: 1px solid rgb(111 66 193 / 20%); }
+.status-planned {
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+.status-surveyed {
+    background: var(--palette-route-blue-a10);
+    color: var(--accent);
+    border: 1px solid var(--palette-route-blue-a20);
+}
+.status-manual {
+    background: var(--palette-amber-486-a10);
+    color: var(--palette-amber-486);
+    border: 1px solid var(--palette-amber-486-a20);
+}
+.status-reported {
+    background: var(--palette-teal-647-a10);
+    color: var(--success);
+    border: 1px solid var(--palette-teal-647-a20);
+}
+.status-shared {
+    background: var(--palette-violet-492-a10);
+    color: var(--palette-violet-492);
+    border: 1px solid var(--palette-violet-492-a20);
+}
 
 /* Actions */
 .route-actions {
@@ -301,12 +329,12 @@ const getTooltip = (addr) => {
   color: var(--text-secondary);
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: var(--motion-all-200ms);
 }
 
 .action-btn:hover {
@@ -316,9 +344,9 @@ const getTooltip = (addr) => {
 }
 
 .action-btn--danger:hover {
-  background: rgb(220 53 69 / 10%);
+  background: var(--palette-red-465-s70-a10);
   color: var(--error);
-  border-color: rgb(220 53 69 / 20%);
+  border-color: var(--palette-red-465-s70-a20);
 }
 
 /* Responsive */
@@ -327,13 +355,18 @@ const getTooltip = (addr) => {
     grid-template-columns: 1.5fr 2fr 1fr 1fr;
   }
   
+  .route-list-item.selectable {
+    grid-template-columns: 40px 1.5fr 2fr 1fr 1fr;
+  }
+
   .route-actions {
     display: none;
   }
 }
 
 @media (width <= 768px) {
-  .route-list-item {
+  .route-list-item,
+  .route-list-item.selectable {
     grid-template-columns: 1fr;
     gap: 0.75rem;
     padding: 1rem;
@@ -348,8 +381,8 @@ const getTooltip = (addr) => {
   .connector-line {
     width: 2px;
     height: 16px;
-    margin-left: 11px;
-    background: linear-gradient(to bottom, #00B48A, #DC3545);
+    margin-left: var(--spacing-11px);
+    background: linear-gradient(to bottom, var(--palette-teal-647), var(--palette-red-465-s70));
   }
 }
 </style>

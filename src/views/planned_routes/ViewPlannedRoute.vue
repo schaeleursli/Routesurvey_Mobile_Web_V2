@@ -923,9 +923,9 @@ const toggleSidebarExpanded = () => {
 }
 
 .main-panel :deep(.base-panel__title h4) {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-1-3);
     margin: 0;
 }
 
@@ -953,7 +953,7 @@ const toggleSidebarExpanded = () => {
     flex-direction: column;
     overflow: hidden;
     position: relative;
-    transition: width 0.3s ease, flex 0.3s ease;
+    transition: var(--motion-width-300ms-flex-300ms);
 }
 
 .right-sidebar.collapsed {
@@ -974,18 +974,18 @@ const toggleSidebarExpanded = () => {
     top: 50%;
     transform: translateY(-50%);
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    border-radius: 6px 0 0 6px;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
     width: 24px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 10;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
-    transition: all 0.3s ease;
+    z-index: var(--layer-10);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a15);
+    transition: var(--motion-all-300ms);
     padding: 0;
 }
 
@@ -999,7 +999,7 @@ const toggleSidebarExpanded = () => {
 
 .sidebar-toggle-btn.sidebar-collapsed:hover {
     background: var(--accent-hover);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a20);
 }
 
 .sidebar-header {
@@ -1064,12 +1064,12 @@ const toggleSidebarExpanded = () => {
     border: none;
     border-radius: 0;
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     white-space: nowrap;
     min-width: fit-content;
     position: relative;
     flex-shrink: 0;
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
     text-align: center;
     margin: 0;
 }
@@ -1087,7 +1087,7 @@ const toggleSidebarExpanded = () => {
 
 .sidebar-tab__icon {
     font-size: var(--font-size-xs);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .sidebar-header-actions {
@@ -1100,14 +1100,14 @@ const toggleSidebarExpanded = () => {
     background: transparent;
     color: var(--text-primary);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: var(--motion-background-color-200ms);
     flex-shrink: 0;
 }
 
@@ -1117,21 +1117,21 @@ const toggleSidebarExpanded = () => {
 }
 
 .sidebar-expand-btn i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .sidebar-close-btn {
     background: transparent;
     color: var(--text-primary);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: var(--motion-background-color-200ms);
     flex-shrink: 0;
 }
 
@@ -1141,11 +1141,11 @@ const toggleSidebarExpanded = () => {
 }
 
 .sidebar-close-btn i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .sidebar-toggle-btn i {
-    font-size: 10px;
+    font-size: var(--font-size-10px);
     line-height: 1;
 }
 
@@ -1195,7 +1195,7 @@ const toggleSidebarExpanded = () => {
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--letter-spacing-normal);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .footer-actions {
@@ -1209,8 +1209,6 @@ const toggleSidebarExpanded = () => {
     min-height: 600px;
     position: relative;
     background: var(--bg-elevated);
-
-    /* border-radius: 8px; */
     border: 1px solid var(--border);
     overflow: hidden;
 }
@@ -1218,18 +1216,16 @@ const toggleSidebarExpanded = () => {
 .map-container :deep(.leaflet-container) {
     height: 100% !important;
     width: 100% !important;
-
-    /* border-radius: 8px; */
 }
 
 .map-container :deep(.leaflet-map-pane),
 .map-container :deep(.leaflet-tile-pane),
 .map-container :deep(.leaflet-overlay-pane) {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .map-container :deep(.leaflet-control-container) {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .planned-route-form {
@@ -1320,7 +1316,7 @@ const toggleSidebarExpanded = () => {
     color: var(--text-secondary);
     font-size: var(--font-size-sm);
     text-align: right;
-    word-break: break-word;
+    overflow-wrap: anywhere;
     flex: 1;
 }
 
@@ -1398,7 +1394,7 @@ const toggleSidebarExpanded = () => {
     font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 /* Dimensions group - inline layout */
@@ -1420,10 +1416,10 @@ const toggleSidebarExpanded = () => {
 
 .form-group label,
 .form-group-compact label {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
-    font-size: 12px;
-    letter-spacing: 0.2%;
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-0-2pct);
     margin-bottom: 0;
 }
 
@@ -1431,19 +1427,19 @@ const toggleSidebarExpanded = () => {
     width: 100%;
     padding: 0.375rem 0.625rem;
     border: 1px solid var(--border);
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 400;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
     background: var(--bg-surface);
     color: var(--text-primary);
-    transition: all 0.2s ease;
-    line-height: 1.4;
+    transition: var(--motion-all-200ms);
+    line-height: var(--line-height-1-4);
 }
 
 .form-control:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--palette-route-blue-a10);
 }
 
 .form-control::placeholder {
@@ -1461,7 +1457,7 @@ const toggleSidebarExpanded = () => {
     flex: 1;
     width: auto;
     min-width: 0;
-    border-radius: 4px 0 0 4px;
+    border-radius: var(--radius-4px) 0 0 var(--radius-4px);
     border-right: none;
 }
 
@@ -1470,13 +1466,13 @@ const toggleSidebarExpanded = () => {
     align-items: center;
     justify-content: center;
     padding: 0.375rem 0.625rem;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-left: none;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 var(--radius-4px) var(--radius-4px) 0;
     white-space: nowrap;
     flex-shrink: 0;
     text-transform: uppercase;
@@ -1496,7 +1492,7 @@ const toggleSidebarExpanded = () => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: var(--spacing-40px);
 }
 
 .error-container {
@@ -1504,24 +1500,24 @@ const toggleSidebarExpanded = () => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: var(--spacing-40px);
     text-align: center;
     color: var(--text-secondary);
 }
 
 .error-container i {
-    font-size: 48px;
-    margin-bottom: 16px;
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--spacing-md);
     color: var(--error);
 }
 
 .error-container h3 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--spacing-xs);
     color: var(--text-primary);
 }
 
 .error-container p {
-    margin: 0 0 20px;
+    margin: 0 0 var(--spacing-20px);
     max-width: 400px;
 }
 
@@ -1774,7 +1770,7 @@ const toggleSidebarExpanded = () => {
 
     .form-control {
         padding: 0.5rem 0.75rem;
-        font-size: 14px;
+        font-size: var(--font-size-base);
     }
 
     /* Stack dimensions vertically on small screens */
@@ -1795,19 +1791,19 @@ const toggleSidebarExpanded = () => {
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
     padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    transition: all 0.2s ease;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .save-status.saved {
-    color: #4caf50;
-    background: rgb(76 175 80 / 10%);
+    color: var(--palette-green-508);
+    background: var(--palette-green-508-a10);
 }
 
 .save-status i {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
 }
 </style>

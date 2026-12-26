@@ -129,9 +129,9 @@ const getSeverityLabel = (sev) => sev.toUpperCase();
 
 <style scoped>
 .metric-box {
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
     padding: 0.75rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -139,15 +139,15 @@ const getSeverityLabel = (sev) => sev.toUpperCase();
 }
 
 .metric-box .label {
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
     text-transform: uppercase;
-    color: #6c757d;
-    font-weight: 600;
+    color: var(--palette-slate-543);
+    font-weight: var(--font-weight-semibold);
 }
 
 .metric-box .value {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #212529;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--palette-slate-855);
 }
 </style>

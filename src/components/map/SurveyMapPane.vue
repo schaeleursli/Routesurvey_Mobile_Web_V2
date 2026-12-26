@@ -34,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import { paint } from '@/design-system/paint';
 import { ref, computed } from 'vue';
 import { PhCrosshairSimple, PhPlus, PhMinus } from '@phosphor-icons/vue';
 import { useSurveyReviewStore } from '@/stores/surveyReviewStore';
@@ -73,19 +74,19 @@ const mapCenter = ref<[number, number]>([0, 0]);
 const mapPoints = computed(() => {
   return store.visiblePoints.map((p) => {
     const kpis = store.kpisById[p.id];
-    let color = '#6b7280'; // Default gray
+    let color = paint.slate539; // Default gray
 
     // Color based on data KPI
     if (kpis) {
       switch (kpis.data) {
         case 'empty':
-          color = '#dc2626'; // Red
+          color = paint.red494; // Red
           break;
         case 'partial':
-          color = '#f59e0b'; // Amber
+          color = paint.amber498S92; // Amber
           break;
         case 'complete':
-          color = '#22c55e'; // Green
+          color = paint.emerald547; // Green
           break;
       }
     }
@@ -182,7 +183,7 @@ function zoomOut() {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  z-index: 1000;
+  z-index: var(--layer-1000);
 }
 
 .map-toolbar-btn {
@@ -192,12 +193,12 @@ function zoomOut() {
   width: 36px;
   height: 36px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--bg-surface);
   color: var(--text-primary);
   cursor: pointer;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  transition: all 150ms;
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
+  transition: var(--motion-all-150ms);
 }
 
 .map-toolbar-btn:hover {

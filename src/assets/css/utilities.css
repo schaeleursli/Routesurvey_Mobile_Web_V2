@@ -356,13 +356,13 @@
 /* Transition Utilities */
 /* ============================================================ */
 .transition-fast {
-    transition: all var(--transition-fast);
+    transition: var(--motion-all-fast);
 }
 
 .transition-normal {
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .transition-slow {
-    transition: all var(--transition-slow);
+    transition: var(--motion-all-slow);
 }

@@ -204,7 +204,7 @@ async function handleSave() {
     color: var(--text-primary);
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
     flex: 1;
     text-align: center;
 }

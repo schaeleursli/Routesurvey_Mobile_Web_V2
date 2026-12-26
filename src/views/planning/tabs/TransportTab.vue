@@ -120,8 +120,8 @@ function emitChange() {
 <style scoped>
 .transport-tab {
   padding: 1rem;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  background: var(--palette-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
 }
 </style>

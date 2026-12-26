@@ -86,10 +86,10 @@ const handleSubmit = async () => {
 }
 
 .form-container {
-  background: white;
+  background: var(--palette-white);
   padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a10);
 }
 
 .form-group {
@@ -99,8 +99,8 @@ const handleSubmit = async () => {
 label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #333;
-  font-weight: 500;
+  color: var(--palette-gray-800);
+  font-weight: var(--font-weight-medium);
 }
 
 input,
@@ -108,10 +108,15 @@ select,
 textarea {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 1rem;
-  transition: border-color 0.2s;
+  border: 1px solid var(--palette-gray-133);
+  border-radius: var(--radius-4px);
+  font-size: var(--font-size-1rem);
+  transition: var(--motion-border-color-200ms);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
 }
 
 input:focus,
@@ -121,31 +126,26 @@ textarea:focus {
   border-color: var(--accent);
 }
 
-textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
 .submit-btn {
   width: 100%;
   padding: 1rem;
   background: var(--accent);
-  color: white;
+  color: var(--palette-white);
   border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 500;
+  border-radius: var(--radius-4px);
+  font-size: var(--font-size-1rem);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.submit-btn:hover:not(:disabled) {
-  background: #0095d4;
+  transition: var(--motion-background-color-200ms);
 }
 
 .submit-btn:disabled {
-  background: #ccc;
+  background: var(--palette-gray-200);
   cursor: not-allowed;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--palette-sky-584);
 }
 
 @media (width <= 640px) {

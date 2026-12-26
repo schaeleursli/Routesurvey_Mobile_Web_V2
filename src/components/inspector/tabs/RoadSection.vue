@@ -218,32 +218,32 @@ async function doRefresh() {
 .road-section {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
 }
 
 .road-section__header {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .road-section__title {
   margin: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--font-size-0-875rem);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-primary);
 }
 
 .road-section__chip {
-  font-size: 0.625rem;
-  font-weight: 500;
-  padding: 2px 6px;
-  border-radius: 4px;
+  font-size: var(--font-size-0-625rem);
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-2px) var(--spacing-6px);
+  border-radius: var(--radius-4px);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .road-section__chip--edited {
@@ -257,45 +257,45 @@ async function doRefresh() {
 }
 
 .road-section__row {
-  margin-bottom: 12px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .road-section__row--display {
   background: var(--bg-muted);
-  padding: 12px;
-  border-radius: 6px;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
 }
 
 .road-section__label {
   display: block;
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: var(--font-size-0-75rem);
+  font-weight: var(--font-weight-medium);
   color: var(--text-secondary);
-  margin-bottom: 4px;
+  margin-bottom: var(--spacing-2xs);
 }
 
 .road-section__display-value {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--font-size-1rem);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-primary);
 }
 
 .road-section__helper {
   display: block;
-  font-size: 0.6875rem;
+  font-size: var(--font-size-0-6875rem);
   color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: var(--spacing-2xs);
 }
 
 .road-section__input {
   width: 100%;
-  padding: 8px 12px;
-  font-size: 0.875rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-0-875rem);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--bg-input);
   color: var(--text-primary);
-  transition: border-color 150ms;
+  transition: var(--motion-border-color-150ms);
 }
 
 .road-section__input:focus {
@@ -314,25 +314,25 @@ async function doRefresh() {
 }
 
 .road-section__ref-chip {
-  font-size: 0.75rem;
-  padding: 2px 8px;
+  font-size: var(--font-size-0-75rem);
+  padding: var(--spacing-2px) var(--spacing-xs);
   background: var(--bg-muted);
-  border-radius: 4px;
+  border-radius: var(--radius-4px);
   color: var(--text-secondary);
 }
 
 .road-section__meta {
   display: flex;
   gap: 16px;
-  font-size: 0.6875rem;
+  font-size: var(--font-size-0-6875rem);
   color: var(--text-muted);
-  margin-top: 8px;
-  margin-bottom: 12px;
+  margin-top: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
 }
 
 .road-section__actions {
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: var(--spacing-sm);
+  padding-top: var(--spacing-sm);
   border-top: 1px solid var(--border);
 }
 
@@ -340,19 +340,15 @@ async function doRefresh() {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-0-8125rem);
+  font-weight: var(--font-weight-medium);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--bg-surface);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all 150ms;
-}
-
-.road-section__btn:hover:not(:disabled) {
-  background: var(--bg-hover);
+  transition: var(--motion-all-150ms);
 }
 
 .road-section__btn:disabled {
@@ -360,9 +356,13 @@ async function doRefresh() {
   cursor: not-allowed;
 }
 
+.road-section__btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
 .road-section__btn--primary {
   background: var(--primary);
-  color: white;
+  color: var(--palette-white);
   border-color: var(--primary);
 }
 
@@ -378,31 +378,31 @@ async function doRefresh() {
 .road-section__modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--palette-black-a50);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--layer-1000);
 }
 
 .road-section__modal {
   background: var(--bg-surface);
-  border-radius: 12px;
-  padding: 24px;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
   max-width: 400px;
   width: 90%;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-offset-0-4-24) var(--palette-black-a20);
 }
 
 .road-section__modal-title {
-  margin: 0 0 8px;
-  font-size: 1.125rem;
-  font-weight: 600;
+  margin: 0 0 var(--spacing-xs);
+  font-size: var(--font-size-1-125rem);
+  font-weight: var(--font-weight-semibold);
 }
 
 .road-section__modal-body {
-  margin: 0 0 24px;
-  font-size: 0.875rem;
+  margin: 0 0 var(--spacing-lg);
+  font-size: var(--font-size-0-875rem);
   color: var(--text-secondary);
   line-height: 1.5;
 }

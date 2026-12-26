@@ -157,109 +157,109 @@ const selectSearchResult = (result) => {
 
 <style scoped>
 .route-map-example {
-    padding: 20px;
+    padding: var(--spacing-20px);
     max-width: 1200px;
     margin: 0 auto;
 }
 
 .map-section {
-    margin-bottom: 30px;
+    margin-bottom: var(--spacing-30px);
 }
 
 .controls-section {
-    margin-bottom: 30px;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    margin-bottom: var(--spacing-30px);
+    padding: var(--spacing-20px);
+    border: 1px solid var(--palette-gray-133);
+    border-radius: var(--radius-md);
 }
 
 .control-buttons {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: var(--spacing-20px);
     flex-wrap: wrap;
 }
 
 .control-buttons button {
-    padding: 8px 16px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background: white;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-4px);
+    background: var(--palette-white);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
+}
+
+.search-container button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--accent);
+    color: var(--palette-white);
+    border: none;
+    border-radius: var(--radius-4px);
+    cursor: pointer;
 }
 
 .control-buttons button:hover {
-    background: #f0f0f0;
+    background: var(--palette-gray-59);
 }
 
 .control-buttons button.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
 .route-info {
-    background: #f8f9fa;
-    padding: 15px;
-    border-radius: 4px;
+    background: var(--palette-slate-24);
+    padding: var(--spacing-15px);
+    border-radius: var(--radius-4px);
 }
 
 .route-info p {
-    margin: 5px 0;
+    margin: var(--spacing-5px) 0;
 }
 
 .search-section {
-    margin-bottom: 30px;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    margin-bottom: var(--spacing-30px);
+    padding: var(--spacing-20px);
+    border: 1px solid var(--palette-gray-133);
+    border-radius: var(--radius-md);
 }
 
 .search-container {
     display: flex;
     gap: 10px;
-    margin-bottom: 15px;
+    margin-bottom: var(--spacing-15px);
 }
 
 .search-input {
     flex: 1;
-    padding: 8px 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.search-container button {
-    padding: 8px 16px;
-    background: var(--accent);
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-base);
 }
 
 .search-container button:disabled {
-    background: #ccc;
+    background: var(--palette-gray-200);
     cursor: not-allowed;
 }
 
 .search-results {
     max-height: 200px;
     overflow-y: auto;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+    border: 1px solid var(--palette-gray-133);
+    border-radius: var(--radius-4px);
 }
 
 .search-result {
-    padding: 10px;
-    border-bottom: 1px solid #eee;
+    padding: var(--spacing-10px);
+    border-bottom: 1px solid var(--palette-gray-67);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
 .search-result:hover {
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
 }
 
 .search-result:last-child {
@@ -267,18 +267,18 @@ const selectSearchResult = (result) => {
 }
 
 .result-name {
-    font-weight: 500;
-    margin-bottom: 2px;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-2px);
 }
 
 .result-type {
-    font-size: 12px;
-    color: #666;
+    font-size: var(--font-size-xs);
+    color: var(--palette-gray-600);
 }
 
 h2,
 h3 {
-    color: #333;
-    margin-bottom: 15px;
+    color: var(--palette-gray-800);
+    margin-bottom: var(--spacing-15px);
 }
 </style>

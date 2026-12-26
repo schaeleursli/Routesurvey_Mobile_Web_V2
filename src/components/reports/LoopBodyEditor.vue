@@ -414,16 +414,16 @@ function getVariableIcon(title) {
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 2100;
+    z-index: var(--layer-2100);
 }
 
 .loop-body-editor-modal {
     background: var(--bg-surface);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     width: 90%;
     max-width: 1200px;
@@ -443,15 +443,15 @@ function getVariableIcon(title) {
 
 .modal-title {
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .btn-close {
     background: none;
     border: none;
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
     color: var(--text-secondary);
     cursor: pointer;
     padding: 0;
@@ -460,8 +460,8 @@ function getVariableIcon(title) {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-close:hover {
@@ -490,7 +490,7 @@ function getVariableIcon(title) {
 .variable-library-sidebar {
     width: 300px;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
     display: flex;
     flex-direction: column;
@@ -500,7 +500,7 @@ function getVariableIcon(title) {
 
 .sidebar-title {
     padding: var(--spacing-sm);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     border-bottom: 1px solid var(--border);
     background: var(--bg-elevated);
@@ -532,7 +532,7 @@ function getVariableIcon(title) {
 
 .library-tabs::-webkit-scrollbar-thumb {
     background-color: var(--text-secondary);
-    border-radius: 2px;
+    border-radius: var(--radius-2px);
 }
 
 .library-tabs::-webkit-scrollbar-thumb:hover {
@@ -543,13 +543,13 @@ function getVariableIcon(title) {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 12px;
+    padding: var(--spacing-6px) var(--spacing-sm);
     background: none;
     border: none;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     cursor: pointer;
-    transition: all var(--transition-normal);
-    font-size: 12px;
+    transition: var(--motion-all-normal);
+    font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
     white-space: nowrap;
@@ -570,7 +570,7 @@ function getVariableIcon(title) {
 }
 
 .tab-button i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .tab-content {
@@ -602,7 +602,7 @@ function getVariableIcon(title) {
 
 .group-blocks::-webkit-scrollbar-thumb {
     background-color: var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-3px);
 }
 
 .group-blocks::-webkit-scrollbar-thumb:hover {
@@ -616,9 +616,9 @@ function getVariableIcon(title) {
     padding: var(--spacing-sm) var(--spacing-md);
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     cursor: grab;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     user-select: none;
 }
 
@@ -634,17 +634,17 @@ function getVariableIcon(title) {
 }
 
 .library-block i {
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     color: var(--accent);
     width: 24px;
     text-align: center;
 }
 
 .library-block span {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
-    font-weight: 500;
-    line-height: 1.3;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-1-3);
     overflow-wrap: break-word;
 }
 
@@ -657,9 +657,9 @@ function getVariableIcon(title) {
 
 .editor-label {
     margin-bottom: var(--spacing-xs);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .modal-footer {

@@ -24,6 +24,6 @@ onMounted(() => {
   min-height: 100vh;
   background: var(--color-background);
   color: var(--color-text);
-  transition: background-color 0.3s, color 0.3s;
+  transition: var(--motion-background-color-300ms-color-300ms);
 }
 </style>

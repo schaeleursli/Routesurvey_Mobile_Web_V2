@@ -170,7 +170,7 @@ onUnmounted(() => {
         linear-gradient(to right, var(--border) 1px, transparent 1px),
         linear-gradient(to bottom, var(--border) 1px, transparent 1px);
     opacity: 0.3; /* Very subtle */
-    /* animation: driftGrid 60s linear infinite; */
+    /* animation: drift-grid 60s linear infinite; */
 }
 
 .network-svg {
@@ -183,13 +183,13 @@ onUnmounted(() => {
 
 .node-circle {
     fill: var(--text-secondary);
-    transition: fill 0.3s, r 0.3s;
+    transition: var(--motion-fill-300ms-r-300ms);
     opacity: 0.6;
 }
 
 .node-active {
     fill: var(--accent);
-    r: 4; /* Grow when near mouse */
+    r: 4px; /* Grow when near mouse */
     opacity: 1;
 }
 
@@ -200,7 +200,7 @@ onUnmounted(() => {
 }
 
 /* Animations */
-@keyframes driftGrid {
+@keyframes drift-grid {
     0% { transform: translate(0, 0); }
     100% { transform: translate(-40px, -40px); }
 }

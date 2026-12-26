@@ -296,13 +296,13 @@ onUnmounted(async () => {
     max-width: 400px;
     padding: 2rem;
     background: var(--bg-surface);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
 }
 
 .no-reports-content i {
-    font-size: 3.5rem;
+    font-size: var(--font-size-3-5rem);
     color: var(--accent);
     opacity: 0.5;
     margin-bottom: 0.5rem;
@@ -310,8 +310,8 @@ onUnmounted(async () => {
 
 .no-reports-content h3 {
     color: var(--text-primary);
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-semibold);
     margin: 0;
 }
 
@@ -334,9 +334,9 @@ onUnmounted(async () => {
 
 .report-title {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -345,13 +345,13 @@ onUnmounted(async () => {
 
 .report-version {
     color: var(--text-secondary);
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: var(--font-size-0-875rem);
+    font-weight: var(--font-weight-medium);
 }
 
 .report-date {
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     display: flex;
     align-items: center;
     white-space: nowrap;
@@ -374,9 +374,9 @@ onUnmounted(async () => {
     display: inline-flex;
     align-items: center;
     padding: 0.25rem 0.75rem;
-    border-radius: 1rem;
-    font-size: 0.875rem;
-    font-weight: 500;
+    border-radius: var(--radius-1rem);
+    font-size: var(--font-size-0-875rem);
+    font-weight: var(--font-weight-medium);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -388,21 +388,21 @@ onUnmounted(async () => {
 }
 
 .report-status.completed {
-    background-color: rgb(0 179 134 / 10%);
+    background-color: var(--palette-teal-649-a10);
     color: var(--success);
-    border: 1px solid rgb(0 179 134 / 20%);
+    border: 1px solid var(--palette-teal-649-a20);
 }
 
 .report-status.processing {
-    background-color: rgb(243 156 18 / 10%);
+    background-color: var(--palette-amber-488-a10);
     color: var(--warning);
-    border: 1px solid rgb(243 156 18 / 20%);
+    border: 1px solid var(--palette-amber-488-a20);
 }
 
 .report-status.failed {
-    background-color: rgb(232 62 140 / 10%);
+    background-color: var(--palette-rose-424-a10);
     color: var(--error);
-    border: 1px solid rgb(232 62 140 / 20%);
+    border: 1px solid var(--palette-rose-424-a20);
 }
 
 .report-actions {

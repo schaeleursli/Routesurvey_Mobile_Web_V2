@@ -22,7 +22,7 @@ import MarketingHero from './MarketingHero.vue';
 .auth-shell {
     display: flex;
     min-height: 100vh;
-    background: var(--bg-surface, #fff);
+    background: var(--bg-surface, var(--palette-white));
 }
 
 .marketing-side {
@@ -32,7 +32,7 @@ import MarketingHero from './MarketingHero.vue';
 
 .form-side {
     flex: 1;
-    background: var(--bg-surface, #fff);
+    background: var(--bg-surface, var(--palette-white));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -66,12 +66,12 @@ import MarketingHero from './MarketingHero.vue';
     }
 
     .auth-shell {
-        background: var(--bg-base, #f8f9fa);
+        background: var(--bg-base, var(--palette-slate-24));
     }
 
     .form-side {
         max-width: 50%;
-        background: var(--bg-surface, #fff);
+        background: var(--bg-surface, var(--palette-white));
     }
 }
 </style>

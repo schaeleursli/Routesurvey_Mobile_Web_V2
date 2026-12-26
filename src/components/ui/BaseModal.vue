@@ -91,13 +91,13 @@ onUnmounted(() => {
 .base-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
-    z-index: 10000;
+    background: var(--palette-black-a50);
+    z-index: var(--layer-10000);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: var(--spacing-md);
-    animation: fadeIn var(--transition-normal) ease;
+    animation: fade-in var(--transition-normal) ease;
 }
 
 .base-modal-backdrop:has(.base-modal--fullscreen) {
@@ -115,7 +115,7 @@ onUnmounted(() => {
     overflow: hidden;
 
     /* Use the global standard slideUp with a nice spring-like easing */
-    animation: slideUp var(--transition-slow) cubic-bezier(0.16, 1, 0.3, 1);
+    animation: slide-up var(--transition-slow) cubic-bezier(0.16, 1, 0.3, 1);
     border: 1px solid var(--border);
 }
 
@@ -169,7 +169,7 @@ onUnmounted(() => {
     color: var(--text-primary);
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .base-modal-close {
@@ -182,7 +182,7 @@ onUnmounted(() => {
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-sm);
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     width: 32px;
     height: 32px;
     flex-shrink: 0;
@@ -194,7 +194,7 @@ onUnmounted(() => {
 }
 
 .base-modal-close i {
-    font-size: 18px;
+    font-size: var(--font-size-xl);
 }
 
 .base-modal-body {

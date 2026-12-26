@@ -691,7 +691,7 @@ export default {
     top: 50%;
     transform: translateY(-50%);
     color: var(--text-secondary);
-    font-family: 'Bootstrap Icons';
+    font-family: var(--font-family-bootstrap-icons);
 }
 
 .filter-field {
@@ -731,7 +731,7 @@ export default {
 }
 
 .empty-state__icon {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     color: var(--text-secondary);
     margin-bottom: var(--spacing-lg);
 }
@@ -753,7 +753,7 @@ export default {
 /* Request Item */
 .request-item {
     border-bottom: 1px solid var(--border);
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .request-item:hover {
@@ -763,13 +763,13 @@ export default {
 .request-avatar {
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
     flex-shrink: 0;
 }
 
@@ -789,7 +789,7 @@ export default {
 }
 
 .meta-item i {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
 }
 
@@ -842,7 +842,7 @@ export default {
 }
 
 .action-btn--success:hover {
-    background: rgb(0 179 134 / 10%);
+    background: var(--palette-teal-649-a10);
 }
 
 .action-btn--danger {
@@ -850,7 +850,7 @@ export default {
 }
 
 .action-btn--danger:hover {
-    background: rgb(232 62 140 / 10%);
+    background: var(--palette-rose-424-a10);
 }
 
 .action-btn--warning {
@@ -858,7 +858,7 @@ export default {
 }
 
 .action-btn--warning:hover {
-    background: rgb(243 156 18 / 10%);
+    background: var(--palette-amber-488-a10);
 }
 
 .action-btn--info {
@@ -866,7 +866,7 @@ export default {
 }
 
 .action-btn--info:hover {
-    background: rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a10);
 }
 
 /* Pagination Footer */
@@ -985,7 +985,7 @@ export default {
     font-size: var(--font-size-sm);
     text-align: right;
     max-width: 60%;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 /* Status Update Panel */

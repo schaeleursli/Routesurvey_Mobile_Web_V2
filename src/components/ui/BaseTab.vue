@@ -49,7 +49,7 @@ const handleClick = (event) => {
     border: none;
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     white-space: nowrap;
     min-width: fit-content;
     position: relative;
@@ -72,7 +72,7 @@ const handleClick = (event) => {
 }
 
 .base-tab__icon {
-    font-size: 1em;
+    font-size: var(--font-size-1em);
 }
 
 .base-tab__text {
@@ -96,7 +96,7 @@ const handleClick = (event) => {
     }
 
     .base-tab__icon {
-        font-size: 0.9em;
+        font-size: var(--font-size-0-9em);
     }
 }
 </style>

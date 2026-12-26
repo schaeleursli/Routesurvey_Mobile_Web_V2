@@ -184,21 +184,21 @@ async function rematerialize() {
 
 .item-header h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--font-size-lg);
 }
 
 .category-badge {
-  padding: 2px 8px;
+  padding: var(--spacing-2px) var(--spacing-sm);
   background: var(--color-primary);
-  color: white;
+  color: var(--palette-white);
   border-radius: var(--radius-sm);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }
 
 .item-body {
   display: flex;
   gap: var(--spacing-md);
-  font-size: 14px;
+  font-size: var(--font-size-base);
   color: var(--color-text-secondary);
 }
 
@@ -235,8 +235,8 @@ async function rematerialize() {
 }
 
 .form-group label {
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
 }
 
 .form-input,
@@ -250,8 +250,8 @@ async function rematerialize() {
 }
 
 .json-editor {
-  font-family: 'Courier New', monospace;
-  font-size: 12px;
+  font-family: var(--font-family-courier-new);
+  font-size: var(--font-size-xs);
 }
 
 .override-section h5 {

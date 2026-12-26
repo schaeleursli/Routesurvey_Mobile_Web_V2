@@ -230,11 +230,11 @@ function formatClearance(value: number): string {
 }
 
 .table-danger {
-  background-color: #f8d7da !important;
+  background-color: var(--palette-red-92) !important;
 }
 
 .table-danger:hover {
-  background-color: #f1c2c6 !important;
+  background-color: var(--palette-red-147) !important;
 }
 
 code {

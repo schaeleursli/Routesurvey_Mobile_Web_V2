@@ -56,11 +56,11 @@ const handleSubmit = () => {
 .users-admin__modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1050;
+    z-index: var(--layer-1050);
     padding: var(--spacing-lg);
     backdrop-filter: blur(4px);
 }
@@ -89,8 +89,8 @@ const handleSubmit = () => {
 
 .users-admin__modal-title {
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 

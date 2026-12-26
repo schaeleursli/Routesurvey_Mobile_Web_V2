@@ -12,7 +12,7 @@
             refY="3.5"
             orient="auto"
           >
-            <polygon points="0 0, 10 3.5, 0 7" :fill="overlay.color || '#ff0000'" />
+            <polygon points="0 0, 10 3.5, 0 7" :fill="overlay.color || paint.red500" />
           </marker>
         </defs>
         <line
@@ -20,7 +20,7 @@
           :y1="overlay.y1"
           :x2="overlay.x2"
           :y2="overlay.y2"
-          :stroke="overlay.color || '#ff0000'"
+          :stroke="overlay.color || paint.red500"
           :stroke-width="overlay.strokeWidth || 2"
           :marker-end="`url(#arrowhead-${index})`"
         />
@@ -33,7 +33,7 @@
           :y1="overlay.y1"
           :x2="overlay.x2"
           :y2="overlay.y2"
-          :stroke="overlay.color || '#ff0000'"
+          :stroke="overlay.color || paint.red500"
           :stroke-width="overlay.strokeWidth || 2"
         />
       </template>
@@ -45,7 +45,7 @@
           :y="overlay.y"
           :width="overlay.width"
           :height="overlay.height"
-          :stroke="overlay.color || '#ff0000'"
+          :stroke="overlay.color || paint.red500"
           :stroke-width="overlay.strokeWidth || 2"
           fill="none"
         />
@@ -57,7 +57,7 @@
           :cx="overlay.cx"
           :cy="overlay.cy"
           :r="overlay.r"
-          :stroke="overlay.color || '#ff0000'"
+          :stroke="overlay.color || paint.red500"
           :stroke-width="overlay.strokeWidth || 2"
           fill="none"
         />
@@ -68,7 +68,7 @@
         <text
           :x="overlay.x"
           :y="overlay.y"
-          :fill="overlay.color || '#ff0000'"
+          :fill="overlay.color || paint.red500"
           :font-size="overlay.fontSize || 4"
           font-family="sans-serif"
         >
@@ -80,7 +80,7 @@
       <template v-else-if="overlay.type === 'path'">
         <path
           :d="overlay.d"
-          :stroke="overlay.color || '#ff0000'"
+          :stroke="overlay.color || paint.red500"
           :stroke-width="overlay.strokeWidth || 2"
           fill="none"
           stroke-linecap="round"
@@ -92,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import { paint } from '@/design-system/paint';
 // Overlay types (matching mobile app overlay format)
 import type { Overlay } from '@/lib/surveyCore';
 

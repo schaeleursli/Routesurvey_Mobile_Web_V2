@@ -157,7 +157,7 @@
                             
                             <!-- Validation Status -->
                             <div v-if="showValidationSummary" class="validation-summary mt-2">
-                                <i :class="validationSummary.icon" :style="{ color: validationSummary.color }"></i>
+                                <i :class="validationSummary.icon" :style="ink(validationSummary.color)"></i>
                                 <span>{{ validationSummary.message }}</span>
                             </div>
                             
@@ -436,6 +436,7 @@
 </template>
 
 <script setup>
+import { ink } from '@/design-system/paint';
 import { ref, inject, onMounted, onBeforeUnmount, computed } from "vue";
 import { useRouter, useRoute, onBeforeRouteLeave } from "vue-router";
 import { usePlannedRoutes } from "@/composables/usePlannedRoutes";
@@ -1391,9 +1392,9 @@ const mapHeight = computed(() => {
 }
 
 .main-panel :deep(.base-panel__title h4) {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-1-3);
     margin: 0;
 }
 
@@ -1412,7 +1413,6 @@ const mapHeight = computed(() => {
     margin-left: auto;
 }
 
-
 .right-sidebar {
     width: 380px;
     background: var(--bg-base);
@@ -1422,7 +1422,7 @@ const mapHeight = computed(() => {
     flex-direction: column;
     overflow: hidden;
     position: relative;
-    transition: width 0.3s ease, flex 0.3s ease;
+    transition: var(--motion-width-300ms-flex-300ms);
 }
 
 .right-sidebar.collapsed {
@@ -1443,18 +1443,18 @@ const mapHeight = computed(() => {
     top: 50%;
     transform: translateY(-50%);
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    border-radius: 6px 0 0 6px;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
     width: 24px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 10;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
-    transition: all 0.3s ease;
+    z-index: var(--layer-10);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a15);
+    transition: var(--motion-all-300ms);
     padding: 0;
 }
 
@@ -1468,7 +1468,7 @@ const mapHeight = computed(() => {
 
 .sidebar-toggle-btn.sidebar-collapsed:hover {
     background: var(--accent-hover);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a20);
 }
 
 .sidebar-header {
@@ -1533,12 +1533,12 @@ const mapHeight = computed(() => {
     border: none;
     border-radius: 0;
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     white-space: nowrap;
     min-width: fit-content;
     position: relative;
     flex-shrink: 0;
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
     text-align: center;
     margin: 0;
 }
@@ -1556,7 +1556,7 @@ const mapHeight = computed(() => {
 
 .sidebar-tab__icon {
     font-size: var(--font-size-xs);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .sidebar-header-actions {
@@ -1569,14 +1569,14 @@ const mapHeight = computed(() => {
     background: transparent;
     color: var(--text-primary);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: var(--motion-background-color-200ms);
     flex-shrink: 0;
 }
 
@@ -1586,21 +1586,21 @@ const mapHeight = computed(() => {
 }
 
 .sidebar-expand-btn i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .sidebar-close-btn {
     background: transparent;
     color: var(--text-primary);
     border: none;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: var(--motion-background-color-200ms);
     flex-shrink: 0;
 }
 
@@ -1610,14 +1610,13 @@ const mapHeight = computed(() => {
 }
 
 .sidebar-close-btn i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .sidebar-toggle-btn i {
-    font-size: 10px;
+    font-size: var(--font-size-10px);
     line-height: 1;
 }
-
 
 .sidebar-card {
     height: 100%;
@@ -1665,7 +1664,7 @@ const mapHeight = computed(() => {
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--letter-spacing-normal);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .footer-actions {
@@ -1679,8 +1678,6 @@ const mapHeight = computed(() => {
     min-height: 600px;
     position: relative;
     background: var(--bg-elevated);
-
-    /* border-radius: 8px; */
     border: 1px solid var(--border);
     overflow: hidden;
 }
@@ -1688,18 +1685,16 @@ const mapHeight = computed(() => {
 .map-container :deep(.leaflet-container) {
     height: 100% !important;
     width: 100% !important;
-
-    /* border-radius: 8px; */
 }
 
 .map-container :deep(.leaflet-map-pane),
 .map-container :deep(.leaflet-tile-pane),
 .map-container :deep(.leaflet-overlay-pane) {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .map-container :deep(.leaflet-control-container) {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .planned-route-form {
@@ -1790,7 +1785,7 @@ const mapHeight = computed(() => {
     color: var(--text-secondary);
     font-size: var(--font-size-sm);
     text-align: right;
-    word-break: break-word;
+    overflow-wrap: anywhere;
     flex: 1;
 }
 
@@ -1824,7 +1819,6 @@ const mapHeight = computed(() => {
     font-size: var(--font-size-sm);
 }
 
-
 .form-section {
     margin-bottom: 0.75rem;
 }
@@ -1836,9 +1830,9 @@ const mapHeight = computed(() => {
 .form-section-title {
     margin: 0 0 0.75rem;
     color: var(--text-primary);
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0%;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-0pct);
     border-bottom: 2px solid var(--accent);
     padding-bottom: 0.375rem;
 }
@@ -1878,7 +1872,7 @@ const mapHeight = computed(() => {
     font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 /* Dimensions group - inline layout */
@@ -1900,10 +1894,10 @@ const mapHeight = computed(() => {
 
 .form-group label,
 .form-group-compact label {
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
-    font-size: 12px;
-    letter-spacing: 0.2%;
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-0-2pct);
     margin-bottom: 0;
 }
 
@@ -1911,19 +1905,19 @@ const mapHeight = computed(() => {
     width: 100%;
     padding: 0.375rem 0.625rem;
     border: 1px solid var(--border);
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: 400;
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
     background: var(--bg-surface);
     color: var(--text-primary);
-    transition: all 0.2s ease;
-    line-height: 1.4;
+    transition: var(--motion-all-200ms);
+    line-height: var(--line-height-1-4);
 }
 
 .form-control:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--palette-route-blue-a10);
 }
 
 .form-control::placeholder {
@@ -1941,7 +1935,7 @@ const mapHeight = computed(() => {
     flex: 1;
     width: auto;
     min-width: 0;
-    border-radius: 4px 0 0 4px;
+    border-radius: var(--radius-4px) 0 0 var(--radius-4px);
     border-right: none;
 }
 
@@ -1950,13 +1944,13 @@ const mapHeight = computed(() => {
     align-items: center;
     justify-content: center;
     padding: 0.375rem 0.625rem;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-left: none;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 var(--radius-4px) var(--radius-4px) 0;
     white-space: nowrap;
     flex-shrink: 0;
     text-transform: uppercase;
@@ -1970,13 +1964,12 @@ const mapHeight = computed(() => {
     border-color: var(--accent);
 }
 
-
 .loading-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: var(--spacing-40px);
 }
 
 .error-container {
@@ -1984,24 +1977,24 @@ const mapHeight = computed(() => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: var(--spacing-40px);
     text-align: center;
     color: var(--text-secondary);
 }
 
 .error-container i {
-    font-size: 48px;
-    margin-bottom: 16px;
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--spacing-md);
     color: var(--error);
 }
 
 .error-container h3 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--spacing-xs);
     color: var(--text-primary);
 }
 
 .error-container p {
-    margin: 0 0 20px;
+    margin: 0 0 var(--spacing-20px);
     max-width: 400px;
 }
 
@@ -2061,7 +2054,6 @@ const mapHeight = computed(() => {
     .center-content :deep(.base-panel__header-main) {
         width: 100%;
     }
-
 
     .right-sidebar {
         width: 100%;
@@ -2142,7 +2134,6 @@ const mapHeight = computed(() => {
         width: 100%;
     }
 
-
     .sidebar-toggle-btn {
         display: none;
     }
@@ -2170,48 +2161,13 @@ const mapHeight = computed(() => {
 
     /* Make sidebar always visible and below main panel */
     .right-sidebar {
-        width: 100% !important;
         max-width: 100% !important;
         flex: 0 0 auto;
-        max-height: calc(50vh - 1rem);
         height: calc(50vh - 1rem);
         margin-top: 0.5rem;
         display: flex;
         flex-direction: column;
         overflow: hidden;
-    }
-
-    .right-sidebar.collapsed {
-        width: 100% !important;
-        height: calc(50vh - 1rem) !important;
-        max-height: calc(50vh - 1rem) !important;
-        overflow: hidden;
-    }
-
-    .right-sidebar.expanded {
-        flex: 0 0 auto;
-        width: 100% !important;
-    }
-
-    /* Force sidebar card to be visible on smaller screens */
-    .right-sidebar .sidebar-card {
-        display: flex !important;
-        height: 100%;
-        max-height: 100%;
-        overflow: hidden;
-    }
-
-    /* Ensure BaseCard content allows scrolling */
-    .right-sidebar .sidebar-card :deep(.base-card__content) {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        overflow: hidden;
-        padding: 0;
-    }
-
-    .right-sidebar {
         width: 100% !important;
         max-height: none;
         overflow-y: auto;
@@ -2224,11 +2180,33 @@ const mapHeight = computed(() => {
     }
 
     .right-sidebar.collapsed {
+        height: calc(50vh - 1rem) !important;
+        max-height: calc(50vh - 1rem) !important;
+        overflow: hidden;
         width: 100% !important;
     }
 
+    .right-sidebar.expanded {
+        flex: 0 0 auto;
+        width: 100% !important;
+    }
+
+    /* Force sidebar card to be visible on smaller screens */
     .right-sidebar .sidebar-card {
+        height: 100%;
+        max-height: 100%;
+        overflow: hidden;
         display: block !important;
+    }
+
+    /* Ensure BaseCard content allows scrolling */
+    .right-sidebar .sidebar-card :deep(.base-card__content) {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+        padding: 0;
     }
 
     .right-sidebar::-webkit-scrollbar {
@@ -2252,7 +2230,7 @@ const mapHeight = computed(() => {
 
     .form-control {
         padding: 0.5rem 0.75rem;
-        font-size: 14px;
+        font-size: var(--font-size-base);
     }
 
     /* Stack dimensions vertically on small screens */
@@ -2273,26 +2251,26 @@ const mapHeight = computed(() => {
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
     padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    transition: all 0.2s ease;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .save-status.saving {
     color: var(--accent);
-    background: rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a10);
 }
 
 .save-status.unsaved {
-    color: #ff9800;
-    background: rgb(255 152 0 / 10%);
+    color: var(--palette-amber-500-s100);
+    background: var(--palette-amber-500-s100-a10);
 }
 
 .save-status.saved {
-    color: #4caf50;
-    background: rgb(76 175 80 / 10%);
+    color: var(--palette-green-508);
+    background: var(--palette-green-508-a10);
 }
 
 .save-status.not-saved {
@@ -2301,7 +2279,13 @@ const mapHeight = computed(() => {
 }
 
 .save-status i {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
+}
+
+.template-empty i {
+    font-size: var(--font-size-4em);
+    margin-bottom: var(--spacing-md);
+    opacity: 0.5;
 }
 
 .save-status.saving i {
@@ -2347,7 +2331,7 @@ const mapHeight = computed(() => {
     cursor: pointer;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
-    transition: all var(--transition-fast);
+    transition: var(--motion-all-fast);
     color: var(--text-primary);
 }
 
@@ -2361,7 +2345,7 @@ const mapHeight = computed(() => {
 
 .action-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
@@ -2379,12 +2363,12 @@ const mapHeight = computed(() => {
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     min-width: 200px;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     padding: var(--spacing-xs);
-    animation: dropdownSlide 0.2s ease-out;
+    animation: dropdown-slide 0.2s ease-out;
 }
 
-@keyframes dropdownSlide {
+@keyframes dropdown-slide {
     from {
         opacity: 0;
         transform: translateY(-8px);
@@ -2406,7 +2390,7 @@ const mapHeight = computed(() => {
     width: 100%;
     text-align: left;
     cursor: pointer;
-    transition: background-color var(--transition-fast);
+    transition: var(--motion-background-color-fast);
     font-size: var(--font-size-sm);
     color: var(--text-primary);
 }
@@ -2451,7 +2435,7 @@ const mapHeight = computed(() => {
     cursor: pointer;
     font-weight: var(--font-weight-medium);
     font-size: var(--font-size-md);
-    transition: all var(--transition-fast);
+    transition: var(--motion-all-fast);
     color: var(--text-secondary);
 }
 
@@ -2478,7 +2462,7 @@ const mapHeight = computed(() => {
     border: 2px solid var(--border);
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: all var(--transition-fast);
+    transition: var(--motion-all-fast);
 }
 
 .template-card:hover {
@@ -2500,7 +2484,7 @@ const mapHeight = computed(() => {
     font-size: var(--font-size-md);
     color: var(--text-primary);
     flex: 1;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 .template-delete {
@@ -2509,13 +2493,13 @@ const mapHeight = computed(() => {
     padding: var(--spacing-xs);
     cursor: pointer;
     color: var(--text-secondary);
-    transition: all var(--transition-fast);
+    transition: var(--motion-all-fast);
     border-radius: var(--radius-sm);
 }
 
 .template-delete:hover {
     color: var(--error);
-    background: rgb(255 0 0 / 10%);
+    background: var(--palette-red-500-a10);
 }
 
 .template-description {
@@ -2559,12 +2543,6 @@ const mapHeight = computed(() => {
     text-align: center;
 }
 
-.template-empty i {
-    font-size: 4em;
-    margin-bottom: var(--spacing-md);
-    opacity: 0.5;
-}
-
 .template-save-form {
     padding: var(--spacing-md) 0;
 }
@@ -2590,6 +2568,5 @@ const mapHeight = computed(() => {
         justify-content: center;
     }
 }
-
 
 </style>

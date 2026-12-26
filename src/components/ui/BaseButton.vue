@@ -5,13 +5,11 @@
         `base-button--${size}`,
         { 'base-button--disabled': disabled }
     ]" :disabled="disabled" @click="handleClick">
-        <i v-if="leftIcon" :class="leftIcon" class="base-button__icon base-button__icon--left"
-            style="padding-right: 8px;"></i>
+        <i v-if="leftIcon" :class="leftIcon" class="base-button__icon base-button__icon--left leading-icon"></i>
         <span v-if="$slots.default" class="base-button__text">
             <slot></slot>
         </span>
-        <i v-if="rightIcon" :class="rightIcon" class="base-button__icon base-button__icon--right"
-            style="padding-left: 8px;"></i>
+        <i v-if="rightIcon" :class="rightIcon" class="base-button__icon base-button__icon--right trailing-icon"></i>
     </button>
 </template>
 
@@ -51,6 +49,14 @@ const handleClick = (event) => {
 </script>
 
 <style scoped>
+.leading-icon {
+    padding-right: var(--spacing-xs);
+}
+
+.trailing-icon {
+    padding-left: var(--spacing-xs);
+}
+
 /* Design System variables are now global - see /src/assets/css/design-system.css */
 
 .base-button {
@@ -60,9 +66,9 @@ const handleClick = (event) => {
     gap: 0.375rem;
     border: none;
     border-radius: var(--radius-md);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     text-decoration: none;
     white-space: nowrap;
 }
@@ -70,7 +76,7 @@ const handleClick = (event) => {
 /* Button Variants */
 .base-button--primary {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .base-button--primary:hover:not(.base-button--disabled) {
@@ -93,12 +99,12 @@ const handleClick = (event) => {
 }
 
 .base-button--ghost:hover:not(.base-button--disabled) {
-    background: rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a10);
 }
 
 .base-button--danger {
     background: var(--error);
-    color: white;
+    color: var(--palette-white);
 }
 
 .base-button--danger:hover:not(.base-button--disabled) {
@@ -108,20 +114,20 @@ const handleClick = (event) => {
 /* Button Sizes */
 .base-button--small {
     padding: 0.375rem 0.625rem;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     min-height: 1.75rem;
     gap: 0.25rem;
 }
 
 .base-button--medium {
     padding: 0.75rem 1rem;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     min-height: 2.5rem;
 }
 
 .base-button--large {
     padding: 1rem 1.5rem;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     min-height: 3rem;
 }
 
@@ -132,7 +138,7 @@ const handleClick = (event) => {
 }
 
 .base-button__icon {
-    font-size: 1em;
+    font-size: var(--font-size-1em);
 }
 
 .base-button__icon--left {

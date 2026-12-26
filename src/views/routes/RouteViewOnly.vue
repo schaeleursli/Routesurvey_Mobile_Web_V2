@@ -204,7 +204,7 @@
                     <div v-if="activeSidebarTab === 'screenshots'" class="screenshots-content">
                         <div v-if="screenshots.length === 0" class="no-screenshots">
                             <div class="text-center py-4">
-                                <i class="bi bi-images text-muted" style="font-size: 2rem;"></i>
+                                <i class="bi bi-images text-muted empty-image-icon"></i>
                                 <p class="text-muted mt-2 small">No screenshots yet</p>
                             </div>
                         </div>
@@ -1147,6 +1147,10 @@ const handleLayoutSidebarToggle = () => {
 </script>
 
 <style scoped>
+.empty-image-icon {
+    font-size: var(--font-size-2rem);
+}
+
 /* Map styles now handled by RouteMapViewer component */
 
 .route-viewer-new {
@@ -1190,24 +1194,18 @@ const handleLayoutSidebarToggle = () => {
 .edit-mode-actions {
     display: flex;
     gap: 0.5rem;
-    align-items: right;
+    align-items: flex-end;
     flex-wrap: wrap;
 }
 
-.view-toggle {
-    display: flex;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 0.375rem;
-    overflow: hidden;
-}
-
-/* View toggle styles - now handled by BaseButton components */
 .view-toggle {
     display: flex;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     overflow: hidden;
 }
+
+/* View toggle styles - now handled by BaseButton components */
 
 .main-content {
     flex: 1;
@@ -1228,8 +1226,8 @@ const handleLayoutSidebarToggle = () => {
     background: var(--bg-surface);
     border-right: 1px solid var(--border);
     transform: translateX(-100%);
-    transition: transform var(--transition-slow);
-    z-index: 1000;
+    transition: var(--motion-transform-slow);
+    z-index: var(--layer-1000);
     overflow-y: auto;
 }
 
@@ -1243,15 +1241,15 @@ const handleLayoutSidebarToggle = () => {
     left: 0;
     transform: translateY(-50%);
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     padding: var(--spacing-xs) var(--spacing-2xs);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     cursor: pointer;
-    z-index: 1001;
+    z-index: var(--layer-1001);
     writing-mode: vertical-rl;
     text-orientation: mixed;
     font-size: var(--font-size-xs);
-    transition: all var(--transition-slow);
+    transition: var(--motion-all-slow);
 }
 
 .sidebar-toggle:hover {
@@ -1285,11 +1283,9 @@ const handleLayoutSidebarToggle = () => {
     border-radius: var(--radius-sm);
     background: var(--bs-tertiary-bg);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     border: 1px solid var(--bs-border-color);
 }
-
-
 
 .route-point:hover {
     background: var(--bs-secondary-bg);
@@ -1303,28 +1299,36 @@ const handleLayoutSidebarToggle = () => {
 
 /* Custom marker styles - following PlannedRouteMapRefactored structure */
 .custom-icon:not(.route-point) {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
 
     /* Circular instead of teardrop */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #333B56;
-    font-weight: bold;
-    font-size: 12px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 2px solid #333B56;
-    background-color: #f8f9fa;
 
     /* Light gray background */
+
+    /* Circular instead of teardrop */
+
+    /* Light gray background */
+    background-color: var(--palette-slate-24) !important;
+
+    /* Light gray background */
+    border-radius: var(--radius-50pct) !important;
+
+    /* Circular instead of teardrop */
+    width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--palette-route-navy) !important;
+    font-weight: var(--font-weight-bold) !important;
+    font-size: var(--font-size-xs) !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
+    border: 3px solid var(--palette-route-navy) !important;
 }
 
 .point-indicator {
     width: 12px;
     height: 12px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     margin-right: 1rem;
 }
 
@@ -1341,15 +1345,15 @@ const handleLayoutSidebarToggle = () => {
 }
 
 .point-label {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-body-color);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     text-align: left;
 }
 
 .point-location {
     color: var(--bs-secondary-color);
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
 }
 
 .obstructions-list {
@@ -1363,7 +1367,7 @@ const handleLayoutSidebarToggle = () => {
     margin-bottom: var(--spacing-xs);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     border: 1px solid var(--bs-border-color);
 }
 
@@ -1375,7 +1379,7 @@ const handleLayoutSidebarToggle = () => {
 }
 
 .obstruction-item.active {
-    background: rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a10);
     border-color: var(--accent);
 }
 
@@ -1385,7 +1389,7 @@ const handleLayoutSidebarToggle = () => {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #fff;
+    background: var(--palette-white);
     border-radius: var(--radius-sm);
     margin-right: var(--spacing-xs);
     color: var(--text-secondary);
@@ -1394,12 +1398,12 @@ const handleLayoutSidebarToggle = () => {
 
 /* Dark mode: grey background */
 [data-bs-theme="dark"] .obstruction-icon {
-    background: #6c757d;
+    background: var(--palette-slate-543);
 }
 
 .obstruction-item.active .obstruction-icon {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .obstruction-info {
@@ -1409,7 +1413,7 @@ const handleLayoutSidebarToggle = () => {
 .obstruction-name {
     font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    margin-bottom: 2px;
+    margin-bottom: var(--spacing-2px);
     font-size: var(--font-size-xs);
     text-align: left;
 }
@@ -1481,8 +1485,6 @@ const handleLayoutSidebarToggle = () => {
     margin: 0;
 }
 
-
-
 /* Header Actions Group - Inline title and buttons */
 .header-actions-group {
     display: flex;
@@ -1522,9 +1524,9 @@ const handleLayoutSidebarToggle = () => {
 }
 
 .main-panel :deep(.base-panel__title h4) {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.3;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-1-3);
     margin: 0;
 }
 
@@ -1554,7 +1556,7 @@ const handleLayoutSidebarToggle = () => {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     padding: var(--spacing-xs);
 }
 
@@ -1592,7 +1594,7 @@ const handleLayoutSidebarToggle = () => {
     pointer-events: all;
     cursor: pointer;
     color: var(--text-primary);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     margin: var(--spacing-xs);
 }
 
@@ -1619,8 +1621,8 @@ const handleLayoutSidebarToggle = () => {
 .list-header h4 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
 }
 
 .points-list {
@@ -1665,7 +1667,6 @@ const handleLayoutSidebarToggle = () => {
     }
 }
 
-
 .point-actions {
     display: flex;
     gap: 0.5rem;
@@ -1680,7 +1681,7 @@ const handleLayoutSidebarToggle = () => {
     flex-direction: column;
     overflow: hidden;
     position: relative;
-    transition: width 0.3s ease, flex 0.3s ease;
+    transition: var(--motion-width-300ms-flex-300ms);
 }
 
 .right-sidebar.collapsed {
@@ -1700,18 +1701,18 @@ const handleLayoutSidebarToggle = () => {
     top: 50%;
     transform: translateY(-50%);
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    border-radius: var(--radius-md) 0 0 6px;
+    border-radius: var(--radius-md) 0 0 var(--radius-sm);
     width: 24px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 10;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
-    transition: all 0.3s ease;
+    z-index: var(--layer-10);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a15);
+    transition: var(--motion-all-300ms);
     padding: 0;
 }
 
@@ -1725,7 +1726,7 @@ const handleLayoutSidebarToggle = () => {
 
 .sidebar-toggle-btn.sidebar-collapsed:hover {
     background: var(--accent-hover);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a20);
 }
 
 .sidebar-header {
@@ -1770,7 +1771,7 @@ const handleLayoutSidebarToggle = () => {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: var(--motion-background-color-200ms);
     flex-shrink: 0;
 }
 
@@ -1780,7 +1781,7 @@ const handleLayoutSidebarToggle = () => {
 }
 
 .sidebar-expand-btn i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .sidebar-close-btn {
@@ -1794,7 +1795,7 @@ const handleLayoutSidebarToggle = () => {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: var(--motion-background-color-200ms);
     flex-shrink: 0;
 }
 
@@ -1804,11 +1805,11 @@ const handleLayoutSidebarToggle = () => {
 }
 
 .sidebar-close-btn i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .sidebar-toggle-btn i {
-    font-size: 10px;
+    font-size: var(--font-size-10px);
     line-height: 1;
 }
 
@@ -1822,7 +1823,7 @@ const handleLayoutSidebarToggle = () => {
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--letter-spacing-normal);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .footer-actions {
@@ -1830,7 +1831,6 @@ const handleLayoutSidebarToggle = () => {
     justify-content: flex-end;
     gap: 1rem;
 }
-
 
 /* Ensure proper scrolling and hover behavior */
 .right-sidebar .sidebar-card {
@@ -1916,19 +1916,19 @@ const handleLayoutSidebarToggle = () => {
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
     gap: 0.25rem;
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
     white-space: nowrap;
     min-width: fit-content;
     flex-shrink: 0;
     border-radius: 0;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     justify-content: center;
     text-align: center;
 }
 
 .sidebar-tab-group :deep(.base-tab__icon) {
     font-size: var(--font-size-xs);
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
 }
 
 .sidebar-tab-group :deep(.base-tab__text) {
@@ -2010,8 +2010,8 @@ const handleLayoutSidebarToggle = () => {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-normal);
     color: var(--text-primary);
-    word-break: break-word;
-    line-height: 1.4;
+    overflow-wrap: anywhere;
+    line-height: var(--line-height-1-4);
 }
 
 .summary-note {
@@ -2025,7 +2025,7 @@ const handleLayoutSidebarToggle = () => {
     color: var(--text-primary);
     line-height: 1.5;
     white-space: pre-wrap;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 .no-route-data {
@@ -2038,6 +2038,8 @@ const handleLayoutSidebarToggle = () => {
     padding: var(--spacing-xs);
     overflow-y: auto;
     max-height: calc(90vh - 200px);
+    /* Remove flex display to allow grid layout to work properly */
+    display: block;
 }
 
 /* Compact Screenshots Grid for Sidebar Tab */
@@ -2052,7 +2054,7 @@ const handleLayoutSidebarToggle = () => {
     border-radius: var(--radius-md);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     border: 1px solid var(--border);
     cursor: move;
     position: relative;
@@ -2088,29 +2090,29 @@ const handleLayoutSidebarToggle = () => {
     position: absolute;
     top: 2px;
     left: 2px;
-    z-index: 10;
-    background: rgb(0 0 0 / 60%);
-    color: white;
-    padding: 2px 4px;
-    border-radius: 3px;
+    z-index: var(--layer-10);
+    background: var(--palette-black-a60);
+    color: var(--palette-white);
+    padding: var(--spacing-2px) var(--spacing-2xs);
+    border-radius: var(--radius-3px);
     cursor: grab;
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.compact-screenshot-item:hover .compact-screenshot-drag-handle {
-    opacity: 1;
+    transition: var(--motion-opacity-200ms);
 }
 
 .compact-screenshot-drag-handle:active {
     cursor: grabbing;
 }
 
+.compact-screenshot-item:hover .compact-screenshot-drag-handle {
+    opacity: 1;
+}
+
 .compact-screenshot-drag-handle i {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .compact-screenshot-image {
@@ -2132,17 +2134,26 @@ const handleLayoutSidebarToggle = () => {
 }
 
 .compact-screenshot-date {
-    font-size: 10px;
+    font-size: var(--font-size-10px);
     color: var(--text-secondary);
     margin-bottom: 0.125rem;
 }
 
 .compact-screenshot-note {
-    font-size: 10px;
+    font-size: var(--font-size-10px);
     color: var(--text-primary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.no-screenshots {
+    text-align: center;
+    padding: var(--spacing-sm);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    margin: var(--spacing-xs) 0;
 }
 
 .compact-screenshots-grid .no-screenshots {
@@ -2150,20 +2161,60 @@ const handleLayoutSidebarToggle = () => {
     padding: 1rem;
 }
 
+.date-input i {
+    position: absolute;
+    right: var(--spacing-sm);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    pointer-events: none;
+}
+
+.custom-icon i {
+    color: var(--palette-route-navy) !important;
+    font-size: var(--font-size-xs) !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.context-menu-item i {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.screenshot-drag-handle i {
+    font-size: var(--font-size-base);
+}
+
+.no-screenshots i {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.toggle-content i {
+    font-size: var(--font-size-base);
+    color: var(--accent);
+}
+
 .compact-screenshots-grid .no-screenshots i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
+}
+
+.marker-popup p {
+    margin: 0.25rem 0;
+    font-size: var(--font-size-0-9rem);
+    color: var(--bs-secondary-color);
+}
+
+.no-screenshots p {
+    color: var(--text-secondary);
+    margin: var(--spacing-2xs) 0;
 }
 
 .compact-screenshots-grid .no-screenshots p {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     margin-top: 0.5rem;
-}
-
-.no-screenshots {
-    text-align: center;
-    padding: 2rem;
-    border: 2px dashed #ccc;
-    border-radius: var(--radius-xl);
 }
 
 /* Fix hover effects to work across full height */
@@ -2196,8 +2247,6 @@ const handleLayoutSidebarToggle = () => {
     overflow-wrap: break-word;
     hyphens: auto;
 }
-
-
 
 .route-info-section,
 .obstruction-details-section {
@@ -2235,15 +2284,6 @@ const handleLayoutSidebarToggle = () => {
     position: relative;
 }
 
-.date-input i {
-    position: absolute;
-    right: var(--spacing-sm);
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-secondary);
-    pointer-events: none;
-}
-
 .obstruction-filters {
     display: flex;
     gap: var(--spacing-xs);
@@ -2258,7 +2298,7 @@ const handleLayoutSidebarToggle = () => {
     border-radius: var(--radius-md);
     font-size: var(--font-size-xs);
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     display: flex;
     align-items: center;
     gap: var(--spacing-2xs);
@@ -2311,6 +2351,9 @@ const handleLayoutSidebarToggle = () => {
 .detail-item {
     display: flex;
     flex-direction: column;
+    margin-bottom: 0.8rem;
+    font-size: var(--font-size-0-9rem);
+    color: var(--bs-body-color);
 }
 
 .detail-item label {
@@ -2319,7 +2362,6 @@ const handleLayoutSidebarToggle = () => {
     color: var(--text-primary);
     margin-bottom: var(--spacing-2xs);
 }
-
 
 .no-obstruction-selected {
     text-align: center;
@@ -2334,7 +2376,7 @@ const handleLayoutSidebarToggle = () => {
     border-radius: var(--radius-md);
     padding: var(--spacing-xs) var(--spacing-sm);
     font-size: var(--font-size-sm);
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: var(--motion-border-color-fast-box-shadow-fast);
     background: var(--bg-surface);
     color: var(--text-primary);
 }
@@ -2342,7 +2384,7 @@ const handleLayoutSidebarToggle = () => {
 .form-control:focus {
     border-color: var(--accent);
     outline: 0;
-    box-shadow: 0 0 0 0.2rem rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-0-2rem) var(--palette-route-blue-a10);
 }
 
 /* Custom marker styles */
@@ -2367,16 +2409,10 @@ const handleLayoutSidebarToggle = () => {
     color: var(--bs-body-color);
 }
 
-.marker-popup p {
-    margin: 0.25rem 0;
-    font-size: 0.9rem;
-    color: var(--bs-secondary-color);
-}
-
 /* Transitions */
 .slide-enter-active,
 .slide-leave-active {
-    transition: all 0.3s ease;
+    transition: var(--motion-all-300ms);
 }
 
 .slide-enter-from,
@@ -2392,7 +2428,7 @@ const handleLayoutSidebarToggle = () => {
     right: 1rem;
     display: flex;
     gap: 0.5rem;
-    z-index: 1000;
+    z-index: var(--layer-1000);
 }
 
 /* Style button styles - now using design system variables */
@@ -2403,7 +2439,7 @@ const handleLayoutSidebarToggle = () => {
     border-radius: var(--radius-md);
     font-size: var(--font-size-sm);
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     color: var(--text-primary);
 }
 
@@ -2413,7 +2449,7 @@ const handleLayoutSidebarToggle = () => {
 
 .style-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
@@ -2424,7 +2460,7 @@ const handleLayoutSidebarToggle = () => {
     left: 1rem;
     display: flex;
     gap: 0.5rem;
-    z-index: 1000;
+    z-index: var(--layer-1000);
 }
 
 /* Undo/Redo button styles - now using design system variables */
@@ -2440,7 +2476,7 @@ const handleLayoutSidebarToggle = () => {
     justify-content: center;
     cursor: pointer;
     color: var(--text-primary);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .undo-btn:hover,
@@ -2455,50 +2491,74 @@ const handleLayoutSidebarToggle = () => {
 }
 
 /* Custom marker styles - following PlannedRouteMapRefactored structure */
-.custom-icon:not(.route-point) {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-
-    /* Circular instead of teardrop */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #333B56;
-    font-weight: bold;
-    font-size: 12px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    background-color: #f8f9fa;
-
-    /* Light gray background */
-}
 
 /* Start and end point markers - solid dark blue */
 .custom-icon.start-end {
-    background-color: #333B56 !important;
 
     /* Solid dark blue background */
-    border: 3px solid #333B56 !important;
-    color: white !important;
+    background-color: var(--palette-route-navy) !important;
+
+    /* Solid dark blue background */
+    border: 0.25px solid var(--palette-route-navy) !important;
+    color: var(--palette-white) !important;
     width: 32px !important;
     height: 32px !important;
 }
 
+/* Target any potential white backgrounds */
+
+:deep(.leaflet-marker-icon) img {
+    background: transparent !important;
+}
+
+/* Optimize marker rendering for performance */
+
+.custom-icon img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    transition: none !important;
+
+    /* Disable transitions for better performance */
+}
+
+.screenshot-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: var(--motion-transform-300ms);
+}
+
+.screenshot-full-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a10);
+}
+
 .custom-icon.start-end img {
-    filter: brightness(0) invert(1);
+
+    /* Make the image white */
+    filter: brightness(0) invert(0.8) !important;
 
     /* Make the image white */
 }
 
 /* Survey point markers */
 .custom-icon.survey-point {
-    background-color: #f8f9fa !important;
 
     /* Light gray background */
-    border: 3px solid #333B56 !important;
 
     /* Dark blue border */
-    color: #333B56 !important;
+    background-color: var(--palette-slate-24) !important;
+
+    /* Light gray background */
+    border: 2px solid var(--palette-route-navy) !important;
+
+    /* Dark blue border */
+    color: var(--palette-route-navy) !important;
 }
 
 .custom-icon.survey-point img {
@@ -2510,27 +2570,26 @@ const handleLayoutSidebarToggle = () => {
 
 /* Route point markers (only visible in edit mode) */
 .custom-icon.route-point {
-    background-color: #6c757d !important;
 
     /* Gray background */
-    border: 3px solid #495057 !important;
 
     /* Darker gray border */
-    color: white !important;
-
-    /* width: 16px !important;
+    background-color: var(--palette-slate-543) !important;
+    border: 3px solid var(--palette-slate-686) !important;
+    color: var(--palette-white) !important;
+    width: 16px !important;
     height: 16px !important;
-    font-size: 8px !important;
-    border-radius: 50% !important;
+    font-size: var(--font-size-8px) !important;
+    border-radius: var(--radius-50pct) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important; */
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
 }
 
 .custom-icon.route-point i {
-    color: white !important;
-    font-size: 8px !important;
+    color: var(--palette-white) !important;
+    font-size: var(--font-size-8px) !important;
     position: relative !important;
     z-index: 1 !important;
 }
@@ -2547,6 +2606,28 @@ div.custom-icon.route-point {
 }
 
 /* Target Leaflet icon container for route-point markers */
+/* CRITICAL: Force route-point markers to be 16px - highest specificity */
+.custom-icon.route-point,
+div.custom-icon.route-point,
+:deep(.leaflet-marker-icon) .custom-icon.route-point,
+:deep(.leaflet-marker-icon) div.custom-icon.route-point {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    max-width: 16px !important;
+    max-height: 16px !important;
+    box-sizing: border-box !important;
+    background-color: var(--palette-slate-543) !important;
+    border: 3px solid var(--palette-slate-686) !important;
+    color: var(--palette-white) !important;
+    font-size: var(--font-size-8px) !important;
+    border-radius: var(--radius-50pct) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
+}
 :deep(.leaflet-marker-icon) div.custom-icon.route-point {
     width: 16px !important;
     height: 16px !important;
@@ -2568,17 +2649,12 @@ div.custom-icon.route-point {
     height: 16px !important;
 }
 
-.custom-icon i {
-    color: #333B56;
-    font-size: 12px;
-    position: relative;
-    z-index: 1;
-}
-
 .transparent-marker {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    opacity: 0.8;
+    transition: var(--motion-opacity-200ms);
 }
 
 /* Override Leaflet's default marker styling using :deep() like PlannedRouteMapRefactored */
@@ -2586,6 +2662,8 @@ div.custom-icon.route-point {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
 }
 
 :deep(.leaflet-marker-shadow) {
@@ -2597,6 +2675,9 @@ div.custom-icon.route-point {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    display: block !important;
+    pointer-events: auto !important;
+    z-index: var(--layer-1000) !important;
 }
 
 :deep(.leaflet-marker-icon),
@@ -2622,63 +2703,30 @@ div.custom-icon.route-point {
     box-shadow: none !important;
 }
 
-/* Target any potential white backgrounds */
-:deep(.leaflet-marker-icon) img {
-    background: transparent !important;
-}
-
 /* Ensure our custom icons don't inherit any unwanted backgrounds */
 :deep(.leaflet-marker-icon) div {
     background: transparent !important;
 }
 
 /* Ensure our custom icons don't inherit any unwanted backgrounds */
-.custom-icon:not(.route-point) {
-    background-color: #f8f9fa !important;
-
-    /* Light gray background */
-    border-radius: 50% !important;
-
-    /* Circular instead of teardrop */
-    width: 30px !important;
-    height: 30px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #333B56 !important;
-    font-weight: bold !important;
-    font-size: 12px !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
-    border: 3px solid #333B56 !important;
-}
 
 /* Performance optimization: Dynamic marker sizing */
 .marker-small {
     width: 20px !important;
     height: 20px !important;
-    font-size: 10px !important;
+    font-size: var(--font-size-10px) !important;
 }
 
 .marker-medium {
     width: 25px !important;
     height: 25px !important;
-    font-size: 12px !important;
+    font-size: var(--font-size-xs) !important;
 }
 
 .marker-large {
     width: 30px !important;
     height: 30px !important;
-    font-size: 14px !important;
-}
-
-/* Optimize marker rendering for performance */
-.custom-icon img {
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-    transition: none !important;
-
-    /* Disable transitions for better performance */
+    font-size: var(--font-size-base) !important;
 }
 
 /* Reduce marker complexity at low zoom levels */
@@ -2686,68 +2734,26 @@ div.custom-icon.route-point {
     .marker-small {
         width: 16px !important;
         height: 16px !important;
-        font-size: 8px !important;
+        font-size: var(--font-size-8px) !important;
     }
 
     .marker-medium {
         width: 20px !important;
         height: 20px !important;
-        font-size: 10px !important;
+        font-size: var(--font-size-10px) !important;
     }
 }
 
 /* Start and end point markers - solid dark blue */
-.custom-icon.start-end {
-    background-color: #333B56 !important;
-
-    /* Solid dark blue background */
-    border: 0.25px solid #333B56 !important;
-    color: white !important;
-    width: 32px !important;
-    height: 32px !important;
-}
-
-.custom-icon.start-end img {
-    filter: brightness(0) invert(0.8) !important;
-
-    /* Make the image white */
-}
 
 /* Survey point markers */
-.custom-icon.survey-point {
-    background-color: #f8f9fa !important;
-
-    /* Light gray background */
-    border: 2px solid #333B56 !important;
-
-    /* Dark blue border */
-    color: #333B56 !important;
-}
-
-.custom-icon.survey-point img {
-    max-width: 100% !important;
-    max-height: 100% !important;
-    object-fit: contain !important;
-    background: transparent !important;
-}
-
-.custom-icon i {
-    color: #333B56 !important;
-    font-size: 12px !important;
-    position: relative !important;
-    z-index: 1 !important;
-}
 
 /* Marker highlighting */
-.transparent-marker {
-    opacity: 0.8;
-    transition: opacity 0.2s;
-}
 
 .selected-marker,
 .marker-highlighted {
     opacity: 1;
-    z-index: 1000;
+    z-index: var(--layer-1000);
 }
 
 /* Floating panels */
@@ -2755,9 +2761,9 @@ div.custom-icon.route-point {
     position: absolute;
     background: var(--bs-body-bg);
     border: 1px solid var(--bs-border-color);
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
-    z-index: 1000;
+    border-radius: var(--radius-0-5rem);
+    box-shadow: var(--shadow-offset-0-4-6) var(--palette-black-a10);
+    z-index: var(--layer-1000);
     padding: 1rem;
     max-width: 300px;
 }
@@ -2774,7 +2780,7 @@ div.custom-icon.route-point {
 
 .info-row {
     margin-bottom: 0.5rem;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .info-row:last-child {
@@ -2790,10 +2796,10 @@ div.custom-icon.route-point {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
     padding: var(--spacing-2xs) 0;
-    z-index: 100000;
     min-width: 150px;
     border: 1px solid var(--border);
     pointer-events: auto;
+    z-index: var(--layer-100000) !important;
 }
 
 .context-menu-item {
@@ -2805,7 +2811,7 @@ div.custom-icon.route-point {
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-normal);
     color: var(--text-primary);
-    transition: background-color var(--transition-fast);
+    transition: var(--motion-background-color-fast);
     border-bottom: 1px solid var(--border);
 }
 
@@ -2845,20 +2851,14 @@ div.custom-icon.route-point {
     }
 }
 
-.context-menu-item i {
-    font-size: var(--font-size-base);
-    color: var(--text-secondary);
-    flex-shrink: 0;
-}
-
 /* Selected marker highlighting */
 :deep(.selected-marker .custom-icon) {
     border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
+    box-shadow: var(--shadow-segment-selected) !important;
+    animation: marker-pulse 2s ease-in-out infinite;
 }
 
-@keyframes markerPulse {
+@keyframes marker-pulse {
     0% {
         opacity: 0.8;
     }
@@ -2874,67 +2874,54 @@ div.custom-icon.route-point {
 
 /* Selected marker highlighting */
 :deep(.selected-marker) {
-    z-index: 1000 !important;
-}
-
-:deep(.selected-marker .custom-icon) {
-    border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
+    z-index: var(--layer-1000) !important;
 }
 
 :deep(.selected-marker .custom-icon.survey-point) {
     border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
+    box-shadow: var(--shadow-segment-selected) !important;
+    animation: marker-pulse 2s ease-in-out infinite;
 }
 
 :deep(.selected-marker .custom-icon.start-end) {
     border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
+    box-shadow: var(--shadow-segment-selected) !important;
+    animation: marker-pulse 2s ease-in-out infinite;
 }
 
 /* Alternative marker highlighting */
 :deep(.marker-highlighted) {
-    z-index: 1000 !important;
+    z-index: var(--layer-1000) !important;
 }
 
 :deep(.marker-highlighted .leaflet-marker-icon) {
     border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
+    box-shadow: var(--shadow-segment-selected) !important;
+    animation: marker-pulse 2s ease-in-out infinite;
 }
 
 :deep(.marker-highlighted .custom-icon) {
     border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
-}
-
-:deep(.marker-highlighted .custom-icon) {
-    border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
+    box-shadow: var(--shadow-segment-selected) !important;
+    animation: marker-pulse 2s ease-in-out infinite;
 }
 
 /* Direct marker highlighting without :deep() */
 .marker-highlighted {
-    z-index: 1000 !important;
+    z-index: var(--layer-1000) !important;
 }
 
 .marker-highlighted .leaflet-marker-icon {
     border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
+    box-shadow: var(--shadow-segment-selected) !important;
+    animation: marker-pulse 2s ease-in-out infinite;
 }
 
 .marker-highlighted .custom-icon {
     border: 3px solid var(--warning) !important;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%) !important;
-    animation: markerPulse 2s ease-in-out infinite;
+    box-shadow: var(--shadow-segment-selected) !important;
+    animation: marker-pulse 2s ease-in-out infinite;
 }
-
 
 /* Ensure markers remain individually interactive and visible */
 :deep(.leaflet-marker-cluster) {
@@ -2950,16 +2937,6 @@ div.custom-icon.route-point {
 }
 
 /* Ensure all markers are individually visible and interactive */
-:deep(.leaflet-marker) {
-    display: block !important;
-    pointer-events: auto !important;
-    z-index: 1000 !important;
-}
-
-:deep(.leaflet-marker-icon) {
-    pointer-events: auto !important;
-    cursor: pointer !important;
-}
 
 /* Prevent any clustering interference with interactive elements */
 :deep(.leaflet-marker-cluster-small),
@@ -2976,21 +2953,18 @@ div.custom-icon.route-point {
 
 /* Additional marker highlighting for better visibility */
 :deep(.leaflet-marker:hover) {
-    z-index: 1001 !important;
+    z-index: var(--layer-1001) !important;
 }
 
 :deep(.leaflet-marker.selected) {
-    z-index: 1002 !important;
+    z-index: var(--layer-1002) !important;
 }
 
 /* Ensure context menu appears above all other elements */
-.context-menu {
-    z-index: 100000 !important;
-}
 
 /* Ensure segment info popup appears above all other elements */
 .segment-info-compact {
-    z-index: 100000 !important;
+    z-index: var(--layer-100000) !important;
 }
 
 /* Screenshot button spinning animation */
@@ -3005,13 +2979,13 @@ div.custom-icon.route-point {
 }
 
 .control-btn:has(.bi-camera):hover {
-    background: #218838 !important;
-    border-color: #218838 !important;
+    background: var(--palette-emerald-669) !important;
+    border-color: var(--palette-emerald-669) !important;
 }
 
 .control-btn:has(.bi-camera):disabled {
-    background: #6c757d !important;
-    border-color: #6c757d !important;
+    background: var(--palette-slate-543) !important;
+    border-color: var(--palette-slate-543) !important;
     opacity: 0.6;
 }
 
@@ -3022,11 +2996,11 @@ div.custom-icon.route-point {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 10000;
+    z-index: var(--layer-10000);
 }
 
 .modal-content {
@@ -3057,7 +3031,7 @@ div.custom-icon.route-point {
 .btn-close {
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
     color: var(--text-secondary);
     cursor: pointer;
     padding: 0;
@@ -3086,11 +3060,12 @@ div.custom-icon.route-point {
 
 /* Screenshot styles - now using design system variables */
 .screenshots-section {
-    margin-top: var(--spacing-xs);
-    padding: var(--spacing-xs);
-    background-color: var(--bg-surface);
-    border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
 }
 
 .screenshots-header {
@@ -3100,20 +3075,11 @@ div.custom-icon.route-point {
     color: var(--text-primary);
 }
 
-.screenshots-content {
-    /* Remove flex display to allow grid layout to work properly */
-    display: block;
-}
-
 .screenshot-card {
     position: relative;
-}
-
-.no-screenshots {
-    text-align: center;
-    padding: 2rem;
-    border: 2px dashed #ccc;
-    border-radius: var(--radius-xl);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .screenshots-grid {
@@ -3130,7 +3096,7 @@ div.custom-icon.route-point {
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
-    transition: all var(--transition-slow);
+    transition: var(--motion-all-slow);
     border: 1px solid var(--border);
     height: 200px;
     display: flex;
@@ -3163,36 +3129,25 @@ div.custom-icon.route-point {
     position: absolute;
     top: 4px;
     left: 4px;
-    z-index: 10;
-    background: rgb(0 0 0 / 60%);
-    color: white;
-    padding: var(--spacing-2xs) 6px;
+    z-index: var(--layer-10);
+    background: var(--palette-black-a60);
+    color: var(--palette-white);
+    padding: var(--spacing-2xs) var(--spacing-6px);
     border-radius: var(--radius-sm);
     cursor: grab;
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.screenshot-item:hover .screenshot-drag-handle {
-    opacity: 1;
+    transition: var(--motion-opacity-200ms);
 }
 
 .screenshot-drag-handle:active {
     cursor: grabbing;
 }
 
-.screenshot-drag-handle i {
-    font-size: 14px;
-}
-
-.screenshot-card {
-    position: relative;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+.screenshot-item:hover .screenshot-drag-handle {
+    opacity: 1;
 }
 
 .screenshot-image {
@@ -3204,14 +3159,6 @@ div.custom-icon.route-point {
     flex-shrink: 0;
 }
 
-.screenshot-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
 .screenshot-image:hover img {
     transform: scale(1.08);
 }
@@ -3219,13 +3166,13 @@ div.custom-icon.route-point {
 .screenshot-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgb(0 0 0 / 70%) 0%, rgb(0 0 0 / 40%) 100%);
+    background: linear-gradient(135deg, var(--palette-black-a70) 0%, var(--palette-black-a40) 100%);
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     padding: var(--spacing-md);
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: var(--motion-opacity-300ms);
 }
 
 .screenshot-item:hover .screenshot-overlay {
@@ -3234,31 +3181,31 @@ div.custom-icon.route-point {
 
 .screenshot-overlay .btn {
     padding: 0.4rem 0.8rem;
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     border-radius: var(--radius-md);
-    font-weight: 500;
-    transition: all 0.2s ease;
+    font-weight: var(--font-weight-medium);
+    transition: var(--motion-all-200ms);
 }
 
 .screenshot-overlay .btn-light {
-    background: rgb(255 255 255 / 90%);
+    background: var(--palette-white-a90);
     color: var(--bs-body-color);
     border: none;
 }
 
 .screenshot-overlay .btn-light:hover {
-    background: rgb(255 255 255 / 100%);
+    background: var(--palette-white);
     transform: scale(1.05);
 }
 
 .screenshot-overlay .btn-danger {
-    background: rgb(220 53 69 / 90%);
-    color: white;
+    background: var(--palette-red-465-s70-a90);
+    color: var(--palette-white);
     border: none;
 }
 
 .screenshot-overlay .btn-danger:hover {
-    background: rgb(220 53 69 / 100%);
+    background: var(--palette-red-465-s70);
     transform: scale(1.05);
 }
 
@@ -3304,7 +3251,7 @@ div.custom-icon.route-point {
 .screenshot-note {
     font-size: var(--font-size-xs);
     color: var(--text-secondary);
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
     overflow-wrap: break-word;
     background: var(--bg-elevated);
     padding: var(--spacing-2xs);
@@ -3319,25 +3266,6 @@ div.custom-icon.route-point {
     -webkit-box-orient: vertical;
 }
 
-.no-screenshots {
-    text-align: center;
-    padding: var(--spacing-sm);
-    border: 2px dashed var(--border);
-    border-radius: var(--radius-lg);
-    background: var(--bg-elevated);
-    margin: var(--spacing-xs) 0;
-}
-
-.no-screenshots i {
-    color: var(--text-secondary);
-    margin-bottom: var(--spacing-xs);
-}
-
-.no-screenshots p {
-    color: var(--text-secondary);
-    margin: var(--spacing-2xs) 0;
-}
-
 .no-screenshots .small {
     font-size: var(--font-size-sm);
     opacity: 0.8;
@@ -3346,7 +3274,7 @@ div.custom-icon.route-point {
 /* Collapsible screenshots styles - now using design system variables */
 .collapsible-screenshots {
     position: relative;
-    z-index: 10;
+    z-index: var(--layer-10);
     margin-bottom: var(--spacing-2xs);
     background: var(--bg-surface);
     border-radius: var(--radius-sm);
@@ -3363,7 +3291,7 @@ div.custom-icon.route-point {
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: background var(--transition-normal);
+    transition: var(--motion-background-normal);
 }
 
 .screenshots-toggle:hover {
@@ -3376,17 +3304,11 @@ div.custom-icon.route-point {
     gap: var(--spacing-2xs);
 }
 
-.toggle-content i {
-    font-size: var(--font-size-base);
-    color: var(--accent);
-}
-
 .toggle-content span {
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
-
 
 .screenshots-sections {
     padding: var(--spacing-xs);
@@ -3414,24 +3336,10 @@ div.custom-icon.route-point {
     overflow: auto;
 }
 
-.screenshot-full-image img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    border-radius: var(--radius-md);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
-}
-
 .screenshot-details {
     background: var(--bs-tertiary-bg);
     border-radius: var(--radius-lg);
     padding: 1rem;
-}
-
-.detail-item {
-    margin-bottom: 0.8rem;
-    font-size: 0.9rem;
-    color: var(--bs-body-color);
 }
 
 .detail-item:last-child {
@@ -3440,7 +3348,7 @@ div.custom-icon.route-point {
 
 .detail-item strong {
     color: var(--bs-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 /* Responsive design for large screens */
@@ -3496,7 +3404,7 @@ div.custom-icon.route-point {
         writing-mode: horizontal-tb;
         text-orientation: initial;
         padding: 0.5rem 1rem;
-        border-radius: 0.5rem;
+        border-radius: var(--radius-0-5rem);
         margin: 1rem;
     }
 
@@ -3624,7 +3532,6 @@ div.custom-icon.route-point {
         flex-direction: column;
         gap: 0.75rem;
     }
-
 
     .screenshots-grid {
         grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
@@ -3777,49 +3684,6 @@ div.custom-icon.route-point {
 }
 
 /* Final route-point rule to override any conflicting styles */
-.custom-icon.route-point {
-    background-color: #6c757d !important;
-    border: 3px solid #495057 !important;
-    color: white !important;
-    width: 16px !important;
-    height: 16px !important;
-    font-size: 8px !important;
-    border-radius: 50% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
-}
-
-.custom-icon.route-point i {
-    color: white !important;
-    font-size: 8px !important;
-    position: relative !important;
-    z-index: 1 !important;
-}
-
-/* CRITICAL: Force route-point markers to be 16px - highest specificity */
-.custom-icon.route-point,
-div.custom-icon.route-point,
-:deep(.leaflet-marker-icon) .custom-icon.route-point,
-:deep(.leaflet-marker-icon) div.custom-icon.route-point {
-    width: 16px !important;
-    height: 16px !important;
-    min-width: 16px !important;
-    min-height: 16px !important;
-    max-width: 16px !important;
-    max-height: 16px !important;
-    box-sizing: border-box !important;
-    background-color: #6c757d !important;
-    border: 3px solid #495057 !important;
-    color: white !important;
-    font-size: 8px !important;
-    border-radius: 50% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
-}
 
 /* Design System Integration - Remove custom elevated card styles as they're now handled by BaseCard */
 
@@ -3858,14 +3722,6 @@ div.custom-icon.route-point,
     display: flex;
     gap: 0.5rem;
     align-items: center;
-}
-
-.screenshots-section {
-    margin-top: 1rem;
-    padding: 1rem;
-    background: var(--bg-elevated);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
 }
 
 .point-details-content {
@@ -3907,6 +3763,9 @@ div.custom-icon.route-point,
         margin: 0.5rem;
         max-width: calc(100% - 1rem);
         width: calc(100% - 1rem);
+        flex: 0 0 auto;
+        max-height: 50vh;
+        min-height: 300px;
     }
 
     /* Layout changes for smaller screens */
@@ -3914,12 +3773,6 @@ div.custom-icon.route-point,
         flex-direction: column;
         padding: 0.5rem;
         gap: 0.5rem;
-    }
-
-    .main-panel {
-        flex: 0 0 auto;
-        max-height: 50vh;
-        min-height: 300px;
     }
 
     /* Hide sidebar buttons on smaller screens */

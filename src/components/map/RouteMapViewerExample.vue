@@ -196,8 +196,8 @@ const removePoint = (index) => {
 
 .edit-controls {
     padding: 1rem;
-    background: #f8f9fa;
-    border-bottom: 1px solid #dee2e6;
+    background: var(--palette-slate-24);
+    border-bottom: 1px solid var(--palette-slate-114);
 }
 
 .map-container {
@@ -208,15 +208,15 @@ const removePoint = (index) => {
 .points-list {
     max-height: 200px;
     overflow-y: auto;
-    border-top: 1px solid #dee2e6;
-    background: white;
+    border-top: 1px solid var(--palette-slate-114);
+    background: var(--palette-white);
 }
 
 .points-list h4 {
     padding: 1rem;
     margin: 0;
-    background: #f8f9fa;
-    border-bottom: 1px solid #dee2e6;
+    background: var(--palette-slate-24);
+    border-bottom: 1px solid var(--palette-slate-114);
 }
 
 .point-item {
@@ -224,18 +224,18 @@ const removePoint = (index) => {
     justify-content: space-between;
     align-items: center;
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--palette-gray-67);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: var(--motion-background-color-200ms);
 }
 
 .point-item:hover {
-    background-color: #f8f9fa;
+    background-color: var(--palette-slate-24);
 }
 
 .point-item.selected {
-    background-color: #e3f2fd;
-    border-left: 3px solid #2196f3;
+    background-color: var(--palette-sky-59);
+    border-left: 3px solid var(--palette-sky-459);
 }
 
 .point-info {
@@ -248,8 +248,8 @@ const removePoint = (index) => {
 }
 
 .point-info small {
-    color: #666;
-    font-size: 0.875rem;
+    color: var(--palette-gray-600);
+    font-size: var(--font-size-0-875rem);
 }
 
 .point-actions {

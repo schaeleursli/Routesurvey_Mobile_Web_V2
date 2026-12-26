@@ -48,10 +48,10 @@ import { PhCheckCircle } from '@phosphor-icons/vue';
 .marketing-hero {
     height: 100%;
     width: 100%;
-    background-color: #0F172A; /* Dark base */
+    background-color: var(--palette-blue-888); /* Dark base */
     position: relative;
     overflow: hidden;
-    color: white;
+    color: var(--palette-white);
     padding: var(--spacing-2xl);
     display: flex;
     flex-direction: column;
@@ -62,14 +62,11 @@ import { PhCheckCircle } from '@phosphor-icons/vue';
 .marketing-hero::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background-image: 
-        radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
-        radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
-        radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        radial-gradient(at 0% 0%, var(--palette-slate-929) 0, transparent 50%),
+        radial-gradient(at 50% 0%, var(--palette-blue-700) 0, transparent 50%),
+        radial-gradient(at 100% 0%, var(--palette-rose-700) 0, transparent 50%);
     z-index: 0;
 }
 
@@ -81,16 +78,16 @@ import { PhCheckCircle } from '@phosphor-icons/vue';
     width: 200%;
     height: 200%;
     background: 
-        radial-gradient(circle at 50% 50%, rgba(15, 98, 254, 0.15), transparent 40%),
-        radial-gradient(circle at 10% 20%, rgba(120, 50, 255, 0.15), transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(10, 200, 255, 0.15), transparent 40%);
+        radial-gradient(circle at 50% 50%, var(--palette-blue-473-a15), transparent 40%),
+        radial-gradient(circle at 10% 20%, var(--palette-violet-402-a15), transparent 40%),
+        radial-gradient(circle at 90% 80%, var(--palette-sky-480-a15), transparent 40%);
     filter: blur(60px);
-    animation: meshMove 20s ease-in-out infinite alternate;
+    animation: mesh-move 20s ease-in-out infinite alternate;
     z-index: 1;
     pointer-events: none;
 }
 
-@keyframes meshMove {
+@keyframes mesh-move {
     0% { transform: translate(0, 0) rotate(0deg) scale(1); }
     33% { transform: translate(-2%, 2%) rotate(2deg) scale(1.05); }
     66% { transform: translate(2%, -1%) rotate(-1deg) scale(0.95); }
@@ -100,78 +97,78 @@ import { PhCheckCircle } from '@phosphor-icons/vue';
 /* Animations */
 .brand-logo-container {
     position: relative;
-    z-index: 2;
+    z-index: var(--layer-2);
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
     margin-bottom: var(--spacing-2xl);
-    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .hero-title {
     position: relative;
-    z-index: 2;
-    font-size: 3.5rem;
-    font-weight: 800;
-    line-height: 1.1;
+    z-index: var(--layer-2);
+    font-size: var(--font-size-3-5rem);
+    font-weight: var(--font-weight-800);
+    line-height: var(--line-height-1-1);
     margin-bottom: 1.5rem;
-    letter-spacing: -1px;
+    letter-spacing: var(--letter-spacing-negative-1px);
     opacity: 0;
-    text-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    text-shadow: 0 4px 12px var(--palette-black-a10);
+    animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
 }
 
 .hero-subtitle {
     position: relative;
-    z-index: 2;
-    font-size: 1.25rem;
-    color: rgba(255, 255, 255, 0.9);
+    z-index: var(--layer-2);
+    font-size: var(--font-size-1-25rem);
+    color: var(--palette-white-a90);
     margin-bottom: var(--spacing-2xl);
-    font-weight: 300;
+    font-weight: var(--font-weight-300);
     max-width: 480px;
-    line-height: 1.6;
+    line-height: var(--line-height-1-6);
     opacity: 0;
-    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
 }
 
 .hero-features {
     position: relative;
-    z-index: 2;
+    z-index: var(--layer-2);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
     margin-bottom: var(--spacing-2xl);
     opacity: 0;
-    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
 }
 
 .feature-item {
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
-    font-size: 1.1rem;
-    font-weight: 500;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-medium);
+    text-shadow: 0 2px 4px var(--palette-black-a10);
 }
 
 .feature-item i {
-    color: #4ade80; /* Brighter green */
-    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.4));
+    color: var(--palette-emerald-420); /* Brighter green */
+    filter: drop-shadow(0 0 8px var(--palette-emerald-420-a40));
 }
 
 .trust-row {
     position: relative;
-    z-index: 2;
+    z-index: var(--layer-2);
     opacity: 0;
     margin-top: auto;
-    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+    animation: slide-up-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
 }
 
 .trust-label {
     display: block;
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: var(--letter-spacing-1px);
     margin-bottom: 0.5rem;
     opacity: 0.7;
 }
@@ -179,7 +176,7 @@ import { PhCheckCircle } from '@phosphor-icons/vue';
 .trust-dots {
     display: flex;
     gap: var(--spacing-md);
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
     opacity: 0.5;
 }
 
@@ -188,8 +185,8 @@ import { PhCheckCircle } from '@phosphor-icons/vue';
     bottom: 2rem;
     left: 4rem;
     opacity: 0.4;
-    font-size: 0.875rem;
-    z-index: 2;
+    font-size: var(--font-size-0-875rem);
+    z-index: var(--layer-2);
 }
 
 .brand-pattern {
@@ -199,23 +196,23 @@ import { PhCheckCircle } from '@phosphor-icons/vue';
     width: 100%;
     height: 100%;
     background-image: 
-        radial-gradient(rgb(255 255 255 / 10%) 1px, transparent 1px);
+        radial-gradient(var(--palette-white-a10) 1px, transparent 1px);
     background-size: 32px 32px;
     opacity: 0.3;
     pointer-events: none;
     z-index: 1;
-    mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 100%);
+    mask-image: radial-gradient(circle at 50% 50%, var(--palette-black) 40%, transparent 100%);
 }
 
 .brand-logo {
     width: 48px;
     height: auto;
-    filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+    filter: drop-shadow(0 0 10px var(--palette-white-a30));
 }
 
 .brand-name {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.5px;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-negative-0-5px);
 }
 </style>

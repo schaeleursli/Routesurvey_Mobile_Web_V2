@@ -127,15 +127,15 @@ const handleUpdate = () => {
 
 .summary-header h3 {
     margin: 0;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .case-id {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
-    font-family: monospace;
+    font-family: var(--font-family-monospace);
 }
 
 .summary-grid {
@@ -147,8 +147,8 @@ const handleUpdate = () => {
 
 .summary-item label {
     display: block;
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
     margin-bottom: var(--spacing-xs);
     color: var(--text-primary);
 }
@@ -160,12 +160,12 @@ const handleUpdate = () => {
 }
 
 .state-chip {
-    padding: 4px 12px;
+    padding: var(--spacing-2xs) var(--spacing-sm);
     background: var(--accent-bg);
     color: var(--accent);
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 600;
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
 }
 
 .summary-section {
@@ -176,8 +176,8 @@ const handleUpdate = () => {
 
 .summary-section h4 {
     margin: 0 0 var(--spacing-sm) 0;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--font-size-15px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -191,28 +191,28 @@ const handleUpdate = () => {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .info-item .label {
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     min-width: 100px;
 }
 
 .info-item .value {
     color: var(--text-primary);
-    font-family: monospace;
+    font-family: var(--font-family-monospace);
 }
 
 .form-control {
     padding: var(--spacing-xs) var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
-    transition: border-color 0.2s;
+    font-size: var(--font-size-base);
+    transition: var(--motion-border-color-200ms);
     width: 100%;
 }
 

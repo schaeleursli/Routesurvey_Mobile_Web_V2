@@ -114,11 +114,11 @@ defineEmits(['close']);
 .users-admin__modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1050;
+    z-index: var(--layer-1050);
     padding: var(--spacing-lg);
     backdrop-filter: blur(4px);
 }
@@ -147,8 +147,8 @@ defineEmits(['close']);
 
 .users-admin__modal-title {
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -166,14 +166,14 @@ defineEmits(['close']);
 }
 
 .users-admin__plan-details-user h4 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0 0 0.5rem;
 }
 
 .users-admin__plan-details-email {
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
     margin: 0;
 }
@@ -188,13 +188,13 @@ defineEmits(['close']);
     text-align: center;
     padding: 1rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
 }
 
 .users-admin__plan-details-header h4 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0 0 0.75rem;
 }
@@ -207,20 +207,20 @@ defineEmits(['close']);
 }
 
 .users-admin__plan-details-price .price {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     color: var(--accent);
 }
 
 .users-admin__plan-details-price .period {
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
     color: var(--text-secondary);
 }
 
 .users-admin__plan-details-billing {
     padding: 1rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
 }
 
@@ -234,26 +234,26 @@ defineEmits(['close']);
 
 .users-admin__plan-details-billing-header i {
     color: var(--accent);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
 }
 
 .users-admin__plan-details-billing-dates {
     display: flex;
     align-items: center;
     gap: 1rem;
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
     color: var(--text-secondary);
 }
 
 .users-admin__plan-details-billing-dates i {
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .users-admin__plan-details-status {
     padding: 1rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
 }
 
@@ -267,7 +267,7 @@ defineEmits(['close']);
 
 .users-admin__plan-details-status-header i {
     color: var(--accent);
-    font-size: 1rem;
+    font-size: var(--font-size-1rem);
 }
 
 .users-admin__plan-details-status-value {
@@ -286,7 +286,7 @@ defineEmits(['close']);
 }
 
 .users-admin__plan-details-loading i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
     color: var(--accent);
 }
 

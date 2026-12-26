@@ -270,8 +270,8 @@ const content = computed(() => {
 .tips-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
-    z-index: 9999;
+    background: var(--palette-black-a50);
+    z-index: var(--layer-9999);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -296,12 +296,23 @@ const content = computed(() => {
 
 .tips-modal-header h3 {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     display: flex;
     align-items: center;
     gap: 0.5rem;
+}
+
+.tips-section-title i {
+    color: var(--accent);
+}
+
+.tip-item i {
+    color: var(--accent);
+    font-size: var(--font-size-1-25rem);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
 }
 
 .tips-modal-header h3 i {
@@ -326,7 +337,7 @@ const content = computed(() => {
 
 .tips-content::-webkit-scrollbar-thumb {
     background-color: var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-3px);
 }
 
 .tips-content::-webkit-scrollbar-thumb:hover {
@@ -345,16 +356,12 @@ const content = computed(() => {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 1.125rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-125rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0 0 1rem;
     padding-bottom: 0.5rem;
     border-bottom: 2px solid var(--border);
-}
-
-.tips-section-title i {
-    color: var(--accent);
 }
 
 .tips-list {
@@ -369,32 +376,25 @@ const content = computed(() => {
     align-items: flex-start;
     padding: 0.75rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .tip-item:hover {
     border-color: var(--accent);
-    box-shadow: 0 2px 8px rgb(0 167 225 / 10%);
-}
-
-.tip-item i {
-    color: var(--accent);
-    font-size: 1.25rem;
-    flex-shrink: 0;
-    margin-top: 0.125rem;
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-route-blue-a10);
 }
 
 .tip-content {
     flex: 1;
     color: var(--text-secondary);
-    line-height: 1.6;
+    line-height: var(--line-height-1-6);
 }
 
 .tip-content strong {
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     display: block;
     margin-bottom: 0.25rem;
 }
@@ -411,15 +411,15 @@ const content = computed(() => {
     gap: 0.5rem;
     padding: 0.75rem;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border);
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     flex-wrap: wrap;
 }
 
 .shortcut-item:hover {
     border-color: var(--accent);
-    box-shadow: 0 2px 8px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-route-blue-a10);
 }
 
 .shortcut-key {
@@ -430,22 +430,22 @@ const content = computed(() => {
     padding: 0.375rem 0.625rem;
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    font-family: 'SF Mono', Monaco, Inconsolata, 'Roboto Mono', monospace;
-    font-size: 0.875rem;
-    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family-sf-mono);
+    font-size: var(--font-size-0-875rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-1-2) var(--palette-black-a10);
 }
 
 .shortcut-separator {
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
 }
 
 .shortcut-description {
     color: var(--text-secondary);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     margin-left: auto;
     flex: 1;
     min-width: 200px;
@@ -480,7 +480,7 @@ const content = computed(() => {
     }
 
     .tips-modal-header h3 {
-        font-size: 1.25rem;
+        font-size: var(--font-size-1-25rem);
     }
 }
 </style>

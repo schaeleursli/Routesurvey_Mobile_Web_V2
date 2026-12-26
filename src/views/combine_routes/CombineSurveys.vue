@@ -292,11 +292,11 @@ onMounted(() => {
 }
 
 .page-title {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
 
     /* Display Heading (H1) */
-    font-weight: 700;
-    letter-spacing: -0.5%;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-negative-0-5pct);
     color: var(--text-primary);
     margin: 0;
 }
@@ -328,24 +328,24 @@ onMounted(() => {
     transform: translateY(-50%);
     color: var(--text-secondary);
     z-index: 1;
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .search-input {
     width: 100%;
     padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) 2rem;
     border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 14px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
     background: var(--bg-surface);
     color: var(--text-primary);
     outline: none;
-    transition: border-color 0.2s ease;
+    transition: var(--motion-border-color-200ms);
 }
 
 .search-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-route-blue-a10);
 }
 
 /* Surveys List */
@@ -361,7 +361,7 @@ onMounted(() => {
 }
 
 .survey-card {
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .survey-row {
@@ -386,13 +386,14 @@ onMounted(() => {
 }
 
 .survey-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-primary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     width: 100%;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-2px);
+    font-size: var(--font-size-base);
 }
 
 .survey-location {
@@ -402,27 +403,37 @@ onMounted(() => {
 }
 
 .location-text {
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    width: 100%;
 }
 
 .start-location,
 .end-location {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .start-location {
+    font-size: var(--font-size-sm);
     color: var(--success);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .end-location {
+    font-size: var(--font-size-sm);
     color: var(--error);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .survey-distance {
@@ -430,11 +441,13 @@ onMounted(() => {
     align-items: center;
     justify-content: flex-start;
     min-width: 100px;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
 }
 
 .distance-text {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--accent);
 }
 
@@ -446,7 +459,7 @@ onMounted(() => {
 }
 
 .date-text {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
 }
 
@@ -457,40 +470,6 @@ onMounted(() => {
 }
 
 /* Location Text Styling */
-.location-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.start-location {
-    font-size: 13px;
-    color: var(--success);
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.end-location {
-    font-size: 13px;
-    color: var(--error);
-    font-weight: 500;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.distance-text {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-}
-
-.date-text {
-    font-size: 14px;
-    color: var(--text-secondary);
-}
 
 /* Pagination Controls - Now handled by BasePagination component */
 
@@ -512,11 +491,11 @@ onMounted(() => {
 }
 
 .selected-surveys-section h3 {
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
 
     /* Panel Title (H3) */
-    font-weight: 600;
-    letter-spacing: 0%;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-0pct);
     color: var(--text-primary);
     margin: 0 0 var(--spacing-md) 0;
 }
@@ -526,7 +505,7 @@ onMounted(() => {
     text-align: center;
     color: var(--text-secondary);
     background: var(--bg-elevated);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     border: 2px dashed var(--border);
 }
 
@@ -550,29 +529,17 @@ onMounted(() => {
     width: 24px;
     height: 24px;
     background: var(--accent);
-    color: white;
-    border-radius: 50%;
+    color: var(--palette-white);
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 600;
-    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
 }
 
 .survey-info {
     flex: 1;
-}
-
-.survey-title {
-    font-weight: 600;
-    color: var(--text-primary);
-    margin-bottom: 2px;
-    font-size: 14px;
-}
-
-.survey-distance {
-    font-size: 13px;
-    color: var(--text-secondary);
 }
 
 /* Summary Card */
@@ -590,12 +557,12 @@ onMounted(() => {
     width: 40px;
     height: 40px;
     background: var(--accent);
-    color: white;
-    border-radius: 8px;
+    color: var(--palette-white);
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .card-content {
@@ -603,17 +570,17 @@ onMounted(() => {
 }
 
 .card-label {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.2%;
-    margin-bottom: 2px;
-    font-weight: 500;
+    letter-spacing: var(--letter-spacing-0-2pct);
+    margin-bottom: var(--spacing-2px);
+    font-weight: var(--font-weight-medium);
 }
 
 .card-value {
-    font-size: 18px;
-    font-weight: 700;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
 }
 
@@ -640,7 +607,7 @@ onMounted(() => {
     height: 40px;
     border: 4px solid var(--border);
     border-top: 4px solid var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
     margin-bottom: var(--spacing-md);
 }
@@ -656,14 +623,14 @@ onMounted(() => {
 }
 
 .empty-state i {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
     margin-bottom: var(--spacing-md);
     color: var(--text-secondary);
 }
 
 .empty-state h3 {
-    font-size: 24px;
-    font-weight: 600;
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin: 0 0 var(--spacing-sm) 0;
 }
@@ -671,7 +638,7 @@ onMounted(() => {
 .empty-state p {
     margin: 0;
     text-align: center;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
     color: var(--text-secondary);
 }
 
@@ -694,7 +661,7 @@ onMounted(() => {
     }
 
     .page-title {
-        font-size: 32px;
+        font-size: var(--font-size-4xl);
 
         /* Section Heading (H2) for mobile */
     }
@@ -727,7 +694,7 @@ onMounted(() => {
 
 @media (width <= 480px) {
     .page-title {
-        font-size: 24px;
+        font-size: var(--font-size-3xl);
 
         /* Panel Title (H3) for small mobile */
     }
@@ -753,12 +720,12 @@ onMounted(() => {
     .survey-title,
     .distance-text,
     .date-text {
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 
     .start-location,
     .end-location {
-        font-size: 12px;
+        font-size: var(--font-size-xs);
     }
 
     .preview-content {
@@ -774,11 +741,11 @@ onMounted(() => {
     .card-icon {
         width: 32px;
         height: 32px;
-        font-size: 14px;
+        font-size: var(--font-size-base);
     }
 
     .card-value {
-        font-size: 16px;
+        font-size: var(--font-size-lg);
     }
 }
 </style>

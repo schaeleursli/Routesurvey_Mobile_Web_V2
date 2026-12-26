@@ -163,7 +163,7 @@ const handleRowClick = (item, index) => {
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-sm);
-    transition: box-shadow var(--transition-normal);
+    transition: var(--motion-box-shadow-normal);
 }
 
 .base-table:hover {
@@ -177,10 +177,10 @@ const handleRowClick = (item, index) => {
     padding: var(--spacing-md) var(--spacing-lg);
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     font-size: var(--font-size-xs);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
     color: var(--text-secondary);
 }
 
@@ -193,7 +193,7 @@ const handleRowClick = (item, index) => {
 .base-table__header-cell--sortable {
     cursor: pointer;
     user-select: none;
-    transition: color var(--transition-fast);
+    transition: var(--motion-color-fast);
 }
 
 .base-table__header-cell--sortable:hover {
@@ -202,7 +202,7 @@ const handleRowClick = (item, index) => {
 
 .base-table__header-cell--active {
     color: var(--accent);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
 }
 
 .base-table__body {
@@ -216,7 +216,7 @@ const handleRowClick = (item, index) => {
     gap: var(--spacing-md);
     padding: var(--spacing-md) var(--spacing-lg);
     border-bottom: 1px solid var(--border);
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    transition: var(--motion-background-color-fast-transform-fast);
     align-items: center;
 }
 
@@ -225,7 +225,7 @@ const handleRowClick = (item, index) => {
 }
 
 .base-table__row:nth-child(even) {
-    background: rgba(0, 0, 0, 0.005); /* Very subtle zebra striping */
+    background: var(--palette-black-a0-5); /* Very subtle zebra striping */
 }
 
 .base-table__row--clickable {
@@ -262,7 +262,7 @@ const handleRowClick = (item, index) => {
     align-items: center;
     font-size: var(--font-size-base);
     color: var(--text-primary);
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -287,14 +287,14 @@ const handleRowClick = (item, index) => {
 }
 
 .base-table__empty-content :deep(svg) {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
     margin-bottom: var(--spacing-sm);
     opacity: 0.5;
 }
 
 .base-table__empty-content span {
     font-size: var(--font-size-lg);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -346,8 +346,8 @@ const handleRowClick = (item, index) => {
 
     .base-table__cell::before {
         content: attr(data-label);
-        font-weight: 600;
-        font-size: 0.75rem;
+        font-weight: var(--font-weight-semibold);
+        font-size: var(--font-size-0-75rem);
         text-transform: uppercase;
         color: var(--text-tertiary);
         margin-right: auto;

@@ -37,13 +37,46 @@ const safeRecord = computed(() => {
 </template>
 
 <style scoped>
-.scan3d-panel{border:1px solid #cbd5e1;border-radius:12px;padding:16px}
-.scan3d-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h3{margin:0;font-size:1.05rem}
-button{border:0;border-radius:8px;background:#164e63;color:white;padding:10px 14px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.scan3d-muted{color:#64748b}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px}
-dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
-.scan3d-warning{border-left:3px solid #b45309;padding-left:10px;color:#92400e}
+.scan3d-panel{
+    border:1px solid var(--palette-blue-161);
+    border-radius:var(--radius-lg);
+    padding:var(--spacing-md)
+}
+.scan3d-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px
+}
+h3{
+    margin:0;
+    font-size:var(--font-size-1-05rem)
+}
+button{
+    border:0;
+    border-radius:var(--radius-md);
+    background:var(--palette-sky-763);
+    color:var(--palette-white);
+    padding:var(--spacing-10px) var(--spacing-14px);
+    cursor:pointer
+}
+button:disabled{
+    opacity:.5;
+    cursor:not-allowed
+}
+.scan3d-muted{color:var(--palette-slate-531)}
+dl{
+    display:grid;
+    grid-template-columns:max-content 1fr;
+    gap:8px 14px
+}
+dt{font-weight:var(--font-weight-semibold)}dd{
+    margin:0;
+    overflow-wrap:anywhere
+}
+.scan3d-warning{
+    border-left:3px solid var(--palette-orange-629);
+    padding-left:var(--spacing-10px);
+    color:var(--palette-orange-686)
+}
 </style>

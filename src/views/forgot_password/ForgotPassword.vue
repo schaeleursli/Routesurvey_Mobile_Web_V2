@@ -4,7 +4,7 @@
             <div class="cardStyle">
                 <form @submit.prevent="onReset" id="signupForm">
 
-                    <img src="" id="signupLogo" />
+                    <img src="" id="signup-logo" />
 
                     <h2 class="formTitle">
                         Change your password
@@ -135,7 +135,7 @@ onMounted(() => {
 
 <style scoped>
 .main-container {
-    padding: 2vh 2vw;
+    padding: var(--spacing-viewport-y) var(--spacing-viewport-x);
     overflow: auto;
 }
 </style>
@@ -146,22 +146,20 @@ onMounted(() => {
     min-height: 100%;
     align-items: center;
     justify-content: center;
-
-    /* background-color: #f9f9f9; */
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--font-family-open-sans);
 }
 
 .cardStyle {
     width: 500px;
-    border-color: white;
-    background: #fff;
-    padding: 36px 0;
-    border-radius: 4px;
-    margin: 30px 0;
-    box-shadow: 0 0 2px 0 rgb(0 0 0 / 25%);
+    border-color: var(--palette-white);
+    background: var(--palette-white);
+    padding: var(--spacing-36px) 0;
+    border-radius: var(--radius-4px);
+    margin: var(--spacing-30px) 0;
+    box-shadow: var(--shadow-offset-0-0-2-0) var(--palette-black-a25);
 }
 
-#signupLogo {
+#signup-logo {
     max-height: 100px;
     margin: auto;
     display: flex;
@@ -169,17 +167,17 @@ onMounted(() => {
 }
 
 .formTitle {
-    font-weight: 600;
-    margin-top: 20px;
-    color: #2F2D3B;
+    font-weight: var(--font-weight-semibold);
+    margin-top: var(--spacing-20px);
+    color: var(--palette-slate-796);
     text-align: center;
 }
 
 .inputLabel {
-    font-size: 12px;
-    color: #555;
-    margin-bottom: 6px;
-    margin-top: 24px;
+    font-size: var(--font-size-xs);
+    color: var(--palette-gray-667);
+    margin-bottom: var(--spacing-6px);
+    margin-top: var(--spacing-lg);
 }
 
 .inputDiv {
@@ -191,21 +189,21 @@ onMounted(() => {
 
 input {
     height: 40px;
-    font-size: 16px;
-    border-radius: 4px;
+    font-size: var(--font-size-lg);
+    border-radius: var(--radius-4px);
     border: none;
-    border: solid 1px #ccc;
-    padding: 0 11px;
-    background-color: rgb(69 80 99 / 60.4%);
+    border: solid 1px var(--palette-gray-200);
+    padding: 0 var(--spacing-11px);
+    background-color: var(--palette-slate-671-a60-4);
 }
 
 input:disabled {
     cursor: not-allowed;
-    border: solid 1px #eee;
+    border: solid 1px var(--palette-gray-67);
 }
 
 .buttonWrapper {
-    margin-top: 40px;
+    margin-top: var(--spacing-40px);
 }
 
 .submitButton {
@@ -213,30 +211,30 @@ input:disabled {
     height: 40px;
     margin: auto;
     display: block;
-    color: #fff;
-    background-color: #065492;
-    border-color: #065492;
-    text-shadow: 0 -1px 0 rgb(0 0 0 / 12%);
-    box-shadow: 0 2px 0 rgb(0 0 0 / 3.5%);
-    border-radius: 4px;
-    font-size: 14px;
+    color: var(--palette-white);
+    background-color: var(--palette-sky-702);
+    border-color: var(--palette-sky-702);
+    text-shadow: 0 -1px 0 var(--palette-black-a12);
+    box-shadow: var(--shadow-offset-0-2-0) var(--palette-black-a3-5);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-base);
     cursor: pointer;
 }
 
 .submitButton:disabled,
 button[disabled] {
-    border: 1px solid #ccc;
-    background-color: #ccc;
-    color: #666;
+    border: 1px solid var(--palette-gray-200);
+    background-color: var(--palette-gray-200);
+    color: var(--palette-gray-600);
 }
 
 #loader {
     position: absolute;
     z-index: 1;
-    margin: -2px 0 0 10px;
-    border: 4px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 4px solid #666;
+    margin: -2px 0 0 var(--spacing-10px);
+    border: 4px solid var(--palette-gray-47);
+    border-radius: var(--radius-50pct);
+    border-top: 4px solid var(--palette-gray-600);
     width: 14px;
     height: 14px;
     animation: spin 2s linear infinite;

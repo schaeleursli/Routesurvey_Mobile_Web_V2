@@ -276,9 +276,9 @@ const goToMfaSetup = () => {
     align-items: center;
     text-align: center;
     color: var(--text-secondary);  /* Changed from text-tertiary for better contrast */
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: var(--letter-spacing-1px);
     margin-bottom: 1.5rem;
 }
 
@@ -286,7 +286,7 @@ const goToMfaSetup = () => {
 .divider::after {
     content: '';
     flex: 1;
-    border-bottom: 1px solid var(--border, #eee);
+    border-bottom: 1px solid var(--border, var(--palette-gray-67));
 }
 
 .divider span {
@@ -306,20 +306,20 @@ const goToMfaSetup = () => {
     gap: 0.5rem;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .forgot-password, .back-to-login {
-    color: var(--accent, #0f62fe);
+    color: var(--accent, var(--palette-blue-473));
     text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-9rem);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
 }
 
 .auth-btn {
-    font-weight: 600;
-    letter-spacing: 0.5px;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .auth-footer {
@@ -328,7 +328,7 @@ const goToMfaSetup = () => {
     display: flex;
     justify-content: center;
     gap: 0.5rem;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .footer-text {
@@ -336,8 +336,8 @@ const goToMfaSetup = () => {
 }
 
 .footer-link {
-    color: var(--accent, #0f62fe);
-    font-weight: 600;
+    color: var(--accent, var(--palette-blue-473));
+    font-weight: var(--font-weight-semibold);
     text-decoration: none;
     cursor: pointer;
 }
@@ -349,9 +349,9 @@ const goToMfaSetup = () => {
 
 .secondary-link {
     color: var(--text-tertiary);
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     text-decoration: none;
-    transition: color 0.2s;
+    transition: var(--motion-color-200ms);
     cursor: pointer;
 }
 
@@ -363,20 +363,20 @@ const goToMfaSetup = () => {
 .reset-success-message {
     text-align: center;
     padding: 1rem 0;
-    animation: fadeIn 0.5s ease-out;
+    animation: fade-in 0.5s ease-out;
 }
 
 .success-icon {
     width: 64px;
     height: 64px;
-    background: rgb(0 179 134 / 10%);
-    color: var(--success, #28a745);
-    border-radius: 50%;
+    background: var(--palette-teal-649-a10);
+    color: var(--success, var(--palette-emerald-594));
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 1.5rem;
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
 }
 
 .demo-btn {
@@ -384,7 +384,7 @@ const goToMfaSetup = () => {
     color: var(--accent) !important;
     border: 1px solid var(--accent) !important; 
     opacity: 0.9;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .demo-btn:hover {
@@ -392,8 +392,14 @@ const goToMfaSetup = () => {
   transform: translateY(-1px);
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 </style>

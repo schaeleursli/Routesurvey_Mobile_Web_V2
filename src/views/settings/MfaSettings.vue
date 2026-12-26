@@ -422,9 +422,9 @@ const downloadBackupCodes = () => {
 }
 
 .mfa-settings-card {
-    background: white;
+    background: var(--palette-white);
     border-radius: var(--radius-xl);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a10);
     padding: 2rem;
 }
 
@@ -434,14 +434,14 @@ const downloadBackupCodes = () => {
 }
 
 .mfa-settings-header h1 {
-    color: #333;
-    font-size: 2rem;
+    color: var(--palette-gray-800);
+    font-size: var(--font-size-2rem);
     margin-bottom: 0.5rem;
 }
 
 .mfa-settings-header p {
-    color: #666;
-    font-size: 1.1rem;
+    color: var(--palette-gray-600);
+    font-size: var(--font-size-1-1rem);
 }
 
 .mfa-status-section {
@@ -454,23 +454,23 @@ const downloadBackupCodes = () => {
     gap: 1.5rem;
     padding: 1.5rem;
     border-radius: var(--radius-xl);
-    border: 2px solid #e9ecef;
-    transition: all 0.3s ease;
+    border: 2px solid var(--palette-slate-75);
+    transition: var(--motion-all-300ms);
 }
 
 .status-card.enabled {
     border-color: var(--success);
-    background: #f8fff9;
+    background: var(--palette-green-14);
 }
 
 .status-card.disabled {
     border-color: var(--error);
-    background: #fff8f8;
+    background: var(--palette-red-14);
 }
 
 .status-icon {
-    font-size: 2.5rem;
-    color: #666;
+    font-size: var(--font-size-2-5rem);
+    color: var(--palette-gray-600);
 }
 
 .status-card.enabled .status-icon {
@@ -483,20 +483,20 @@ const downloadBackupCodes = () => {
 
 .status-content h3 {
     margin: 0 0 0.5rem;
-    color: #333;
+    color: var(--palette-gray-800);
 }
 
 .status-content p {
     margin: 0 0 1rem;
-    color: #666;
+    color: var(--palette-gray-600);
 }
 
 .status-details {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
-    font-size: 0.875rem;
-    color: #666;
+    font-size: var(--font-size-0-875rem);
+    color: var(--palette-gray-600);
 }
 
 .mfa-actions {
@@ -508,12 +508,12 @@ const downloadBackupCodes = () => {
 }
 
 .action-section h3 {
-    color: #333;
+    color: var(--palette-gray-800);
     margin-bottom: 0.5rem;
 }
 
 .action-section p {
-    color: #666;
+    color: var(--palette-gray-600);
     margin-bottom: 1rem;
 }
 
@@ -522,29 +522,29 @@ const downloadBackupCodes = () => {
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--palette-slate-75);
     border-radius: var(--radius-lg);
     margin-bottom: 1rem;
 }
 
 .action-info h4 {
     margin: 0 0 0.25rem;
-    color: #333;
+    color: var(--palette-gray-800);
 }
 
 .action-info p {
     margin: 0;
-    color: #666;
-    font-size: 0.875rem;
+    color: var(--palette-gray-600);
+    font-size: var(--font-size-0-875rem);
 }
 
 .action-btn {
     padding: 0.75rem 1.5rem;
     border: none;
     border-radius: var(--radius-lg);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: var(--motion-all-300ms);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -552,43 +552,43 @@ const downloadBackupCodes = () => {
 
 .enable-btn {
     background: var(--success);
-    color: white;
+    color: var(--palette-white);
 }
 
 .enable-btn:hover {
-    background: #218838;
+    background: var(--palette-emerald-669);
 }
 
 .secondary-btn {
-    background: #6c757d;
-    color: white;
+    background: var(--palette-slate-543);
+    color: var(--palette-white);
 }
 
 .secondary-btn:hover {
-    background: #5a6268;
+    background: var(--palette-slate-620);
 }
 
 .danger-btn {
     background: var(--error);
-    color: white;
+    color: var(--palette-white);
 }
 
 .danger-btn:hover {
-    background: #c82333;
+    background: var(--palette-red-539);
 }
 
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: var(--layer-1000);
 }
 
 .modal-content {
-    background: white;
+    background: var(--palette-white);
     border-radius: var(--radius-xl);
     padding: 2rem;
     max-width: 500px;
@@ -606,20 +606,20 @@ const downloadBackupCodes = () => {
 
 .modal-header h3 {
     margin: 0;
-    color: #333;
+    color: var(--palette-gray-800);
 }
 
 .close-btn {
     background: none;
     border: none;
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
     cursor: pointer;
-    color: #666;
+    color: var(--palette-gray-600);
     padding: 0;
 }
 
 .close-btn:hover {
-    color: #333;
+    color: var(--palette-gray-800);
 }
 
 .modal-form {
@@ -633,8 +633,8 @@ const downloadBackupCodes = () => {
 .form-group label {
     display: block;
     margin-bottom: 0.5rem;
-    color: #333;
-    font-weight: 500;
+    color: var(--palette-gray-800);
+    font-weight: var(--font-weight-medium);
 }
 
 .input-wrapper {
@@ -646,7 +646,15 @@ const downloadBackupCodes = () => {
 .input-wrapper i {
     position: absolute;
     left: 1rem;
-    color: #666;
+    color: var(--palette-gray-600);
+}
+
+.warning-message i {
+    font-size: var(--font-size-1-25rem);
+}
+
+.error-display i {
+    font-size: var(--font-size-1-25rem);
 }
 
 .input-wrapper i:last-child {
@@ -659,16 +667,16 @@ input[type="password"],
 input[type="text"] {
     width: 100%;
     padding: 0.75rem 1rem 0.75rem 2.5rem;
-    border: 2px solid #e9ecef;
+    border: 2px solid var(--palette-slate-75);
     border-radius: var(--radius-lg);
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    font-size: var(--font-size-1rem);
+    transition: var(--motion-all-300ms);
 }
 
 input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgb(0 174 239 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--palette-sky-531-a10);
 }
 
 .form-group.error input {
@@ -677,7 +685,7 @@ input:focus {
 
 .error-message {
     color: var(--error);
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     margin-top: 0.5rem;
     display: block;
 }
@@ -687,15 +695,11 @@ input:focus {
     align-items: center;
     gap: 0.5rem;
     padding: 1rem;
-    background: #fff3cd;
-    border: 1px solid #ffeaa7;
+    background: var(--palette-amber-98);
+    border: 1px solid var(--palette-amber-173);
     border-radius: var(--radius-lg);
     margin-bottom: 1.5rem;
-    color: #856404;
-}
-
-.warning-message i {
-    font-size: 1.25rem;
+    color: var(--palette-amber-731);
 }
 
 .modal-actions {
@@ -707,35 +711,35 @@ input:focus {
 
 .cancel-btn {
     padding: 0.75rem 1.5rem;
-    background: #6c757d;
-    color: white;
+    background: var(--palette-slate-543);
+    color: var(--palette-white);
     border: none;
     border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: background 0.3s ease;
+    transition: var(--motion-background-300ms);
 }
 
 .cancel-btn:hover {
-    background: #5a6268;
+    background: var(--palette-slate-620);
 }
 
 .confirm-btn {
     padding: 0.75rem 1.5rem;
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
     border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: background 0.3s ease;
-}
-
-.confirm-btn:hover:not(:disabled) {
-    background: #0095d4;
+    transition: var(--motion-background-300ms);
 }
 
 .confirm-btn:disabled {
-    background: #ccc;
+    background: var(--palette-gray-200);
     cursor: not-allowed;
+}
+
+.confirm-btn:hover:not(:disabled) {
+    background: var(--palette-sky-584);
 }
 
 .backup-codes-content {
@@ -744,7 +748,7 @@ input:focus {
 
 .backup-codes-content p {
     margin-bottom: 1.5rem;
-    color: #666;
+    color: var(--palette-gray-600);
 }
 
 .backup-codes-grid {
@@ -755,11 +759,11 @@ input:focus {
 }
 
 .backup-code {
-    font-family: monospace;
-    font-size: 0.875rem;
+    font-family: var(--font-family-monospace);
+    font-size: var(--font-size-0-875rem);
     padding: 0.75rem;
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
+    background: var(--palette-slate-24);
+    border: 1px solid var(--palette-slate-75);
     border-radius: var(--radius-sm);
     text-align: center;
 }
@@ -767,11 +771,11 @@ input:focus {
 .download-btn {
     padding: 0.75rem 1.5rem;
     background: var(--success);
-    color: white;
+    color: var(--palette-white);
     border: none;
     border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: background 0.3s ease;
+    transition: var(--motion-background-300ms);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -779,31 +783,27 @@ input:focus {
 }
 
 .download-btn:hover {
-    background: #218838;
+    background: var(--palette-emerald-669);
 }
 
 .error-display {
     margin-top: 1rem;
     padding: 1rem;
-    background: #f8d7da;
-    border: 1px solid #f5c6cb;
+    background: var(--palette-red-92);
+    border: 1px solid var(--palette-red-131);
     border-radius: var(--radius-lg);
-    color: #721c24;
+    color: var(--palette-red-722);
     display: flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.error-display i {
-    font-size: 1.25rem;
-}
-
 .loader {
     width: 20px;
     height: 20px;
-    border: 2px solid #fff;
+    border: 2px solid var(--palette-white);
     border-bottom-color: transparent;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: inline-block;
     animation: rotation 1s linear infinite;
 }

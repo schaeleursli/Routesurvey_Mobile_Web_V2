@@ -4,8 +4,8 @@
         <div class="routes-top-controls">
             <div class="routes-search-bar">
                 <div class="search-controls">
-                    <input v-model="searchTerm" @input="handleSearch" :placeholder="t('searchRoutes')"
-                        class="search-input" type="text" />
+                    <input v-model="searchTerm" :placeholder="t('searchRoutes')"
+                        class="search-input" type="search" aria-label="Search this page of routes" />
                 </div>
             </div>
         </div>
@@ -68,33 +68,39 @@
                         <div class="list-col-select">
                             <!-- Optional Select All Checkbox could go here -->
                         </div>
-                        <div class="list-col-info">Route</div>
+                        <button type="button" class="list-col-info btn btn-link text-reset text-start p-0"
+                                aria-label="Sort this page by route name" @click="sortDirection = sortDirection === 1 ? -1 : 1">
+                            Route {{ sortDirection === 1 ? '↑' : sortDirection === -1 ? '↓' : '' }}
+                        </button>
                         <div class="list-col-locations">Locations</div>
                         <div class="list-col-distance">Distance</div>
                         <div class="list-col-status">Status</div>
                         <div class="list-col-actions">Actions</div>
                     </div>
                     <DashboardRouteListItem 
-                        v-for="route in paginatedRoutes" 
+                        v-for="route in filteredRoutes"
                         :key="route.id" 
                         :route="formatRouteForCard(route)"
                         :selectable="true"
-                        :checked="selectedRoutes.includes(route.id)"
+                        :is-selected="selectedRoutes.includes(route.id)"
                         @navigate="viewRoute(route.id)"
-                        @toggle-select="toggleRouteSelection(route.id)"
+                        @select="toggleRouteSelection(route.id)"
                         @action="handleCardAction"
                     />
                 </div>
 
                 <!-- Card View -->
-                <!-- Card View -->
                  <div v-else-if="viewMode === 'cards'" class="cards-grid">
                     <DashboardRouteCard 
-                        v-for="(route, index) in paginatedRoutes" 
+                        v-for="(route, index) in filteredRoutes"
                         :key="route.id" 
                         :route="formatRouteForCard(route)"
+                        :is-selected="selectedRoutes.includes(route.id)"
+                        @select="toggleRouteSelection(route.id)"
+                        @release="toggleRouteSelection(route.id)"
                         class="animate-stagger"
                         :style="{ animationDelay: `${index * 100}ms` }"
+                        @navigate="viewRoute(route.id)"
                         @click="viewRoute(route.id)"
                         @action="handleCardAction"
                     />
@@ -116,7 +122,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, inject } from "vue";
+import { computed, ref, onMounted, inject } from "vue";
 import { useRouter } from "vue-router";
 import RoutesController from "@/controllers/routes/routes_controller";
 import { useAuthStore } from '@/stores/auth';
@@ -138,8 +144,6 @@ const router = useRouter();
 
 const authStore = useAuthStore();
 
-const routes = ref([]);
-const filteredRoutes = ref([]);
 
 // Selection state
 const selectedRoutes = ref([]);
@@ -147,36 +151,26 @@ const selectedRoutes = ref([]);
 const routesPerPage = 6;
 const currentPage = ref(1);
 const totalPages = ref(1);
-const totalCount = ref(0);
 const paginatedRoutes = ref([]);
 const viewMode = ref('table');
 
 const routesLoading = ref(false);
 
-function sortBy(key) {
-    if (sortKey.value === key) {
-        sortOrder.value = sortOrder.value === 'asc' ? 'desc' : 'asc';
-    } else {
-        sortKey.value = key;
-        sortOrder.value = 'asc';
+// The API supplies one page at a time. Keep its pagination independent of local search and sorting.
+const searchTerm = ref('');
+const sortDirection = ref(0);
+const filteredRoutes = computed(() => {
+    const term = searchTerm.value.trim().toLowerCase();
+    const matches = paginatedRoutes.value.filter(route => !term || [
+        route.name, route.title, route.routeName, route.start, route.startLocation,
+        route.end, route.endLocation, route.notes, route.note
+    ].some(value => String(value ?? '').toLowerCase().includes(term)));
+    if (sortDirection.value) {
+        matches.sort((a, b) => sortDirection.value * String(formatRouteForCard(a).name)
+            .localeCompare(String(formatRouteForCard(b).name), undefined, { numeric: true }));
     }
-    filteredRoutes.value.sort((a, b) => {
-        let aVal = a[key];
-        let bVal = b[key];
-        // For date, compare as date
-        if (key === 'dateAdded') {
-            aVal = new Date(aVal);
-            bVal = new Date(bVal);
-        } else {
-            aVal = (aVal || '').toString().toLowerCase();
-            bVal = (bVal || '').toString().toLowerCase();
-        }
-        if (aVal < bVal) return sortOrder.value === 'asc' ? -1 : 1;
-        if (aVal > bVal) return sortOrder.value === 'asc' ? 1 : -1;
-        return 0;
-    });
-    currentPage.value = 1;
-}
+    return matches;
+});
 
 function goToPage(page) {
     if (page >= 1 && page <= totalPages.value) {
@@ -220,8 +214,7 @@ const confirmDelete = async () => {
         const res = await RoutesController.removeRoute(routeToDelete.value.id);
 
         if (res.result) {
-            filteredRoutes.value = filteredRoutes.value.filter(r => r.id !== routeToDelete.value.id);
-            routes.value = routes.value.filter(r => r.id !== routeToDelete.value.id);
+            paginatedRoutes.value = paginatedRoutes.value.filter(r => r.id !== routeToDelete.value.id);
             // Remove from selection if it was selected
             const index = selectedRoutes.value.indexOf(routeToDelete.value.id);
             if (index > -1) {
@@ -250,33 +243,20 @@ const getRoutes = async (page = 1) => {
 
             // Handle pagination with fallback for different property names
             if (res.pagination) {
-                totalCount.value = res.pagination.TotalCount || res.pagination.totalCount || res.pagination.total_count || 0;
                 totalPages.value = res.pagination.TotalPages || res.pagination.totalPages || res.pagination.total_pages || 1;
                 currentPage.value = res.pagination.CurrentPage || res.pagination.currentPage || res.pagination.current_page || 1;
             } else {
                 // Fallback if no pagination object
-                totalCount.value = res.data ? res.data.length : 0;
                 totalPages.value = 1;
                 currentPage.value = 1;
             }
-
-            // For filtering and sorting, we need to maintain the full list
-            // This will be updated when we implement server-side filtering
-            // routes.value = res.data;
-            // filteredRoutes.value = res.data;
         } else {
             paginatedRoutes.value = [];
-            routes.value = [];
-            filteredRoutes.value = [];
-            totalCount.value = 0;
             totalPages.value = 1;
         }
     } catch (error) {
         console.log(error);
         paginatedRoutes.value = [];
-        routes.value = [];
-        filteredRoutes.value = [];
-        totalCount.value = 0;
         totalPages.value = 1;
         showMessage({ status: 'error', message: t('somethingWentWrong') });
     }
@@ -304,27 +284,6 @@ const getData = async () => {
     }
 
     setGlobalLoading(false);
-}
-
-const searchTerm = ref("");
-
-function handleSearch() {
-    const term = searchTerm.value.trim().toLowerCase();
-    if (!term) {
-        filteredRoutes.value = [...routes.value];
-        sortBy(sortKey.value); // keep current sort
-        return;
-    }
-    filteredRoutes.value = routes.value.filter(route => {
-        return (
-            (route.title && route.title.toLowerCase().includes(term)) ||
-            (route.start && route.start.toLowerCase().includes(term)) ||
-            (route.end && route.end.toLowerCase().includes(term)) ||
-            (route.notes && route.notes.toLowerCase().includes(term))
-        );
-    });
-    sortBy(sortKey.value); // keep current sort
-    currentPage.value = 1;
 }
 
 const viewRoute = (id) => {
@@ -419,12 +378,12 @@ onMounted(() => {
     background: var(--bg-surface);
     color: var(--text-primary);
     outline: none;
-    transition: border-color var(--transition-normal);
+    transition: var(--motion-border-color-normal);
 }
 
 .search-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-focus-ring);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--accent-focus-ring);
 }
 
 .selection-actions-bar {
@@ -432,7 +391,7 @@ onMounted(() => {
     justify-content: space-between;
     align-items: center;
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     padding: var(--spacing-md) var(--spacing-lg);
     border-radius: var(--radius-xl);
     margin-bottom: var(--spacing-lg);
@@ -440,8 +399,8 @@ onMounted(() => {
 }
 
 .selection-info {
-    font-weight: 600;
-    font-size: 1.1rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-1-1rem);
 }
 
 .selection-actions {
@@ -475,7 +434,7 @@ onMounted(() => {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: var(--spacing-40px);
     color: var(--text-secondary);
 }
 
@@ -484,9 +443,9 @@ onMounted(() => {
     height: 40px;
     border: 4px solid var(--border);
     border-top: 4px solid var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
-    margin-bottom: 16px;
+    margin-bottom: var(--spacing-md);
 }
 
 @keyframes spin {
@@ -497,8 +456,8 @@ onMounted(() => {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 3000;
+    background: var(--palette-black-a40);
+    z-index: var(--layer-3000);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -518,8 +477,8 @@ onMounted(() => {
 
 .modal-box h3 {
     margin-bottom: 1rem;
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-3rem);
+    font-weight: var(--font-weight-bold);
     color: var(--error);
 }
 
@@ -544,16 +503,11 @@ onMounted(() => {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 0.5rem 1.1rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     margin-bottom: 0.5rem;
-}
-
-.pagination-controls button:hover:not(:disabled) {
-    border-color: var(--accent);
-    color: var(--accent);
 }
 
 .pagination-controls button:disabled {
@@ -563,9 +517,14 @@ onMounted(() => {
     border-color: var(--border);
 }
 
+.pagination-controls button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 .page-btn.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--palette-white);
     border-color: var(--accent);
     box-shadow: var(--shadow-colored);
 }
@@ -633,9 +592,9 @@ onMounted(() => {
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--border);
     font-size: var(--font-size-xs);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
     color: var(--text-secondary);
 }
 

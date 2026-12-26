@@ -115,11 +115,11 @@ const handleStepClick = (step) => {
 }
 
 .stepper-label {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-75rem);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     color: var(--text-secondary);
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
 }
 
 .steps-container {
@@ -150,18 +150,18 @@ const handleStepClick = (step) => {
 .step-indicator {
     width: 28px;
     height: 28px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     border: 2px solid var(--border);
     background: var(--bg-surface);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-8rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.2s ease;
-    z-index: 2;
+    transition: var(--motion-all-200ms);
+    z-index: var(--layer-2);
 }
 
 /* Step Lines */
@@ -199,34 +199,34 @@ const handleStepClick = (step) => {
 }
 
 .step-label {
-    font-size: 0.7rem;
-    margin-top: 4px;
+    font-size: var(--font-size-0-7rem);
+    margin-top: var(--spacing-2xs);
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 /* States */
 .step-item.completed .step-indicator {
     background-color: var(--success);
     border-color: var(--success);
-    color: white;
+    color: var(--palette-white);
 }
 
 .step-item.completed .step-label {
     color: var(--success);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .step-item.active .step-indicator {
     border-color: var(--primary);
     color: var(--primary);
     background-color: var(--bg-surface);
-    box-shadow: 0 0 0 3px var(--primary-light);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--primary-light);
 }
 
 .step-item.active .step-label {
     color: var(--primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 button:disabled {

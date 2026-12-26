@@ -196,19 +196,75 @@ test.describe('Release Candidate Smoke Test', () => {
         // await expect(page).toHaveURL('/login'); // Uncomment if logout flow is confirmed
     });
 
-    test('03. Route List Loads', async ({ page }) => {
-        await page.goto('/routes');
-        // await expect(page.locator('.route-list')).toBeVisible();
+    async function openRoutes(page: Page) {
+        await page.addInitScript(() => {
+            localStorage.setItem('disclaimerAcceptedVersion', '2026-01-30-v1');
+            localStorage.setItem('rs_onboarding_completed', 'true');
+            localStorage.setItem('rs_onboarding_version', '1');
+            document.cookie = 'l_t=route-fixture; path=/';
+            document.cookie = 'login_user_id=123; path=/';
+        });
+        const routes = [
+            { id: 1, name: 'Zurich', start: 'Depot', end: 'Warehouse' },
+            { id: 2, name: 'Basel', start: 'Harbour', end: 'Terminal' }
+        ];
+        await page.route('**/Users/GetUserData/123', route => route.fulfill({
+            json: { result: true, userData: { id: 123, role: 'Viewer' } }
+        }));
+        await page.route('**/Users/IsUserTrailExpired/123', route => route.fulfill({
+            json: { result: true, data: false, remainingDays: 30 }
+        }));
+        await page.route('**/Subscription/GetActiveSubscription/123', route => route.fulfill({
+            json: { result: true, data: { planData: JSON.stringify({ name: 'Pro', features: ['free_surveys'] }) } }
+        }));
+        await page.route('**/Routes/GetUserRoutesPaginated', route => route.fulfill({
+            json: { result: true, data: routes }
+        }));
+        await page.route('**/Routes/GetRoute/1', route => route.fulfill({
+            json: { result: true, data: { ...routes[0], points: [] } }
+        }));
+        await page.goto('/routes', { waitUntil: 'domcontentloaded' });
+        await expect(page.locator('.routes-list .route-title')).toHaveText(['Zurich', 'Basel']);
+    }
+
+    test('03. Route list can switch between rows and cards', async ({ page }) => {
+        await openRoutes(page);
+        await page.getByTitle('Card View').click();
+        await expect(page.locator('.cards-grid')).toContainText('Basel');
+        await page.getByTitle('Select Route Context').first().click();
+        await page.getByTitle('List View').click();
+        await expect(page.getByRole('checkbox', { name: 'Select Zurich' })).toBeChecked();
     });
 
-    test('04. Search + Filter + Sort', async ({ page }) => {
-        await page.goto('/routes');
-        // await page.getByPlaceholder('Search').fill('Test Route');
+    test('04. Search by location and preserve sort order when clearing the filter', async ({ page }) => {
+        await openRoutes(page);
+        const search = page.getByRole('searchbox', { name: 'Search this page of routes' });
+        const titles = page.locator('.routes-list .route-title');
+        await page.getByRole('button', { name: 'Sort this page by route name' }).click();
+        await expect(titles).toHaveText(['Basel', 'Zurich']);
+        await search.fill('DEPOT');
+        await expect(titles).toHaveText(['Zurich']);
+        await search.clear();
+        await expect(titles).toHaveText(['Basel', 'Zurich']);
     });
 
-    test.fixme('05. Open Route Detail', async () => {});
+    test('05. Open Route Detail', async ({ page }) => {
+        await openRoutes(page);
+        await page.getByText('Zurich', { exact: true }).click();
+        await expect(page).toHaveURL(/\/routes\/1$/);
+        await expect(page.locator('.route-viewer-redesign')).toBeVisible();
+    });
 
-    test.fixme('06. Primary Actions Gating', async () => {});
+    test('06. Primary actions require a selected route', async ({ page }) => {
+        await openRoutes(page);
+        const actions = page.locator('.selection-actions-bar');
+        await expect(actions).toBeHidden();
+        const checkbox = page.locator('.routes-list input[type=checkbox]').first();
+        await checkbox.check();
+        await expect(actions).toBeVisible();
+        await checkbox.uncheck();
+        await expect(actions).toBeHidden();
+    });
 
     test('07. Create Manual Route (CRUD)', async ({ page }) => {
         // --- MOCK SETUP ---
@@ -435,6 +491,10 @@ test.describe('Release Candidate Smoke Test', () => {
         await expect(page.getByText('New Planned Survey')).toBeVisible();
     });
 
-    test.fixme('09. Permissions', async () => {});
+    test('09. Viewers cannot enter the administrator test manager', async ({ page }) => {
+        await openRoutes(page);
+        await page.goto('/testing/e2e');
+        await expect(page).toHaveURL(/\/dashboard$/);
+    });
 
 });

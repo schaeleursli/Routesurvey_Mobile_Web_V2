@@ -214,21 +214,21 @@ const waypoints = [
 
 <style scoped>
 .route-share-page {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 10%);
+    background: var(--palette-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-offset-0-4-20) var(--palette-black-a10);
     overflow: hidden;
 }
 
 .page-header {
     padding: 2rem;
-    background: linear-gradient(135deg, #fd7e14 0%, #ff8c42 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--palette-orange-465) 0%, var(--palette-orange-371) 100%);
+    color: var(--palette-white);
 }
 
 .page-title {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     margin: 0 0 0.5rem;
     display: flex;
     align-items: center;
@@ -236,11 +236,11 @@ const waypoints = [
 }
 
 .page-title i {
-    font-size: 1.8rem;
+    font-size: var(--font-size-1-8rem);
 }
 
 .page-description {
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
     margin: 0;
     opacity: 0.9;
 }
@@ -260,13 +260,13 @@ const waypoints = [
 }
 
 .stat-item {
-    background: #f8f9fa;
-    border-radius: 8px;
+    background: var(--palette-slate-24);
+    border-radius: var(--radius-md);
     padding: 1.5rem;
     display: flex;
     align-items: center;
     gap: 1rem;
-    transition: transform 0.2s;
+    transition: var(--motion-transform-200ms);
 }
 
 .stat-item:hover {
@@ -276,27 +276,27 @@ const waypoints = [
 .stat-icon {
     width: 50px;
     height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #fd7e14 0%, #ff8c42 100%);
+    border-radius: var(--radius-50pct);
+    background: linear-gradient(135deg, var(--palette-orange-465) 0%, var(--palette-orange-371) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-size: 1.2rem;
+    color: var(--palette-white);
+    font-size: var(--font-size-1-2rem);
 }
 
 .stat-content h4 {
     margin: 0 0 0.25rem;
-    font-size: 0.9rem;
-    color: #6c757d;
-    font-weight: 500;
+    font-size: var(--font-size-0-9rem);
+    color: var(--palette-slate-543);
+    font-weight: var(--font-weight-medium);
 }
 
 .stat-value {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #495057;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--palette-slate-686);
 }
 
 .route-details {
@@ -306,18 +306,18 @@ const waypoints = [
 }
 
 .detail-section {
-    background: #f8f9fa;
-    border-radius: 8px;
+    background: var(--palette-slate-24);
+    border-radius: var(--radius-md);
     padding: 1.5rem;
 }
 
 .section-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #495057;
+    font-size: var(--font-size-1-3rem);
+    font-weight: var(--font-weight-semibold);
+    color: var(--palette-slate-686);
     margin: 0 0 1.5rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid #e9ecef;
+    border-bottom: 2px solid var(--palette-slate-75);
 }
 
 .route-info-grid {
@@ -330,7 +330,7 @@ const waypoints = [
     display: flex;
     justify-content: space-between;
     padding: 0.75rem 0;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--palette-slate-75);
 }
 
 .info-item:last-child {
@@ -338,13 +338,13 @@ const waypoints = [
 }
 
 .info-label {
-    font-weight: 500;
-    color: #6c757d;
+    font-weight: var(--font-weight-medium);
+    color: var(--palette-slate-543);
 }
 
 .info-value {
-    color: #495057;
-    font-weight: 600;
+    color: var(--palette-slate-686);
+    font-weight: var(--font-weight-semibold);
 }
 
 .waypoints-list {
@@ -357,22 +357,22 @@ const waypoints = [
     display: flex;
     gap: 1rem;
     padding: 1rem;
-    background: white;
-    border-radius: 8px;
+    background: var(--palette-white);
+    border-radius: var(--radius-md);
     border-left: 4px solid var(--success);
 }
 
 .waypoint-number {
     width: 30px;
     height: 30px;
-    border-radius: 50%;
-    background: #fd7e14;
-    color: white;
+    border-radius: var(--radius-50pct);
+    background: var(--palette-orange-465);
+    color: var(--palette-white);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 600;
-    font-size: 0.9rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-0-9rem);
     flex-shrink: 0;
 }
 
@@ -382,14 +382,14 @@ const waypoints = [
 
 .waypoint-content h4 {
     margin: 0 0 0.25rem;
-    color: #495057;
-    font-size: 1.1rem;
+    color: var(--palette-slate-686);
+    font-size: var(--font-size-1-1rem);
 }
 
 .waypoint-content p {
     margin: 0 0 0.5rem;
-    color: #6c757d;
-    font-size: 0.9rem;
+    color: var(--palette-slate-543);
+    font-size: var(--font-size-0-9rem);
 }
 
 .waypoint-meta {
@@ -402,8 +402,8 @@ const waypoints = [
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0.8rem;
-    color: #6c757d;
+    font-size: var(--font-size-0-8rem);
+    color: var(--palette-slate-543);
 }
 
 .waypoint-status {
@@ -412,10 +412,10 @@ const waypoints = [
     justify-content: center;
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     background: var(--success);
-    color: white;
-    font-size: 1rem;
+    color: var(--palette-white);
+    font-size: var(--font-size-1rem);
     flex-shrink: 0;
 }
 
@@ -429,8 +429,8 @@ const waypoints = [
     display: flex;
     gap: 1rem;
     padding: 1rem;
-    background: white;
-    border-radius: 8px;
+    background: var(--palette-white);
+    border-radius: var(--radius-md);
     border-left: 4px solid var(--success);
 }
 
@@ -441,13 +441,13 @@ const waypoints = [
 .condition-icon {
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     background: var(--success);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-size: 1rem;
+    color: var(--palette-white);
+    font-size: var(--font-size-1rem);
     flex-shrink: 0;
 }
 
@@ -457,14 +457,14 @@ const waypoints = [
 
 .condition-content h4 {
     margin: 0 0 0.25rem;
-    color: #495057;
-    font-size: 1rem;
+    color: var(--palette-slate-686);
+    font-size: var(--font-size-1rem);
 }
 
 .condition-content p {
     margin: 0 0 0.5rem;
-    color: #6c757d;
-    font-size: 0.9rem;
+    color: var(--palette-slate-543);
+    font-size: var(--font-size-0-9rem);
 }
 
 .condition-rating {
@@ -474,18 +474,18 @@ const waypoints = [
 }
 
 .rating-label {
-    font-size: 0.8rem;
-    color: #6c757d;
+    font-size: var(--font-size-0-8rem);
+    color: var(--palette-slate-543);
 }
 
 .rating-value {
-    font-weight: 600;
-    color: #495057;
+    font-weight: var(--font-weight-semibold);
+    color: var(--palette-slate-686);
 }
 
 .route-actions {
     padding: 2rem;
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
     display: flex;
     gap: 1rem;
     justify-content: center;
@@ -498,30 +498,30 @@ const waypoints = [
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     border: none;
-    border-radius: 6px;
-    font-weight: 500;
+    border-radius: var(--radius-sm);
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.2s;
-    font-size: 1rem;
+    transition: var(--motion-all-200ms);
+    font-size: var(--font-size-1rem);
 }
 
 .action-btn.primary {
-    background: #fd7e14;
-    color: white;
+    background: var(--palette-orange-465);
+    color: var(--palette-white);
 }
 
 .action-btn.primary:hover {
-    background: #e8690b;
+    background: var(--palette-orange-524);
 }
 
 .action-btn.secondary {
-    background: white;
-    color: #495057;
-    border: 1px solid #dee2e6;
+    background: var(--palette-white);
+    color: var(--palette-slate-686);
+    border: 1px solid var(--palette-slate-114);
 }
 
 .action-btn.secondary:hover {
-    background: #e9ecef;
+    background: var(--palette-slate-75);
 }
 
 @media (width <= 768px) {
@@ -530,7 +530,7 @@ const waypoints = [
     }
 
     .page-title {
-        font-size: 1.5rem;
+        font-size: var(--font-size-1-5rem);
     }
 
     .route-content {

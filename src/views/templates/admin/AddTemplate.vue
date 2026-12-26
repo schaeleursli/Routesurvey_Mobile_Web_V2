@@ -1311,7 +1311,7 @@ const handleSaveLayoutSettings = () => {
 
 .outline-panel-wrapper {
     width: 250px;
-    transition: width 0.3s ease;
+    transition: var(--motion-width-300ms);
     overflow: hidden;
 }
 
@@ -1322,7 +1322,7 @@ const handleSaveLayoutSettings = () => {
 
 .library-panel-wrapper {
     width: 300px;
-    transition: width 0.3s ease;
+    transition: var(--motion-width-300ms);
     overflow: hidden;
 }
 
@@ -1411,15 +1411,15 @@ const handleSaveLayoutSettings = () => {
 
 .section-collapse-icon {
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     cursor: pointer;
     flex-shrink: 0;
-    transition: transform 0.2s ease;
+    transition: var(--motion-transform-200ms);
 }
 
 .section-drag-handle {
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     cursor: grab;
     flex-shrink: 0;
 }
@@ -1433,16 +1433,16 @@ const handleSaveLayoutSettings = () => {
 }
 
 .section-title-text {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
     flex: 1;
     cursor: pointer;
-    padding: 2px 4px;
+    padding: var(--spacing-2px) var(--spacing-2xs);
     border-radius: var(--radius-sm);
-    transition: background-color 0.2s ease;
+    transition: var(--motion-background-color-200ms);
 }
 
 .section-title-text:hover {
@@ -1450,23 +1450,23 @@ const handleSaveLayoutSettings = () => {
 }
 
 .section-title-input {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
     flex: 1;
     background: var(--bg-surface);
     border: 1px solid var(--accent);
     border-radius: var(--radius-sm);
-    padding: 2px 6px;
+    padding: var(--spacing-2px) var(--spacing-6px);
     outline: none;
     min-width: 100px;
 }
 
 .section-title-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(var(--accent-rgb, 0, 167, 225), 0.2);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--tint-accent-route-blue-a20);
 }
 
 .section-header-actions {
@@ -1582,7 +1582,7 @@ const handleSaveLayoutSettings = () => {
 
 .action-row::-webkit-scrollbar-thumb {
     background-color: var(--border);
-    border-radius: 3px;
+    border-radius: var(--radius-3px);
 }
 
 .action-row::-webkit-scrollbar-thumb:hover {
@@ -1624,11 +1624,11 @@ const handleSaveLayoutSettings = () => {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgb(0 0 0 / 80%);
+    background: var(--palette-black-a80);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 2100;
+    z-index: var(--layer-2100);
 }
 
 .preview-modal-fullscreen {
@@ -1664,17 +1664,17 @@ const handleSaveLayoutSettings = () => {
 }
 
 .preview-modal-fullscreen .preview-content {
-    background: #fff;
-    color: #000 !important;
+    background: var(--palette-white);
+    color: var(--palette-black) !important;
     padding: 2rem;
     border-radius: var(--radius-lg);
     min-height: 100%;
-    line-height: 1.6;
+    line-height: var(--line-height-1-6);
     text-align: left;
 }
 
 .preview-modal-fullscreen .preview-content * {
-    color: #000 !important;
+    color: var(--palette-black) !important;
 }
 
 .preview-modal-fullscreen .modal-footer {
@@ -1693,11 +1693,11 @@ const handleSaveLayoutSettings = () => {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 2100;
+    z-index: var(--layer-2100);
 }
 
 /* Add Section Modal */
@@ -1710,7 +1710,7 @@ const handleSaveLayoutSettings = () => {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a20);
 }
 
 .add-section-modal .modal-header {
@@ -1724,15 +1724,71 @@ const handleSaveLayoutSettings = () => {
 
 .add-section-modal .modal-title {
     margin: 0;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .add-section-modal .btn-close {
     background: none;
     border: none;
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.template-metadata-modal .btn-close {
+    background: none;
+    border: none;
+    font-size: var(--font-size-2xl);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.layout-settings-modal .btn-close {
+    background: none;
+    border: none;
+    font-size: var(--font-size-2xl);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-options-modal .btn-close {
+    background: none;
+    border: none;
+    font-size: var(--font-size-2xl);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.route-selection-modal .btn-close {
+    background: none;
+    border: none;
+    font-size: var(--font-size-2xl);
     color: var(--text-secondary);
     cursor: pointer;
     padding: 0;
@@ -1760,8 +1816,8 @@ const handleSaveLayoutSettings = () => {
 
 .section-type-option h6 {
     margin: 0 0 var(--spacing-sm) 0;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -1781,7 +1837,7 @@ const handleSaveLayoutSettings = () => {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     color: var(--text-primary);
 }
 
@@ -1792,7 +1848,7 @@ const handleSaveLayoutSettings = () => {
 }
 
 .section-template-btn i {
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     color: var(--accent);
 }
 
@@ -1801,8 +1857,8 @@ const handleSaveLayoutSettings = () => {
     align-items: center;
     text-align: center;
     color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
 }
 
@@ -1830,7 +1886,7 @@ const handleSaveLayoutSettings = () => {
     border-radius: var(--radius-md);
     background: var(--bg-elevated);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .custom-section-input .form-control:focus {
@@ -1864,12 +1920,12 @@ const handleSaveLayoutSettings = () => {
     text-align: center;
     margin-bottom: var(--spacing-md);
     background: var(--bg-elevated);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .media-upload-area:hover {
     border-color: var(--accent);
-    background: rgb(0 167 225 / 5%);
+    background: var(--palette-route-blue-a5);
 }
 
 .media-preview {
@@ -1894,8 +1950,8 @@ const handleSaveLayoutSettings = () => {
     position: absolute;
     top: var(--spacing-xs);
     right: var(--spacing-xs);
-    background: rgb(0 0 0 / 70%);
-    color: white;
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
     border: none;
     border-radius: var(--radius-full);
     width: 24px;
@@ -1905,7 +1961,7 @@ const handleSaveLayoutSettings = () => {
     justify-content: center;
     font-size: var(--font-size-xs);
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
 }
 
 .remove-media:hover {
@@ -1933,7 +1989,7 @@ const handleSaveLayoutSettings = () => {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a20);
 }
 
 .template-metadata-modal .modal-header {
@@ -1947,23 +2003,9 @@ const handleSaveLayoutSettings = () => {
 
 .template-metadata-modal .modal-title {
     margin: 0;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-}
-
-.template-metadata-modal .btn-close {
-    background: none;
-    border: none;
-    font-size: 20px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    padding: 0;
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .template-metadata-modal .btn-close:hover {
@@ -1995,7 +2037,7 @@ const handleSaveLayoutSettings = () => {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a20);
 }
 
 .layout-settings-modal .modal-header {
@@ -2009,23 +2051,9 @@ const handleSaveLayoutSettings = () => {
 
 .layout-settings-modal .modal-title {
     margin: 0;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-}
-
-.layout-settings-modal .btn-close {
-    background: none;
-    border: none;
-    font-size: 20px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    padding: 0;
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .layout-settings-modal .btn-close:hover {
@@ -2055,8 +2083,8 @@ const handleSaveLayoutSettings = () => {
 
 .layout-settings-content h6 {
     margin: var(--spacing-lg) 0 var(--spacing-md) 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -2077,8 +2105,8 @@ const handleSaveLayoutSettings = () => {
 }
 
 .margin-input-group label {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
 }
 
@@ -2088,7 +2116,7 @@ const handleSaveLayoutSettings = () => {
     border-radius: var(--radius-md);
     background: var(--bg-elevated);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 
 .margin-input:focus {
@@ -2121,8 +2149,8 @@ const handleSaveLayoutSettings = () => {
 }
 
 .sub-label {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     margin-bottom: var(--spacing-xs);
 }
@@ -2141,7 +2169,7 @@ const handleSaveLayoutSettings = () => {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a20);
 }
 
 .preview-options-modal .modal-header {
@@ -2155,23 +2183,9 @@ const handleSaveLayoutSettings = () => {
 
 .preview-options-modal .modal-title {
     margin: 0;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-}
-
-.preview-options-modal .btn-close {
-    background: none;
-    border: none;
-    font-size: 20px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    padding: 0;
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .preview-options-modal .btn-close:hover {
@@ -2203,7 +2217,7 @@ const handleSaveLayoutSettings = () => {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a20);
 }
 
 .route-selection-modal .modal-header {
@@ -2217,23 +2231,9 @@ const handleSaveLayoutSettings = () => {
 
 .route-selection-modal .modal-title {
     margin: 0;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-}
-
-.route-selection-modal .btn-close {
-    background: none;
-    border: none;
-    font-size: 20px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    padding: 0;
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .route-selection-modal .btn-close:hover {
@@ -2281,7 +2281,7 @@ const handleSaveLayoutSettings = () => {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     background: var(--bg-elevated);
 }
 
@@ -2293,40 +2293,40 @@ const handleSaveLayoutSettings = () => {
 .route-item.selected {
     background: var(--accent);
     border-color: var(--accent);
-    color: white;
+    color: var(--palette-white);
+}
+
+.route-title {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.route-description {
+    margin: 0;
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    line-height: var(--line-height-1-4);
+}
+
+.route-meta {
+    display: flex;
+    gap: var(--spacing-md);
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
 }
 
 .route-item.selected .route-title,
 .route-item.selected .route-description,
 .route-item.selected .route-meta {
-    color: white;
+    color: var(--palette-white);
 }
 
 .route-info {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
-}
-
-.route-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.route-description {
-    margin: 0;
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.4;
-}
-
-.route-meta {
-    display: flex;
-    gap: var(--spacing-md);
-    font-size: 12px;
-    color: var(--text-secondary);
 }
 
 .checkbox-group {

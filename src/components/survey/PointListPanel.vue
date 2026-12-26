@@ -139,11 +139,11 @@ watch(() => store.activePointId, async (newId) => {
 
 .panel-header h4 {
     margin: 0 0 0.5rem;
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: var(--font-size-0-95rem);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
     color: var(--text-secondary);
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .search-box {
@@ -156,23 +156,23 @@ watch(() => store.activePointId, async (newId) => {
     position: absolute;
     left: 10px;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .search-input {
     width: 100%;
-    padding: 8px 8px 8px 32px;
-    border-radius: 6px;
+    padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-xl);
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     background-color: var(--bg-surface-2);
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 .search-input:focus {
     background-color: var(--bg-surface);
     border-color: var(--primary);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--tint-primary-a10);
 }
 
 .list-container {
@@ -184,10 +184,10 @@ watch(() => store.activePointId, async (newId) => {
 .point-item {
     display: flex;
     align-items: center;
-    padding: 12px 16px;
+    padding: var(--spacing-sm) var(--spacing-md);
     border-bottom: 1px solid var(--border-light);
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: var(--motion-background-color-200ms);
     gap: 12px;
     position: relative;
 }
@@ -199,7 +199,7 @@ watch(() => store.activePointId, async (newId) => {
 .point-item.active {
     background-color: var(--bg-active); 
     border-left: 4px solid var(--primary);
-    padding-left: 12px; /* Adjust for border width */
+    padding-left: var(--spacing-sm); /* Adjust for border width */
 }
 
 /* Status Indicators */
@@ -209,11 +209,11 @@ watch(() => store.activePointId, async (newId) => {
     justify-content: center;
     width: 24px;
 }
-.status-indicator i { font-size: 1.1rem; }
+.status-indicator i { font-size: var(--font-size-1-1rem); }
 
-.text-success { color: #2e7d32; } /* Ready */
-.text-warning { color: #f57c00; } /* Reviewed */
-.text-info { color: #1976d2; }    /* Surveyed */
+.text-success { color: var(--palette-green-665); } /* Ready */
+.text-warning { color: var(--palette-amber-520); } /* Reviewed */
+.text-info { color: var(--palette-sky-539); }    /* Surveyed */
 .text-muted { color: var(--text-tertiary); }
 
 .point-content {
@@ -231,18 +231,18 @@ watch(() => store.activePointId, async (newId) => {
 }
 
 .point-type {
-    font-weight: 600;
-    font-size: 0.95rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-0-95rem);
     color: var(--text-primary);
 }
 
 .point-distance {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     color: var(--text-secondary);
-    font-family: monospace;
+    font-family: var(--font-family-monospace);
     background: var(--bg-surface-2);
-    padding: 2px 6px;
-    border-radius: 4px;
+    padding: var(--spacing-2px) var(--spacing-6px);
+    border-radius: var(--radius-4px);
 }
 
 .point-meta {
@@ -253,35 +253,62 @@ watch(() => store.activePointId, async (newId) => {
 }
 
 .badge {
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 600;
+    padding: var(--spacing-2px) var(--spacing-6px);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-0-7rem);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     border: 1px solid transparent;
 }
 
-.badge.kind.obstruction { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
-.badge.kind.observation { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
-.badge.kind.uncategorized { background: #f3f4f6; color: #6b7280; border-color: #e5e7eb; }
+.badge.kind.obstruction {
+    background: var(--palette-red-59);
+    color: var(--palette-red-582);
+    border-color: var(--palette-red-106);
+}
+.badge.kind.observation {
+    background: var(--palette-sky-63);
+    color: var(--palette-sky-678);
+    border-color: var(--palette-sky-139);
+}
+.badge.kind.uncategorized {
+    background: var(--palette-slate-41);
+    color: var(--palette-slate-539);
+    border-color: var(--palette-slate-90);
+}
 
-.badge.severity { font-size: 0.65rem; padding: 1px 5px; }
-.badge.severity.high, .badge.severity.critical { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
-.badge.severity.medium { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
-.badge.severity.low { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.badge.severity {
+    font-size: var(--font-size-0-65rem);
+    padding: var(--spacing-1px) var(--spacing-5px);
+}
+.badge.severity.high, .badge.severity.critical {
+    background: var(--palette-red-27);
+    color: var(--palette-rose-592);
+    border: 1px solid var(--palette-red-100);
+}
+.badge.severity.medium {
+    background: var(--palette-amber-39);
+    color: var(--palette-orange-629);
+    border: 1px solid var(--palette-amber-233);
+}
+.badge.severity.low {
+    background: var(--palette-emerald-33);
+    color: var(--palette-emerald-708);
+    border: 1px solid var(--palette-emerald-149);
+}
 
 .point-address {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     color: var(--text-secondary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin-top: 2px;
+    margin-top: var(--spacing-2px);
 }
 
 .point-action {
     color: var(--text-tertiary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 .point-item:hover .point-action { color: var(--text-secondary); }
 
@@ -294,5 +321,8 @@ watch(() => store.activePointId, async (newId) => {
     align-items: center;
     gap: 1rem;
 }
-.empty-state i { font-size: 2.5rem; opacity: 0.3; }
+.empty-state i {
+    font-size: var(--font-size-2-5rem);
+    opacity: 0.3;
+}
 </style>

@@ -162,13 +162,13 @@ function getDataBlockLabel() {
 .report-block {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: 0 var(--spacing-sm) var(--spacing-sm);
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .report-block:hover {
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
 }
 
 .block-header {
@@ -176,17 +176,17 @@ function getDataBlockLabel() {
     justify-content: space-between;
     align-items: center;
     margin: 0;
-    margin-bottom: 4px;
-    padding: 2px 0;
+    margin-bottom: var(--spacing-2xs);
+    padding: var(--spacing-2px) 0;
     border-bottom: 1px solid var(--border);
 }
 
 .block-type-label {
-    font-size: 9px;
-    font-weight: 600;
+    font-size: var(--font-size-9px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--letter-spacing-0-3px);
     text-align: left;
 }
 
@@ -201,12 +201,12 @@ function getDataBlockLabel() {
 
 .heading-input {
     width: 100%;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
     border: none;
     background: transparent;
     color: var(--text-primary);
-    padding: 2px 0;
+    padding: var(--spacing-2px) 0;
 }
 
 .heading-input:focus {
@@ -217,12 +217,12 @@ function getDataBlockLabel() {
 .text-input {
     width: 100%;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     padding: var(--spacing-xs);
     background: var(--bg-elevated);
     color: var(--text-primary);
     font-family: inherit;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     resize: vertical;
     min-height: 40px;
 }
@@ -235,7 +235,7 @@ function getDataBlockLabel() {
 .image-preview img {
     max-width: 100%;
     height: auto;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
 .image-placeholder {
@@ -245,12 +245,12 @@ function getDataBlockLabel() {
     justify-content: center;
     padding: var(--spacing-md);
     border: 2px dashed var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     color: var(--text-secondary);
 }
 
 .image-placeholder i {
-    font-size: 32px;
+    font-size: var(--font-size-4xl);
     margin-bottom: var(--spacing-xs);
 }
 
@@ -264,17 +264,17 @@ function getDataBlockLabel() {
     gap: var(--spacing-xs);
     padding: var(--spacing-xs) var(--spacing-sm);
     background: var(--bg-elevated);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .data-badge {
     margin-left: auto;
     padding: var(--spacing-xs) var(--spacing-sm);
     background: var(--accent);
-    color: white;
-    border-radius: 12px;
-    font-size: 10px;
-    font-weight: 600;
+    color: var(--palette-white);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-10px);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
 }
 
@@ -288,7 +288,7 @@ function getDataBlockLabel() {
     gap: var(--spacing-xs);
     padding: var(--spacing-xs) var(--spacing-sm);
     background: var(--bg-elevated);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .block-page-break {

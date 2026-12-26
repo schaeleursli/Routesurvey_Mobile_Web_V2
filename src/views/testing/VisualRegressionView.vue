@@ -101,14 +101,14 @@ function formatDate(date) {
 
 .header-content h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--font-size-1-75rem);
   color: var(--color-text);
 }
 
 .subtitle {
   margin: 0.5rem 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .content-scroll {
@@ -123,14 +123,14 @@ function formatDate(date) {
   padding: 1rem 1.5rem;
   background: var(--color-info-light);
   border-left: 4px solid var(--color-info);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: flex;
   gap: 1rem;
   align-items: flex-start;
 }
 
 .info-banner i {
-  font-size: 1.25rem;
+  font-size: var(--font-size-1-25rem);
   color: var(--color-info);
   margin-top: 0.125rem;
 }
@@ -138,7 +138,7 @@ function formatDate(date) {
 .info-banner p {
   margin: 0;
   color: var(--color-text);
-  line-height: 1.6;
+  line-height: var(--line-height-1-6);
 }
 
 .snapshots-grid {
@@ -155,12 +155,12 @@ function formatDate(date) {
   padding: 3rem 1rem;
   color: var(--color-text-secondary);
   border: 1px dashed var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
 
 .empty-state i {
-  font-size: 2rem;
+  font-size: var(--font-size-2rem);
   display: block;
   margin-bottom: 0.5rem;
   opacity: 0.6;
@@ -168,9 +168,9 @@ function formatDate(date) {
 
 .snapshot-card {
   background: var(--color-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
   border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
@@ -185,15 +185,15 @@ function formatDate(date) {
 
 .snapshot-header h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--font-size-1-1rem);
   color: var(--color-text);
 }
 
 .badge {
   padding: 0.25rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-0-75rem);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
 }
 
@@ -214,7 +214,7 @@ function formatDate(date) {
 
 .snapshot-preview {
   background: var(--color-background);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
@@ -231,12 +231,12 @@ function formatDate(date) {
 }
 
 .preview-image i {
-  font-size: 2.5rem;
+  font-size: var(--font-size-2-5rem);
   opacity: 0.3;
 }
 
 .preview-image span {
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
 }
 
 .snapshot-info {
@@ -249,7 +249,7 @@ function formatDate(date) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
 }
 
 .info-item .label {
@@ -258,7 +258,7 @@ function formatDate(date) {
 
 .info-item .value {
   color: var(--color-text);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .info-item .value.error {

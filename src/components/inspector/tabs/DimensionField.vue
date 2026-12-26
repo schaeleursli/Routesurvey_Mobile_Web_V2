@@ -104,14 +104,14 @@ function setBoolean(val: boolean) {
 }
 
 .dimension-field__label {
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: var(--font-size-0-85rem);
+  font-weight: var(--font-weight-medium);
   color: var(--text-secondary);
 }
 
 .dimension-field__unit {
   color: var(--text-tertiary);
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
 }
 
 .dimension-field__input-wrapper {
@@ -121,11 +121,11 @@ function setBoolean(val: boolean) {
 .dimension-field__input,
 .dimension-field__select {
   width: 100%;
-  padding: 8px 12px;
+  padding: var(--spacing-xs) var(--spacing-sm);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--bg-input);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   color: var(--text-primary);
 }
 
@@ -142,12 +142,12 @@ function setBoolean(val: boolean) {
 /* Hide number spinners */
 .dimension-field__input[type='number']::-webkit-inner-spin-button,
 .dimension-field__input[type='number']::-webkit-outer-spin-button {
-  -webkit-appearance: none;
+  appearance: none;
   margin: 0;
 }
 
 .dimension-field__input[type='number'] {
-  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .dimension-field__toggle {
@@ -157,26 +157,26 @@ function setBoolean(val: boolean) {
 
 .toggle-btn {
   flex: 1;
-  padding: 8px 12px;
+  padding: var(--spacing-xs) var(--spacing-sm);
   border: 1px solid var(--border);
   background: transparent;
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   cursor: pointer;
-  transition: all 150ms;
+  transition: var(--motion-all-150ms);
 }
 
 .toggle-btn:first-child {
-  border-radius: 6px 0 0 6px;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
 }
 
 .toggle-btn:last-child {
-  border-radius: 0 6px 6px 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 .toggle-btn.active {
   background: var(--primary);
   border-color: var(--primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 .toggle-btn:hover:not(.active) {

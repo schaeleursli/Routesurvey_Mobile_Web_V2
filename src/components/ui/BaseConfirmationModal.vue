@@ -2,7 +2,7 @@
     <BaseModal :visible="visible" :size="size" :close-on-backdrop="false" @close="handleClose">
         <template #header>
             <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
-                <i v-if="icon" :class="icon" :style="{ color: iconColor }"></i>
+                <i v-if="icon" :class="icon" :style="ink(iconColor)"></i>
                 <span>{{ title }}</span>
             </div>
         </template>
@@ -40,6 +40,7 @@
 </template>
 
 <script setup>
+import { ink } from '@/design-system/paint';
 import BaseModal from './BaseModal.vue';
 import BaseButton from './BaseButton.vue';
 

@@ -260,21 +260,21 @@ const handleClickOutside = (event) => {
     margin-left: var(--spacing-xs);
     cursor: pointer;
     color: var(--text-secondary);
-    transition: color var(--transition-fast);
-    font-size: 1.2em;
+    transition: var(--motion-color-fast);
+    font-size: var(--font-size-1-2em);
 }
 
 .clear-button:hover {
     color: var(--error);
 }
 
-.search-button:hover:not(:disabled) {
-    color: var(--accent);
-}
-
 .search-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.search-button:hover:not(:disabled) {
+    color: var(--accent);
 }
 
 .loading-spinner {
@@ -293,7 +293,7 @@ const handleClickOutside = (event) => {
     max-height: 300px;
     overflow-y: auto;
     box-shadow: var(--shadow-lg);
-    z-index: 1000;
+    z-index: var(--layer-1000);
 }
 
 .search-result-item {
@@ -302,7 +302,7 @@ const handleClickOutside = (event) => {
     gap: var(--spacing-sm);
     padding: var(--spacing-sm) var(--spacing-md);
     cursor: pointer;
-    transition: background-color var(--transition-fast);
+    transition: var(--motion-background-color-fast);
     border-bottom: 1px solid var(--border);
 }
 
@@ -317,7 +317,7 @@ const handleClickOutside = (event) => {
 
 .result-icon {
     color: var(--accent);
-    margin-top: 2px;
+    margin-top: var(--spacing-2px);
     flex-shrink: 0;
 }
 
@@ -337,7 +337,7 @@ const handleClickOutside = (event) => {
 .result-type {
     font-size: var(--font-size-xs);
     color: var(--text-secondary);
-    margin-top: 2px;
+    margin-top: var(--spacing-2px);
 }
 
 .no-results {
@@ -374,7 +374,7 @@ const handleClickOutside = (event) => {
     color: var(--accent);
     cursor: pointer;
     font-size: var(--font-size-xs);
-    transition: opacity var(--transition-fast);
+    transition: var(--motion-opacity-fast);
 }
 
 .clear-recent-button:hover {
@@ -388,7 +388,7 @@ const handleClickOutside = (event) => {
     padding: var(--spacing-xs) var(--spacing-sm);
     cursor: pointer;
     border-radius: var(--radius-sm);
-    transition: background-color var(--transition-fast);
+    transition: var(--motion-background-color-fast);
     font-size: var(--font-size-sm);
 }
 
@@ -398,6 +398,6 @@ const handleClickOutside = (event) => {
 
 .recent-item i {
     color: var(--text-secondary);
-    font-size: 0.9em;
+    font-size: var(--font-size-0-9em);
 }
 </style>

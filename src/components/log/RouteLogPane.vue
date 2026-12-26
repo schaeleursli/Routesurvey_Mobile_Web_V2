@@ -117,11 +117,11 @@ watch(
   align-items: center;
   height: 36px;
   padding: 0 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--font-size-0-75rem);
+  font-weight: var(--font-weight-semibold);
   color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--letter-spacing-0-05em);
 }
 
 .route-log-pane__col {
@@ -148,8 +148,7 @@ watch(
 
 .route-log-pane__scroll {
   flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: hidden auto;
 }
 
 .route-log-pane__empty {
@@ -165,19 +164,19 @@ watch(
 }
 
 .route-log-pane__reset-btn {
-  padding: 6px 12px;
+  padding: var(--spacing-6px) var(--spacing-sm);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--primary);
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   cursor: pointer;
-  transition: all 150ms;
+  transition: var(--motion-all-150ms);
 }
 
 .route-log-pane__reset-btn:hover {
   background: var(--primary);
   border-color: var(--primary);
-  color: white;
+  color: var(--palette-white);
 }
 </style>

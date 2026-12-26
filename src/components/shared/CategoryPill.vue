@@ -34,30 +34,30 @@ const label = computed(() => {
 .category-pill {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  padding: var(--spacing-2px) var(--spacing-xs);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-0-75rem);
+  font-weight: var(--font-weight-medium);
   text-transform: capitalize;
 }
 
 .category-pill--obstruction {
-  background: rgba(220, 38, 38, 0.1);
-  color: #dc2626;
+  background: var(--palette-red-494-a10);
+  color: var(--palette-red-494);
 }
 
 .category-pill--observation {
-  background: rgba(59, 130, 246, 0.1);
-  color: #3b82f6;
+  background: var(--palette-blue-402-a10);
+  color: var(--palette-blue-402);
 }
 
 .category-pill--info {
-  background: rgba(107, 114, 128, 0.1);
-  color: #6b7280;
+  background: var(--palette-slate-539-a10);
+  color: var(--palette-slate-539);
 }
 
 /* Default fallback */
-.category-pill:not(.category-pill--obstruction):not(.category-pill--observation):not(.category-pill--info) {
+.category-pill:not(.category-pill--obstruction, .category-pill--observation, .category-pill--info) {
   background: var(--bg-surface-2);
   color: var(--text-secondary);
 }

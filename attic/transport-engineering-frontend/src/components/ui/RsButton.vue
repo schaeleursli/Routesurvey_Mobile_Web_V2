@@ -29,10 +29,10 @@ defineEmits<{
   justify-content: center;
   border: none;
   border-radius: var(--radius-md);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
-  transition: all var(--transition-fast);
-  font-size: 14px;
+  transition: var(--motion-all-fast);
+  font-size: var(--font-size-base);
 }
 
 .rs-button:disabled {
@@ -43,7 +43,7 @@ defineEmits<{
 /* Variants */
 .primary {
   background: var(--color-primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 .primary:hover:not(:disabled) {
@@ -71,23 +71,23 @@ defineEmits<{
 
 .danger {
   background: var(--color-error);
-  color: white;
+  color: var(--palette-white);
 }
 
 /* Sizes */
 .sm {
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: var(--spacing-6px) var(--spacing-12px);
+  font-size: var(--font-size-xs);
 }
 
 .md {
-  padding: 8px 16px;
-  font-size: 14px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
 }
 
 .lg {
-  padding: 12px 24px;
-  font-size: 16px;
+  padding: var(--spacing-12px) var(--spacing-lg);
+  font-size: var(--font-size-lg);
 }
 
 /* Loading */
@@ -100,9 +100,9 @@ defineEmits<{
   position: absolute;
   width: 16px;
   height: 16px;
-  border: 2px solid rgb(255 255 255 / 30%);
-  border-top-color: white;
-  border-radius: 50%;
+  border: 2px solid var(--palette-white-a30);
+  border-top-color: var(--palette-white);
+  border-radius: var(--radius-50pct);
   animation: spin 0.6s linear infinite;
 }
 

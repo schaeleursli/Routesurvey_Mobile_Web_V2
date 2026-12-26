@@ -342,17 +342,17 @@ watch(() => props.show, (newVal) => {
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 18%);
-    z-index: 3000;
+    background: var(--palette-black-a18);
+    z-index: var(--layer-3000);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .modal-box {
-    background: var(--bs-body-bg, #fff);
-    border-radius: 16px;
-    box-shadow: 0 4px 32px rgb(0 0 0 / 18%);
+    background: var(--bs-body-bg, var(--palette-white));
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-offset-0-4-32) var(--palette-black-a18);
     min-width: 500px;
     max-width: 90vw;
     max-height: 90vh;
@@ -369,20 +369,20 @@ watch(() => props.show, (newVal) => {
 
 .modal-header h3 {
     margin: 0;
-    font-size: 1.3rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-3rem);
+    font-weight: var(--font-weight-bold);
     color: var(--bs-body-color);
 }
 
 .close-btn {
     background: none;
     border: none;
-    font-size: 1.2rem;
+    font-size: var(--font-size-1-2rem);
     color: var(--bs-body-color);
     cursor: pointer;
     padding: 0.5rem;
-    border-radius: 8px;
-    transition: background 0.2s;
+    border-radius: var(--radius-md);
+    transition: var(--motion-background-200ms);
 }
 
 .close-btn:hover {
@@ -395,11 +395,11 @@ watch(() => props.show, (newVal) => {
 
 .upload-area {
     border: 2px dashed var(--bs-border-color);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 2rem;
     text-align: center;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     background: var(--bs-tertiary-bg);
 }
 
@@ -417,32 +417,32 @@ watch(() => props.show, (newVal) => {
 }
 
 .upload-icon {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     color: var(--bs-primary);
 }
 
 .upload-text {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-semibold);
     margin: 0;
     color: var(--bs-body-color);
 }
 
 .upload-subtext {
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     color: var(--bs-secondary-color);
     margin: 0;
 }
 
 .browse-btn {
     background: var(--bs-primary);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 0.7rem 1.5rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
 .browse-btn:hover {
@@ -454,7 +454,7 @@ watch(() => props.show, (newVal) => {
     justify-content: space-between;
     align-items: center;
     background: var(--bs-tertiary-bg);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 1rem;
     margin-top: 1rem;
 }
@@ -466,12 +466,12 @@ watch(() => props.show, (newVal) => {
 }
 
 .file-name {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-body-color);
 }
 
 .file-size {
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     color: var(--bs-secondary-color);
 }
 
@@ -481,8 +481,8 @@ watch(() => props.show, (newVal) => {
     color: var(--bs-danger);
     cursor: pointer;
     padding: 0.5rem;
-    border-radius: 4px;
-    transition: background 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-background-200ms);
 }
 
 .remove-btn:hover {
@@ -493,13 +493,13 @@ watch(() => props.show, (newVal) => {
     margin-top: 1.5rem;
     padding: 1rem;
     background: var(--bs-tertiary-bg);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border-left: 4px solid var(--bs-primary);
 }
 
 .import-preview h4 {
     margin: 0 0 1rem;
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
     color: var(--bs-body-color);
 }
 
@@ -513,7 +513,7 @@ watch(() => props.show, (newVal) => {
     padding: 1rem;
     background: var(--bs-danger-bg-subtle);
     border: 1px solid var(--bs-danger-border-subtle);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: var(--bs-danger);
     display: flex;
     align-items: center;
@@ -530,11 +530,11 @@ watch(() => props.show, (newVal) => {
 
 .btn {
     padding: 0.7rem 1.5rem;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
     border: none;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -542,16 +542,16 @@ watch(() => props.show, (newVal) => {
 
 .btn-primary {
     background: var(--bs-primary);
-    color: white;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: var(--bs-primary-dark);
+    color: var(--palette-white);
 }
 
 .btn-primary:disabled {
     background: var(--bs-secondary);
     cursor: not-allowed;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--bs-primary-dark);
 }
 
 .btn-secondary {
@@ -576,8 +576,8 @@ watch(() => props.show, (newVal) => {
     width: 16px;
     height: 16px;
     border: 2px solid transparent;
-    border-top: 2px solid white;
-    border-radius: 50%;
+    border-top: 2px solid var(--palette-white);
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
 }
 
@@ -608,7 +608,7 @@ watch(() => props.show, (newVal) => {
     }
 
     .upload-icon {
-        font-size: 2.5rem;
+        font-size: var(--font-size-2-5rem);
     }
 }
 </style>

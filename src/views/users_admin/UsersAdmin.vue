@@ -690,7 +690,10 @@ const handleCancelPlanSubmit = async () => {
 }
 
 .users-admin__search-field :deep(.base-form-field__input) {
+    padding: var(--spacing-xs);
     padding-left: 2.5rem;
+    font-size: var(--font-size-sm);
+    height: 32px;
 }
 
 .users-admin__search-field :deep(.base-form-field__input)::before {
@@ -728,12 +731,6 @@ const handleCancelPlanSubmit = async () => {
     margin-bottom: 0;
 }
 
-.users-admin__search-field :deep(.base-form-field__input) {
-    padding: var(--spacing-xs);
-    font-size: var(--font-size-sm);
-    height: 32px;
-}
-
 /* Table Section */
 .users-admin__table-card {
     flex: 1;
@@ -746,7 +743,7 @@ const handleCancelPlanSubmit = async () => {
     border: none;
     box-shadow: none;
     flex: 1;
-    padding-bottom: 100px;
+    padding-bottom: var(--spacing-100px);
 }
 
 /* Compact Table Styling */
@@ -793,7 +790,7 @@ const handleCancelPlanSubmit = async () => {
 /* User Type Styling */
 .users-admin__user-type--admin {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     padding: var(--spacing-2xs) var(--spacing-sm);
     border-radius: var(--radius-md);
     font-size: var(--font-size-sm);
@@ -818,37 +815,37 @@ const handleCancelPlanSubmit = async () => {
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .users-admin__plan-badge--trial {
-    background: rgb(243 156 18 / 10%);
+    background: var(--palette-amber-488-a10);
     color: var(--warning);
-    border: 1px solid rgb(243 156 18 / 30%);
+    border: 1px solid var(--palette-amber-488-a30);
 }
 
 .users-admin__plan-badge--expired {
-    background: rgb(232 62 140 / 10%);
+    background: var(--palette-rose-424-a10);
     color: var(--error);
-    border: 1px solid rgb(232 62 140 / 30%);
+    border: 1px solid var(--palette-rose-424-a30);
 }
 
 .users-admin__plan-badge--core {
-    background: rgb(107 114 128 / 10%);
+    background: var(--palette-slate-539-a10);
     color: var(--text-secondary);
-    border: 1px solid rgb(107 114 128 / 30%);
+    border: 1px solid var(--palette-slate-539-a30);
 }
 
 .users-admin__plan-badge--professional {
-    background: rgb(243 156 18 / 10%);
+    background: var(--palette-amber-488-a10);
     color: var(--warning);
-    border: 1px solid rgb(243 156 18 / 30%);
+    border: 1px solid var(--palette-amber-488-a30);
 }
 
 .users-admin__plan-badge--enterprise {
-    background: rgb(0 167 225 / 10%);
+    background: var(--palette-route-blue-a10);
     color: var(--accent);
-    border: 1px solid rgb(0 167 225 / 30%);
+    border: 1px solid var(--palette-route-blue-a30);
 }
 
 .users-admin__plan-badge--default {
@@ -873,7 +870,7 @@ const handleCancelPlanSubmit = async () => {
 
 .users-admin__billing-cycle i {
     color: var(--accent);
-    font-size: 0.75rem;
+    font-size: var(--font-size-0-75rem);
 }
 
 /* Status Badge Styling */
@@ -888,15 +885,15 @@ const handleCancelPlanSubmit = async () => {
 }
 
 .users-admin__status-badge--active {
-    background: rgb(0 179 134 / 10%);
+    background: var(--palette-teal-649-a10);
     color: var(--success);
-    border: 1px solid rgb(0 179 134 / 30%);
+    border: 1px solid var(--palette-teal-649-a30);
 }
 
 .users-admin__status-badge--suspended {
-    background: rgb(232 62 140 / 10%);
+    background: var(--palette-rose-424-a10);
     color: var(--error);
-    border: 1px solid rgb(232 62 140 / 30%);
+    border: 1px solid var(--palette-rose-424-a30);
 }
 
 /* Actions */
@@ -972,7 +969,7 @@ const handleCancelPlanSubmit = async () => {
     gap: var(--spacing-sm);
     padding: var(--spacing-sm) var(--spacing-md);
     cursor: pointer;
-    transition: background-color var(--transition-fast);
+    transition: var(--motion-background-color-fast);
     font-size: var(--font-size-sm);
 }
 
@@ -985,7 +982,7 @@ const handleCancelPlanSubmit = async () => {
 }
 
 .users-admin__dropdown-option--danger:hover {
-    background: rgb(232 62 140 / 10%);
+    background: var(--palette-rose-424-a10);
 }
 
 /* Empty State handled by BaseEmptyState */
@@ -1033,6 +1030,5 @@ const handleCancelPlanSubmit = async () => {
     color: var(--text-secondary);
     white-space: nowrap;
 }
-
 
 </style>

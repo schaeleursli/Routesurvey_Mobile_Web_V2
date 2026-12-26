@@ -149,14 +149,14 @@ function toggleMock(mockId) {
 
 .header-content h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--font-size-1-75rem);
   color: var(--color-text);
 }
 
 .subtitle {
   margin: 0.5rem 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .content-scroll {
@@ -176,16 +176,16 @@ function toggleMock(mockId) {
 .mocks-list,
 .mock-details {
   background: var(--color-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
   border: 1px solid var(--color-border);
 }
 
 .mocks-list h3,
 .mock-details h3 {
   margin: 0 0 1.5rem;
-  font-size: 1.1rem;
+  font-size: var(--font-size-1-1rem);
   color: var(--color-text);
 }
 
@@ -196,9 +196,9 @@ function toggleMock(mockId) {
   padding: 1rem;
   margin-bottom: 0.75rem;
   background: var(--color-background);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  transition: border-color 0.2s ease;
+  transition: var(--motion-border-color-200ms);
 }
 
 .mock-item:hover {
@@ -218,10 +218,10 @@ function toggleMock(mockId) {
 
 .method-badge {
   padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-family: monospace;
+  border-radius: var(--radius-4px);
+  font-size: var(--font-size-0-75rem);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-monospace);
   text-transform: uppercase;
 }
 
@@ -246,16 +246,16 @@ function toggleMock(mockId) {
 }
 
 .mock-path {
-  font-family: monospace;
-  font-size: 0.9rem;
+  font-family: var(--font-family-monospace);
+  font-size: var(--font-size-0-9rem);
   color: var(--color-text);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .mock-description {
   margin: 0;
   color: var(--color-text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
 }
 
 .toggle-switch {
@@ -275,9 +275,9 @@ function toggleMock(mockId) {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background-color: #ccc;
-  transition: 0.3s;
-  border-radius: 24px;
+  background-color: var(--palette-gray-200);
+  transition: var(--duration-300ms);
+  border-radius: var(--radius-2xl);
 }
 
 .slider::before {
@@ -287,9 +287,9 @@ function toggleMock(mockId) {
   width: 18px;
   left: 3px;
   bottom: 3px;
-  background-color: white;
-  transition: 0.3s;
-  border-radius: 50%;
+  background-color: var(--palette-white);
+  transition: var(--duration-300ms);
+  border-radius: var(--radius-50pct);
 }
 
 input:checked + .slider {
@@ -302,13 +302,13 @@ input:checked + .slider::before {
 
 .helper-text {
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   margin-bottom: 1rem;
 }
 
 .code-block {
-  background: #1e1e1e;
-  border-radius: 8px;
+  background: var(--palette-gray-882);
+  border-radius: var(--radius-md);
   padding: 1.5rem;
   overflow-x: auto;
 }
@@ -318,10 +318,10 @@ input:checked + .slider::before {
 }
 
 .code-block code {
-  font-family: Monaco, Menlo, 'Courier New', monospace;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: #d4d4d4;
+  font-family: var(--font-family-monaco-menlo);
+  font-size: var(--font-size-0-85rem);
+  line-height: var(--line-height-1-6);
+  color: var(--palette-gray-169);
 }
 
 @media (width <= 1024px) {

@@ -14,15 +14,15 @@
             <h6 class="text-center mb-2">Side View</h6>
             <svg viewBox="0 0 400 250" class="vehicle-diagram">
               <!-- Ground -->
-              <line x1="10" y1="220" x2="390" y2="220" stroke="#333" stroke-width="2"/>
+              <line x1="10" y1="220" x2="390" y2="220" :stroke="paint.gray800" stroke-width="2"/>
               
               <!-- Vehicle outline (simple truck shape) -->
               <!-- Wheels -->
-              <circle cx="100" cy="220" r="20" fill="#333"/>
-              <circle cx="300" cy="220" r="20" fill="#333"/>
+              <circle cx="100" cy="220" r="20" :fill="paint.gray800"/>
+              <circle cx="300" cy="220" r="20" :fill="paint.gray800"/>
               
               <!-- Trailer bed -->
-              <rect x="60" y="140" :width="vehicleLengthPx" :height="40" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+              <rect x="60" y="140" :width="vehicleLengthPx" :height="40" :fill="paint.gray122" :stroke="paint.gray800" stroke-width="2"/>
               
               <!-- Cargo -->
               <rect 
@@ -30,21 +30,21 @@
                 :y="140 - cargoHeightPx" 
                 :width="vehicleLengthPx - 40" 
                 :height="cargoHeightPx" 
-                fill="#4CAF50" 
-                stroke="#2E7D32" 
+                :fill="paint.green508"
+                :stroke="paint.green665"
                 stroke-width="2"
                 opacity="0.7"
               />
               
               <!-- Dimensions -->
               <!-- Length -->
-              <line x1="60" y1="240" :x2="60 + vehicleLengthPx" y2="240" stroke="#0066cc" stroke-width="1" marker-end="url(#arrowblue)"/>
+              <line x1="60" y1="240" :x2="60 + vehicleLengthPx" y2="240" :stroke="paint.blue600" stroke-width="1" marker-end="url(#arrowblue)"/>
               <text :x="60 + vehicleLengthPx/2" y="255" text-anchor="middle" class="dimension-text">
                 {{ config.vehicleLength }}m
               </text>
               
               <!-- Height -->
-              <line x1="370" y1="220" x2="370" :y2="140 - cargoHeightPx" stroke="#0066cc" stroke-width="1" marker-end="url(#arrowblue)"/>
+              <line x1="370" y1="220" x2="370" :y2="140 - cargoHeightPx" :stroke="paint.blue600" stroke-width="1" marker-end="url(#arrowblue)"/>
               <text x="385" :y="180 - cargoHeightPx/2" class="dimension-text">
                 {{ config.vehicleHeight }}m
               </text>
@@ -52,7 +52,7 @@
               <!-- Arrow markers -->
               <defs>
                 <marker id="arrowblue" markerWidth="10" markerHeight="10" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
-                  <path d="M0,0 L0,6 L9,3 z" fill="#0066cc" />
+                  <path d="M0,0 L0,6 L9,3 z" :fill="paint.blue600" />
                 </marker>
               </defs>
             </svg>
@@ -65,7 +65,7 @@
             <h6 class="text-center mb-2">Front View</h6>
             <svg viewBox="0 0 300 250" class="vehicle-diagram">
               <!-- Ground -->
-              <line x1="10" y1="220" x2="290" y2="220" stroke="#333" stroke-width="2"/>
+              <line x1="10" y1="220" x2="290" y2="220" :stroke="paint.gray800" stroke-width="2"/>
               
               <!-- Vehicle/Cargo -->
               <rect 
@@ -73,8 +73,8 @@
                 :y="220 - cargoHeightPx" 
                 :width="vehicleWidthPx" 
                 :height="cargoHeightPx" 
-                fill="#4CAF50" 
-                stroke="#2E7D32" 
+                :fill="paint.green508"
+                :stroke="paint.green665"
                 stroke-width="2"
                 opacity="0.7"
               />
@@ -86,7 +86,7 @@
                 y1="235" 
                 :x2="150 + vehicleWidthPx/2" 
                 y2="235" 
-                stroke="#0066cc" 
+                :stroke="paint.blue600"
                 stroke-width="1"
               />
               <text x="150" y="245" text-anchor="middle" class="dimension-text">
@@ -203,6 +203,7 @@
 </template>
 
 <script setup lang="ts">
+import { paint } from '@/design-system/paint';
 import { computed } from 'vue';
 import type { TransportAssumptionsConfig } from '@/types/report';
 
@@ -247,9 +248,9 @@ const isOversize = computed(() => {
 }
 
 .diagram-container {
-  background: white;
+  background: var(--palette-white);
   border: 1px solid var(--border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-0-375rem);
   padding: 1rem;
   margin-bottom: 1rem;
 }
@@ -261,18 +262,18 @@ const isOversize = computed(() => {
 }
 
 .dimension-text {
-  font-size: 12px;
-  fill: #06c;
-  font-weight: 600;
+  font-size: var(--font-size-xs);
+  fill: var(--palette-blue-600);
+  font-weight: var(--font-weight-semibold);
 }
 
 .specifications-section table th {
-  font-weight: 500;
-  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-0-875rem);
 }
 
 .specifications-section table td {
-  font-size: 0.875rem;
+  font-size: var(--font-size-0-875rem);
 }
 
 .config-summary {

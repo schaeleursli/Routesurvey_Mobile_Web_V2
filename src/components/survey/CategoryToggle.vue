@@ -59,18 +59,18 @@ const updateValue = (val) => {
 }
 
 .toggle-label {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-75rem);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     color: var(--text-secondary);
-    letter-spacing: 0.05em;
+    letter-spacing: var(--letter-spacing-0-05em);
 }
 
 .toggle-container {
     display: flex;
     background-color: var(--bg-surface-2);
-    border-radius: 8px;
-    padding: 4px;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-2xs);
     gap: 4px;
     border: 1px solid var(--border);
 }
@@ -81,15 +81,15 @@ const updateValue = (val) => {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 8px 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
     border: none;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: transparent;
     color: var(--text-secondary);
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: var(--font-size-0-9rem);
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .toggle-option:hover {
@@ -100,24 +100,24 @@ const updateValue = (val) => {
 /* Active States */
 .toggle-option.active {
     background-color: var(--bg-surface);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
-    font-weight: 600;
+    box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
+    font-weight: var(--font-weight-semibold);
 }
 
 .toggle-option.obstruction.active {
     color: var(--error); /* Red/Orange for obstruction */
-    background-color: #fff1f0; /* Light red tint */
+    background-color: var(--palette-red-29); /* Light red tint */
     border: 1px solid var(--error-light);
 }
 
 .toggle-option.observation.active {
     color: var(--primary); /* Blue/Green for observation */
-    background-color: #f0f7ff; /* Light blue tint */
+    background-color: var(--palette-blue-29-s100); /* Light blue tint */
     border: 1px solid var(--primary-light);
 }
 
 .error-message {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     color: var(--error);
     display: flex;
     align-items: center;

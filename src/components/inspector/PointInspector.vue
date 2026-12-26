@@ -77,14 +77,14 @@ const activeTab = ref<'photos' | 'data' | 'notes'>('photos');
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 16px;
+  padding: var(--spacing-10px) var(--spacing-md);
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--font-size-0-875rem);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
-  transition: all 150ms;
+  transition: var(--motion-all-150ms);
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
 }
@@ -101,7 +101,6 @@ const activeTab = ref<'photos' | 'data' | 'notes'>('photos');
 
 .point-inspector__content {
   flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: hidden auto;
 }
 </style>

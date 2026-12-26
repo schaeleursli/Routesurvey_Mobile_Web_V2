@@ -2,11 +2,11 @@
     <div class="content-config">
         <!-- 4. Impact Hint Toast -->
         <Transition name="toast">
-            <div v-if="hintMessage" class="impact-hint-toast bg-dark text-white p-2 rounded small shadow-sm position-fixed start-50 translate-middle-x" style="z-index: 1060; bottom: 20px;">
+            <div v-if="hintMessage" class="impact-hint-toast bg-dark text-white p-2 rounded small shadow-sm position-fixed start-50 translate-middle-x" style="z-index: var(--layer-1060); bottom: 20px;">
                 <i class="bi bi-info-circle me-2"></i> {{ hintMessage }}
             </div>
         </Transition>
-        <h6 class="text-uppercase text-muted mb-3 font-weight-bold" style="font-size: 0.75rem;">Report Sections</h6>
+        <h6 class="text-uppercase text-muted mb-3 font-weight-bold config-heading">Report Sections</h6>
         
         <div v-if="sections.length === 0" class="text-muted small">No sections defined</div>
 
@@ -114,12 +114,16 @@ function onUpdate(items = sections.value) {
 </script>
 
 <style scoped>
+.config-heading {
+    font-size: var(--font-size-0-75rem);
+}
+
 .cursor-move { cursor: grab; }
 
 /* Toast Animations */
 .toast-enter-active,
 .toast-leave-active {
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: var(--motion-all-300ms-bounce);
 }
 
 .toast-enter-from,

@@ -149,12 +149,12 @@ async function handleSync() {
     padding: var(--spacing-xl);
     background: var(--bg-elevated);
     border: 2px dashed var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     color: var(--text-secondary);
 }
 
 .not-linked-state i {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
     margin-bottom: var(--spacing-md);
     opacity: 0.5;
 }
@@ -164,14 +164,14 @@ async function handleSync() {
 }
 
 .not-linked-state .hint {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-tertiary);
 }
 
 .linked-state {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
@@ -191,14 +191,14 @@ async function handleSync() {
 }
 
 .header-left i {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     color: var(--accent);
 }
 
 .header-left h4 {
     margin: 0;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--font-size-15px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -209,22 +209,22 @@ async function handleSync() {
     padding: var(--spacing-xs) var(--spacing-sm);
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 500;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     cursor: pointer;
-    transition: all 0.2s;
-}
-
-.btn-sync:hover:not(:disabled) {
-    background: var(--bg-elevated);
-    border-color: var(--accent);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-sync:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+.btn-sync:hover:not(:disabled) {
+    background: var(--bg-elevated);
+    border-color: var(--accent);
 }
 
 .btn-sync i.spinning {
@@ -256,31 +256,31 @@ async function handleSync() {
 }
 
 .info-item label {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .info-item .value {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-primary);
 }
 
 .info-item .value.mono {
-    font-family: Monaco, 'Courier New', monospace;
-    font-size: 13px;
+    font-family: var(--font-family-monaco);
+    font-size: var(--font-size-sm);
 }
 
 .dimensions-summary h5,
 .axle-summary h5 {
     margin: 0 0 var(--spacing-sm) 0;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .dim-grid {
@@ -292,7 +292,7 @@ async function handleSync() {
 .dim-card {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: var(--spacing-sm);
     display: flex;
     flex-direction: column;
@@ -300,15 +300,15 @@ async function handleSync() {
 }
 
 .dim-card label {
-    font-size: 11px;
-    font-weight: 600;
+    font-size: var(--font-size-11px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
 }
 
 .dim-card .dim-value {
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -320,7 +320,7 @@ async function handleSync() {
 
 .axle-summary p {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-primary);
 }
 </style>

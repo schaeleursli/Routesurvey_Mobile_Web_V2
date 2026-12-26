@@ -127,8 +127,8 @@ onUnmounted(() => {
 .pane-left {
     width: 350px;
     flex-shrink: 0;
-    z-index: 10;
-    box-shadow: 2px 0 5px rgb(0 0 0 / 5%);
+    z-index: var(--layer-10);
+    box-shadow: var(--shadow-offset-2-0-5) var(--palette-black-a5);
     background: var(--bg-surface);
 }
 
@@ -141,8 +141,8 @@ onUnmounted(() => {
 .pane-right {
     width: 400px;
     flex-shrink: 0;
-    z-index: 12;
-    box-shadow: -2px 0 5px rgb(0 0 0 / 5%);
+    z-index: var(--layer-12);
+    box-shadow: var(--shadow-offset-negative-2-0-5) var(--palette-black-a5);
     background-color: var(--bg-surface);
 }
 
@@ -160,47 +160,47 @@ onUnmounted(() => {
     align-items: center;
     justify-content: space-between;
     padding: 0 1rem;
-    z-index: 20;
+    z-index: var(--layer-20);
 }
 
 .view-toggles {
     display: flex;
     gap: 0;
     background: var(--bg-surface-2);
-    border-radius: 8px;
-    padding: 3px;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-3px);
     border: 1px solid var(--border);
 }
 
 .toggle-btn {
-    padding: 6px 16px;
+    padding: var(--spacing-6px) var(--spacing-md);
     border: none;
     background: transparent;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-weight: 500;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-0-9rem);
+    font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 6px;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .toggle-btn.active {
     background: var(--bg-surface);
     color: var(--primary);
-    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
-    font-weight: 600;
+    box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
+    font-weight: var(--font-weight-semibold);
 }
 
 .badge-count {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    padding: 1px 6px;
-    border-radius: 10px;
-    font-size: 0.75rem;
-    margin-left: 2px;
+    padding: var(--spacing-1px) var(--spacing-6px);
+    border-radius: var(--radius-10px);
+    font-size: var(--font-size-0-75rem);
+    margin-left: var(--spacing-2px);
 }
 
 /* Mobile Panes */
@@ -221,8 +221,8 @@ onUnmounted(() => {
     position: absolute;
     inset: 50px 0 0; /* Below mobile controls header */
     width: 100%;
-    z-index: 30; /* Above everything */
-    animation: slideUp 0.3s ease;
+    z-index: var(--layer-30); /* Above everything */
+    animation: slide-up 0.3s ease;
 }
 
 /* Responsive Breakpoint Logic */
@@ -233,7 +233,7 @@ onUnmounted(() => {
     .pane-right { width: 350px; }
 }
 
-@keyframes slideUp {
+@keyframes slide-up {
     from { transform: translateY(100%); }
     to { transform: translateY(0); }
 }

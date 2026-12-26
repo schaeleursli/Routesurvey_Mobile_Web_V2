@@ -325,8 +325,8 @@ const handleTipsComplete = () => {
 
 <style scoped>
 .step-title {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     margin-bottom: 1rem;
     text-align: center;
     color: var(--text-primary);
@@ -350,22 +350,22 @@ const handleTipsComplete = () => {
     text-align: center;
     gap: 0.75rem;
     padding: 1.5rem;
-    border: 1px solid var(--border, #eee);
-    border-radius: 12px;
-    background: var(--bg-surface, #fff);
+    border: 1px solid var(--border, var(--palette-gray-67));
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface, var(--palette-white));
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     height: 100%;
 }
 .option-card:hover {
-    border-color: var(--accent, #0f62fe);
-    box-shadow: var(--shadow-md, 0 4px 12px rgb(0 0 0 / 5%));
+    border-color: var(--accent, var(--palette-blue-473));
+    box-shadow: var(--shadow-md, 0 4px 12px var(--palette-black-a5));
     transform: translateY(-2px);
 }
-.option-card.selected {
-    border-color: var(--accent, #0f62fe);
-    background: var(--bg-accent-light, #f0f7ff); /* Check if this var exists or needs fallback */
-    color: var(--accent, #0f62fe);
+.option-card.selected { /* Check if this var exists or needs fallback */
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface));
+    color: var(--accent);
 }
 /* Ensure selected card background is dark-mode friendly if needed, 
    or stick to accent-light behavior. 
@@ -374,16 +374,16 @@ const handleTipsComplete = () => {
    I should probably use var(--bg-elevated) or defined color.
    But for now let's use:
 */
-.option-card.selected {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface)); 
-    color: var(--accent);
-}
 
 .option-card i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
     margin-bottom: 0.5rem;
     color: var(--text-primary); /* Default icon color */
+}
+.instruction-item i {
+    font-size: var(--font-size-1-25rem);
+    color: var(--accent, var(--palette-blue-473));
+    margin-top: 0.1rem;
 }
 .option-card.selected i {
     color: var(--accent);
@@ -395,8 +395,8 @@ const handleTipsComplete = () => {
     gap: 0.25rem;
 }
 .option-label {
-    font-weight: 600;
-    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-1rem);
     color: var(--text-primary);
 }
 .option-card.selected .option-label {
@@ -404,9 +404,9 @@ const handleTipsComplete = () => {
 }
 
 .option-sub {
-    font-size: 0.8rem;
-    color: var(--text-secondary, #888);
-    line-height: 1.4;
+    font-size: var(--font-size-0-8rem);
+    color: var(--text-secondary, var(--palette-gray-467));
+    line-height: var(--line-height-1-4);
 }
 .option-card.selected .option-sub {
     color: var(--accent);
@@ -420,45 +420,45 @@ const handleTipsComplete = () => {
 .toggle-group button {
     flex: 1;
     padding: 1rem;
-    border: 1px solid var(--border, #eee);
-    background: var(--bg-surface, #fff);
-    border-radius: 8px;
+    border: 1px solid var(--border, var(--palette-gray-67));
+    background: var(--bg-surface, var(--palette-white));
+    border-radius: var(--radius-md);
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.25rem;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 .toggle-group button:hover {
-    border-color: var(--accent, #0f62fe);
+    border-color: var(--accent, var(--palette-blue-473));
 }
 .toggle-group button.active {
-    background: var(--accent, #0f62fe);
-    color: white; /* Keep white for accent bg */
-    border-color: var(--accent, #0f62fe);
+    background: var(--accent, var(--palette-blue-473));
+    color: var(--palette-white); /* Keep white for accent bg */
+    border-color: var(--accent, var(--palette-blue-473));
 }
 /* Ensure active text stays white inside accent bg */
-.toggle-group button.active .toggle-label,
-.toggle-group button.active .toggle-sub {
-    color: white;
-}
 /* Normal state text colors */
 .toggle-label {
-    font-weight: 600;
-    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-1rem);
     color: var(--text-primary);
 }
 .toggle-sub {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     opacity: 0.7;
     color: var(--text-secondary);
+}
+.toggle-group button.active .toggle-label,
+.toggle-group button.active .toggle-sub {
+    color: var(--palette-white);
 }
 
 .input-hint {
     margin-top: 0.75rem;
-    font-size: 0.85rem;
-    color: var(--text-secondary, #666);
+    font-size: var(--font-size-0-85rem);
+    color: var(--text-secondary, var(--palette-gray-600));
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -469,10 +469,10 @@ const handleTipsComplete = () => {
     display: flex;
     align-items: center;
     gap: 2rem;
-    background: var(--bg-surface, #fff);
+    background: var(--bg-surface, var(--palette-white));
     padding: 2rem;
-    border-radius: 16px;
-    border: 1px solid var(--border, #eee);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border, var(--palette-gray-67));
 }
 
 .qr-section {
@@ -483,17 +483,17 @@ const handleTipsComplete = () => {
 }
 
 .qr-wrapper {
-    padding: 10px;
-    background: white; /* QR Code usually needs white bg for contrast reliability */
-    border: 1px solid var(--border, #eee);
-    border-radius: 8px;
+    padding: var(--spacing-10px);
+    background: var(--palette-white); /* QR Code usually needs white bg for contrast reliability */
+    border: 1px solid var(--border, var(--palette-gray-67));
+    border-radius: var(--radius-md);
 }
 
 .qr-caption {
-    font-size: 0.75rem;
-    color: var(--text-tertiary, #888);
+    font-size: var(--font-size-0-75rem);
+    color: var(--text-tertiary, var(--palette-gray-467));
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
     margin-top: 0.5rem;
 }
 
@@ -509,12 +509,6 @@ const handleTipsComplete = () => {
     align-items: flex-start;
 }
 
-.instruction-item i {
-    font-size: 1.25rem;
-    color: var(--accent, #0f62fe);
-    margin-top: 0.1rem;
-}
-
 .instruction-item strong {
     display: block;
     margin-bottom: 0.25rem;
@@ -522,8 +516,8 @@ const handleTipsComplete = () => {
 }
 
 .instruction-item p {
-    font-size: 0.9rem;
-    color: var(--text-secondary, #666);
+    font-size: var(--font-size-0-9rem);
+    color: var(--text-secondary, var(--palette-gray-600));
     margin: 0;
 }
 
@@ -531,9 +525,9 @@ const handleTipsComplete = () => {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--accent, #0f62fe);
+    color: var(--accent, var(--palette-blue-473));
     text-decoration: none;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     margin-top: 0.5rem;
     padding: 0.5rem 0;
     cursor: pointer;
@@ -561,23 +555,23 @@ const handleTipsComplete = () => {
     margin-top: 1.5rem;
 }
 .preview-card {
-    background: var(--bg-elevated, #f9f9f9);
+    background: var(--bg-elevated, var(--palette-gray-24));
     padding: 0.75rem;
-    border-radius: 8px;
-    border: 1px solid var(--border, #eee);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border, var(--palette-gray-67));
     text-align: center;
 }
 .preview-card label {
     display: block;
-    font-size: 0.7rem;
+    font-size: var(--font-size-0-7rem);
     text-transform: uppercase;
-    color: var(--text-secondary, #888);
+    color: var(--text-secondary, var(--palette-gray-467));
     margin-bottom: 0.25rem;
 }
 .preview-card span {
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--text-primary, #333);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-0-95rem);
+    color: var(--text-primary, var(--palette-gray-800));
 }
 
 /* Draggable Obstructions */
@@ -592,15 +586,15 @@ const handleTipsComplete = () => {
     align-items: center;
     gap: 1rem;
     padding: 0.75rem 1rem;
-    background: var(--bg-surface, #fff);
-    border: 1px solid var(--border, #eee);
-    border-radius: 8px;
+    background: var(--bg-surface, var(--palette-white));
+    border: 1px solid var(--border, var(--palette-gray-67));
+    border-radius: var(--radius-md);
     cursor: grab;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     color: var(--text-primary);
 }
 .sortable-item:hover {
-    border-color: var(--accent, #0f62fe);
+    border-color: var(--accent, var(--palette-blue-473));
 }
 .sortable-item:active {
     cursor: grabbing;
@@ -611,12 +605,12 @@ const handleTipsComplete = () => {
     border-color: var(--accent);
 }
 .handle {
-    color: var(--text-secondary, #ccc);
+    color: var(--text-secondary, var(--palette-gray-200));
     cursor: grab;
 }
 .item-icon {
-    font-size: 1.2rem;
-    color: var(--text-secondary, #666);
+    font-size: var(--font-size-1-2rem);
+    color: var(--text-secondary, var(--palette-gray-600));
     width: 24px;
     height: 24px;
     text-align: center;
@@ -634,11 +628,11 @@ const handleTipsComplete = () => {
     margin-bottom: 2rem;
 }
 .success-icon {
-    font-size: 4rem;
-    color: var(--success, #28a745);
+    font-size: var(--font-size-4rem);
+    color: var(--success, var(--palette-emerald-594));
     margin-bottom: 1rem;
     display: block;
-    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .profile-links {
     display: flex;
@@ -650,27 +644,27 @@ const handleTipsComplete = () => {
     align-items: center;
     gap: 1rem;
     padding: 1rem;
-    border: 1px solid var(--border, #eee);
-    border-radius: 12px;
+    border: 1px solid var(--border, var(--palette-gray-67));
+    border-radius: var(--radius-lg);
     text-decoration: none;
     color: inherit;
     background: var(--bg-surface);
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 .profile-card:hover {
-    border-color: var(--accent, #0f62fe);
-    background: var(--bg-elevated, #f9f9f9);
+    border-color: var(--accent, var(--palette-blue-473));
+    background: var(--bg-elevated, var(--palette-gray-24));
 }
 .icon-box {
     width: 40px;
     height: 40px;
     background: color-mix(in srgb, var(--accent) 10%, var(--bg-surface));
-    color: var(--accent, #0f62fe);
-    border-radius: 8px;
+    color: var(--accent, var(--palette-blue-473));
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
 }
 .profile-card .text {
     flex: 1;
@@ -678,20 +672,26 @@ const handleTipsComplete = () => {
     flex-direction: column;
 }
 .profile-card .text strong {
-    font-size: 0.95rem;
+    font-size: var(--font-size-0-95rem);
     color: var(--text-primary);
 }
 .profile-card .text span {
-    font-size: 0.8rem;
-    color: var(--text-secondary, #666);
+    font-size: var(--font-size-0-8rem);
+    color: var(--text-secondary, var(--palette-gray-600));
 }
 .profile-card .arrow {
-    color: var(--text-secondary, #ccc);
+    color: var(--text-secondary, var(--palette-gray-200));
 }
 
-@keyframes popIn {
-    from { opacity: 0; transform: scale(0.5); }
-    to { opacity: 1; transform: scale(1); }
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 </style>
 

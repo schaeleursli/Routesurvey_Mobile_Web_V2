@@ -158,14 +158,14 @@ const getPlaceholderData = () => {
 
 <style scoped>
 .bg-soft-info {
-    background-color: rgb(15 98 254 / 10%);
+    background-color: var(--palette-blue-473-a10);
     color: var(--accent);
 }
 
 .setup-btn {
     padding: var(--spacing-xs) var(--spacing-sm);
     border-radius: var(--radius-sm);
-    transition: all var(--transition-fast);
+    transition: var(--motion-all-fast);
 }
 
 .setup-btn:hover {
@@ -175,7 +175,7 @@ const getPlaceholderData = () => {
 
 .setup-btn.config-active {
     background-color: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
@@ -187,7 +187,7 @@ const getPlaceholderData = () => {
 .setup-btn:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    box-shadow: 0 0 0 4px var(--accent-focus-ring);
+    box-shadow: var(--shadow-offset-0-0-0-4) var(--accent-focus-ring);
 }
 
 /* Reduced motion support */

@@ -53,8 +53,8 @@ const wrapperStyle = computed(() => {
 
 <style scoped>
 .page-wrap { 
-    background: white; 
-    box-shadow: 0 4px 8px rgb(0 0 0 / 20%); 
+    background: var(--palette-white);
+    box-shadow: var(--shadow-offset-0-4-8) var(--palette-black-a20);
     display: inline-block;
     position: relative;
     min-height: 200px;
@@ -73,9 +73,9 @@ const wrapperStyle = computed(() => {
 .spinner-sm {
     width: 24px;
     height: 24px;
-    border: 3px solid rgb(0 0 0 / 10%);
-    border-top: 3px solid var(--accent, #007bff);
-    border-radius: 50%;
+    border: 3px solid var(--palette-black-a10);
+    border-top: 3px solid var(--accent, var(--palette-blue-500));
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
 }
 

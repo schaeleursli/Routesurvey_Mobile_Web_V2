@@ -91,8 +91,8 @@ const updateTimeText = computed(() => {
     top: -100px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 900;
-    transition: top 0.3s ease-out;
+    z-index: var(--layer-900);
+    transition: var(--motion-top-300ms-ease-out);
     max-width: 600px;
     width: calc(100% - 32px);
 }
@@ -106,14 +106,14 @@ const updateTimeText = computed(() => {
     align-items: center;
     gap: var(--spacing-md);
     padding: var(--spacing-md) var(--spacing-lg);
-    background: linear-gradient(135deg, #FFA726 0%, #FF9800 100%);
-    color: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    background: linear-gradient(135deg, var(--palette-amber-425) 0%, var(--palette-amber-500-s100) 100%);
+    color: var(--palette-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
 }
 
 .banner-icon {
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     animation: rotate 2s linear infinite;
 }
 
@@ -130,12 +130,12 @@ const updateTimeText = computed(() => {
 }
 
 .banner-message strong {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
 }
 
 .banner-time {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     opacity: 0.9;
 }
 
@@ -145,13 +145,13 @@ const updateTimeText = computed(() => {
 }
 
 .banner-actions button {
-    padding: 6px 12px;
+    padding: var(--spacing-6px) var(--spacing-sm);
     border: none;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 4px;
@@ -159,19 +159,19 @@ const updateTimeText = computed(() => {
 
 .btn-view,
 .btn-sync {
-    background: rgb(255 255 255 / 20%);
-    color: white;
+    background: var(--palette-white-a20);
+    color: var(--palette-white);
     backdrop-filter: blur(10px);
 }
 
 .btn-view:hover,
 .btn-sync:hover {
-    background: rgb(255 255 255 / 30%);
+    background: var(--palette-white-a30);
 }
 
 .btn-dismiss {
-    background: rgb(0 0 0 / 20%);
-    color: white;
+    background: var(--palette-black-a20);
+    color: var(--palette-white);
     width: 32px;
     height: 32px;
     padding: 0;
@@ -179,6 +179,6 @@ const updateTimeText = computed(() => {
 }
 
 .btn-dismiss:hover {
-    background: rgb(0 0 0 / 30%);
+    background: var(--palette-black-a30);
 }
 </style>

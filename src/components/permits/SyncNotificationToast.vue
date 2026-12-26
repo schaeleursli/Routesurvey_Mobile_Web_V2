@@ -116,14 +116,14 @@ onMounted(() => {
     width: 420px;
     max-width: calc(100vw - 48px);
     background: var(--bg-elevated);
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-offset-0-4-20) var(--palette-black-a30);
     display: flex;
     align-items: center;
     gap: var(--spacing-md);
     padding: var(--spacing-md);
     border-left: 4px solid var(--info);
-    z-index: 2000;
+    z-index: var(--layer-2000);
 }
 
 .sync-notification-toast.warning {
@@ -141,7 +141,7 @@ onMounted(() => {
     align-items: center;
     justify-content: center;
     background: var(--info-bg);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     flex-shrink: 0;
 }
 
@@ -154,8 +154,12 @@ onMounted(() => {
 }
 
 .toast-icon i {
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     color: var(--info);
+}
+
+.btn-dismiss i {
+    font-size: var(--font-size-xl);
 }
 
 .sync-notification-toast.warning .toast-icon i {
@@ -171,16 +175,16 @@ onMounted(() => {
 }
 
 .toast-title {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    margin-bottom: 4px;
+    margin-bottom: var(--spacing-2xs);
 }
 
 .toast-message {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
-    line-height: 1.4;
+    line-height: var(--line-height-1-4);
 }
 
 .toast-actions {
@@ -191,12 +195,12 @@ onMounted(() => {
 
 .btn-action,
 .btn-dismiss {
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
+    padding: var(--spacing-6px) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 4px;
@@ -205,7 +209,7 @@ onMounted(() => {
 
 .btn-action {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-action:hover {
@@ -216,7 +220,7 @@ onMounted(() => {
 .btn-dismiss {
     background: var(--bg-surface);
     color: var(--text-secondary);
-    padding: 6px;
+    padding: var(--spacing-6px);
     width: 32px;
     height: 32px;
     justify-content: center;
@@ -227,14 +231,10 @@ onMounted(() => {
     color: var(--text-primary);
 }
 
-.btn-dismiss i {
-    font-size: 18px;
-}
-
 /* Toast Slide Animation */
 .toast-slide-enter-active,
 .toast-slide-leave-active {
-    transition: all 0.3s ease;
+    transition: var(--motion-all-300ms);
 }
 
 .toast-slide-enter-from {

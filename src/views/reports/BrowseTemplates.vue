@@ -516,6 +516,11 @@ onUnmounted(() => {
 .template-media {
     position: relative;
     cursor: pointer;
+    height: 140px;
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
 }
 
@@ -525,14 +530,14 @@ onUnmounted(() => {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgb(0 0 0 / 40%);
-    color: white;
+    background: var(--palette-black-a40);
+    color: var(--palette-white);
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transition: opacity 0.2s;
-    font-weight: 500;
+    transition: var(--motion-opacity-200ms);
+    font-weight: var(--font-weight-medium);
 }
 
 .template-media:hover .media-overlay {
@@ -541,6 +546,15 @@ onUnmounted(() => {
 
 .template-media-small {
     cursor: pointer;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--bg-elevated);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* Preview Modal Styles */
@@ -550,8 +564,8 @@ onUnmounted(() => {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgb(0 0 0 / 50%);
-    z-index: 2000;
+    background: var(--palette-black-a50);
+    z-index: var(--layer-2000);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -615,7 +629,7 @@ onUnmounted(() => {
 }
 
 .preview-placeholder i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
     margin-bottom: var(--spacing-sm);
 }
 
@@ -633,7 +647,6 @@ onUnmounted(() => {
     width: 100%;
     justify-content: flex-end;
 }
-
 
 .empty-state p {
     margin: 0;
@@ -685,7 +698,7 @@ onUnmounted(() => {
     background: var(--bg-surface);
     color: var(--text-primary);
     font-size: var(--font-size-sm);
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     height: 32px;
     box-sizing: border-box;
 }
@@ -693,7 +706,7 @@ onUnmounted(() => {
 .search-box input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-route-blue-a10);
 }
 
 .templates-grid {
@@ -719,18 +732,6 @@ onUnmounted(() => {
     padding: var(--spacing-sm) var(--spacing-md);
 }
 
-.template-media-small {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    flex-shrink: 0;
-    background: var(--bg-elevated);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .template-media-small img {
     width: 100%;
     height: 100%;
@@ -748,22 +749,11 @@ onUnmounted(() => {
 }
 
 .template-placeholder-small i {
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
 }
 
 .template-actions {
     flex-shrink: 0;
-}
-
-
-
-.template-media {
-    height: 140px;
-    background: var(--bg-elevated);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
 }
 
 .template-media img {
@@ -783,7 +773,7 @@ onUnmounted(() => {
 }
 
 .template-placeholder i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
 }
 
 .template-info {
@@ -795,7 +785,7 @@ onUnmounted(() => {
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    line-height: 1.3;
+    line-height: var(--line-height-1-3);
 }
 
 .template-description {
@@ -807,7 +797,7 @@ onUnmounted(() => {
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    line-height: 1.4;
+    line-height: var(--line-height-1-4);
 }
 
 .template-meta {
@@ -824,7 +814,7 @@ onUnmounted(() => {
     align-items: center;
     gap: 0.25rem;
     color: var(--accent);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .template-date {
@@ -846,7 +836,7 @@ onUnmounted(() => {
 }
 
 .no-results i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
 }
 
 .loading-state-panel,
@@ -858,11 +848,11 @@ onUnmounted(() => {
 .payment-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1050;
+    z-index: var(--layer-1050);
     backdrop-filter: blur(5px);
 }
 
@@ -886,7 +876,7 @@ onUnmounted(() => {
 .template-preview {
     width: 80px;
     height: 80px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
     flex-shrink: 0;
 }
@@ -907,8 +897,17 @@ onUnmounted(() => {
     color: var(--text-secondary);
 }
 
+.secure-payment i {
+    color: var(--accent);
+}
+
+.payment-status i {
+    font-size: var(--font-size-1-5rem);
+    margin-right: 0.5rem;
+}
+
 .template-preview .template-placeholder i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
 }
 
 .template-details {
@@ -920,14 +919,14 @@ onUnmounted(() => {
 
 .template-details h5 {
     margin: 0 0 0.5rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .template-details p {
     margin: 0 0 0.5rem;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .template-price-display {
@@ -937,8 +936,8 @@ onUnmounted(() => {
 }
 
 .template-price-display .price {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--accent);
 }
 
@@ -949,53 +948,44 @@ onUnmounted(() => {
 .secure-payment {
     margin: 0;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
 }
 
-.secure-payment i {
-    color: var(--accent);
-}
-
 .stripe-card-element {
     padding: 1rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background: var(--bg-surface);
     min-height: 40px;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .stripe-card-element:focus-within {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-route-blue-a10);
 }
 
 .payment-status {
     text-align: center;
     margin-bottom: 1rem;
     padding: 0.5rem;
-    border-radius: 8px;
-    background: rgb(255 255 255 / 10%);
-}
-
-.payment-status i {
-    font-size: 1.5rem;
-    margin-right: 0.5rem;
+    border-radius: var(--radius-md);
+    background: var(--palette-white-a10);
 }
 
 .payment-status .text-success {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--success);
 }
 
 .payment-status .text-info {
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: var(--font-size-1rem);
+    font-weight: var(--font-weight-medium);
     color: var(--accent);
 }
 
@@ -1007,7 +997,7 @@ onUnmounted(() => {
 }
 
 .alert {
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     margin-bottom: 1rem;
 }
 
@@ -1100,12 +1090,12 @@ onUnmounted(() => {
     padding: var(--spacing-sm);
     flex-direction: column;
     gap: var(--spacing-md);
-    background: #f8f9fa; /* Light grey background for document feel */
+    background: var(--palette-slate-24); /* Light grey background for document feel */
 }
 
 /* Dark mode adjustment */
 [data-bs-theme="dark"] .preview-image-container.has-multiple {
-    background: #1a1d20;
+    background: var(--palette-slate-886);
 }
 
 .carousel-main {
@@ -1140,13 +1130,13 @@ onUnmounted(() => {
     border: 1px solid var(--border-color);
     width: 40px;
     height: 40px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s;
-    z-index: 2;
+    transition: var(--motion-all-200ms);
+    z-index: var(--layer-2);
     color: var(--text-primary);
     position: absolute;
     top: 50%;
@@ -1157,7 +1147,7 @@ onUnmounted(() => {
 
 .carousel-nav:hover {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
     transform: translateY(-50%) scale(1.1);
 }
@@ -1186,7 +1176,7 @@ onUnmounted(() => {
     overflow: hidden;
     cursor: pointer;
     border: 2px solid transparent;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     flex-shrink: 0;
     opacity: 0.7;
 }

@@ -234,8 +234,8 @@ const onSelect = () => {
     height: 90vh;
     max-height: 90vh;
     background: var(--bs-body-bg);
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 15%);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a15);
     border: 1px solid var(--bs-border-color);
     display: flex;
     flex-direction: column;
@@ -251,23 +251,27 @@ const onSelect = () => {
     padding: 1.25rem 1.5rem;
     border-bottom: 1px solid var(--bs-border-color);
     background: var(--bs-tertiary-bg);
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    text-align: center;
+    justify-content: center;
+    position: relative;
 }
 
 .modal-title {
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-body-color);
     display: flex;
     align-items: center;
+    text-align: center;
+    width: 100%;
 }
 
 .modal-title i {
-    color: var(--accent);
+    color: var(--error);
 }
 
 .header-actions {
@@ -300,9 +304,9 @@ const onSelect = () => {
 .template-card {
     background: var(--bs-tertiary-bg);
     border: 1px solid var(--bs-border-color);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -310,12 +314,12 @@ const onSelect = () => {
 
 .template-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a10);
 }
 
 .template-card.selected {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgb(0 174 239 / 20%);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--palette-sky-531-a20);
 }
 
 .template-media {
@@ -344,7 +348,7 @@ const onSelect = () => {
 }
 
 .template-placeholder i {
-    font-size: 3rem;
+    font-size: var(--font-size-3rem);
 }
 
 .template-info {
@@ -354,14 +358,14 @@ const onSelect = () => {
 
 .template-name {
     margin: 0 0 0.5rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--bs-body-color);
 }
 
 .template-description {
     margin: 0 0 1rem;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     color: var(--bs-secondary-color);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -373,7 +377,7 @@ const onSelect = () => {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     color: var(--bs-secondary-color);
 }
 
@@ -382,7 +386,7 @@ const onSelect = () => {
     align-items: center;
     gap: 0.25rem;
     color: var(--accent);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .template-date {
@@ -402,7 +406,7 @@ const onSelect = () => {
     padding: 1.25rem 1.5rem;
     border-top: 1px solid var(--bs-border-color);
     background: var(--bs-tertiary-bg);
-    border-radius: 0 0 16px 16px;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
     display: flex;
     justify-content: center;
     gap: 1rem;
@@ -412,19 +416,13 @@ const onSelect = () => {
     max-width: 500px;
     width: 95%;
     background: var(--bs-body-bg);
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 15%);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a15);
     border: 1px solid var(--bs-border-color);
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-}
-
-.modal-header {
-    text-align: center;
-    justify-content: center;
-    position: relative;
 }
 
 .modal-header .btn-close {
@@ -434,26 +432,17 @@ const onSelect = () => {
     transform: translateY(-50%);
 }
 
-.modal-title {
-    text-align: center;
-    width: 100%;
-}
-
-.modal-title i {
-    color: var(--error);
-}
-
 .confirm-message {
     margin-bottom: 1.5rem;
     color: var(--bs-body-color);
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
     line-height: 1.5;
     text-align: center;
 }
 
 .template-preview {
     background: var(--bs-tertiary-bg);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -465,7 +454,7 @@ const onSelect = () => {
 .template-preview .template-media {
     width: 120px;
     height: 120px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
@@ -477,18 +466,13 @@ const onSelect = () => {
 
 .template-preview .template-name {
     margin-bottom: 0.5rem;
-    font-size: 1.2rem;
+    font-size: var(--font-size-1-2rem);
 }
 
 .template-preview .template-description {
     margin-bottom: 0;
     -webkit-line-clamp: 2;
     color: var(--bs-secondary-color);
-}
-
-.modal-footer {
-    justify-content: center;
-    gap: 1rem;
 }
 
 @media (width <= 768px) {

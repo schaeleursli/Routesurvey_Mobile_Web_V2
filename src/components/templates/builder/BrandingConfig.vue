@@ -1,6 +1,6 @@
 <template>
     <div class="branding-config">
-        <h6 class="text-uppercase text-muted mb-3 font-weight-bold" style="font-size: 0.75rem;">Global Branding</h6>
+        <h6 class="text-uppercase text-muted mb-3 font-weight-bold config-heading">Global Branding</h6>
         
         <div class="mb-4">
             <label class="form-label small fw-bold">Page Orientation</label>
@@ -102,6 +102,10 @@ function updateOrientation(val) {
 </script>
 
 <style scoped>
+.config-heading {
+    font-size: var(--font-size-0-75rem);
+}
+
 .preset-card { cursor: pointer; }
-.ring { box-shadow: 0 0 0 2px var(--primary-color) inset; }
+.ring { box-shadow: var(--shadow-ring-inset) var(--primary-color); }
 </style>

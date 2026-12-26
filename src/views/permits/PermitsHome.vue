@@ -208,8 +208,8 @@ onMounted(() => {
 }
 
 .page-header h1 {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     margin-bottom: 0.5rem;
     color: var(--text-primary);
 }
@@ -227,8 +227,8 @@ onMounted(() => {
 }
 
 .permit-title {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-25rem);
+    font-weight: var(--font-weight-semibold);
     margin-bottom: 0.5rem;
     color: var(--text-primary);
 }
@@ -236,7 +236,7 @@ onMounted(() => {
 .permit-meta {
     display: flex;
     gap: 1.5rem;
-    font-size: 0.875rem;
+    font-size: var(--font-size-0-875rem);
     color: var(--text-secondary);
 }
 
@@ -248,9 +248,9 @@ onMounted(() => {
 
 .status-badge {
     padding: 0.25rem 0.75rem;
-    border-radius: 1rem;
-    font-size: 0.75rem;
-    font-weight: 600;
+    border-radius: var(--radius-1rem);
+    font-size: var(--font-size-0-75rem);
+    font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
 }
 
@@ -280,7 +280,7 @@ onMounted(() => {
 }
 
 .empty-icon {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     color: var(--text-tertiary);
     margin-bottom: 1rem;
 }
@@ -308,7 +308,7 @@ onMounted(() => {
 /* Modal styles */
 .modal.show {
     display: block;
-    background-color: rgb(0 0 0 / 50%);
+    background-color: var(--palette-black-a50);
 }
 
 .modal {
@@ -317,7 +317,7 @@ onMounted(() => {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 1050;
+    z-index: var(--layer-1050);
     overflow: auto;
 }
 </style>

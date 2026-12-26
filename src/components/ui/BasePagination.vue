@@ -34,7 +34,7 @@
 <script setup>
 import { computed } from 'vue'
 import { PhCaretLeft, PhCaretRight } from '@phosphor-icons/vue';
-import { BaseButton } from '@/components/ui'
+import BaseButton from './BaseButton.vue'
 
 const props = defineProps({
     currentPage: {
@@ -136,17 +136,17 @@ const goToNext = () => {
 <style scoped>
 /* Design System CSS Variables */
 :root {
-    --bg-base: #F9FAFB;
-    --bg-surface: #FFF;
-    --bg-elevated: #F4F5F6;
-    --text-primary: #1F2937;
-    --text-secondary: #6B7280;
-    --accent: #00A7E1;
-    --accent-hover: #0090C9;
-    --border: #E5E7EB;
-    --success: #00B386;
-    --warning: #F39C12;
-    --error: #E83E8C;
+    --bg-base: var(--palette-slate-20);
+    --bg-surface: var(--palette-white);
+    --bg-elevated: var(--palette-slate-39);
+    --text-primary: var(--palette-blue-831);
+    --text-secondary: var(--palette-slate-539);
+    --accent: var(--palette-route-blue);
+    --accent-hover: var(--palette-sky-606);
+    --border: var(--palette-slate-90);
+    --success: var(--palette-teal-649);
+    --warning: var(--palette-amber-488);
+    --error: var(--palette-rose-424);
 
     /* Spacing Scale */
     --spacing-2xs: 4px;
@@ -160,12 +160,12 @@ const goToNext = () => {
 
 /* Dark mode overrides */
 [data-bs-theme="dark"] {
-    --bg-base: #0F172A;
-    --bg-surface: #1E293B;
-    --bg-elevated: #334155;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --border: #475569;
+    --bg-base: var(--palette-blue-888);
+    --bg-surface: var(--palette-blue-825);
+    --bg-elevated: var(--palette-blue-733);
+    --text-primary: var(--palette-blue-20);
+    --text-secondary: var(--palette-slate-349);
+    --border: var(--palette-slate-655);
 }
 
 /* Dark mode pagination styling - now handled by parent panel footer */
@@ -176,7 +176,7 @@ const goToNext = () => {
     align-items: center;
     gap: var(--spacing-md);
     padding: var(--spacing-md);
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     position: relative;
 }
 
@@ -184,10 +184,10 @@ const goToNext = () => {
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgb(0 167 225 / 5%) 0%, rgb(0 179 134 / 5%) 100%);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--palette-route-blue-a5) 0%, var(--palette-teal-649-a5) 100%);
     opacity: 0;
-    transition: opacity 0.2s ease;
+    transition: var(--motion-opacity-200ms);
     pointer-events: none;
 }
 
@@ -210,8 +210,8 @@ const goToNext = () => {
 }
 
 .pagination-text {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
 }
 
 .pagination-info {
@@ -221,9 +221,9 @@ const goToNext = () => {
 }
 
 .page-info-text {
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
 }
 
 /* Responsive Design */
@@ -242,7 +242,7 @@ const goToNext = () => {
     }
 
     .page-info-text {
-        font-size: 13px;
+        font-size: var(--font-size-sm);
     }
 }
 
@@ -260,7 +260,7 @@ const goToNext = () => {
     }
 
     .page-info-text {
-        font-size: 12px;
+        font-size: var(--font-size-xs);
     }
 }
 </style>

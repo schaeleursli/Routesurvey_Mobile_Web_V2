@@ -28,7 +28,7 @@
                 
                 <!-- 1. Clarify what a Template is -->
                 <div class="px-3 pt-3 pb-2 border-bottom bg-light bg-opacity-50">
-                    <p class="m-0 text-muted small" style="line-height: 1.3;">
+                    <p class="m-0 text-muted small" style="line-height: var(--line-height-1-3);">
                         <span class="fw-bold">Template:</span> Defines structure and layout for future reports.
                         <br>Existing reports will not be affected.
                     </p>
@@ -89,7 +89,7 @@
         </div>
 
         <!-- 7. Pre-publish Summary Modal -->
-        <div v-if="showPublishSummary" class="modal-backdrop bg-dark bg-opacity-50 d-flex align-items-center justify-content-center" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1050;">
+        <div v-if="showPublishSummary" class="modal-backdrop bg-dark bg-opacity-50 d-flex align-items-center justify-content-center" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: var(--layer-1050);">
             <div class="modal-content bg-white rounded shadow p-0" style="width: 450px; max-width: 90%;">
                 <div class="modal-header border-bottom p-3">
                     <h5 class="modal-title h6 m-0">Publish Template</h5>
@@ -137,6 +137,7 @@
 </template>
 
 <script setup>
+import { reportStyles } from '@/design-system/reportStyles';
 import { ref, computed, onMounted, inject } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useTemplateStore } from '@/stores/templateStore';
@@ -208,9 +209,9 @@ const handlePreviewPDF = async () => {
             enabled: true,
             // Enhanced placeholder with more realistic look
             content: `
-                <div style="padding: 20px; border: 1px dashed #ccc; background: #f9f9f9; text-align: center; color: #666;">
+                <div style="${reportStyles.previewBox}">
                     <strong>${s.title}</strong>
-                    <p style="margin-top: 10px; font-size: 0.9em;">Dynamic content will be populated here based on route data.</p>
+                    <p style="${reportStyles.previewNote}">Dynamic content will be populated here based on route data.</p>
                 </div>
             ` 
         }));
@@ -284,43 +285,43 @@ onMounted(async () => {
 
 /* Premium Segmented Control / Mode Switcher */
 .mode-switcher .btn-group {
-    background-color: #f1f3f5; /* Light gray track */
-    padding: 4px;
-    border-radius: 8px;
+    background-color: var(--palette-slate-47); /* Light gray track */
+    padding: var(--spacing-2xs);
+    border-radius: var(--radius-md);
     border: none;
 }
 
 .mode-switcher .btn {
     border: none;
-    border-radius: 6px !important; /* Pills inside */
-    margin: 0 1px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: #6c757d;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-radius: var(--radius-sm) !important; /* Pills inside */
+    margin: 0 var(--spacing-1px);
+    font-size: var(--font-size-0-9rem);
+    font-weight: var(--font-weight-medium);
+    color: var(--palette-slate-543);
+    transition: var(--motion-all-300ms-smooth);
     position: relative;
     overflow: hidden;
 }
 
 .mode-switcher .btn:hover {
-    background-color: rgb(0 0 0 / 3%);
-    color: #495057;
+    background-color: var(--palette-black-a3);
+    color: var(--palette-slate-686);
 }
 
 .mode-switcher .btn.active {
-    background-color: white;
-    color: var(--primary-color, #0d6efd);
-    box-shadow: 0 2px 5px rgb(0 0 0 / 8%);
+    background-color: var(--palette-white);
+    color: var(--primary-color, var(--palette-blue-478));
+    box-shadow: var(--shadow-offset-0-2-5) var(--palette-black-a8);
 }
 
 .mode-switcher .btn.active i {
     transform: scale(1.1);
     display: inline-block;
-    transition: transform 0.2s ease;
+    transition: var(--motion-transform-200ms);
 }
 
 /* Smooth fade for content switching */
 .config-body {
-    transition: opacity 0.2s ease;
+    transition: var(--motion-opacity-200ms);
 }
 </style>

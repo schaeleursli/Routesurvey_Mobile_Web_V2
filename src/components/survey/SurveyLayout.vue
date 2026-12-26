@@ -122,7 +122,7 @@ const resize = (e) => {
     height: 100%;
     width: 100%;
     overflow: hidden;
-    background-color: var(--bg-base, #f8f9fa);
+    background-color: var(--bg-base, var(--palette-slate-24));
 }
 
 .split-container {
@@ -135,19 +135,19 @@ const resize = (e) => {
 
 .panel-sidebar {
     flex-shrink: 0;
-    background-color: var(--bg-surface, #fff);
+    background-color: var(--bg-surface, var(--palette-white));
     display: flex;
     flex-direction: column;
     height: 100%;
-    z-index: 10;
+    z-index: var(--layer-10);
 }
 
 .panel-left {
-    border-right: 1px solid var(--border, #e0e0e0);
+    border-right: 1px solid var(--border, var(--palette-gray-122));
 }
 
 .panel-right {
-    border-left: 1px solid var(--border, #e0e0e0);
+    border-left: 1px solid var(--border, var(--palette-gray-122));
 }
 
 .panel-map {
@@ -162,15 +162,15 @@ const resize = (e) => {
 .resize-handle {
     width: 4px;
     height: 100%;
-    background-color: var(--border, #e0e0e0);
+    background-color: var(--border, var(--palette-gray-122));
     cursor: col-resize;
     flex-shrink: 0;
-    transition: background-color 0.2s;
-    z-index: 20;
+    transition: var(--motion-background-color-200ms);
+    z-index: var(--layer-20);
 }
 
 .resize-handle:hover, .resize-handle:active {
-    background-color: var(--accent, #0F62FE);
+    background-color: var(--accent, var(--palette-blue-473));
 }
 
 .sidebar-content {
@@ -191,14 +191,20 @@ const resize = (e) => {
         position: absolute;
         top: 0;
         bottom: 0;
-        z-index: 30;
+        z-index: var(--layer-30);
         background: var(--bg-surface);
         width: 100% !important; /* Full width drawer style? or fixed? */
         max-width: 400px;
     }
 
-    .panel-left { left: 0; box-shadow: 2px 0 10px rgb(0 0 0 / 10%); }
-    .panel-right { right: 0; box-shadow: -2px 0 10px rgb(0 0 0 / 10%); }
+    .panel-left {
+        left: 0;
+        box-shadow: var(--shadow-offset-2-0-10) var(--palette-black-a10);
+    }
+    .panel-right {
+        right: 0;
+        box-shadow: var(--shadow-offset-negative-2-0-10) var(--palette-black-a10);
+    }
     
     .resize-handle { display: none; }
 }

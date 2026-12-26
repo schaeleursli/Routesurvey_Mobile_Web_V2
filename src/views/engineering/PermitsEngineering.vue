@@ -62,7 +62,7 @@
         <div class="jobs-grid">
           <div v-for="job in calculationJobs" :key="job.id" class="job-card">
             <div class="job-header">
-              <span class="job-name">{{ job.name }}</span>
+              <span class="job-name">{{ job.name }} #{{ job.jobNumber }}</span>
               <span class="badge" :class="job.status">{{ job.status }}</span>
             </div>
             <div class="job-details">
@@ -149,7 +149,8 @@ const linkedPermits = ref([
 const calculationJobs = ref([
   {
     id: 1,
-    name: 'Axle Load Analysis #445',
+    name: 'Axle Load Analysis',
+    jobNumber: 445,
     type: 'Axle Load Summary',
     status: 'completed',
     createdAt: new Date(Date.now() - 86400000 * 2),
@@ -157,14 +158,16 @@ const calculationJobs = ref([
   },
   {
     id: 2,
-    name: 'CoG Validation #446',
+    name: 'CoG Validation',
+    jobNumber: 446,
     type: 'Center of Gravity',
     status: 'running',
     createdAt: new Date(Date.now() - 3600000)
   },
   {
     id: 3,
-    name: 'Bridge Analysis #447',
+    name: 'Bridge Analysis',
+    jobNumber: 447,
     type: 'Bridge Clearance',
     status: 'completed',
     createdAt: new Date(Date.now() - 86400000),
@@ -221,14 +224,14 @@ function syncData(permitId) {
 
 .header-content h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--font-size-1-75rem);
   color: var(--color-text);
 }
 
 .subtitle {
   margin: 0.5rem 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .content-scroll {
@@ -242,9 +245,9 @@ function syncData(permitId) {
 
 .section-card {
   background: var(--color-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
   border: 1px solid var(--color-border);
   margin-bottom: 1.5rem;
 }
@@ -258,7 +261,7 @@ function syncData(permitId) {
 
 .section-card h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--font-size-1-1rem);
   color: var(--color-text);
 }
 
@@ -269,7 +272,7 @@ function syncData(permitId) {
 }
 
 .empty-state i {
-  font-size: 3rem;
+  font-size: var(--font-size-3rem);
   margin-bottom: 1rem;
   opacity: 0.3;
 }
@@ -286,7 +289,7 @@ function syncData(permitId) {
   align-items: center;
   padding: 1.25rem;
   background: var(--color-background);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
 }
 
@@ -302,21 +305,21 @@ function syncData(permitId) {
 }
 
 .permit-id {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text);
-  font-size: 1rem;
+  font-size: var(--font-size-1rem);
 }
 
 .permit-route {
   margin: 0 0 0.75rem;
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
 }
 
 .permit-meta {
   display: flex;
   gap: 1.5rem;
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   color: var(--color-text-secondary);
 }
 
@@ -331,9 +334,9 @@ function syncData(permitId) {
 
 .badge {
   padding: 0.25rem 0.75rem;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-0-75rem);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
 }
 
@@ -366,7 +369,7 @@ function syncData(permitId) {
 .job-card {
   padding: 1.25rem;
   background: var(--color-background);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
 }
 
@@ -378,9 +381,9 @@ function syncData(permitId) {
 }
 
 .job-name {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text);
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .job-details {
@@ -392,7 +395,7 @@ function syncData(permitId) {
 .detail-item {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
 }
 
 .detail-item.label {
@@ -401,7 +404,7 @@ function syncData(permitId) {
 
 .detail-item .value {
   color: var(--color-text);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .settings-grid {
@@ -416,7 +419,7 @@ function syncData(permitId) {
   align-items: center;
   padding: 1rem;
   background: var(--color-background);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .setting-info {
@@ -425,24 +428,24 @@ function syncData(permitId) {
 
 .setting-name {
   display: block;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text);
   margin-bottom: 0.25rem;
 }
 
 .setting-description {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--font-size-0-85rem);
   color: var(--color-text-secondary);
 }
 
 .setting-select {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
 }
 
 .toggle-switch {
@@ -462,9 +465,9 @@ function syncData(permitId) {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background-color: #ccc;
-  transition: 0.3s;
-  border-radius: 24px;
+  background-color: var(--palette-gray-200);
+  transition: var(--duration-300ms);
+  border-radius: var(--radius-2xl);
 }
 
 .slider::before {
@@ -474,9 +477,9 @@ function syncData(permitId) {
   width: 18px;
   left: 3px;
   bottom: 3px;
-  background-color: white;
-  transition: 0.3s;
-  border-radius: 50%;
+  background-color: var(--palette-white);
+  transition: var(--duration-300ms);
+  border-radius: var(--radius-50pct);
 }
 
 input:checked + .slider {

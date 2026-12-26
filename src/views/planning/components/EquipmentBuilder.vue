@@ -179,7 +179,7 @@
         <div class="border-top border-4 border-dark" style="width: 30px; height: 10px;"></div>
         <div class="d-flex">
           <div v-for="n in Math.min(equipment.trailer.num_axles || 4, 12)" :key="n" class="mx-1">
-            <div class="bg-dark rounded-circle" style="width: 12px; height: 12px; margin-top: 20px;"></div>
+            <div class="bg-dark rounded-circle equipment-pin"></div>
           </div>
           <div v-if="(equipment.trailer.num_axles || 0) > 12" class="ms-1 align-self-end small">
             +{{equipment.trailer.num_axles - 12}}
@@ -308,46 +308,52 @@ const formatLength = (meters) => {
 </script>
 
 <style scoped>
+.equipment-pin {
+    width: 12px;
+    height: 12px;
+    margin-top: var(--spacing-20px);
+}
+
 .equipment-builder {
   padding: 1rem;
 }
 
 .preset-section {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border: 2px solid #0ea5e9;
-  border-radius: 12px;
-  padding: 20px;
+  background: linear-gradient(135deg, var(--palette-sky-29) 0%, var(--palette-sky-63) 100%);
+  border: 2px solid var(--palette-sky-516);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-20px);
 }
 
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: var(--spacing-md);
 }
 
 .section-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0c4a6e;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--palette-sky-761);
   margin: 0;
 }
 
 .btn-browse-presets {
-  background: white;
-  border: 2px solid #0ea5e9;
-  color: #0369a1;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
+  background: var(--palette-white);
+  border: 2px solid var(--palette-sky-516);
+  color: var(--palette-sky-678);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
 }
 
 .btn-browse-presets:hover {
-  background: #0ea5e9;
-  color: white;
+  background: var(--palette-sky-516);
+  color: var(--palette-white);
 }
 
 .preset-grid {
@@ -359,48 +365,48 @@ const formatLength = (meters) => {
 .btn-browse-mini {
   background: none;
   border: none;
-  font-size: 18px;
+  font-size: var(--font-size-xl);
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 4px;
-  transition: background 0.2s ease;
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  border-radius: var(--radius-4px);
+  transition: var(--motion-background-200ms);
 }
 
 .btn-browse-mini:hover {
-  background: rgb(0 0 0 / 5%);
+  background: var(--palette-black-a5);
 }
 
 .catalog-item-preview {
-  background: #f0fdf4;
-  border: 2px solid #86efac;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 12px;
+  background: var(--palette-emerald-33);
+  border: 2px solid var(--palette-emerald-269);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
 }
 
 .preview-badge {
   display: inline-block;
   background: var(--success);
-  color: white;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 700;
+  color: var(--palette-white);
+  padding: var(--spacing-2xs) var(--spacing-10px);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-11px);
+  font-weight: var(--font-weight-bold);
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: var(--spacing-xs);
 }
 
 .preview-name {
-  font-size: 16px;
-  font-weight: 700;
-  color: #166534;
-  margin-bottom: 4px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--palette-emerald-759);
+  margin-bottom: var(--spacing-2xs);
 }
 
 .preview-meta {
-  font-size: 13px;
-  color: #15803d;
-  margin-bottom: 8px;
+  font-size: var(--font-size-sm);
+  color: var(--palette-emerald-708);
+  margin-bottom: var(--spacing-xs);
 }
 
 .preview-specs {
@@ -411,12 +417,12 @@ const formatLength = (meters) => {
 
 .spec-badge {
   display: inline-block;
-  background: white;
-  border: 1px solid #86efac;
-  color: #166534;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
+  background: var(--palette-white);
+  border: 1px solid var(--palette-emerald-269);
+  color: var(--palette-emerald-759);
+  padding: var(--spacing-2xs) var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
 }
 </style>

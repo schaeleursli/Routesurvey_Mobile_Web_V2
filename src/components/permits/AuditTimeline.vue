@@ -197,7 +197,7 @@ const getEventIcon = (eventType) => {
     height: 32px;
     border: 3px solid var(--border);
     border-top-color: var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 0.8s linear infinite;
 }
 
@@ -211,7 +211,7 @@ const getEventIcon = (eventType) => {
 
 .error-state i,
 .empty-state i {
-    font-size: 32px;
+    font-size: var(--font-size-4xl);
 }
 
 .timeline {
@@ -227,11 +227,11 @@ const getEventIcon = (eventType) => {
 }
 
 .day-header {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .timeline-entries {
@@ -245,9 +245,9 @@ const getEventIcon = (eventType) => {
     gap: var(--spacing-md);
     padding: var(--spacing-md);
     background: var(--bg-surface);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     border-left: 3px solid;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .timeline-entry:hover {
@@ -277,12 +277,12 @@ const getEventIcon = (eventType) => {
     align-items: center;
     justify-content: center;
     background: var(--bg-base);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     flex-shrink: 0;
 }
 
 .entry-icon i {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .entry-content {
@@ -297,13 +297,13 @@ const getEventIcon = (eventType) => {
 }
 
 .entry-title {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .entry-time {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
 }
 
@@ -311,7 +311,7 @@ const getEventIcon = (eventType) => {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .entry-user {
@@ -323,9 +323,9 @@ const getEventIcon = (eventType) => {
 
 .entry-field code {
     background: var(--bg-base);
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 12px;
+    padding: var(--spacing-2px) var(--spacing-6px);
+    border-radius: var(--radius-4px);
+    font-size: var(--font-size-xs);
 }
 
 .entry-change {
@@ -341,7 +341,7 @@ const getEventIcon = (eventType) => {
 
 .new-value {
     color: var(--success);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .entry-change i {
@@ -354,7 +354,7 @@ const getEventIcon = (eventType) => {
     gap: 6px;
     padding: var(--spacing-xs);
     background: var(--bg-base);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     font-style: italic;
     color: var(--text-secondary);
 }
@@ -364,13 +364,13 @@ const getEventIcon = (eventType) => {
     border: none;
     color: var(--accent);
     cursor: pointer;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 0;
-    transition: all 0.2s;
+    padding: var(--spacing-2xs) 0;
+    transition: var(--motion-all-200ms);
 }
 
 .btn-expand:hover {
@@ -380,14 +380,14 @@ const getEventIcon = (eventType) => {
 .metadata-content {
     margin-top: var(--spacing-xs);
     background: var(--bg-base);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     padding: var(--spacing-sm);
     overflow-x: auto;
 }
 
 .metadata-content pre {
     margin: 0;
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-secondary);
 }
 </style>

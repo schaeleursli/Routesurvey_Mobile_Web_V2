@@ -324,7 +324,7 @@ onMounted(() => {
 .engineering-diff-modal {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -333,19 +333,19 @@ onMounted(() => {
 .modal-overlay {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
 }
 
 .modal-content {
     position: relative;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     width: 900px;
     max-width: 95vw;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-4-20) var(--palette-black-a30);
 }
 
 .modal-header {
@@ -358,7 +358,7 @@ onMounted(() => {
 
 .modal-header h3 {
     margin: 0;
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     color: var(--text-primary);
     display: flex;
     align-items: center;
@@ -370,14 +370,14 @@ onMounted(() => {
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     padding: 0;
     width: 32px;
     height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .btn-close:hover {
@@ -406,7 +406,7 @@ onMounted(() => {
     height: 40px;
     border: 3px solid var(--border);
     border-top-color: var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 0.8s linear infinite;
 }
 
@@ -415,12 +415,12 @@ onMounted(() => {
 }
 
 .error-state i {
-    font-size: 48px;
+    font-size: var(--font-size-5xl);
     color: var(--danger);
 }
 
 .no-changes-state i {
-    font-size: 64px;
+    font-size: var(--font-size-64px);
     color: var(--success);
 }
 
@@ -430,20 +430,25 @@ onMounted(() => {
     margin-bottom: var(--spacing-md);
     padding: var(--spacing-sm) var(--spacing-md);
     background: var(--bg-surface);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
 }
 
 .summary-item {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
 }
 
 .summary-item i {
     color: var(--accent);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
+}
+
+.override-warning i {
+    font-size: var(--font-size-2xl);
+    flex-shrink: 0;
 }
 
 .summary-item.warning i {
@@ -458,7 +463,7 @@ onMounted(() => {
 .diff-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .diff-table thead {
@@ -469,9 +474,9 @@ onMounted(() => {
 .diff-table th {
     padding: var(--spacing-xs) var(--spacing-sm);
     text-align: left;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     text-transform: uppercase;
 }
 
@@ -499,23 +504,23 @@ onMounted(() => {
 }
 
 .row-changed {
-    background: rgb(255 193 7 / 5%);
+    background: var(--palette-amber-486-a5);
 }
 
 .row-override {
-    background: rgb(244 67 54 / 5%);
+    background: var(--palette-red-416-a5);
 }
 
 .field-name {
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    margin-bottom: 2px;
+    margin-bottom: var(--spacing-2px);
 }
 
 .field-path {
-    font-size: 11px;
+    font-size: var(--font-size-11px);
     color: var(--text-tertiary);
-    font-family: monospace;
+    font-family: var(--font-family-monospace);
 }
 
 .value-cell {
@@ -525,59 +530,54 @@ onMounted(() => {
 }
 
 .value {
-    font-family: monospace;
+    font-family: var(--font-family-monospace);
     color: var(--text-primary);
 }
 
 .value-changed {
     color: var(--warning);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .change-indicator {
     color: var(--accent);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .status-badge {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 3px 8px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: 600;
+    padding: var(--spacing-3px) var(--spacing-xs);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-11px);
+    font-weight: var(--font-weight-semibold);
 }
 
 .status-synced {
-    background: rgb(76 175 80 / 10%);
-    color: #4CAF50;
+    background: var(--palette-green-508-a10);
+    color: var(--palette-green-508);
 }
 
 .status-outdated {
-    background: rgb(255 193 7 / 10%);
-    color: #FFC107;
+    background: var(--palette-amber-486-a10);
+    color: var(--palette-amber-486);
 }
 
 .status-override {
-    background: rgb(244 67 54 / 10%);
-    color: #F44336;
+    background: var(--palette-red-416-a10);
+    color: var(--palette-red-416);
 }
 
 .override-warning {
     display: flex;
     gap: var(--spacing-sm);
     padding: var(--spacing-sm) var(--spacing-md);
-    background: rgb(244 67 54 / 10%);
-    border: 1px solid #F44336;
-    border-radius: 6px;
-    font-size: 13px;
-    color: #F44336;
-}
-
-.override-warning i {
-    font-size: 20px;
-    flex-shrink: 0;
+    background: var(--palette-red-416-a10);
+    border: 1px solid var(--palette-red-416);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    color: var(--palette-red-416);
 }
 
 .modal-footer {
@@ -591,11 +591,11 @@ onMounted(() => {
 .btn-secondary,
 .btn-primary {
     padding: var(--spacing-xs) var(--spacing-md);
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -614,15 +614,15 @@ onMounted(() => {
 .btn-primary {
     background: var(--accent);
     border: 1px solid var(--accent);
-    color: white;
-}
-
-.btn-primary:hover:not(:disabled) {
-    background: var(--accent-hover);
+    color: var(--palette-white);
 }
 
 .btn-primary:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
 }
 </style>

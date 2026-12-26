@@ -48,7 +48,7 @@
                     </ul>
                 </div>
                 <!-- Micro-copy -->
-                <small class="text-muted mt-1" style="font-size: 0.65rem;">Available for new reports</small>
+                <small class="text-muted mt-1 availability-label">Available for new reports</small>
             </div>
         </div>
     </div>
@@ -78,6 +78,10 @@ const statusBadgeClass = computed(() => {
 </script>
 
 <style scoped>
+.availability-label {
+    font-size: var(--font-size-0-65rem);
+}
+
 .template-top-bar {
     height: 60px;
 }

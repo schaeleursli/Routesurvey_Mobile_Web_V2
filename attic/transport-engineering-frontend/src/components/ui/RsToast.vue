@@ -32,7 +32,7 @@ const appStore = useAppStore()
   position: fixed;
   top: 20px;
   right: 20px;
-  z-index: 9999;
+  z-index: var(--layer-9999);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
@@ -47,7 +47,7 @@ const appStore = useAppStore()
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
   min-width: 300px;
   max-width: 500px;
   pointer-events: auto;
@@ -60,14 +60,14 @@ const appStore = useAppStore()
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 50%;
-  font-weight: bold;
-  font-size: 12px;
+  border-radius: var(--radius-50pct);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xs);
 }
 
 .toast-message {
   flex: 1;
-  font-size: 14px;
+  font-size: var(--font-size-base);
 }
 
 .success {
@@ -76,7 +76,7 @@ const appStore = useAppStore()
 
 .success .toast-icon {
   background: var(--color-success);
-  color: white;
+  color: var(--palette-white);
 }
 
 .error {
@@ -85,7 +85,7 @@ const appStore = useAppStore()
 
 .error .toast-icon {
   background: var(--color-error);
-  color: white;
+  color: var(--palette-white);
 }
 
 .warning {
@@ -94,7 +94,7 @@ const appStore = useAppStore()
 
 .warning .toast-icon {
   background: var(--color-warning);
-  color: white;
+  color: var(--palette-white);
 }
 
 .info {
@@ -103,13 +103,13 @@ const appStore = useAppStore()
 
 .info .toast-icon {
   background: var(--color-primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 /* Transitions */
 .toast-enter-active,
 .toast-leave-active {
-  transition: all 0.3s ease;
+  transition: var(--motion-all-300ms);
 }
 
 .toast-enter-from {

@@ -111,8 +111,8 @@ const handleUpdate = () => {
 
 .evidence-annex-block h4 {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -129,7 +129,7 @@ const handleUpdate = () => {
     align-items: center;
     padding: var(--spacing-sm) var(--spacing-md);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--bg-elevated);
 }
 
@@ -141,13 +141,13 @@ const handleUpdate = () => {
 }
 
 .attachment-header i {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     color: var(--text-secondary);
 }
 
 .attachment-label {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
@@ -156,7 +156,7 @@ const handleUpdate = () => {
     align-items: center;
     gap: var(--spacing-xs);
     cursor: pointer;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
 }
 
@@ -173,8 +173,8 @@ const handleUpdate = () => {
 
 .notes-section label {
     display: block;
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
     margin-bottom: var(--spacing-xs);
     color: var(--text-primary);
 }
@@ -182,14 +182,14 @@ const handleUpdate = () => {
 .form-control {
     padding: var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     font-family: inherit;
     resize: vertical;
     width: 100%;
-    transition: border-color 0.2s;
+    transition: var(--motion-border-color-200ms);
 }
 
 .form-control:focus {

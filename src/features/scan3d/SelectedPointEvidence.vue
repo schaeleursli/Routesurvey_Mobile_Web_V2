@@ -16,7 +16,13 @@ const sections = computed(() => store.selectedPointId
   </section>
 </template>
 <style scoped>
-.scan-evidence{padding:12px;border-top:1px solid #cbd5e1}
-.scan-evidence h3{font-size:1rem}
-.warning{font-size:.85rem;color:#92400e}
+.scan-evidence{
+    padding:var(--spacing-sm);
+    border-top:1px solid var(--palette-blue-161)
+}
+.scan-evidence h3{font-size:var(--font-size-1rem)}
+.warning{
+    font-size:var(--font-size--85rem);
+    color:var(--palette-orange-686)
+}
 </style>

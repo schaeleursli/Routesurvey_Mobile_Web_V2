@@ -214,11 +214,11 @@ const saveEditedPhoto = async () => {
     inset: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    background: rgb(0 0 0 / 95%) !important;
+    background: var(--palette-black-a95) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    z-index: 99999 !important;
+    z-index: var(--layer-99999) !important;
     cursor: pointer !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -243,7 +243,7 @@ const saveEditedPhoto = async () => {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s ease;
+    transition: var(--motion-transform-300ms);
     transform-origin: center center;
     max-width: 100vw;
     max-height: 100vh;
@@ -267,7 +267,7 @@ const saveEditedPhoto = async () => {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 100000;
+    z-index: var(--layer-100000);
 }
 
 .photo-viewer-controls-top {
@@ -287,33 +287,33 @@ const saveEditedPhoto = async () => {
     display: flex;
     gap: 10px;
     align-items: center;
-    background: rgb(0 0 0 / 60%);
-    padding: 10px 20px;
-    border-radius: 50px;
+    background: var(--palette-black-a60);
+    padding: var(--spacing-10px) var(--spacing-20px);
+    border-radius: var(--radius-50px);
     pointer-events: auto;
     backdrop-filter: blur(10px);
 }
 
 .photo-viewer-btn {
-    background: rgb(0 0 0 / 70%);
-    color: white;
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     width: 48px;
     height: 48px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 18px;
-    transition: all 0.2s ease;
+    font-size: var(--font-size-xl);
+    transition: var(--motion-all-200ms);
     backdrop-filter: blur(10px);
 }
 
 .photo-viewer-btn:hover {
-    background: rgb(0 167 225 / 90%);
+    background: var(--palette-route-blue-a90);
     transform: scale(1.1);
-    box-shadow: 0 4px 12px rgb(0 167 225 / 40%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-route-blue-a40);
 }
 
 .photo-viewer-btn:active {
@@ -321,21 +321,21 @@ const saveEditedPhoto = async () => {
 }
 
 .photo-viewer-btn:focus {
-    outline: 2px solid rgb(255 255 255 / 50%);
+    outline: 2px solid var(--palette-white-a50);
     outline-offset: 2px;
 }
 
 .photo-viewer-controls-bottom .photo-viewer-btn {
-    background: rgb(255 255 255 / 15%);
+    background: var(--palette-white-a15);
 }
 
 .photo-viewer-controls-bottom .photo-viewer-btn:hover {
-    background: rgb(0 167 225 / 90%);
+    background: var(--palette-route-blue-a90);
 }
 
 .zoom-level {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     min-width: 50px;
     text-align: center;
 }
@@ -349,18 +349,18 @@ const saveEditedPhoto = async () => {
 
     .photo-viewer-controls-bottom {
         bottom: 20px;
-        padding: 8px 16px;
+        padding: var(--spacing-xs) var(--spacing-md);
         gap: 8px;
     }
 
     .photo-viewer-btn {
         width: 40px;
         height: 40px;
-        font-size: 16px;
+        font-size: var(--font-size-lg);
     }
 
     .zoom-level {
-        font-size: 12px;
+        font-size: var(--font-size-xs);
         min-width: 45px;
     }
 }
@@ -375,7 +375,7 @@ const saveEditedPhoto = async () => {
     .photo-viewer-btn {
         width: 36px;
         height: 36px;
-        font-size: 14px;
+        font-size: var(--font-size-base);
     }
 }
 

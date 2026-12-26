@@ -336,21 +336,21 @@ const sharePhoto = (photo) => {
 
 <style scoped>
 .photos-share-page {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 10%);
+    background: var(--palette-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-offset-0-4-20) var(--palette-black-a10);
     overflow: hidden;
 }
 
 .page-header {
     padding: 2rem;
-    background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--palette-rose-484) 0%, var(--palette-rose-337) 100%);
+    color: var(--palette-white);
 }
 
 .page-title {
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-2rem);
+    font-weight: var(--font-weight-bold);
     margin: 0 0 0.5rem;
     display: flex;
     align-items: center;
@@ -358,11 +358,11 @@ const sharePhoto = (photo) => {
 }
 
 .page-title i {
-    font-size: 1.8rem;
+    font-size: var(--font-size-1-8rem);
 }
 
 .page-description {
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
     margin: 0;
     opacity: 0.9;
 }
@@ -382,13 +382,13 @@ const sharePhoto = (photo) => {
 }
 
 .stat-item {
-    background: #f8f9fa;
-    border-radius: 8px;
+    background: var(--palette-slate-24);
+    border-radius: var(--radius-md);
     padding: 1.5rem;
     display: flex;
     align-items: center;
     gap: 1rem;
-    transition: transform 0.2s;
+    transition: var(--motion-transform-200ms);
 }
 
 .stat-item:hover {
@@ -398,27 +398,27 @@ const sharePhoto = (photo) => {
 .stat-icon {
     width: 50px;
     height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+    border-radius: var(--radius-50pct);
+    background: linear-gradient(135deg, var(--palette-rose-484) 0%, var(--palette-rose-337) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-size: 1.2rem;
+    color: var(--palette-white);
+    font-size: var(--font-size-1-2rem);
 }
 
 .stat-content h4 {
     margin: 0 0 0.25rem;
-    font-size: 0.9rem;
-    color: #6c757d;
-    font-weight: 500;
+    font-size: var(--font-size-0-9rem);
+    color: var(--palette-slate-543);
+    font-weight: var(--font-weight-medium);
 }
 
 .stat-value {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #495057;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--palette-slate-686);
 }
 
 .photos-sections {
@@ -428,25 +428,25 @@ const sharePhoto = (photo) => {
 }
 
 .photos-section {
-    background: #f8f9fa;
-    border-radius: 8px;
+    background: var(--palette-slate-24);
+    border-radius: var(--radius-md);
     padding: 1.5rem;
 }
 
 .section-title {
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #495057;
+    font-size: var(--font-size-1-3rem);
+    font-weight: var(--font-weight-semibold);
+    color: var(--palette-slate-686);
     margin: 0 0 1.5rem;
     display: flex;
     align-items: center;
     gap: 0.5rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid #e9ecef;
+    border-bottom: 2px solid var(--palette-slate-75);
 }
 
 .section-title i {
-    color: #e91e63;
+    color: var(--palette-rose-484);
 }
 
 .category-filters {
@@ -460,24 +460,24 @@ const sharePhoto = (photo) => {
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: white;
-    border: 1px solid #dee2e6;
-    border-radius: 6px;
-    color: #495057;
-    font-weight: 500;
+    background: var(--palette-white);
+    border: 1px solid var(--palette-slate-114);
+    border-radius: var(--radius-sm);
+    color: var(--palette-slate-686);
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .filter-btn.active {
-    background: #e91e63;
-    color: white;
-    border-color: #e91e63;
+    background: var(--palette-rose-484);
+    color: var(--palette-white);
+    border-color: var(--palette-rose-484);
 }
 
 .filter-btn:hover:not(.active) {
-    background: #f8f9fa;
-    border-color: #e91e63;
+    background: var(--palette-slate-24);
+    border-color: var(--palette-rose-484);
 }
 
 .photo-grid {
@@ -487,17 +487,17 @@ const sharePhoto = (photo) => {
 }
 
 .photo-item {
-    background: white;
-    border-radius: 8px;
+    background: var(--palette-white);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
-    transition: transform 0.2s;
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
+    transition: var(--motion-transform-200ms);
     cursor: pointer;
 }
 
 .photo-item:hover {
     transform: translateY(-4px);
-    box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+    box-shadow: var(--shadow-offset-0-4-16) var(--palette-black-a15);
 }
 
 .photo-container {
@@ -510,7 +510,7 @@ const sharePhoto = (photo) => {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
 }
 
 .photo-overlay {
@@ -518,11 +518,11 @@ const sharePhoto = (photo) => {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(transparent, rgb(0 0 0 / 80%));
-    color: white;
+    background: linear-gradient(transparent, var(--palette-black-a80));
+    color: var(--palette-white);
     padding: 1rem;
     transform: translateY(100%);
-    transition: transform 0.3s;
+    transition: var(--motion-transform-300ms);
 }
 
 .photo-item:hover .photo-overlay {
@@ -531,12 +531,12 @@ const sharePhoto = (photo) => {
 
 .photo-info h4 {
     margin: 0 0 0.5rem;
-    font-size: 1.1rem;
+    font-size: var(--font-size-1-1rem);
 }
 
 .photo-info p {
     margin: 0 0 0.75rem;
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     opacity: 0.9;
 }
 
@@ -550,7 +550,7 @@ const sharePhoto = (photo) => {
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     opacity: 0.8;
 }
 
@@ -562,19 +562,19 @@ const sharePhoto = (photo) => {
 .action-btn {
     width: 35px;
     height: 35px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     border: none;
-    background: rgb(255 255 255 / 20%);
-    color: white;
+    background: var(--palette-white-a20);
+    color: var(--palette-white);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .action-btn:hover {
-    background: rgb(255 255 255 / 30%);
+    background: var(--palette-white-a30);
 }
 
 .analysis-grid {
@@ -584,66 +584,66 @@ const sharePhoto = (photo) => {
 }
 
 .analysis-card {
-    background: white;
-    border-radius: 8px;
+    background: var(--palette-white);
+    border-radius: var(--radius-md);
     padding: 1rem;
     display: flex;
     align-items: center;
     gap: 1rem;
-    border-left: 4px solid #e91e63;
+    border-left: 4px solid var(--palette-rose-484);
 }
 
 .analysis-icon {
     width: 50px;
     height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+    border-radius: var(--radius-50pct);
+    background: linear-gradient(135deg, var(--palette-rose-484) 0%, var(--palette-rose-337) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-size: 1.2rem;
+    color: var(--palette-white);
+    font-size: var(--font-size-1-2rem);
     flex-shrink: 0;
 }
 
 .analysis-icon.warning {
-    background: linear-gradient(135deg, var(--warning) 0%, #ffca2c 100%);
+    background: linear-gradient(135deg, var(--warning) 0%, var(--palette-amber-414) 100%);
 }
 
 .analysis-content h4 {
     margin: 0 0 0.25rem;
-    color: #495057;
-    font-size: 1rem;
+    color: var(--palette-slate-686);
+    font-size: var(--font-size-1rem);
 }
 
 .analysis-value {
     margin: 0 0 0.25rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #e91e63;
+    font-size: var(--font-size-1-5rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--palette-rose-484);
 }
 
 .analysis-description {
     margin: 0;
-    font-size: 0.8rem;
-    color: #6c757d;
+    font-size: var(--font-size-0-8rem);
+    color: var(--palette-slate-543);
 }
 
 /* Photo Modal */
 .photo-modal {
     position: fixed;
     inset: 0;
-    background: rgb(0 0 0 / 90%);
+    background: var(--palette-black-a90);
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     padding: 2rem;
 }
 
 .modal-content {
-    background: white;
-    border-radius: 12px;
+    background: var(--palette-white);
+    border-radius: var(--radius-lg);
     max-width: 90vw;
     max-height: 90vh;
     overflow: hidden;
@@ -656,27 +656,27 @@ const sharePhoto = (photo) => {
     justify-content: space-between;
     align-items: center;
     padding: 1.5rem;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--palette-slate-75);
 }
 
 .modal-header h3 {
     margin: 0;
-    color: #495057;
+    color: var(--palette-slate-686);
 }
 
 .close-btn {
     background: none;
     border: none;
-    font-size: 1.5rem;
-    color: #6c757d;
+    font-size: var(--font-size-1-5rem);
+    color: var(--palette-slate-543);
     cursor: pointer;
     padding: 0.5rem;
-    border-radius: 50%;
-    transition: background 0.2s;
+    border-radius: var(--radius-50pct);
+    transition: var(--motion-background-200ms);
 }
 
 .close-btn:hover {
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
 }
 
 .modal-body {
@@ -689,13 +689,13 @@ const sharePhoto = (photo) => {
     width: 100%;
     max-height: 60vh;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     margin-bottom: 1rem;
 }
 
 .modal-info p {
     margin: 0 0 1rem;
-    color: #495057;
+    color: var(--palette-slate-686);
     line-height: 1.5;
 }
 
@@ -707,7 +707,7 @@ const sharePhoto = (photo) => {
 
 .modal-actions {
     padding: 1.5rem;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid var(--palette-slate-75);
     display: flex;
     gap: 1rem;
     justify-content: center;
@@ -715,7 +715,7 @@ const sharePhoto = (photo) => {
 
 .photos-actions {
     padding: 2rem;
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
     display: flex;
     gap: 1rem;
     justify-content: center;
@@ -723,22 +723,22 @@ const sharePhoto = (photo) => {
 }
 
 .action-btn.primary {
-    background: #e91e63;
-    color: white;
+    background: var(--palette-rose-484);
+    color: var(--palette-white);
 }
 
 .action-btn.primary:hover {
-    background: #c2185b;
+    background: var(--palette-rose-573);
 }
 
 .action-btn.secondary {
-    background: white;
-    color: #495057;
-    border: 1px solid #dee2e6;
+    background: var(--palette-white);
+    color: var(--palette-slate-686);
+    border: 1px solid var(--palette-slate-114);
 }
 
 .action-btn.secondary:hover {
-    background: #e9ecef;
+    background: var(--palette-slate-75);
 }
 
 @media (width <= 768px) {
@@ -747,7 +747,7 @@ const sharePhoto = (photo) => {
     }
 
     .page-title {
-        font-size: 1.5rem;
+        font-size: var(--font-size-1-5rem);
     }
 
     .photos-content {

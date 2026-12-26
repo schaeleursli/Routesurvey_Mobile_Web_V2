@@ -219,7 +219,7 @@ onMounted(() => {
 
 .header-content h1 {
   font-size: var(--font-size-2xl);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   margin-bottom: var(--spacing-2);
   color: var(--color-text-primary);
 }
@@ -263,7 +263,7 @@ onMounted(() => {
   height: 48px;
   border: 4px solid var(--color-border);
   border-top-color: var(--color-primary);
-  border-radius: 50%;
+  border-radius: var(--radius-50pct);
   animation: spin 1s linear infinite;
   margin: 0 auto var(--spacing-4);
 }
@@ -277,7 +277,7 @@ onMounted(() => {
 }
 
 .empty-state i {
-  font-size: 64px;
+  font-size: var(--font-size-64px);
   color: var(--color-text-tertiary);
   margin-bottom: var(--spacing-4);
 }
@@ -294,7 +294,7 @@ onMounted(() => {
   border-radius: var(--radius-lg);
   padding: var(--spacing-4);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
 }
 
 .permit-card:hover {
@@ -312,7 +312,7 @@ onMounted(() => {
 
 .card-header h3 {
   font-size: var(--font-size-lg);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
   margin: 0;
 }
@@ -321,7 +321,7 @@ onMounted(() => {
   padding: var(--spacing-1) var(--spacing-3);
   border-radius: var(--radius-full);
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
 }
 
@@ -354,7 +354,7 @@ onMounted(() => {
 
 .info-row .label {
   color: var(--color-text-secondary);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .readiness-bar {
@@ -369,7 +369,7 @@ onMounted(() => {
 .readiness-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
-  transition: width 0.3s ease;
+  transition: var(--motion-width-300ms);
 }
 
 .readiness-text {
@@ -378,7 +378,7 @@ onMounted(() => {
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
 
@@ -398,9 +398,9 @@ onMounted(() => {
   border: none;
   border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
@@ -408,7 +408,7 @@ onMounted(() => {
 
 .btn-primary {
   background: var(--color-primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 .btn-primary:hover {

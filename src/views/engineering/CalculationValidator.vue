@@ -208,14 +208,14 @@ function clearInputs() {
 
 .header-content h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: var(--font-size-1-75rem);
   color: var(--color-text);
 }
 
 .subtitle {
   margin: 0.5rem 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .content-scroll {
@@ -235,16 +235,16 @@ function clearInputs() {
 .input-panel,
 .results-panel {
   background: var(--color-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-1-3) var(--palette-black-a10);
   border: 1px solid var(--color-border);
 }
 
 .input-panel h3,
 .results-panel h3 {
   margin: 0 0 1.5rem;
-  font-size: 1.1rem;
+  font-size: var(--font-size-1-1rem);
   color: var(--color-text);
 }
 
@@ -256,18 +256,18 @@ function clearInputs() {
   display: block;
   margin-bottom: 0.5rem;
   color: var(--color-text);
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: var(--font-size-0-9rem);
+  font-weight: var(--font-weight-medium);
 }
 
 .form-group input {
   width: 100%;
   padding: 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--color-background);
   color: var(--color-text);
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .form-group input:focus {
@@ -288,7 +288,7 @@ function clearInputs() {
 }
 
 .empty-state i {
-  font-size: 4rem;
+  font-size: var(--font-size-4rem);
   margin-bottom: 1rem;
   opacity: 0.2;
 }
@@ -301,12 +301,12 @@ function clearInputs() {
 
 .result-status {
   padding: 1rem 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-1rem);
 }
 
 .result-status.valid {
@@ -320,7 +320,7 @@ function clearInputs() {
 }
 
 .result-status i {
-  font-size: 1.5rem;
+  font-size: var(--font-size-1-5rem);
 }
 
 .result-metrics {
@@ -332,16 +332,16 @@ function clearInputs() {
 .metric-card {
   padding: 1.25rem;
   background: var(--color-background);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
 }
 
 .metric-label {
   display: block;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text);
   margin-bottom: 1rem;
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .axle-loads,
@@ -359,19 +359,19 @@ function clearInputs() {
   align-items: center;
   padding: 0.5rem 0.75rem;
   background: var(--color-surface);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 .axle-num,
 .data-row span {
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
 }
 
 .axle-value,
 .data-row strong {
   color: var(--color-text);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .compliance-item {
@@ -380,8 +380,8 @@ function clearInputs() {
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
   background: var(--color-surface);
-  border-radius: 6px;
-  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-0-9rem);
 }
 
 .compliance-item.pass {

@@ -125,21 +125,21 @@ const formatOnBlur = () => {
 .form-label {
     display: block;
     margin-bottom: 0.5rem;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
 }
 
 .form-control {
     width: 100%;
     padding: 0.5rem 0.7rem;
-    border-radius: 12px;
-    border: 1px solid #444857;
-    font-size: 1rem;
-    transition: border 0.18s;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--palette-slate-696);
+    font-size: var(--font-size-1rem);
+    transition: var(--motion-border-180ms);
 }
 
 .form-control:focus {
-    border: 1.5px solid #09f;
+    border: 1.5px solid var(--palette-sky-500);
     outline: none;
 }
 
@@ -154,7 +154,7 @@ const formatOnBlur = () => {
     flex: 1;
     width: auto;
     min-width: 0;
-    border-radius: 6px 0 0 6px;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
     border-right: none;
 }
 
@@ -163,13 +163,13 @@ const formatOnBlur = () => {
     align-items: center;
     justify-content: center;
     padding: 0.5rem 0.75rem;
-    font-size: 14px;
-    font-weight: 400; /* RsTypography body2 weight generally */
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal); /* RsTypography body2 weight generally */
     color: var(--text-primary);
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-left: none;
-    border-radius: 0 6px 6px 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     white-space: nowrap;
     flex-shrink: 0;
     text-transform: uppercase;
@@ -181,7 +181,7 @@ const formatOnBlur = () => {
 
 /* Disabled state */
 .form-control:disabled {
-    background-color: var(--bg-elevated, #2d3748);
+    background-color: var(--bg-elevated, var(--palette-blue-771));
     opacity: 0.6;
     cursor: not-allowed;
 }
@@ -196,13 +196,13 @@ const formatOnBlur = () => {
 }
 
 .value-text {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-1-1rem);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .unit-text {
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
     color: var(--text-secondary);
     text-transform: uppercase;
 }

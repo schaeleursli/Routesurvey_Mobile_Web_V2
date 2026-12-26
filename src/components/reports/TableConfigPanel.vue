@@ -167,7 +167,7 @@ function updateConfig() {
 <style scoped>
 .table-config-panel {
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--bg-elevated);
 }
 
@@ -180,8 +180,8 @@ function updateConfig() {
 }
 
 .config-title {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -198,12 +198,12 @@ function updateConfig() {
 }
 
 .section-title {
-    font-size: 12px;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-secondary);
     margin-bottom: var(--spacing-sm);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--letter-spacing-0-5px);
 }
 
 .column-checkboxes {
@@ -216,7 +216,7 @@ function updateConfig() {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
     cursor: pointer;
 }
@@ -229,10 +229,10 @@ function updateConfig() {
     width: 100%;
     padding: var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .radio-group {
@@ -245,7 +245,7 @@ function updateConfig() {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
     cursor: pointer;
 }
@@ -267,7 +267,7 @@ function updateConfig() {
 }
 
 .filter-item label {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
 }
 
@@ -275,10 +275,10 @@ function updateConfig() {
     width: 100%;
     padding: var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: var(--font-size-sm);
 }
 
 .table-preview {
@@ -292,8 +292,8 @@ function updateConfig() {
     gap: var(--spacing-sm);
     padding: var(--spacing-sm);
     background: var(--bg-surface);
-    border-radius: 6px;
-    font-size: 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
 }
 

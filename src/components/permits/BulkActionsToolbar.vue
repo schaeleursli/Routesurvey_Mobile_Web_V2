@@ -92,10 +92,10 @@ const canExport = computed(() => {
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 100;
+    z-index: var(--layer-100);
     background: var(--bg-elevated);
-    border-radius: 12px;
-    box-shadow: 0 8px 32px rgb(0 0 0 / 30%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-offset-0-8-32) var(--palette-black-a30);
     border: 1px solid var(--border);
 }
 
@@ -115,13 +115,13 @@ const canExport = computed(() => {
 }
 
 .selection-info i {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     color: var(--accent);
 }
 
 .selection-info .count {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -131,12 +131,12 @@ const canExport = computed(() => {
 }
 
 .btn-bulk {
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -144,12 +144,12 @@ const canExport = computed(() => {
 }
 
 .btn-bulk i {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .btn-link {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-link:hover:not(:disabled) {
@@ -159,7 +159,7 @@ const canExport = computed(() => {
 
 .btn-sync {
     background: var(--info);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-sync:hover:not(:disabled) {
@@ -169,7 +169,7 @@ const canExport = computed(() => {
 
 .btn-export {
     background: var(--success);
-    color: white;
+    color: var(--palette-white);
 }
 
 .btn-export:hover:not(:disabled) {
@@ -196,7 +196,7 @@ const canExport = computed(() => {
 /* Toolbar Slide Animation */
 .toolbar-slide-enter-active,
 .toolbar-slide-leave-active {
-    transition: all 0.3s ease;
+    transition: var(--motion-all-300ms);
 }
 
 .toolbar-slide-enter-from {
@@ -236,8 +236,8 @@ const canExport = computed(() => {
     }
 
     .btn-bulk {
-        font-size: 13px;
-        padding: 6px 12px;
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-6px) var(--spacing-sm);
     }
 }
 </style>

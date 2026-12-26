@@ -78,12 +78,12 @@ const canSync = computed(() => {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 600;
+    padding: var(--spacing-6px) var(--spacing-10px);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     border: 1px solid;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .status-not-linked {
@@ -117,7 +117,7 @@ const canSync = computed(() => {
 }
 
 .status-text {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .btn-action {
@@ -125,19 +125,19 @@ const canSync = computed(() => {
     border: none;
     color: inherit;
     cursor: pointer;
-    padding: 2px 4px;
-    border-radius: 4px;
+    padding: var(--spacing-2px) var(--spacing-2xs);
+    border-radius: var(--radius-4px);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .btn-action:hover {
-    background: rgb(0 0 0 / 10%);
+    background: var(--palette-black-a10);
 }
 
 .btn-action i {
-    font-size: 14px;
+    font-size: var(--font-size-base);
 }
 </style>

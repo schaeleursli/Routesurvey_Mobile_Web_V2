@@ -94,8 +94,8 @@ const updateOverall = (field, value) => {
 
 .block-section h4 {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: var(--font-size-15px);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     border-bottom: 1px solid var(--border);
     padding-bottom: var(--spacing-xs);

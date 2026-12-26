@@ -187,11 +187,11 @@ onMounted(() => {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgb(0 0 0 / 60%);
+  background: var(--palette-black-a60);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--layer-1000);
   padding: var(--spacing-4);
 }
 
@@ -217,7 +217,7 @@ onMounted(() => {
 
 .modal-header h2 {
   font-size: var(--font-size-xl);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   margin: 0;
   color: var(--color-text-primary);
 }
@@ -225,7 +225,7 @@ onMounted(() => {
 .close-btn {
   background: none;
   border: none;
-  font-size: 32px;
+  font-size: var(--font-size-4xl);
   cursor: pointer;
   color: var(--color-text-secondary);
   padding: 0;
@@ -235,7 +235,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-md);
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
 }
 
 .close-btn:hover {
@@ -254,7 +254,7 @@ onMounted(() => {
 
 .form-group label {
   display: block;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   margin-bottom: var(--spacing-2);
   color: var(--color-text-primary);
   font-size: var(--font-size-sm);
@@ -266,13 +266,13 @@ onMounted(() => {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   font-size: var(--font-size-base);
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
 }
 
 .form-control:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.1);
+  box-shadow: var(--shadow-offset-0-0-0-3) var(--tint-color-primary-a10);
 }
 
 .help-text {
@@ -305,9 +305,9 @@ onMounted(() => {
   border: none;
   border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
@@ -320,7 +320,7 @@ onMounted(() => {
 
 .btn-primary {
   background: var(--color-primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -339,9 +339,9 @@ onMounted(() => {
 .spinner-sm {
   width: 16px;
   height: 16px;
-  border: 2px solid rgb(255 255 255 / 30%);
-  border-top-color: white;
-  border-radius: 50%;
+  border: 2px solid var(--palette-white-a30);
+  border-top-color: var(--palette-white);
+  border-radius: var(--radius-50pct);
   animation: spin 0.8s linear infinite;
 }
 

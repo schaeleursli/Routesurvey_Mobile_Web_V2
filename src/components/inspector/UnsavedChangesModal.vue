@@ -64,28 +64,27 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 9999;
-  animation: fadeIn 100ms ease;
+  background: var(--palette-black-a50);
+  z-index: var(--layer-9999);
+  animation: fade-in 100ms ease;
 }
 
-@keyframes fadeIn {
+@keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 .unsaved-modal {
   background: var(--bg-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   width: 100%;
   max-width: 400px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-              0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  animation: slideUp 150ms ease;
+  box-shadow: var(--shadow-stack-0-20-25-negative-5-black-a10);
+  animation: slide-up 150ms ease;
 }
 
-@keyframes slideUp {
+@keyframes slide-up {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -108,15 +107,15 @@ onMounted(() => {
 }
 
 .unsaved-modal__title {
-  font-size: 1.1rem;
-  font-weight: 600;
+  font-size: var(--font-size-1-1rem);
+  font-weight: var(--font-weight-semibold);
   margin: 0;
 }
 
 .unsaved-modal__message {
   color: var(--text-secondary);
   margin-bottom: 1.5rem;
-  font-size: 0.95rem;
+  font-size: var(--font-size-0-95rem);
 }
 
 .unsaved-modal__actions {
@@ -126,12 +125,12 @@ onMounted(() => {
 }
 
 .unsaved-modal__btn {
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-0-9rem);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
-  transition: all 150ms;
+  transition: var(--motion-all-150ms);
 }
 
 .unsaved-modal__btn--secondary {
@@ -152,13 +151,13 @@ onMounted(() => {
 
 .unsaved-modal__btn--danger:hover {
   background: var(--kpi-empty);
-  color: white;
+  color: var(--palette-white);
 }
 
 .unsaved-modal__btn--primary {
   background: var(--primary);
   border: 1px solid var(--primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 .unsaved-modal__btn--primary:hover {
@@ -167,6 +166,6 @@ onMounted(() => {
 
 .unsaved-modal__btn--primary:focus {
   outline: none;
-  box-shadow: 0 0 0 3px var(--primary-light);
+  box-shadow: var(--shadow-offset-0-0-0-3) var(--primary-light);
 }
 </style>

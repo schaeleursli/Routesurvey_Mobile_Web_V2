@@ -11,8 +11,8 @@
                 <InputText 
                     v-model="searchQuery" 
                     placeholder="Search for articles, guides, and tutorials..." 
-                    class="w-100 p-3 rounded-pill shadow-sm border-0"
-                    style="font-size: 1.1rem;"
+                    class="w-100 p-3 rounded-pill shadow-sm border-0 help-search-input"
+
                 />
             </IconField>
         </div>
@@ -114,6 +114,10 @@ const searchQuery = ref('');
 </script>
 
 <style scoped>
+.help-search-input {
+    font-size: var(--font-size-1-1rem);
+}
+
 .help-center-home {
   max-width: 1200px;
   margin: 0 auto;
@@ -128,49 +132,49 @@ const searchQuery = ref('');
 }
 
 .feature-card {
-  background: white;
-  border-radius: 16px;
+  background: var(--palette-white);
+  border-radius: var(--radius-xl);
   padding: 1.5rem;
   text-decoration: none;
   color: inherit;
   display: flex;
   align-items: center;
   gap: 1rem;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: var(--motion-all-300ms-smooth);
   border: 1px solid transparent;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 5%), 0 2px 4px -1px rgb(0 0 0 / 3%);
+  box-shadow: var(--shadow-stack-0-4-6-negative-1-black-a5);
 }
 
 .feature-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -2px rgb(0 0 0 / 5%);
-  border-color: rgba(var(--primary-color-rgb, 0, 123, 255), 0.1);
+  box-shadow: var(--shadow-stack-0-10-15-negative-3-black-a10-ring);
+  border-color: var(--tint-primary-color-blue-500-a10);
 }
 
 .icon-box {
   width: 56px;
   height: 56px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.75rem;
+  font-size: var(--font-size-1-75rem);
   flex-shrink: 0;
 }
 
 /* Color Utilities for Icons */
-.bg-blue-100 { background-color: #e0f2fe; }
+.bg-blue-100 { background-color: var(--palette-sky-63); }
 .text-blue-600 { color: var(--accent); }
-.bg-purple-100 { background-color: #f3e8ff; }
-.text-purple-600 { color: #9333ea; }
-.bg-green-100 { background-color: #dcfce7; }
+.bg-purple-100 { background-color: var(--palette-violet-45); }
+.text-purple-600 { color: var(--palette-purple-441); }
+.bg-green-100 { background-color: var(--palette-emerald-75); }
 .text-green-600 { color: var(--success); }
-.bg-orange-100 { background-color: #ffedd5; }
-.text-orange-600 { color: #ea580c; }
-.bg-red-100 { background-color: #fee2e2; }
-.text-red-600 { color: #dc2626; }
-.bg-gray-100 { background-color: #f3f4f6; }
-.text-gray-600 { color: #4b5563; }
+.bg-orange-100 { background-color: var(--palette-amber-82); }
+.text-orange-600 { color: var(--palette-orange-518); }
+.bg-red-100 { background-color: var(--palette-red-59); }
+.text-red-600 { color: var(--palette-red-494); }
+.bg-gray-100 { background-color: var(--palette-slate-41); }
+.text-gray-600 { color: var(--palette-slate-659); }
 
 .content {
   flex: 1;
@@ -178,25 +182,25 @@ const searchQuery = ref('');
 
 .content h3 {
   margin: 0 0 0.25rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #1f2937;
+  font-size: var(--font-size-1-1rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--palette-blue-831);
 }
 
 .content p {
   margin: 0;
-  font-size: 0.9rem;
-  color: #6b7280;
-  line-height: 1.4;
+  font-size: var(--font-size-0-9rem);
+  color: var(--palette-slate-539);
+  line-height: var(--line-height-1-4);
 }
 
 .action-icon {
-  color: #d1d5db;
-  transition: transform 0.2s, color 0.2s;
+  color: var(--palette-slate-161);
+  transition: var(--motion-transform-200ms-color-200ms);
 }
 
 .feature-card:hover .action-icon {
-  color: var(--primary-color, #007bff);
+  color: var(--primary-color, var(--palette-blue-500));
   transform: translateX(4px);
 }
 </style>

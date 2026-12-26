@@ -175,16 +175,16 @@ function openPhotoViewer(photo: Photo) {
 }
 
 .photo-card {
-  background: white;
+  background: var(--palette-white);
   border: 1px solid var(--border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius-0-375rem);
   overflow: hidden;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: var(--motion-transform-200ms-box-shadow-200ms);
 }
 
 .photo-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a10);
 }
 
 .photo-image-container {
@@ -226,12 +226,12 @@ function openPhotoViewer(photo: Photo) {
 .photo-overlay {
   position: absolute;
   inset: 0;
-  background: rgb(0 0 0 / 50%);
+  background: var(--palette-black-a50);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: var(--motion-opacity-200ms);
 }
 
 .photo-image-container:hover .photo-overlay {
@@ -243,7 +243,7 @@ function openPhotoViewer(photo: Photo) {
 }
 
 .photo-caption {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   margin-bottom: 0.5rem;
   color: var(--text-primary);
 }

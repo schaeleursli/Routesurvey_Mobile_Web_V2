@@ -63,7 +63,7 @@ const iconClass = computed(() => {
     border-radius: var(--radius-sm);
     font-size: var(--font-size-sm);
     margin-top: var(--spacing-xs);
-    transition: all var(--transition-fast);
+    transition: var(--motion-all-fast);
 }
 
 .validation-feedback.inline {
@@ -75,8 +75,8 @@ const iconClass = computed(() => {
 
 .validation-icon {
     flex-shrink: 0;
-    font-size: 1.1em;
-    margin-top: 2px;
+    font-size: var(--font-size-1-1em);
+    margin-top: var(--spacing-2px);
 }
 
 .validation-content {
@@ -97,8 +97,8 @@ const iconClass = computed(() => {
 
 /* Valid State */
 .validation-valid {
-    background-color: rgba(var(--success-rgb), 0.1);
-    border: 1px solid rgba(var(--success-rgb), 0.3);
+    background-color: var(--tint-success-a10);
+    border: 1px solid var(--tint-success-a30);
 }
 
 .validation-valid .validation-icon {
@@ -111,8 +111,8 @@ const iconClass = computed(() => {
 
 /* Invalid State */
 .validation-invalid {
-    background-color: rgba(var(--error-rgb), 0.1);
-    border: 1px solid rgba(var(--error-rgb), 0.3);
+    background-color: var(--tint-error-a10);
+    border: 1px solid var(--tint-error-a30);
 }
 
 .validation-invalid .validation-icon {
@@ -125,8 +125,8 @@ const iconClass = computed(() => {
 
 /* Warning State */
 .validation-warning {
-    background-color: rgba(var(--warning-rgb), 0.1);
-    border: 1px solid rgba(var(--warning-rgb), 0.3);
+    background-color: var(--tint-warning-a10);
+    border: 1px solid var(--tint-warning-a30);
 }
 
 .validation-warning .validation-icon {
@@ -139,8 +139,8 @@ const iconClass = computed(() => {
 
 /* Pending State */
 .validation-pending {
-    background-color: rgba(var(--info-rgb), 0.1);
-    border: 1px solid rgba(var(--info-rgb), 0.3);
+    background-color: var(--tint-info-a10);
+    border: 1px solid var(--tint-info-a30);
 }
 
 .validation-pending .validation-icon {

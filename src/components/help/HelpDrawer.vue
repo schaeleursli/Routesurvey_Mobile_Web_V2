@@ -192,12 +192,12 @@ onUnmounted(() => {
 <style scoped>
 /* Ensure the drawer sits above navbar (z-index: 2000) and covers full viewport */
 .help-drawer {
-    z-index: 10000 !important;
+    z-index: var(--layer-10000) !important;
 }
 
 /* Override PrimeVue Drawer positioning and z-index */
 :deep(.p-drawer) {
-    z-index: 10000 !important;
+    z-index: var(--layer-10000) !important;
     position: fixed !important;
     top: 0 !important;
     right: 0 !important;
@@ -206,7 +206,7 @@ onUnmounted(() => {
 }
 
 :deep(.p-drawer-mask) {
-    z-index: 9999 !important;
+    z-index: var(--layer-9999) !important;
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -230,50 +230,50 @@ onUnmounted(() => {
 .ai-avatar {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, var(--primary-color, #007bff), #00d2ff);
-    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color, var(--palette-blue-500)), var(--palette-sky-500-s100));
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-size: 1.25rem;
-    box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+    color: var(--palette-white);
+    font-size: var(--font-size-1-25rem);
+    box-shadow: var(--shadow-offset-0-4-10) var(--palette-black-a10);
 }
 
 .header-text h3 {
     margin: 0;
-    font-size: 1.2rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-2rem);
+    font-weight: var(--font-weight-bold);
 }
 
 .context-badge {
-    font-size: 0.75rem;
-    background: #e9ecef;
-    padding: 2px 8px;
-    border-radius: 12px;
-    color: #6c757d;
+    font-size: var(--font-size-0-75rem);
+    background: var(--palette-slate-75);
+    padding: var(--spacing-2px) var(--spacing-xs);
+    border-radius: var(--radius-lg);
+    color: var(--palette-slate-543);
 }
 
 .search-section {
     position: sticky;
     top: 0;
-    background: white; /* or var(--surface-card) */
-    z-index: 10;
+    background: var(--palette-white); /* or var(--surface-card) */
+    z-index: var(--layer-10);
     padding-bottom: 1rem;
 }
 
 .search-input {
-    border-radius: 20px;
+    border-radius: var(--radius-20px);
     padding-left: 2.5rem;
 }
 
 .section-title {
-    font-size: 0.8rem;
+    font-size: var(--font-size-0-8rem);
     text-transform: none;
-    letter-spacing: 0.3px;
-    color: var(--text-secondary, #888);
+    letter-spacing: var(--letter-spacing-0-3px);
+    color: var(--text-secondary, var(--palette-gray-467));
     margin-bottom: 1rem;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .cards-list {
@@ -287,30 +287,30 @@ onUnmounted(() => {
     align-items: flex-start;
     gap: 1rem;
     padding: 1rem;
-    background: white;
-    border: 1px solid #f0f0f0;
-    border-radius: 12px;
+    background: var(--palette-white);
+    border: 1px solid var(--palette-gray-59);
+    border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
 }
 
 .help-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgb(0 0 0 / 5%);
-    border-color: var(--primary-color-light, #cce5ff);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a5);
+    border-color: var(--primary-color-light, var(--palette-blue-100));
 }
 
 .help-card.featured {
-    background: linear-gradient(to right bottom, #fff, #f8f9fa);
-    border-left: 4px solid var(--primary-color, #007bff);
+    background: linear-gradient(to right bottom, var(--palette-white), var(--palette-slate-24));
+    border-left: 4px solid var(--primary-color, var(--palette-blue-500));
 }
 
 .card-icon-wrapper {
     width: 32px;
     height: 32px;
-    background: #eef2ff;
-    color: var(--primary-color, #007bff);
-    border-radius: 8px;
+    background: var(--palette-blue-33);
+    color: var(--primary-color, var(--palette-blue-500));
+    border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -318,20 +318,20 @@ onUnmounted(() => {
 
 .card-content h5 {
     margin: 0 0 0.25rem;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: var(--font-size-0-95rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .card-content p {
     margin: 0;
-    font-size: 0.85rem;
-    color: #666;
-    line-height: 1.4;
+    font-size: var(--font-size-0-85rem);
+    color: var(--palette-gray-600);
+    line-height: var(--line-height-1-4);
 }
 
 .arrow {
     margin-left: auto;
-    color: #ccc;
+    color: var(--palette-gray-200);
 }
 
 .quick-actions-grid {
@@ -349,56 +349,56 @@ onUnmounted(() => {
     padding: 0.75rem 0.5rem;
     min-height: 64px;
     min-width: 64px;
-    background: var(--bg-elevated, #f8f9fa);
-    border: 1px solid var(--border, #e9ecef);
-    border-radius: 10px;
-    color: var(--text-secondary, #555);
-    font-size: 0.7rem;
-    font-weight: 500;
+    background: var(--bg-elevated, var(--palette-slate-24));
+    border: 1px solid var(--border, var(--palette-slate-75));
+    border-radius: var(--radius-10px);
+    color: var(--text-secondary, var(--palette-gray-667));
+    font-size: var(--font-size-0-7rem);
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: var(--motion-all-200ms);
     text-decoration: none;
     text-align: center;
 }
 
 .action-btn:hover {
-    background: var(--bg-surface, #e9ecef);
-    color: var(--accent, #007bff);
-    border-color: var(--accent, #007bff);
+    background: var(--bg-surface, var(--palette-slate-75));
+    color: var(--accent, var(--palette-blue-500));
+    border-color: var(--accent, var(--palette-blue-500));
     transform: translateY(-2px);
 }
 
 .action-btn:focus {
     outline: none;
-    box-shadow: 0 0 0 3px rgb(0 167 225 / 20%);
-    border-color: var(--accent, #007bff);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--palette-route-blue-a20);
+    border-color: var(--accent, var(--palette-blue-500));
 }
 
 .action-btn i {
-    font-size: 1.25rem;
+    font-size: var(--font-size-1-25rem);
     line-height: 1;
 }
 
 .action-btn span {
-    line-height: 1.2;
+    line-height: var(--line-height-1-2);
     white-space: nowrap;
 }
 
 .did-you-know {
     margin-top: 2rem;
-    background: #fff8e1;
+    background: var(--palette-amber-59);
     padding: 1rem;
-    border-radius: 10px;
+    border-radius: var(--radius-10px);
     display: flex;
     gap: 1rem;
     align-items: flex-start;
     position: relative;
-    border: 1px solid #ffe082;
+    border: 1px solid var(--palette-amber-245);
 }
 
 .bulb-icon {
-    color: #f9a825;
-    font-size: 1.3rem;
+    color: var(--palette-amber-439);
+    font-size: var(--font-size-1-3rem);
     flex-shrink: 0;
 }
 
@@ -407,26 +407,26 @@ onUnmounted(() => {
 }
 
 .tip-content strong {
-    font-size: 0.9rem;
-    color: #5d4037;
+    font-size: var(--font-size-0-9rem);
+    color: var(--palette-orange-710);
 }
 
 .tip-content p {
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     margin: 0.35rem 0 0;
-    color: #6d4c41;
+    color: var(--palette-orange-659);
     line-height: 1.5;
 }
 
 .tip-content kbd {
-    background: #fff3e0;
-    border: 1px solid #ffe0b2;
-    border-radius: 4px;
-    padding: 2px 6px;
+    background: var(--palette-amber-61);
+    border: 1px solid var(--palette-amber-151);
+    border-radius: var(--radius-4px);
+    padding: var(--spacing-2px) var(--spacing-6px);
     font-family: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #e65100;
+    font-size: var(--font-size-0-8rem);
+    font-weight: var(--font-weight-semibold);
+    color: var(--palette-orange-549);
 }
 
 .dismiss-tip-btn {
@@ -435,74 +435,74 @@ onUnmounted(() => {
     right: 0.5rem;
     background: none;
     border: none;
-    color: #bcaaa4;
+    color: var(--palette-slate-310);
     cursor: pointer;
-    padding: 4px;
-    border-radius: 4px;
-    transition: color 0.2s;
+    padding: var(--spacing-2xs);
+    border-radius: var(--radius-4px);
+    transition: var(--motion-color-200ms);
 }
 
 .dismiss-tip-btn:hover {
-    color: #5d4037;
+    color: var(--palette-orange-710);
 }
 
 .help-footer {
     text-align: center;
-    font-size: 0.75rem;
-    color: #aaa;
+    font-size: var(--font-size-0-75rem);
+    color: var(--palette-gray-333);
 }
 
 /* Dark Mode Overrides */
 [data-bs-theme="dark"] .search-section {
-    background: var(--bg-surface, #1e2125);
+    background: var(--bg-surface, var(--palette-slate-869));
 }
 
 [data-bs-theme="dark"] .help-card {
-    background: #2b3035;
-    border-color: #373b3e;
-    color: #f8f9fa;
+    background: var(--palette-slate-812);
+    border-color: var(--palette-slate-771);
+    color: var(--palette-slate-24);
 }
 
 [data-bs-theme="dark"] .help-card p {
-    color: #adb5bd;
+    color: var(--palette-slate-290);
 }
 
 [data-bs-theme="dark"] .action-btn {
-    background: #2b3035;
-    border-color: #373b3e;
-    color: #adb5bd;
+    background: var(--palette-slate-812);
+    border-color: var(--palette-slate-771);
+    color: var(--palette-slate-290);
 }
 
 [data-bs-theme="dark"] .action-btn:hover {
-    background: #343a40;
-    color: var(--accent, #00a7e1);
-    border-color: var(--accent, #00a7e1);
+    background: var(--palette-slate-773);
+    color: var(--accent, var(--palette-route-blue));
+    border-color: var(--accent, var(--palette-route-blue));
 }
 
 [data-bs-theme="dark"] .did-you-know {
-    background: #3d3200;
-    border-color: #5c4b00;
+    background: var(--palette-amber-880);
+    border-color: var(--palette-amber-820);
 }
 
 [data-bs-theme="dark"] .tip-content strong {
-    color: #ffd54f;
+    color: var(--palette-amber-345);
 }
 
 [data-bs-theme="dark"] .tip-content p {
-    color: #ffecb3;
+    color: var(--palette-amber-149);
 }
 
 [data-bs-theme="dark"] .tip-content kbd {
-    background: #4a3f00;
-    border-color: #6d5c00;
-    color: #ffc107;
+    background: var(--palette-yellow-855);
+    border-color: var(--palette-yellow-786);
+    color: var(--palette-amber-486);
 }
 
 [data-bs-theme="dark"] .dismiss-tip-btn {
-    color: #8d6e63;
+    color: var(--palette-slate-529);
 }
 
 [data-bs-theme="dark"] .dismiss-tip-btn:hover {
-    color: #ffecb3;
+    color: var(--palette-amber-149);
 }
 </style>

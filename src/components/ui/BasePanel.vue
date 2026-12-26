@@ -60,13 +60,13 @@ defineProps({
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    transition: background-color var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+    transition: var(--motion-background-color-normal-border-color-normal-box-shadow-normal);
 }
 
 .base-panel__header {
     background: transparent;
     border-bottom: 1px solid var(--border);
-    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    transition: var(--motion-background-color-normal-border-color-normal);
     display: flex;
     flex-direction: column;
     padding: var(--spacing-lg);
@@ -97,21 +97,21 @@ defineProps({
 
 .base-panel__title h4 {
     margin: 0;
-    font-size: 20px; /* Refined size */
-    font-weight: 600;
+    font-size: var(--font-size-2xl); /* Refined size */
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
-    letter-spacing: -0.01em;
-    transition: color var(--transition-normal);
+    letter-spacing: var(--letter-spacing-tight);
+    transition: var(--motion-color-normal);
 }
 
 .base-panel__subtitle {
     font-size: var(--font-size-xs);
     color: var(--text-secondary);
     background: var(--bg-elevated);
-    padding: 2px 8px;
+    padding: var(--spacing-2px) var(--spacing-xs);
     border-radius: var(--radius-full);
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--letter-spacing-0-02em);
     border: 1px solid var(--border);
     text-transform: uppercase;
 }
@@ -124,7 +124,7 @@ defineProps({
 
 .base-panel__content {
     background: var(--bg-surface);
-    transition: background-color var(--transition-normal);
+    transition: var(--motion-background-color-normal);
     padding: var(--spacing-lg);
 }
 
@@ -132,7 +132,7 @@ defineProps({
     padding: var(--spacing-md) var(--spacing-lg);
     border-top: 1px solid var(--border);
     background: var(--bg-elevated);
-    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    transition: var(--motion-background-color-normal-border-color-normal);
 }
 
 /* Scrollable Panel Styles */

@@ -156,7 +156,7 @@ function handleDelete() {
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: var(--layer-10);
 }
 
 .inspector-header__row1 {
@@ -167,11 +167,11 @@ function handleDelete() {
 
 .inspector-header__distance {
   font-family: var(--font-mono, monospace);
-  font-size: 0.8rem;
+  font-size: var(--font-size-0-8rem);
   color: var(--text-secondary);
   background: var(--bg-surface-2);
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: var(--spacing-2px) var(--spacing-6px);
+  border-radius: var(--radius-4px);
 }
 
 .inspector-header__type {
@@ -182,7 +182,7 @@ function handleDelete() {
 }
 
 .inspector-header__type-label {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   text-transform: capitalize;
 }
 
@@ -194,11 +194,11 @@ function handleDelete() {
 
 .inspector-header__road-input {
   flex: 1;
-  padding: 6px 10px;
+  padding: var(--spacing-6px) var(--spacing-10px);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--bg-input);
-  font-size: 0.9rem;
+  font-size: var(--font-size-0-9rem);
   color: var(--text-primary);
 }
 
@@ -219,8 +219,8 @@ function handleDelete() {
   align-items: center;
   gap: 4px;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 2px;
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-2px);
 }
 
 .inspector-header__nav-btn {
@@ -233,13 +233,8 @@ function handleDelete() {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  border-radius: 4px;
-  transition: all 150ms;
-}
-
-.inspector-header__nav-btn:hover:not(:disabled) {
-  background: var(--bg-hover);
-  color: var(--text-primary);
+  border-radius: var(--radius-4px);
+  transition: var(--motion-all-150ms);
 }
 
 .inspector-header__nav-btn:disabled {
@@ -247,8 +242,13 @@ function handleDelete() {
   cursor: not-allowed;
 }
 
+.inspector-header__nav-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
 .inspector-header__nav-index {
-  font-size: 0.8rem;
+  font-size: var(--font-size-0-8rem);
   color: var(--text-secondary);
   min-width: 50px;
   text-align: center;
@@ -259,35 +259,35 @@ function handleDelete() {
 }
 
 .inspector-header__dirty {
-  font-size: 0.75rem;
+  font-size: var(--font-size-0-75rem);
   color: var(--kpi-partial);
-  padding: 2px 6px;
-  background: rgba(245, 158, 11, 0.1);
-  border-radius: 4px;
+  padding: var(--spacing-2px) var(--spacing-6px);
+  background: var(--palette-amber-498-a10);
+  border-radius: var(--radius-4px);
 }
 
 .inspector-header__save-btn {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: var(--spacing-6px) var(--spacing-sm);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--primary);
-  color: white;
-  font-size: 0.875rem;
-  font-weight: 500;
+  color: var(--palette-white);
+  font-size: var(--font-size-0-875rem);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
-  transition: all 150ms;
-}
-
-.inspector-header__save-btn:hover:not(:disabled) {
-  background: var(--primary-dark);
+  transition: var(--motion-all-150ms);
 }
 
 .inspector-header__save-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.inspector-header__save-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
 }
 
 .inspector-header__overflow-btn {
@@ -297,11 +297,11 @@ function handleDelete() {
   width: 32px;
   height: 32px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 150ms;
+  transition: var(--motion-all-150ms);
 }
 
 .inspector-header__overflow-btn:hover {
@@ -312,12 +312,12 @@ function handleDelete() {
   position: absolute;
   top: 100%;
   right: 0;
-  margin-top: 4px;
+  margin-top: var(--spacing-2xs);
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  z-index: 100;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a10);
+  z-index: var(--layer-100);
   min-width: 160px;
 }
 
@@ -326,13 +326,13 @@ function handleDelete() {
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 10px 12px;
+  padding: var(--spacing-10px) var(--spacing-sm);
   border: none;
   background: transparent;
   text-align: left;
-  font-size: 0.875rem;
+  font-size: var(--font-size-0-875rem);
   cursor: pointer;
-  transition: background 150ms;
+  transition: var(--motion-background-150ms);
 }
 
 .overflow-item:hover {
@@ -344,6 +344,6 @@ function handleDelete() {
 }
 
 .overflow-item--danger:hover {
-  background: rgba(220, 38, 38, 0.1);
+  background: var(--palette-red-494-a10);
 }
 </style>

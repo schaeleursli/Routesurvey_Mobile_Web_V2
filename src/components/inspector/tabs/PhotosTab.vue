@@ -92,7 +92,7 @@ function handleNotesUpdate(photoId: string, notes: string) {
   gap: 0.75rem;
 }
 
-@media (min-width: 480px) {
+@media (width >= 480px) {
   .photos-tab__grid {
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
@@ -101,16 +101,16 @@ function handleNotesUpdate(photoId: string, notes: string) {
 .photos-tab__item {
   position: relative;
   aspect-ratio: 1;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   cursor: pointer;
   background: var(--bg-surface-2);
-  transition: transform 150ms, box-shadow 150ms;
+  transition: var(--motion-transform-150ms-box-shadow-150ms);
 }
 
 .photos-tab__item:hover {
   transform: scale(1.02);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
 }
 
 .photos-tab__img {
@@ -127,9 +127,9 @@ function handleNotesUpdate(photoId: string, notes: string) {
   justify-content: center;
   width: 22px;
   height: 22px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.6);
-  color: white;
+  border-radius: var(--radius-50pct);
+  background: var(--palette-black-a60);
+  color: var(--palette-white);
 }
 
 .photos-tab__overlay-badge {

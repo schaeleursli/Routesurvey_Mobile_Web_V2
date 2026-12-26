@@ -11,7 +11,7 @@
         <p>No report initialized.</p>
       </div>
       
-      <div v-else class="report-content-wrapper" style="max-width: 850px; margin: 0 auto;">
+      <div v-else class="report-content-wrapper report-page">
           <!-- Metadata / Header Block -->
           <div class="report-title-block mb-5 pb-3 border-bottom text-center">
               <h1 class="display-6 fw-bold mb-2">{{ activeReport.metadata.title }}</h1>
@@ -126,6 +126,11 @@ function saveConfiguration(config: SectionConfiguration) {
 </script>
 
 <style scoped>
+.report-page {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
 .report-editor-container {
     background-color: var(--bg-surface);
     overflow: hidden; /* Scroll happens in .editor-scroll-area */
@@ -136,15 +141,10 @@ function saveConfiguration(config: SectionConfiguration) {
     background-color: var(--bg-elevated);
 }
 
-.editor-scroll-area {
-    overflow-y: auto;
-    background-color: var(--bg-elevated);
-}
-
 /* Section List Animations */
 .section-list-enter-active,
 .section-list-leave-active {
-  transition: all var(--transition-slow);
+  transition: var(--motion-all-slow);
 }
 
 .section-list-enter-from,
@@ -155,7 +155,7 @@ function saveConfiguration(config: SectionConfiguration) {
 
 /* Ensure smooth moving items when one is removed */
 .section-list-move {
-  transition: transform var(--transition-slow);
+  transition: var(--motion-transform-slow);
 }
 
 /* Empty state styling */
@@ -173,7 +173,7 @@ function saveConfiguration(config: SectionConfiguration) {
 }
 
 .empty-state-icon {
-  font-size: 4rem;
+  font-size: var(--font-size-4rem);
   color: var(--text-tertiary);
   margin-bottom: var(--spacing-lg);
   opacity: 0.5;
@@ -190,7 +190,7 @@ function saveConfiguration(config: SectionConfiguration) {
   font-size: var(--font-size-md);
   color: var(--text-secondary);
   margin-bottom: var(--spacing-lg);
-  line-height: 1.6;
+  line-height: var(--line-height-1-6);
 }
 
 .empty-state-tips {
@@ -204,11 +204,11 @@ function saveConfiguration(config: SectionConfiguration) {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 2px 6px;
+  padding: var(--spacing-2px) var(--spacing-6px);
   font-family: var(--font-family-mono);
   font-size: var(--font-size-xs);
-  margin: 0 2px;
-  box-shadow: 0 1px 0 var(--border);
+  margin: 0 var(--spacing-2px);
+  box-shadow: var(--shadow-offset-0-1-0) var(--border);
 }
 
 /* Reduced motion support */

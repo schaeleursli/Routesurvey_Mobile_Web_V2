@@ -268,7 +268,7 @@ onMounted(() => {
   height: 48px;
   border: 4px solid var(--color-border);
   border-top-color: var(--color-primary);
-  border-radius: 50%;
+  border-radius: var(--radius-50pct);
   animation: spin 1s linear infinite;
   margin: 0 auto var(--spacing-4);
 }
@@ -317,7 +317,7 @@ onMounted(() => {
 
 .permit-header h1 {
   font-size: var(--font-size-2xl);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   margin: 0;
   color: var(--color-text-primary);
 }
@@ -327,7 +327,7 @@ onMounted(() => {
   padding: var(--spacing-1) var(--spacing-3);
   border-radius: var(--radius-full);
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
 }
 
@@ -360,7 +360,7 @@ onMounted(() => {
 
 .card h2 {
   font-size: var(--font-size-lg);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   margin: 0 0 var(--spacing-4) 0;
   color: var(--color-text-primary);
 }
@@ -403,7 +403,7 @@ onMounted(() => {
 .score-number {
   display: block;
   font-size: var(--font-size-2xl);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-primary);
 }
 
@@ -453,7 +453,7 @@ onMounted(() => {
 }
 
 .label {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-secondary);
 }
 
@@ -468,7 +468,7 @@ onMounted(() => {
 }
 
 .empty-message i {
-  font-size: 48px;
+  font-size: var(--font-size-5xl);
   margin-bottom: var(--spacing-3);
 }
 
@@ -478,9 +478,9 @@ onMounted(() => {
   padding: var(--spacing-4);
   border-radius: var(--radius-md);
   overflow-x: auto;
-  font-family: Monaco, 'Courier New', monospace;
+  font-family: var(--font-family-monaco);
   font-size: var(--font-size-sm);
-  line-height: 1.6;
+  line-height: var(--line-height-1-6);
 }
 
 .btn {
@@ -488,9 +488,9 @@ onMounted(() => {
   border: none;
   border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: var(--motion-all-200ms);
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-2);
@@ -508,7 +508,7 @@ onMounted(() => {
 
 .btn-primary {
   background: var(--color-primary);
-  color: white;
+  color: var(--palette-white);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -526,7 +526,7 @@ onMounted(() => {
 
 .btn-danger {
   background: var(--color-error);
-  color: white;
+  color: var(--palette-white);
 }
 
 .btn-danger:hover {
@@ -536,9 +536,9 @@ onMounted(() => {
 .spinner-sm {
   width: 16px;
   height: 16px;
-  border: 2px solid rgb(255 255 255 / 30%);
-  border-top-color: white;
-  border-radius: 50%;
+  border: 2px solid var(--palette-white-a30);
+  border-top-color: var(--palette-white);
+  border-radius: var(--radius-50pct);
   animation: spin 0.8s linear infinite;
 }
 </style>

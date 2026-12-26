@@ -85,30 +85,30 @@ import Message from 'primevue/message';
 
 /* Customizing Accordion for cleaner look */
 ::v-deep(.p-accordion-header-link) {
-    background: white !important;
-    border: 1px solid #f0f0f0 !important;
-    border-radius: 8px !important;
+    background: var(--palette-white) !important;
+    border: 1px solid var(--palette-gray-59) !important;
+    border-radius: var(--radius-md) !important;
     margin-bottom: 0.5rem;
     padding: 1.25rem !important;
-    font-weight: 600;
-    color: #333 !important;
-    transition: all 0.2s;
+    font-weight: var(--font-weight-semibold);
+    color: var(--palette-gray-800) !important;
+    transition: var(--motion-all-200ms);
 }
 
 ::v-deep(.p-accordion-header-link:hover) {
-    background: #f8f9fa !important;
+    background: var(--palette-slate-24) !important;
     padding-left: 1.5rem !important;
 }
 
 ::v-deep(.p-accordion-tab-active .p-accordion-header-link) {
-    background: var(--primary-color-light, #e0f2fe) !important;
-    border-color: var(--primary-color, #007bff) !important;
-    color: var(--primary-color, #007bff) !important;
+    background: var(--primary-color-light, var(--palette-sky-63)) !important;
+    border-color: var(--primary-color, var(--palette-blue-500)) !important;
+    color: var(--primary-color, var(--palette-blue-500)) !important;
 }
 
 ::v-deep(.p-accordion-content) {
     border: none !important;
     padding: 1.5rem 2rem 2rem !important;
-    background: white;
+    background: var(--palette-white);
 }
 </style>

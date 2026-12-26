@@ -26,7 +26,7 @@
 
                 <div class="header-actions d-flex align-items-center gap-2">
                     <div v-if="store.isDirty" class="text-warning small d-flex align-items-center me-2">
-                        <i class="bi bi-circle-fill me-1" style="font-size: 8px;"></i> Unsaved Changes
+                        <i class="bi bi-circle-fill me-1 status-dot"></i> Unsaved Changes
                     </div>
 
                     <BaseButton variant="secondary" size="small" @click="handleSaveAsTemplate" title="Reuse this structure for future reports">
@@ -100,6 +100,7 @@
 </template>
 
 <script setup lang="ts">
+import { reportStyles } from '@/design-system/reportStyles';
 import { onMounted, inject, ref, computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useReportStore } from '@/stores/reportStore';
@@ -306,7 +307,7 @@ const handlePreview = async () => {
         const rawContent = report.sections
             .filter(s => s.enabled)
             .map(s => `<div class="report-section mb-5">
-                <h1 style="border-bottom: 2px solid #eee; padding-bottom: 10px;">${s.title}</h1>
+                <h1 style="${reportStyles.sectionHeading}">${s.title}</h1>
                 <div class="section-content mt-3">${s.content}</div>
             </div>`)
             .join('\n');
@@ -386,12 +387,16 @@ const generatePDF = async () => {
 </script>
 
 <style scoped>
+.status-dot {
+    font-size: var(--font-size-8px);
+}
+
 .route-report-v2 {
     height: calc(100vh - 60px); /* Adjust for Main Navbar if needed */
     overflow: hidden;
 }
 .transition-width {
-    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: var(--motion-width-300ms-smooth);
 }
 .editor-area {
     overflow: hidden;
@@ -404,8 +409,8 @@ const generatePDF = async () => {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgb(0 0 0 / 50%);
-    z-index: 1050;
+    background: var(--palette-black-a50);
+    z-index: var(--layer-1050);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -414,16 +419,16 @@ const generatePDF = async () => {
 .preview-modal-fullscreen {
     width: 90vw;
     height: 90vh;
-    background: white;
-    border-radius: 8px;
+    background: var(--palette-white);
+    border-radius: var(--radius-md);
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a20);
 }
 
 .modal-header {
     padding: 1rem;
-    border-bottom: 1px solid #dee2e6;
+    border-bottom: 1px solid var(--palette-slate-114);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -433,19 +438,19 @@ const generatePDF = async () => {
     flex: 1;
     overflow-y: auto;
     padding: 2rem;
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
 }
 
 .preview-content {
-    background: white;
-    padding: 40px;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+    background: var(--palette-white);
+    padding: var(--spacing-40px);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a10);
     min-height: 100%;
 }
 
 .modal-footer {
     padding: 1rem;
-    border-top: 1px solid #dee2e6;
+    border-top: 1px solid var(--palette-slate-114);
     display: flex;
     justify-content: flex-end;
 }

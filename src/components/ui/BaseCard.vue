@@ -60,7 +60,7 @@ const handleClick = (event) => {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    transition: all var(--transition-normal);
+    transition: var(--motion-all-normal);
     box-shadow: var(--shadow-sm);
     position: relative;
     display: flex;
@@ -72,7 +72,7 @@ const handleClick = (event) => {
 .base-card.glass {
     background: var(--bg-glass);
     backdrop-filter: var(--backdrop-blur);
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: var(--palette-white-a50);
 }
 
 .base-card::before {
@@ -82,9 +82,9 @@ const handleClick = (event) => {
     border: 2px solid var(--accent);
     border-radius: var(--radius-lg);
     pointer-events: none;
-    transition: opacity var(--transition-fast);
+    transition: var(--motion-opacity-fast);
     opacity: 0;
-    z-index: 10;
+    z-index: var(--layer-10);
 }
 
 .base-card:hover::before {
@@ -161,7 +161,7 @@ const handleClick = (event) => {
 .base-card--fixed-footer .base-card__footer {
     position: sticky;
     bottom: 0;
-    z-index: 10;
+    z-index: var(--layer-10);
     margin-top: 0;
     flex-shrink: 0;
 }

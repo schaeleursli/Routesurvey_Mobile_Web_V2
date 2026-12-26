@@ -190,7 +190,7 @@ onMounted(() => {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-family-inter);
     color: var(--text-primary);
 }
 
@@ -204,7 +204,7 @@ onMounted(() => {
     align-items: center;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: var(--layer-100);
 }
 
 .header-container {
@@ -223,27 +223,27 @@ onMounted(() => {
 }
 
 .brand-name {
-    font-weight: 700;
-    font-size: 1.25rem;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-1-25rem);
     color: var(--text-primary);
 }
 
 .brand-suffix {
     color: var(--text-tertiary);
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
 }
 
 .status-badge {
-    background: #f0fdf4;
-    color: #15803d;
+    background: var(--palette-emerald-33);
+    color: var(--palette-emerald-708);
     padding: 0.35rem 0.75rem;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    border-radius: var(--radius-20px);
+    font-size: var(--font-size-0-85rem);
+    font-weight: var(--font-weight-semibold);
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    border: 1px solid #bbf7d0;
+    border: 1px solid var(--palette-emerald-149);
 }
 
 /* Body */
@@ -262,8 +262,8 @@ onMounted(() => {
 .auth-card, .status-card {
     background: var(--bg-surface);
     padding: 3rem;
-    border-radius: 16px;
-    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -1px rgb(0 0 0 / 6%);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-stack-0-4-6-negative-1-black-a10);
     text-align: center;
     max-width: 420px;
     width: 100%;
@@ -272,16 +272,22 @@ onMounted(() => {
 .icon-circle {
     width: 64px;
     height: 64px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 0 auto 1.5rem;
-    font-size: 1.5rem;
+    font-size: var(--font-size-1-5rem);
 }
 
-.icon-circle.lock { background: var(--accent-surface); color: var(--accent); }
-.icon-circle.error { background: #fef2f2; color: var(--status-blocking); }
+.icon-circle.lock {
+    background: var(--accent-surface);
+    color: var(--accent);
+}
+.icon-circle.error {
+    background: var(--palette-red-27-s86);
+    color: var(--status-blocking);
+}
 
 .input-group {
     display: flex;
@@ -293,26 +299,29 @@ onMounted(() => {
     flex: 1;
     padding: 0.75rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     outline: none;
 }
 
 .auth-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent-focus-ring);
+    box-shadow: var(--shadow-offset-0-0-0-2) var(--accent-focus-ring);
 }
 
 .auth-btn {
     background: var(--text-primary);
-    color: white;
+    color: var(--palette-white);
     border: none;
     padding: 0 1.5rem;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
 }
 
-.auth-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+.auth-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
 
 /* Document Viewer */
 .document-container {
@@ -333,8 +342,8 @@ onMounted(() => {
 }
 
 h1 {
-    font-size: 1.8rem;
-    font-weight: 700;
+    font-size: var(--font-size-1-8rem);
+    font-weight: var(--font-weight-bold);
     color: var(--text-primary);
     margin: 0;
 }
@@ -343,14 +352,14 @@ h1 {
     background: var(--border);
     color: var(--text-secondary);
     padding: 0.2rem 0.6rem;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-0-85rem);
+    font-weight: var(--font-weight-semibold);
 }
 
 .doc-meta-row {
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: var(--font-size-0-95rem);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -358,8 +367,8 @@ h1 {
 
 .doc-envelope {
     background: var(--bg-surface);
-    border-radius: 12px;
-    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 10px 10px -5px rgb(0 0 0 / 4%);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-stack-0-20-25-negative-5-black-a10);
     overflow: hidden;
     height: 80vh;
     border: 1px solid var(--border);
@@ -376,7 +385,7 @@ h1 {
     align-items: center;
     padding: 0 1rem;
     color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--font-size-0-9rem);
 }
 
 .action-btn {
@@ -384,13 +393,13 @@ h1 {
     border: 1px solid var(--text-tertiary);
     color: var(--text-secondary);
     padding: 0.35rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-0-85rem);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .action-btn:hover {
@@ -426,7 +435,7 @@ h1 {
     height: 40px;
     border: 3px solid var(--border);
     border-top-color: var(--accent);
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
 }
 
@@ -437,7 +446,7 @@ h1 {
     text-align: center;
     padding: 2rem;
     color: var(--text-tertiary);
-    font-size: 0.85rem;
+    font-size: var(--font-size-0-85rem);
     border-top: 1px solid var(--border);
     background: var(--bg-surface);
 }
@@ -452,13 +461,19 @@ h1 {
 .footer-links a {
     color: var(--text-secondary);
     text-decoration: none;
-    transition: color 0.2s;
+    transition: var(--motion-color-200ms);
 }
 
 .footer-links a:hover { color: var(--text-primary); }
 
 @media (width <= 640px) {
-    .header-container { flex-direction: column; gap: 0.5rem; }
-    .doc-title-row { flex-direction: column; align-items: flex-start; }
+    .header-container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .doc-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 </style>

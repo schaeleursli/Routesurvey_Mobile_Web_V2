@@ -142,8 +142,8 @@ const removeWaypoint = (idx) => {
 
 .route-definition-block h4 {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
@@ -156,8 +156,8 @@ const removeWaypoint = (idx) => {
 
 .field-group label {
     display: block;
-    font-weight: 600;
-    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
     margin-bottom: var(--spacing-xs);
     color: var(--text-primary);
 }
@@ -165,11 +165,11 @@ const removeWaypoint = (idx) => {
 .form-control {
     padding: var(--spacing-xs) var(--spacing-sm);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-size: 14px;
-    transition: border-color 0.2s;
+    font-size: var(--font-size-base);
+    transition: var(--motion-border-color-200ms);
     width: 100%;
 }
 
@@ -185,9 +185,9 @@ const removeWaypoint = (idx) => {
 }
 
 .unit-label {
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .waypoints-section {
@@ -204,23 +204,23 @@ const removeWaypoint = (idx) => {
 
 .section-header h5 {
     margin: 0;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
 }
 
 .btn-add {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
     padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
     cursor: pointer;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
 }
 
 .btn-add:hover {
@@ -231,9 +231,9 @@ const removeWaypoint = (idx) => {
     text-align: center;
     padding: var(--spacing-lg);
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: var(--font-size-base);
     border: 1px dashed var(--border);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .waypoints-list {
@@ -253,12 +253,12 @@ const removeWaypoint = (idx) => {
     height: 24px;
     background: var(--accent-bg);
     color: var(--accent);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
     flex-shrink: 0;
 }
 
@@ -267,15 +267,15 @@ const removeWaypoint = (idx) => {
     border: none;
     color: var(--danger);
     cursor: pointer;
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     padding: 0;
     width: 24px;
     height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
     flex-shrink: 0;
 }
 

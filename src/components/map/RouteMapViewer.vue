@@ -80,25 +80,22 @@
                         :style="getSubmenuStyle()">
                         <div class="context-menu-item" v-for="obstructionType in obstructionTypes"
                             :key="obstructionType.key" @click="convertRoutePointToObstruction(obstructionType.key)">
-                            <img v-if="obstructionType.key === 'bridge'" width="16" height="16" src="/media/bridge.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <img v-else-if="obstructionType.key === 'powerline'" width="16" height="16"
+                            <img class="obstruction-symbol" v-if="obstructionType.key === 'bridge'" width="16" height="16" src="/media/bridge.png"
+                               >
+                            <img class="obstruction-symbol" v-else-if="obstructionType.key === 'powerline'" width="16" height="16"
                                 src="/media/electric-tower_old_delete.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <img v-else-if="obstructionType.key === 'intersection'" width="16" height="16"
+                               >
+                            <img class="obstruction-symbol" v-else-if="obstructionType.key === 'intersection'" width="16" height="16"
                                 src="/media/intersection.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <img v-else-if="obstructionType.key === 'road'" width="16" height="16" src="/media/road.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <img v-else-if="obstructionType.key === 'overhead'" width="16" height="16"
+                               >
+                            <img class="obstruction-symbol" v-else-if="obstructionType.key === 'road'" width="16" height="16" src="/media/road.png"
+                               >
+                            <img class="obstruction-symbol" v-else-if="obstructionType.key === 'overhead'" width="16" height="16"
                                 src="/media/overhead.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <i v-else-if="obstructionType.key === 'railroad'" class="fas fa-train"
-                                style="font-size: 12px; margin-right: 8px; color: #333B56; width: 16px; display: inline-block; text-align: center;"></i>
-                            <i v-else-if="obstructionType.key === 'custom'" class="far fa-question-circle"
-                                style="font-size: 12px; margin-right: 8px; color: #333B56; width: 16px; display: inline-block; text-align: center;"></i>
-                            <i v-else class="bi bi-circle"
-                                style="font-size: 12px; margin-right: 8px; color: #333B56; width: 16px; display: inline-block; text-align: center;"></i>
+                               >
+                            <i v-else-if="obstructionType.key === 'railroad'" class="fas fa-train obstruction-icon"></i>
+                            <i v-else-if="obstructionType.key === 'custom'" class="far fa-question-circle obstruction-icon"></i>
+                            <i v-else class="bi bi-circle obstruction-icon"></i>
                             {{ obstructionType.label }}
                         </div>
                     </div>
@@ -124,25 +121,22 @@
                         :style="getSubmenuStyle()">
                         <div class="context-menu-item" v-for="obstructionType in obstructionTypes"
                             :key="obstructionType.key" @click="addObstructionToSegment(obstructionType.key)">
-                            <img v-if="obstructionType.key === 'bridge'" width="16" height="16" src="/media/bridge.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <img v-else-if="obstructionType.key === 'powerline'" width="16" height="16"
+                            <img class="obstruction-symbol" v-if="obstructionType.key === 'bridge'" width="16" height="16" src="/media/bridge.png"
+                               >
+                            <img class="obstruction-symbol" v-else-if="obstructionType.key === 'powerline'" width="16" height="16"
                                 src="/media/electric-tower_old_delete.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <img v-else-if="obstructionType.key === 'intersection'" width="16" height="16"
+                               >
+                            <img class="obstruction-symbol" v-else-if="obstructionType.key === 'intersection'" width="16" height="16"
                                 src="/media/intersection.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <img v-else-if="obstructionType.key === 'road'" width="16" height="16" src="/media/road.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <img v-else-if="obstructionType.key === 'overhead'" width="16" height="16"
+                               >
+                            <img class="obstruction-symbol" v-else-if="obstructionType.key === 'road'" width="16" height="16" src="/media/road.png"
+                               >
+                            <img class="obstruction-symbol" v-else-if="obstructionType.key === 'overhead'" width="16" height="16"
                                 src="/media/overhead.png"
-                                style="margin-right: 8px; filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);">
-                            <i v-else-if="obstructionType.key === 'railroad'" class="fas fa-train"
-                                style="font-size: 12px; margin-right: 8px; color: #333B56; width: 16px; display: inline-block; text-align: center;"></i>
-                            <i v-else-if="obstructionType.key === 'custom'" class="far fa-question-circle"
-                                style="font-size: 12px; margin-right: 8px; color: #333B56; width: 16px; display: inline-block; text-align: center;"></i>
-                            <i v-else class="bi bi-circle"
-                                style="font-size: 12px; margin-right: 8px; color: #333B56; width: 16px; display: inline-block; text-align: center;"></i>
+                               >
+                            <i v-else-if="obstructionType.key === 'railroad'" class="fas fa-train obstruction-icon"></i>
+                            <i v-else-if="obstructionType.key === 'custom'" class="far fa-question-circle obstruction-icon"></i>
+                            <i v-else class="bi bi-circle obstruction-icon"></i>
                             {{ obstructionType.label }}
                         </div>
                     </div>
@@ -156,6 +150,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, onMounted, computed, nextTick, onUnmounted, watch } from 'vue';
 import { BaseButton } from '@/components/ui';
 import { getAddressFromCoordinates } from '@/components/planned_routes/utils/geocoding.js';
@@ -339,7 +334,7 @@ const isMapReady = ref(false);
 const isMapInitialized = ref(false);
 
 // Route styling properties - matching RouteViewerNew.vue
-const routeColor = ref('#333B56'); // Default dark blue color
+const routeColor = ref(paint.routeNavy); // Default dark blue color
 const routeWeight = ref(6); // Default weight
 const routeOpacity = ref(0.8); // Default opacity
 
@@ -802,7 +797,7 @@ const getSegmentColor = (segment) => {
     } else if (segment.isSnapped) {
         return 'var(--success)'; // Green for snapped
     }
-    return '#333B56'; // Default color
+    return paint.routeNavy; // Default color
 };
 
 // Get segment weight based on state
@@ -2319,6 +2314,20 @@ defineExpose({
 </script>
 
 <style scoped>
+.obstruction-symbol {
+    margin-right: var(--spacing-xs);
+    filter: brightness(0) saturate(100%) invert(25%) sepia(15%) saturate(2000%) hue-rotate(200deg) brightness(0.9) contrast(0.9);
+}
+
+.obstruction-icon {
+    font-size: var(--font-size-xs);
+    margin-right: var(--spacing-xs);
+    color: var(--palette-route-navy);
+    width: 16px;
+    display: inline-block;
+    text-align: center;
+}
+
 .route-map-container {
     position: relative;
     height: 100%;
@@ -2353,7 +2362,7 @@ defineExpose({
     position: absolute;
     top: 10px;
     right: 10px;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     gap: 5px;
 }
@@ -2362,7 +2371,7 @@ defineExpose({
     position: absolute;
     top: 10px;
     left: 10px;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -2380,27 +2389,27 @@ defineExpose({
 .custom-icon:not(.route-point) {
     width: 30px;
     height: 30px;
-    border-radius: 50%;
+    border-radius: var(--radius-50pct);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #333B56;
-    font-weight: bold;
-    font-size: 12px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    background-color: #f8f9fa;
+    color: var(--palette-route-navy);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-xs);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
+    background-color: var(--palette-slate-24);
 }
 
 /* Start and end point markers - solid dark blue */
 .custom-icon.start-end {
-    background-color: #333B56 !important;
-    border: 3px solid #333B56 !important;
-    color: white !important;
+    background-color: var(--palette-route-navy) !important;
+    border: 3px solid var(--palette-route-navy) !important;
+    color: var(--palette-white) !important;
     width: 32px !important;
     height: 32px !important;
-    border-radius: 50% !important;
+    border-radius: var(--radius-50pct) !important;
     transform: none !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
     padding: 0 !important;
     margin: 0 !important;
     outline: none !important;
@@ -2431,9 +2440,9 @@ defineExpose({
     transform: translate(-50%, -50%);
     width: 8px;
     height: 8px;
-    background-color: white;
-    border-radius: 50%;
-    z-index: 10;
+    background-color: var(--palette-white);
+    border-radius: var(--radius-50pct);
+    z-index: var(--layer-10);
     pointer-events: none;
 }
 
@@ -2444,9 +2453,9 @@ defineExpose({
 
 /* Survey point markers */
 .custom-icon.survey-point {
-    background-color: #f8f9fa !important;
-    border: 3px solid #333B56 !important;
-    color: #333B56 !important;
+    background-color: var(--palette-slate-24) !important;
+    border: 3px solid var(--palette-route-navy) !important;
+    color: var(--palette-route-navy) !important;
 }
 
 .custom-icon.survey-point img {
@@ -2458,31 +2467,37 @@ defineExpose({
 
 /* Route point markers */
 .custom-icon.route-point {
-    background-color: #6c757d !important;
-    border: 3px solid #495057 !important;
-    color: white !important;
+    background-color: var(--palette-slate-543) !important;
+    border: 3px solid var(--palette-slate-686) !important;
+    color: var(--palette-white) !important;
     width: 16px !important;
     height: 16px !important;
-    font-size: 8px !important;
-    border-radius: 50% !important;
+    font-size: var(--font-size-8px) !important;
+    border-radius: var(--radius-50pct) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
-}
-
-.custom-icon.route-point i {
-    color: white !important;
-    font-size: 8px !important;
-    position: relative !important;
-    z-index: 1 !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
 }
 
 .custom-icon i {
-    color: #333B56;
-    font-size: 12px;
+    color: var(--palette-route-navy);
+    font-size: var(--font-size-xs);
     position: relative;
     z-index: 1;
+}
+
+.context-menu-item i {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.custom-icon.route-point i {
+    color: var(--palette-white) !important;
+    font-size: var(--font-size-8px) !important;
+    position: relative !important;
+    z-index: 1 !important;
 }
 
 /* Ensure Leaflet markers get proper styling */
@@ -2515,14 +2530,14 @@ defineExpose({
 
 /* Force background colors for marker types */
 :global(.leaflet-marker-icon .custom-icon.start-end) {
-    background-color: #333B56 !important;
-    border: 3px solid #333B56 !important;
-    color: white !important;
+    background-color: var(--palette-route-navy) !important;
+    border: 3px solid var(--palette-route-navy) !important;
+    color: var(--palette-white) !important;
     width: 32px !important;
     height: 32px !important;
-    border-radius: 50% !important;
+    border-radius: var(--radius-50pct) !important;
     transform: none !important;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%) !important;
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30) !important;
     padding: 0 !important;
     margin: 0 !important;
     outline: none !important;
@@ -2544,33 +2559,33 @@ defineExpose({
 }
 
 :global(.leaflet-marker-icon .custom-icon.survey-point) {
-    background-color: #f8f9fa !important;
-    border: 3px solid #333B56 !important;
-    color: #333B56 !important;
+    background-color: var(--palette-slate-24) !important;
+    border: 3px solid var(--palette-route-navy) !important;
+    color: var(--palette-route-navy) !important;
     width: 30px !important;
     height: 30px !important;
-    border-radius: 50% !important;
+    border-radius: var(--radius-50pct) !important;
 }
 
 :global(.leaflet-marker-icon .custom-icon.route-point) {
-    background-color: #6c757d !important;
-    border: 3px solid #495057 !important;
-    color: white !important;
+    background-color: var(--palette-slate-543) !important;
+    border: 3px solid var(--palette-slate-686) !important;
+    color: var(--palette-white) !important;
     width: 16px !important;
     height: 16px !important;
-    border-radius: 50% !important;
+    border-radius: var(--radius-50pct) !important;
 }
 
 /* Ensure route point markers have lower z-index than other markers */
 
 /* Target route point markers using the class we added */
 :deep(.leaflet-marker-pane .leaflet-marker-icon.route-point-marker) {
-    z-index: 100 !important;
+    z-index: var(--layer-100) !important;
 }
 
 /* Other marker types (start, end, survey/obstruction) should have higher z-index */
 :deep(.leaflet-marker-pane .leaflet-marker-icon:not(.route-point-marker)) {
-    z-index: 1000 !important;
+    z-index: var(--layer-1000) !important;
 }
 
 /* Context Menu Styles - Design System */
@@ -2580,7 +2595,7 @@ defineExpose({
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
-    z-index: 10000;
+    z-index: var(--layer-10000);
     min-width: 150px;
     pointer-events: auto;
     padding: var(--spacing-2xs) 0;
@@ -2596,7 +2611,7 @@ defineExpose({
     font-weight: var(--font-weight-normal);
     color: var(--text-primary);
     border-bottom: 1px solid var(--border);
-    transition: background-color var(--transition-fast);
+    transition: var(--motion-background-color-fast);
 }
 
 .context-menu-item:last-child {
@@ -2621,12 +2636,6 @@ defineExpose({
     background-color: transparent;
 }
 
-.context-menu-item i {
-    font-size: var(--font-size-sm);
-    color: var(--text-secondary);
-    flex-shrink: 0;
-}
-
 .context-menu-item-with-submenu {
     position: relative;
 }
@@ -2646,7 +2655,7 @@ defineExpose({
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     min-width: 180px;
-    z-index: 10001;
+    z-index: var(--layer-10001);
     margin-left: var(--spacing-2xs);
     padding: var(--spacing-2xs) 0;
 }
@@ -2672,7 +2681,7 @@ defineExpose({
 }
 
 [data-bs-theme="dark"] .context-submenu .context-menu-item i {
-    color: white !important;
+    color: var(--palette-white) !important;
 }
 
 /* Minimap styling */
@@ -2682,10 +2691,10 @@ defineExpose({
     right: 1rem;
     width: 200px;
     height: 150px;
-    z-index: 1001;
+    z-index: var(--layer-1001);
     border-radius: var(--radius-md);
     overflow: hidden;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    box-shadow: var(--shadow-offset-0-4-12) var(--palette-black-a15);
     border: 2px solid var(--border);
     background: var(--bg-surface);
     pointer-events: all;
@@ -2702,7 +2711,7 @@ defineExpose({
     height: 100% !important;
     pointer-events: none !important;
     cursor: default !important;
-    background: #fff;
+    background: var(--palette-white);
 }
 
 .minimap-container :deep(.leaflet-control-container) {
@@ -2718,11 +2727,11 @@ defineExpose({
 }
 
 .minimap-icon {
-    font-size: 8px !important;
+    font-size: var(--font-size-8px) !important;
 }
 
 .minimap-icon .marker-label {
-    font-size: 10px !important;
+    font-size: var(--font-size-10px) !important;
 }
 
 @media (width <= 768px) {

@@ -115,7 +115,7 @@ const handleConfirm = () => {
 .override-modal {
     position: fixed;
     inset: 0;
-    z-index: 1001;
+    z-index: var(--layer-1001);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -124,18 +124,18 @@ const handleConfirm = () => {
 .modal-overlay {
     position: absolute;
     inset: 0;
-    background: rgb(0 0 0 / 50%);
+    background: var(--palette-black-a50);
 }
 
 .modal-content {
     position: relative;
     background: var(--bg-elevated);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     width: 550px;
     max-width: 90vw;
     max-height: 90vh;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-4-20) var(--palette-black-a30);
 }
 
 .modal-header {
@@ -148,13 +148,13 @@ const handleConfirm = () => {
 
 .warning-icon {
     color: var(--warning);
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
 }
 
 .modal-header h3 {
     margin: 0;
     flex: 1;
-    font-size: 18px;
+    font-size: var(--font-size-xl);
     color: var(--text-primary);
 }
 
@@ -163,15 +163,15 @@ const handleConfirm = () => {
     border: none;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 24px;
+    font-size: var(--font-size-3xl);
     padding: 0;
     width: 32px;
     height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    transition: all 0.2s;
+    border-radius: var(--radius-4px);
+    transition: var(--motion-all-200ms);
 }
 
 .btn-close:hover {
@@ -186,7 +186,7 @@ const handleConfirm = () => {
 
 .warning-message {
     margin: 0 0 var(--spacing-md) 0;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     color: var(--text-secondary);
     line-height: 1.5;
 }
@@ -194,7 +194,7 @@ const handleConfirm = () => {
 .field-info {
     background: var(--bg-surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: var(--spacing-md);
     margin-bottom: var(--spacing-md);
 }
@@ -202,26 +202,26 @@ const handleConfirm = () => {
 .info-row {
     display: flex;
     justify-content: space-between;
-    padding: 6px 0;
-    font-size: 13px;
+    padding: var(--spacing-6px) 0;
+    font-size: var(--font-size-sm);
 }
 
 .info-row .label {
     color: var(--text-secondary);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
 }
 
 .info-row .value {
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 
 .info-row .value.engineering {
-    color: #2196F3;
+    color: var(--palette-sky-459);
 }
 
 .info-row .value.manual {
-    color: #9C27B0;
+    color: var(--palette-magenta-578);
 }
 
 .impact-box {
@@ -230,32 +230,32 @@ const handleConfirm = () => {
     padding: var(--spacing-md);
     background: var(--warning-bg);
     border: 1px solid var(--warning);
-    border-radius: 6px;
-    font-size: 13px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
     margin-bottom: var(--spacing-md);
 }
 
 .impact-box i {
-    font-size: 20px;
+    font-size: var(--font-size-2xl);
     color: var(--warning);
     flex-shrink: 0;
-    margin-top: 2px;
+    margin-top: var(--spacing-2px);
 }
 
 .impact-box strong {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: var(--spacing-2xs);
     color: var(--warning);
 }
 
 .impact-box ul {
-    margin: 4px 0 0;
-    padding-left: 20px;
+    margin: var(--spacing-2xs) 0 0;
+    padding-left: var(--spacing-20px);
 }
 
 .impact-box li {
-    margin: 2px 0;
+    margin: var(--spacing-2px) 0;
     color: var(--text-secondary);
 }
 
@@ -265,7 +265,7 @@ const handleConfirm = () => {
     gap: var(--spacing-xs);
     padding: var(--spacing-sm);
     background: var(--bg-base);
-    border-radius: 4px;
+    border-radius: var(--radius-4px);
 }
 
 .checkbox-container input[type="checkbox"] {
@@ -276,7 +276,7 @@ const handleConfirm = () => {
 
 .checkbox-container label {
     margin: 0;
-    font-size: 13px;
+    font-size: var(--font-size-sm);
     color: var(--text-primary);
     cursor: pointer;
     user-select: none;
@@ -294,11 +294,11 @@ const handleConfirm = () => {
 .btn-secondary,
 .btn-warning {
     padding: var(--spacing-xs) var(--spacing-md);
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: 600;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: var(--motion-all-200ms);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -317,15 +317,15 @@ const handleConfirm = () => {
 .btn-warning {
     background: var(--warning);
     border: 1px solid var(--warning);
-    color: white;
-}
-
-.btn-warning:hover:not(:disabled) {
-    background: var(--warning-hover);
+    color: var(--palette-white);
 }
 
 .btn-warning:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.btn-warning:hover:not(:disabled) {
+    background: var(--warning-hover);
 }
 </style>

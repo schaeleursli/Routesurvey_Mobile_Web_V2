@@ -221,7 +221,7 @@ onMounted(() => {
 }
 
 .error-message i {
-    font-size: 2rem;
+    font-size: var(--font-size-2rem);
 }
 
 /* Controls */
@@ -255,12 +255,12 @@ onMounted(() => {
     font-size: var(--font-size-base);
     background: var(--bg-surface);
     color: var(--text-primary);
-    transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+    transition: var(--motion-border-color-normal-box-shadow-normal);
 }
 
 .search-input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgb(0 167 225 / 10%);
+    box-shadow: var(--shadow-offset-0-0-0-3) var(--palette-route-blue-a10);
     outline: none;
 }
 
@@ -276,7 +276,7 @@ onMounted(() => {
     font-size: var(--font-size-base);
     background: var(--bg-surface);
     color: var(--text-primary);
-    transition: border-color var(--transition-normal);
+    transition: var(--motion-border-color-normal);
 }
 
 .filter-select:focus {
@@ -312,7 +312,7 @@ onMounted(() => {
     font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     flex: 1;
-    line-height: 1.4;
+    line-height: var(--line-height-1-4);
 }
 
 .notification-meta {
@@ -338,12 +338,12 @@ onMounted(() => {
 }
 
 .notification-status.active {
-    background: rgb(0 179 134 / 10%);
+    background: var(--palette-teal-649-a10);
     color: var(--success);
 }
 
 .notification-status:not(.active) {
-    background: rgb(232 62 140 / 10%);
+    background: var(--palette-rose-424-a10);
     color: var(--error);
 }
 
@@ -354,7 +354,7 @@ onMounted(() => {
 .notification-body p {
     margin: 0;
     color: var(--text-primary);
-    line-height: 1.6;
+    line-height: var(--line-height-1-6);
     font-size: var(--font-size-base);
 }
 
@@ -384,7 +384,7 @@ onMounted(() => {
 }
 
 .empty-icon {
-    font-size: 4rem;
+    font-size: var(--font-size-4rem);
     margin-bottom: var(--spacing-lg);
     opacity: 0.5;
     color: var(--text-secondary);

@@ -67,7 +67,7 @@ function iconWeight(status: KpiStatus): 'fill' | 'regular' | 'light' {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 150ms;
+  transition: var(--motion-color-150ms);
 }
 
 .kpi-icon--empty {

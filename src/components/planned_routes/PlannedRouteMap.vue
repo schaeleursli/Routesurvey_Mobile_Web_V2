@@ -54,7 +54,7 @@
                 </l-marker> -->
 
                 <!-- Route Path -->
-                <l-polyline v-if="routePath.length > 1" :lat-lngs="routePath" :color="'#333B56'" :weight="6"
+                <l-polyline v-if="routePath.length > 1" :lat-lngs="routePath" :color="paint.routeNavy" :weight="6"
                     @click="onRouteClick" />
             </l-map>
 
@@ -176,6 +176,7 @@
 </template>
 
 <script setup>
+import { paint } from '@/design-system/paint';
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { LMap, LTileLayer, LMarker, LPolyline, LIcon } from '@vue-leaflet/vue-leaflet';
@@ -1276,9 +1277,9 @@ const getAddressFromCoordinates = async (lat, lng) => {
     width: 100%;
     height: 100%;
     position: relative;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a4);
     border: 1px solid var(--bs-border-color);
 }
 
@@ -1307,16 +1308,16 @@ const getAddressFromCoordinates = async (lat, lng) => {
 .custom-icon {
     width: 24px;
     height: 24px;
-    border-radius: 50% 50% 50% 0;
+    border-radius: var(--radius-50pct) var(--radius-50pct) var(--radius-50pct) 0;
     transform: rotate(-45deg);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 12px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
-    border: 2px solid #fff;
+    color: var(--palette-white);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-xs);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
+    border: 2px solid var(--palette-white);
 
     /* Remove margin positioning since icon-anchor handles it */
 }
@@ -1325,16 +1326,16 @@ const getAddressFromCoordinates = async (lat, lng) => {
     background: var(--success);
     width: 32px;
     height: 32px;
-    font-size: 16px;
-    font-weight: 900;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-900);
 }
 
 .end-icon {
     background: var(--error);
     width: 32px;
     height: 32px;
-    font-size: 16px;
-    font-weight: 900;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-900);
 }
 
 .waypoint-icon {
@@ -1343,19 +1344,19 @@ const getAddressFromCoordinates = async (lat, lng) => {
 
 .waypoint-icon.selected {
     background: var(--warning);
-    border: 3px solid #fff;
-    box-shadow: 0 0 0 2px var(--warning), 0 2px 8px rgb(0 0 0 / 30%);
+    border: 3px solid var(--palette-white);
+    box-shadow: var(--shadow-segment-selected);
 }
 
 .route-marker-icon {
-    background: #6c757d;
+    background: var(--palette-slate-543);
 
     /* A different color for route markers */
 }
 
 .custom-icon i {
-    color: white;
-    font-size: 12px;
+    color: var(--palette-white);
+    font-size: var(--font-size-xs);
     transform: rotate(45deg);
     position: relative;
     z-index: 1;
@@ -1366,12 +1367,21 @@ const getAddressFromCoordinates = async (lat, lng) => {
     animation: pulse 1.5s ease-in-out infinite;
 }
 
+.loading-spinner {
+    border: 3px solid var(--palette-gray-47);
+    border-top: 3px solid var(--palette-sky-469);
+    border-radius: var(--radius-50pct);
+    width: 15px;
+    height: 15px;
+    animation: spin 1s linear infinite;
+}
+
 .custom-icon.loading .loading-spinner {
     width: 12px;
     height: 12px;
-    border: 2px solid rgb(255 255 255 / 30%);
-    border-top: 2px solid white;
-    border-radius: 50%;
+    border: 2px solid var(--palette-white-a30);
+    border-top: 2px solid var(--palette-white);
+    border-radius: var(--radius-50pct);
     animation: spin 1s linear infinite;
     transform: rotate(45deg);
 }
@@ -1380,8 +1390,8 @@ const getAddressFromCoordinates = async (lat, lng) => {
 .end-icon.loading .loading-spinner {
     width: 16px;
     height: 16px;
-    border: 3px solid rgb(255 255 255 / 30%);
-    border-top: 3px solid white;
+    border: 3px solid var(--palette-white-a30);
+    border-top: 3px solid var(--palette-white);
 }
 
 @keyframes pulse {
@@ -1406,44 +1416,44 @@ const getAddressFromCoordinates = async (lat, lng) => {
 }
 
 .marker-label {
-    color: white;
-    font-size: 16px;
-    font-weight: 900;
+    color: var(--palette-white);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-900);
     transform: rotate(45deg);
     position: relative;
     z-index: 1;
-    text-shadow: 1px 1px 2px rgb(0 0 0 / 50%);
+    text-shadow: 1px 1px 2px var(--palette-black-a50);
 }
 
 .map-style-controls {
     position: absolute;
     top: 10px;
     right: 10px;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     gap: 5px;
 }
 
 .style-btn {
-    background: rgb(255 255 255 / 90%);
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 5px 10px;
-    font-size: 12px;
+    background: var(--palette-white-a90);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-4px);
+    padding: var(--spacing-5px) var(--spacing-10px);
+    font-size: var(--font-size-xs);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
 .style-btn:hover {
-    background: rgb(255 255 255 / 100%);
+    background: var(--palette-white);
 }
 
 .style-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
@@ -1451,105 +1461,105 @@ const getAddressFromCoordinates = async (lat, lng) => {
     position: absolute;
     top: 10px;
     left: 10px;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
 
 .control-btn {
-    background: rgb(255 255 255 / 90%);
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    background: var(--palette-white-a90);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-4px);
     width: 32px;
     height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
 .control-btn:hover {
-    background: rgb(255 255 255 / 100%);
+    background: var(--palette-white);
 }
 
 .route-actions {
     position: absolute;
     bottom: 10px;
     left: 10px;
-    z-index: 1000;
+    z-index: var(--layer-1000);
     display: flex;
     gap: 5px;
     flex-wrap: wrap;
 }
 
 .action-btn {
-    background: rgb(255 255 255 / 90%);
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    padding: 5px 10px;
-    font-size: 12px;
+    background: var(--palette-white-a90);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-4px);
+    padding: var(--spacing-5px) var(--spacing-10px);
+    font-size: var(--font-size-xs);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 4px;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
     white-space: nowrap;
 }
 
 .action-btn:hover {
-    background: rgb(255 255 255 / 100%);
+    background: var(--palette-white);
 }
 
 .calculate-route-btn {
-    background: rgb(40 167 69 / 90%);
-    color: white;
+    background: var(--palette-emerald-594-a90);
+    color: var(--palette-white);
     border-color: var(--success);
 }
 
 .calculate-route-btn:hover {
-    background: rgb(40 167 69 / 100%);
+    background: var(--palette-emerald-594);
 }
 
 .add-waypoint-btn {
-    background: rgb(0 123 255 / 90%);
-    color: white;
+    background: var(--palette-blue-500-a90);
+    color: var(--palette-white);
     border-color: var(--accent);
 }
 
 .add-waypoint-btn:hover {
-    background: rgb(0 123 255 / 100%);
+    background: var(--palette-blue-500);
 }
 
 .clear-waypoints-btn {
-    background: rgb(255 193 7 / 90%);
-    color: white;
+    background: var(--palette-amber-486-a90);
+    color: var(--palette-white);
     border-color: var(--warning);
 }
 
 .clear-waypoints-btn:hover {
-    background: rgb(255 193 7 / 100%);
+    background: var(--palette-amber-486);
 }
 
 .clear-route-markers-btn {
-    background: rgb(108 117 125 / 90%);
-    color: white;
-    border-color: #6c757d;
+    background: var(--palette-slate-543-a90);
+    color: var(--palette-white);
+    border-color: var(--palette-slate-543);
 }
 
 .clear-route-markers-btn:hover {
-    background: rgb(108 117 125 / 100%);
+    background: var(--palette-slate-543);
 }
 
 .clear-route-btn {
-    background: rgb(220 53 69 / 90%);
-    color: white;
+    background: var(--palette-red-465-s70-a90);
+    color: var(--palette-white);
     border-color: var(--error);
 }
 
 .clear-route-btn:hover {
-    background: rgb(220 53 69 / 100%);
+    background: var(--palette-red-465-s70);
 }
 
 .route-info {
@@ -1558,14 +1568,14 @@ const getAddressFromCoordinates = async (lat, lng) => {
     right: 10px;
 
     /* transform: translateX(-50%); */
-    z-index: 1000;
-    background: rgb(255 255 255 / 95%);
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 10px;
+    z-index: var(--layer-1000);
+    background: var(--palette-white-a95);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-10px);
     display: flex;
     gap: 20px;
-    font-size: 12px;
+    font-size: var(--font-size-xs);
 }
 
 .info-item {
@@ -1576,24 +1586,15 @@ const getAddressFromCoordinates = async (lat, lng) => {
 }
 
 .info-item strong {
-    color: #666;
+    color: var(--palette-gray-600);
 }
 
 .loading-route {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #666;
-    font-size: 12px;
-}
-
-.loading-spinner {
-    border: 3px solid #f3f3f3;
-    border-top: 3px solid #3498db;
-    border-radius: 50%;
-    width: 15px;
-    height: 15px;
-    animation: spin 1s linear infinite;
+    color: var(--palette-gray-600);
+    font-size: var(--font-size-xs);
 }
 
 @keyframes spin {
@@ -1611,16 +1612,16 @@ const getAddressFromCoordinates = async (lat, lng) => {
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
-    background: rgb(0 0 0 / 70%);
-    color: white;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 12px;
+    z-index: var(--layer-1000);
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
+    padding: var(--spacing-5px) var(--spacing-10px);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 5px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
 }
 
 .location-search {
@@ -1628,43 +1629,43 @@ const getAddressFromCoordinates = async (lat, lng) => {
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
+    z-index: var(--layer-1000);
     width: 300px;
     max-width: calc(100% - 20px);
 }
 
 .search-container {
     display: flex;
-    background: rgb(255 255 255 / 95%);
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    background: var(--palette-white-a95);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-md);
     overflow: hidden;
 }
 
 .search-input {
     flex: 1;
-    padding: 8px 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
     border: none;
     outline: none;
-    font-size: 14px;
+    font-size: var(--font-size-base);
     background: transparent;
 }
 
 .search-btn {
     background: var(--accent);
-    color: white;
+    color: var(--palette-white);
     border: none;
-    padding: 8px 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: var(--motion-background-200ms);
 }
 
 .search-btn:hover {
-    background: #0056b3;
+    background: var(--palette-blue-649);
 }
 
 .search-btn:disabled {
-    background: #ccc;
+    background: var(--palette-gray-200);
     cursor: not-allowed;
 }
 
@@ -1673,24 +1674,24 @@ const getAddressFromCoordinates = async (lat, lng) => {
     top: 100%;
     left: 0;
     right: 0;
-    background: white;
-    border: 1px solid #ccc;
+    background: var(--palette-white);
+    border: 1px solid var(--palette-gray-200);
     border-top: none;
-    border-radius: 0 0 8px 8px;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
     max-height: 200px;
     overflow-y: auto;
-    z-index: 1001;
+    z-index: var(--layer-1001);
 }
 
 .search-result-item {
-    padding: 8px 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
     cursor: pointer;
-    border-bottom: 1px solid #eee;
-    transition: background 0.2s;
+    border-bottom: 1px solid var(--palette-gray-67);
+    transition: var(--motion-background-200ms);
 }
 
 .search-result-item:hover {
-    background: #f8f9fa;
+    background: var(--palette-slate-24);
 }
 
 .search-result-item:last-child {
@@ -1698,43 +1699,43 @@ const getAddressFromCoordinates = async (lat, lng) => {
 }
 
 .result-name {
-    font-weight: 500;
-    font-size: 14px;
-    margin-bottom: 2px;
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-2px);
 }
 
 .result-type {
-    font-size: 12px;
-    color: #666;
+    font-size: var(--font-size-xs);
+    color: var(--palette-gray-600);
 }
 
 .context-menu {
     position: absolute;
-    background: #fff;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
-    z-index: 10000;
+    background: var(--palette-white);
+    border: 1px solid var(--palette-gray-200);
+    border-radius: var(--radius-4px);
+    box-shadow: var(--shadow-offset-0-2-8) var(--palette-black-a15);
+    z-index: var(--layer-10000);
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 4px 0;
+    padding: var(--spacing-2xs) 0;
     min-width: 120px;
 }
 
 .context-menu-item {
-    padding: 8px 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
-    color: #333;
-    transition: background 0.2s;
+    font-size: var(--font-size-base);
+    color: var(--palette-gray-800);
+    transition: var(--motion-background-200ms);
 }
 
 .context-menu-item:hover {
-    background: #f0f0f0;
+    background: var(--palette-gray-59);
 }
 
 .selection-indicator {
@@ -1742,25 +1743,25 @@ const getAddressFromCoordinates = async (lat, lng) => {
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000;
-    background: rgb(0 0 0 / 70%);
-    color: white;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 12px;
+    z-index: var(--layer-1000);
+    background: var(--palette-black-a70);
+    color: var(--palette-white);
+    padding: var(--spacing-5px) var(--spacing-10px);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
     display: flex;
     align-items: center;
     gap: 5px;
-    box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
+    box-shadow: var(--shadow-offset-0-2-4) var(--palette-black-a30);
 }
 
 .delete-btn {
     background: none;
     border: none;
-    color: white;
+    color: var(--palette-white);
     cursor: pointer;
     padding: 0;
-    font-size: 16px;
+    font-size: var(--font-size-lg);
 }
 
 .delete-btn:hover {
@@ -1771,7 +1772,7 @@ const getAddressFromCoordinates = async (lat, lng) => {
     .route-info {
         flex-direction: column;
         gap: 5px;
-        font-size: 11px;
+        font-size: var(--font-size-11px);
     }
 
     .route-actions {
@@ -1779,8 +1780,8 @@ const getAddressFromCoordinates = async (lat, lng) => {
     }
 
     .action-btn {
-        font-size: 11px;
-        padding: 4px 8px;
+        font-size: var(--font-size-11px);
+        padding: var(--spacing-2xs) var(--spacing-xs);
     }
 }
 </style>
