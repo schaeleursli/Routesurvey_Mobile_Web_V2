@@ -139,19 +139,18 @@ describe('usePlannedRoutes', () => {
         });
     });
 
-    describe('Mock Data Fallback', () => {
+    describe('Empty backend response', () => {
         // Since the variable is constant in the file, we test the behavior that exists.
         // The file defaults `USE_MOCK_DATA = true`.
 
-        it('uses mock data if backend returns empty list (and USE_MOCK_DATA is true)', async () => {
+        it('keeps the list empty instead of inserting fictional routes', async () => {
             const { fetchPlannedRoutes, plannedRoutes } = usePlannedRoutes();
 
             MockController.getCurrentUserPlannedRoutes.mockResolvedValue([]);
 
             await fetchPlannedRoutes();
 
-            expect(plannedRoutes.value.length).toBeGreaterThan(0);
-            expect(plannedRoutes.value[0]).toHaveProperty('SurveyName');
+            expect(plannedRoutes.value).toEqual([]);
         });
     });
 });

@@ -51,7 +51,7 @@ if (IS_MOCK_MODE) {
  * Extended test with global fixtures and error tracking
  */
 export const test = base.extend<PermitsTestContext>({
-    mode: async (_unused, use) => {
+    mode: async ({}, use) => {
         await use(IS_MOCK_MODE ? 'mock' : 'real');
     },
 
@@ -82,17 +82,17 @@ export const test = base.extend<PermitsTestContext>({
         }
     },
 
-    consoleLogs: async (_unused, use) => {
+    consoleLogs: async ({}, use) => {
         const logs: string[] = [];
         await use(logs);
     },
 
-    consoleErrors: async (_unused, use) => {
+    consoleErrors: async ({}, use) => {
         const errors: string[] = [];
         await use(errors);
     },
 
-    networkFailures: async (_unused, use) => {
+    networkFailures: async ({}, use) => {
         const failures: string[] = [];
         await use(failures);
     },

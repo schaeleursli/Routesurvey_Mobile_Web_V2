@@ -1,3 +1,4 @@
+import { PhCpu, PhPencil, PhCalculator } from '@phosphor-icons/vue';
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import FieldSourceChip from '@/components/permits/FieldSourceChip.vue';
@@ -126,7 +127,7 @@ describe('FieldSourceChip', () => {
                 }
             });
 
-            expect(wrapper.find('.bi-cpu').exists()).toBe(true);
+            expect(wrapper.findComponent(PhCpu).exists()).toBe(true);
         });
 
         it('should show pencil icon for MANUAL', () => {
@@ -136,7 +137,7 @@ describe('FieldSourceChip', () => {
                 }
             });
 
-            expect(wrapper.find('.bi-pencil').exists()).toBe(true);
+            expect(wrapper.findComponent(PhPencil).exists()).toBe(true);
         });
 
         it('should show calculator icon for CALCULATED', () => {
@@ -146,7 +147,7 @@ describe('FieldSourceChip', () => {
                 }
             });
 
-            expect(wrapper.find('.bi-calculator').exists()).toBe(true);
+            expect(wrapper.findComponent(PhCalculator).exists()).toBe(true);
         });
     });
 

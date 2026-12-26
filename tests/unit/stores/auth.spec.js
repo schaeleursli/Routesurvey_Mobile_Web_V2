@@ -137,28 +137,25 @@ describe('AuthStore', () => {
             expect(store.user).toEqual(mockUser);
         });
 
-        it('handle mock profile fetch', async () => {
+        it('does not treat a stale mock cookie as proof of identity', async () => {
+            Cookies.get.mockImplementation(key => key === 'is_mock' ? 'true' : null);
+            auth_controller.getCurrentUserData.mockResolvedValue({ result: false });
             const store = useAuthStore();
-            Cookies.get.mockImplementation((key) => key === 'is_mock' ? 'true' : null);
-
-            const result = await store.fetchUserProfile();
-
-            expect(result.success).toBe(true);
-            expect(store.user.email).toContain('mock');
+            expect((await store.fetchUserProfile()).success).toBe(false);
+            expect(store.user).toBeNull();
         });
     });
 
-    describe('Mock Login', () => {
-        it('mockLogin sets mock state', async () => {
-            const store = useAuthStore();
-
-            const result = await store.mockLogin();
-
-            expect(result.success).toBe(true);
-            expect(store.isAuthenticated).toBe(true);
-            expect(store.user.firstName).toBe('Mock');
-            expect(Cookies.set).toHaveBeenCalledWith('is_mock', 'true', expect.any(Object));
-        });
+    it('loads the authenticated profile after login', async () => {
+        const store = useAuthStore();
+        const user = { id: 2, firstName: 'Operator' };
+        auth_controller.loginWithCredentials.mockResolvedValue({ result: true });
+        auth_controller.getCurrentUserData.mockResolvedValue({ result: true, data: user });
+        Cookies.get.mockImplementation(key => key === 'l_t' ? 'session' : null);
+        expect((await store.login('operator@example.test', 'test')).success).toBe(true);
+        expect(store.user).toEqual(user);
+        expect(store.token).toBe('session');
+        expect(store.isAuthenticated).toBe(true);
     });
 
     describe('Update Info', () => {
@@ -200,15 +197,12 @@ describe('AuthStore', () => {
             expect(store.user.onboarding_completed_at).toBeNull();
         });
 
-        it('completeOnboarding works with mock mode', async () => {
+        it('does not bypass onboarding when a stale mock cookie exists', async () => {
+            Cookies.get.mockImplementation(key => key === 'is_mock' ? 'true' : null);
+            auth_controller.completeOnboarding.mockResolvedValue({ result: false, message: 'Denied' });
             const store = useAuthStore();
-            Cookies.get.mockImplementation((key) => key === 'is_mock' ? 'true' : null);
-            store.user = { userId: 999, onboarding_completed_at: null };
-
-            const result = await store.completeOnboarding({});
-
-            expect(result.success).toBe(true);
-            expect(store.user.onboarding_completed_at).not.toBeNull();
+            expect(await store.completeOnboarding({})).toEqual({ success: false, message: 'Denied' });
+            expect(auth_controller.completeOnboarding).toHaveBeenCalledWith({});
         });
     });
 

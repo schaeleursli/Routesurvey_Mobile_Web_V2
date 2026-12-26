@@ -15,20 +15,15 @@ describe('Planning Store - Backend Integration', () => {
         setActivePinia(createPinia());
         vi.clearAllMocks();
 
-        // Mock localStorage
-        global.localStorage = {
-            getItem: vi.fn(),
-            setItem: vi.fn(),
-            removeItem: vi.fn(),
-            clear: vi.fn(),
-        };
+        localStorage.clear();
     });
 
     it('savePlan formats payload and calls controller', async () => {
         const store = usePlanningStore();
 
         // Setup state
-        store.loadMockData(); // Pre-fill with known mock data
+        store.project.clientName = 'MegaCorp Engineering';
+        store.cargo.weight_kg = 68000;
 
         // Mock success response
         PlannedRoutesController.addPlannedRoute.mockResolvedValue({
