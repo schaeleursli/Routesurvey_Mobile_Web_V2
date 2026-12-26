@@ -93,30 +93,7 @@
 
 <script setup lang="ts">
 // Overlay types (matching mobile app overlay format)
-interface Overlay {
-  type: 'arrow' | 'line' | 'rect' | 'circle' | 'text' | 'path';
-  color?: string;
-  strokeWidth?: number;
-  // Arrow/Line
-  x1?: number;
-  y1?: number;
-  x2?: number;
-  y2?: number;
-  // Rect
-  x?: number;
-  y?: number;
-  width?: number;
-  height?: number;
-  // Circle
-  cx?: number;
-  cy?: number;
-  r?: number;
-  // Text
-  text?: string;
-  fontSize?: number;
-  // Path
-  d?: string;
-}
+import type { Overlay } from '@/lib/surveyCore';
 
 defineProps<{
   overlays: Overlay[];

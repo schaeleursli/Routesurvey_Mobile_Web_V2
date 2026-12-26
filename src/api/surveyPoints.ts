@@ -5,7 +5,7 @@
  */
 
 import axios from 'axios';
-import type { SurveyPoint } from '@routesurvey/survey-core';
+import type { SurveyPoint } from '@/lib/surveyCore';
 
 // Base API URL - adjust based on environment
 const API_BASE = import.meta.env.VITE_API_URL || '/api';

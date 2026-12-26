@@ -268,7 +268,7 @@ import {
     PhMapPin, 
     PhPath,
     PhCalendarBlank,
-    PhSignpostSplit
+    PhSignpost
 } from "@phosphor-icons/vue";
 import { useAuthStore } from '@/stores/auth';
 
@@ -908,7 +908,7 @@ onMounted(async () => {
              description: routeUtils.getShortAddress(route.start) || t('unknown'),
              action: () => viewRoute(route.id)
         }));
-    }, PhSignpostSplit);
+    }, PhSignpost);
 });
 
 onUnmounted(() => {

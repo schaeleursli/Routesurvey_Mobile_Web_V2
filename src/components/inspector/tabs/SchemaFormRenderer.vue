@@ -83,7 +83,7 @@ watch(
   { immediate: true }
 );
 
-function getDimensionValue(key: string): number | string | null {
+function getDimensionValue(key: string): number | string | boolean | null {
   const dims = store.selectedPoint?.dimensions || {};
   return dims[key] ?? null;
 }

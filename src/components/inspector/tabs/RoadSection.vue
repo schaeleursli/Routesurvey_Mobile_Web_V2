@@ -110,7 +110,7 @@ import { ref, computed } from 'vue';
 import { PhArrowsClockwise } from '@phosphor-icons/vue';
 import { useSurveyReviewStore } from '@/stores/surveyReviewStore';
 import { roadIdentityService, computeRoadDisplay } from '@/services/roadIdentityService';
-import type { RoadIdentity } from '@routesurvey/survey-core';
+import type { RoadIdentity } from '@/lib/surveyCore';
 
 const store = useSurveyReviewStore();
 

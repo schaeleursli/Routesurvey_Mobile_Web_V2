@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { SurveyPoint, Kpis } from '@routesurvey/survey-core';
+import type { SurveyPoint, Kpis } from '@/lib/surveyCore';
 import TypeIcon from '@/components/shared/TypeIcon.vue';
 import KpiIcons from '@/components/shared/KpiIcons.vue';
 

@@ -66,7 +66,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import type { SchemaField } from '@routesurvey/survey-core';
+import type { SchemaField } from '@/lib/surveyCore';
 
 const props = defineProps<{
   field: SchemaField;

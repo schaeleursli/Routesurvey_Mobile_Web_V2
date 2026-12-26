@@ -14,8 +14,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import globPkg from 'glob';
-const { glob } = globPkg;
+import { glob } from 'glob';
 
 const PATTERNS = {
     hexColor: {
@@ -86,15 +85,9 @@ const EXCLUDED_PATTERNS = [
 async function auditDesignSystem() {
     console.log('🔍 Starting Design System Audit...\n');
 
-    // Find all Vue and CSS files using callback API
-    const files = await new Promise((resolve, reject) => {
-        glob('src/**/*.{vue,css}', {
-            ignore: EXCLUDED_PATTERNS,
-            absolute: true
-        }, (err, matches) => {
-            if (err) reject(err);
-            else resolve(matches);
-        });
+    const files = await glob('src/**/*.{vue,css}', {
+        ignore: EXCLUDED_PATTERNS,
+        absolute: true
     });
 
     console.log(`📁 Scanning ${files.length} files...\n`);

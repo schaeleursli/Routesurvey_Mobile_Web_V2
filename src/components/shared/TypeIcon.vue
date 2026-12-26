@@ -3,7 +3,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, type Component } from 'vue';
 import {
   PhNavigationArrow,
   PhBridge,
@@ -31,7 +31,7 @@ const props = withDefaults(
   }
 );
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, Component> = {
   // Road types
   road: PhNavigationArrow,
   intersection: PhCrosshair,

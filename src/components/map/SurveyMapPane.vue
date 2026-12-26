@@ -4,7 +4,7 @@
     <RouteMapViewer
       ref="mapRef"
       :route-points="mapPoints"
-      :selected-marker="selectedMarker"
+      :selected-marker="selectedMarker ?? undefined"
       :map-center="mapCenter"
       :zoom="zoom"
       :edit-mode="false"
@@ -42,8 +42,9 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
 // Polyfill for legacy dependence
-if (!window.L) {
-  window.L = L;
+const leafletWindow = window as Window & { L?: typeof L };
+if (!leafletWindow.L) {
+  leafletWindow.L = L;
 }
 
 const props = defineProps<{

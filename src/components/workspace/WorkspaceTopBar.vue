@@ -196,11 +196,11 @@ function clearSearch() {
 }
 
 function handleCategoryChange() {
-  store.setFilter('category', categoryFilter.value as any);
+  store.setFilter('category', categoryFilter.value);
 }
 
 function handleTypeChange() {
-  store.setFilter('type', typeFilter.value as any);
+  store.setFilter('type', typeFilter.value);
 }
 
 // Watch for external filter changes

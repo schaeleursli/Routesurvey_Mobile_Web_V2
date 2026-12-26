@@ -70,14 +70,14 @@
                 <div class="map-header">
                     <h5>Swept Path Envelope</h5>
                     <button class="btn-toggle" @click="toggleMapView">
-                        <PhMap :size="14" />
+                        <PhMapTrifold :size="14" />
                         {{ mapExpanded ? 'Collapse' : 'Expand' }} Map
                     </button>
                 </div>
 
                 <div v-if="selectedSegment" class="map-container" :class="{ expanded: mapExpanded }">
                     <div class="map-placeholder">
-                        <PhMap :size="14" />
+                        <PhMapTrifold :size="14" />
                         <p>Map Overlay: {{ selectedSegment.segmentName }}</p>
                         <div class="envelope-legend">
                             <div class="legend-item">
@@ -102,7 +102,7 @@
 
 <script setup>
 import { ref, computed } from 'vue';
-import { PhWarning, PhInfo, PhMapPin, PhWarningCircle, PhCpu, PhShieldCheck, PhMap } from '@phosphor-icons/vue';
+import { PhWarning, PhInfo, PhMapPin, PhWarningCircle, PhCpu, PhShieldCheck, PhMapTrifold } from '@phosphor-icons/vue';
 import { formatDimension } from '@/utils/imperialUnits';
 
 const props = defineProps({

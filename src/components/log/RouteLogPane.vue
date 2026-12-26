@@ -64,12 +64,12 @@ const store = useSurveyReviewStore();
 const ROW_HEIGHT = 48;
 const scrollContainer = ref<HTMLElement | null>(null);
 
-const virtualizer = useVirtualizer({
-  count: computed(() => store.visiblePoints.length),
+const virtualizer = useVirtualizer(computed(() => ({
+  count: store.visiblePoints.length,
   getScrollElement: () => scrollContainer.value,
   estimateSize: () => ROW_HEIGHT,
   overscan: 5,
-});
+})));
 
 const virtualRows = computed(() => virtualizer.value.getVirtualItems());
 const totalHeight = computed(() => virtualizer.value.getTotalSize());

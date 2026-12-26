@@ -2,7 +2,7 @@
  * Survey Review Store (TypeScript)
  *
  * Pinia store for the Survey Review workspace.
- * Uses @routesurvey/survey-core for schema utilities and KPI computation.
+ * Uses @/lib/surveyCore for schema utilities and KPI computation.
  */
 
 import { defineStore } from 'pinia';
@@ -15,7 +15,7 @@ import {
     computeKpis,
     getVisibleDimensionFields,
     getSubtypes,
-} from '@routesurvey/survey-core';
+} from '@/lib/surveyCore';
 
 // KPI status constants (matching survey-core types)
 const KPI_EMPTY = 'empty';

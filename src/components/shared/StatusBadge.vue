@@ -6,7 +6,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, type Component } from 'vue';
 import {
   PhPencilSimple,
   PhCamera,
@@ -23,7 +23,7 @@ const props = withDefaults(
   }
 );
 
-const statusConfig: Record<string, { label: string; icon: any }> = {
+const statusConfig: Record<string, { label: string; icon: Component }> = {
   draft: { label: 'Draft', icon: PhPencilSimple },
   surveyed: { label: 'Surveyed', icon: PhCamera },
   reviewed: { label: 'Reviewed', icon: PhCheckCircle },

@@ -1,85 +1,115 @@
-/**
- * RouteSurvey Custom Icons Token File
- * Domain-specific SVG icons for surveying entities
- * 
- * Mirrors mobile_v2/lib/design_system/tokens/rs_icons.dart
- */
-
-const BASE_V1 = '/assets/icons/routesurvey/v1';
+// Bundle SVG URLs so survey markers also work outside the mobile workspace.
+import iconArrowBendUpLeft from '@phosphor-icons/core/regular/arrow-bend-up-left.svg?url';
+import iconArrowBendUpRight from '@phosphor-icons/core/regular/arrow-bend-up-right.svg?url';
+import iconArrowLineUp from '@phosphor-icons/core/regular/arrow-line-up.svg?url';
+import iconArrowUp from '@phosphor-icons/core/regular/arrow-up.svg?url';
+import iconArrowsClockwise from '@phosphor-icons/core/regular/arrows-clockwise.svg?url';
+import iconArrowsInLineHorizontal from '@phosphor-icons/core/regular/arrows-in-line-horizontal.svg?url';
+import iconBarricade from '@phosphor-icons/core/regular/barricade.svg?url';
+import iconBridge from '@phosphor-icons/core/regular/bridge.svg?url';
+import iconBroadcast from '@phosphor-icons/core/regular/broadcast.svg?url';
+import iconCar from '@phosphor-icons/core/regular/car.svg?url';
+import iconDotsThree from '@phosphor-icons/core/regular/dots-three.svg?url';
+import iconEye from '@phosphor-icons/core/regular/eye.svg?url';
+import iconFactory from '@phosphor-icons/core/regular/factory.svg?url';
+import iconFlag from '@phosphor-icons/core/regular/flag.svg?url';
+import iconGarage from '@phosphor-icons/core/regular/garage.svg?url';
+import iconGasPump from '@phosphor-icons/core/regular/gas-pump.svg?url';
+import iconGate from '@phosphor-icons/core/regular/door.svg?url';
+import iconGitBranch from '@phosphor-icons/core/regular/git-branch.svg?url';
+import iconGitFork from '@phosphor-icons/core/regular/git-fork.svg?url';
+import iconHouse from '@phosphor-icons/core/regular/house.svg?url';
+import iconInfo from '@phosphor-icons/core/regular/info.svg?url';
+import iconIntersection from '@phosphor-icons/core/regular/intersection.svg?url';
+import iconLightning from '@phosphor-icons/core/regular/lightning.svg?url';
+import iconMapPin from '@phosphor-icons/core/regular/map-pin.svg?url';
+import iconMountains from '@phosphor-icons/core/regular/mountains.svg?url';
+import iconPath from '@phosphor-icons/core/regular/path.svg?url';
+import iconPlus from '@phosphor-icons/core/regular/plus.svg?url';
+import iconQuestion from '@phosphor-icons/core/regular/question.svg?url';
+import iconRoadHorizon from '@phosphor-icons/core/regular/road-horizon.svg?url';
+import iconSignpost from '@phosphor-icons/core/regular/signpost.svg?url';
+import iconTicket from '@phosphor-icons/core/regular/ticket.svg?url';
+import iconTrafficSignal from '@phosphor-icons/core/regular/traffic-signal.svg?url';
+import iconTrain from '@phosphor-icons/core/regular/train.svg?url';
+import iconTrainTrack from '@phosphor-icons/core/regular/train-regional.svg?url';
+import iconTree from '@phosphor-icons/core/regular/tree.svg?url';
+import iconWarning from '@phosphor-icons/core/regular/warning.svg?url';
+import iconWaves from '@phosphor-icons/core/regular/waves.svg?url';
 
 export const RsIcons = {
     // State / Types
-    obstruction: `${BASE_V1}/state/obstruction.svg`,
-    observation: `${BASE_V1}/state/observation.svg`,
-    information: `${BASE_V1}/state/information.svg`,
+    obstruction: iconBarricade,
+    observation: iconEye,
+    information: iconInfo,
 
     // Main Categories
-    road: `${BASE_V1}/main/road.svg`,
-    bridge: `${BASE_V1}/main/bridge.svg`,
-    powerLine: `${BASE_V1}/main/power_line.svg`,
-    railCrossing: `${BASE_V1}/main/rail_crossing.svg`,
-    intersection: `${BASE_V1}/main/intersection.svg`,
-    overhead: `${BASE_V1}/main/overhead_obstruction.svg`,
-    other: `${BASE_V1}/main/other.svg`,
+    road: iconRoadHorizon,
+    bridge: iconBridge,
+    powerLine: iconLightning,
+    railCrossing: iconTrain,
+    intersection: iconIntersection,
+    overhead: iconArrowLineUp,
+    other: iconDotsThree,
 
     // Road Subtypes
-    roadStraight: `${BASE_V1}/road/straight.svg`,
-    roadNarrow: `${BASE_V1}/road/narrow.svg`,
-    roadCurvy: `${BASE_V1}/road/curve.svg`,
-    roadLeftTurn: `${BASE_V1}/road/left_turn.svg`,
-    roadRightTurn: `${BASE_V1}/road/right_turn.svg`,
+    roadStraight: iconArrowUp,
+    roadNarrow: iconArrowsInLineHorizontal,
+    roadCurvy: iconPath,
+    roadLeftTurn: iconArrowBendUpLeft,
+    roadRightTurn: iconArrowBendUpRight,
 
     // Bridge Subtypes
-    bridgeConcrete: `${BASE_V1}/bridge/concrete.svg`,
-    bridgeSteel: `${BASE_V1}/bridge/steel.svg`,
-    bridgeRock: `${BASE_V1}/bridge/rock.svg`,
-    bridgeCulvert: `${BASE_V1}/bridge/culvert.svg`,
+    bridgeConcrete: iconBridge,
+    bridgeSteel: iconBridge,
+    bridgeRock: iconMountains,
+    bridgeCulvert: iconWaves,
 
     // Intersection Subtypes
-    intersectionCross: `${BASE_V1}/intersection/cross.svg`,
-    intersectionTJunction: `${BASE_V1}/intersection/t_junction.svg`,
-    intersectionRoundabout: `${BASE_V1}/intersection/roundabout.svg`,
-    intersectionYJunction: `${BASE_V1}/intersection/y_junction.svg`,
+    intersectionCross: iconPlus,
+    intersectionTJunction: iconGitBranch,
+    intersectionRoundabout: iconArrowsClockwise,
+    intersectionYJunction: iconGitFork,
 
     // Overhead Subtypes
-    overheadTunnel: `${BASE_V1}/overhead/tunnel.svg`,
-    overheadTrees: `${BASE_V1}/overhead/trees_branches.svg`,
-    overheadTrafficLight: `${BASE_V1}/overhead/traffic_light.svg`,
-    overheadSignGantry: `${BASE_V1}/overhead/sign_gantry.svg`,
-    overheadUnknown: `${BASE_V1}/overhead/unknown.svg`,
+    overheadTunnel: iconGarage,
+    overheadTrees: iconTree,
+    overheadTrafficLight: iconTrafficSignal,
+    overheadSignGantry: iconSignpost,
+    overheadUnknown: iconQuestion,
 
     // Powerline Subtypes
-    powerlineCommunication: `${BASE_V1}/powerline/communication.svg`,
-    powerlineResidential: `${BASE_V1}/powerline/residential.svg`,
-    powerlineIndustrial: `${BASE_V1}/powerline/industrial.svg`,
-    powerlineTransmission: `${BASE_V1}/powerline/transmission.svg`,
-    powerlineUnknown: `${BASE_V1}/powerline/unknown.svg`,
+    powerlineCommunication: iconBroadcast,
+    powerlineResidential: iconHouse,
+    powerlineIndustrial: iconFactory,
+    powerlineTransmission: iconLightning,
+    powerlineUnknown: iconQuestion,
 
     // Rail Crossing Subtypes
-    railUncontrolled: `${BASE_V1}/rail/uncontrolled.svg`,
-    railControlled: `${BASE_V1}/rail/controlled.svg`,
-    railGated: `${BASE_V1}/rail/gated.svg`,
-    railSiding: `${BASE_V1}/rail/siding.svg`,
-    railUnknown: `${BASE_V1}/rail/unknown.svg`,
+    railUncontrolled: iconTrain,
+    railControlled: iconTrafficSignal,
+    railGated: iconBarricade,
+    railSiding: iconTrainTrack,
+    railUnknown: iconQuestion,
 
     // Other Subtypes
-    otherGasStation: `${BASE_V1}/other/gas_station.svg`,
-    otherParkingLot: `${BASE_V1}/other/parking_lot.svg`,
-    otherGate: `${BASE_V1}/other/gate.svg`,
-    otherTollStation: `${BASE_V1}/other/toll_station.svg`,
-    otherUnknown: `${BASE_V1}/other/unknown.svg`,
+    otherGasStation: iconGasPump,
+    otherParkingLot: iconCar,
+    otherGate: iconGate,
+    otherTollStation: iconTicket,
+    otherUnknown: iconQuestion,
 
     // Markers
-    markerStart: `${BASE_V1}/markers/start.svg`,
-    markerEnd: `${BASE_V1}/markers/end.svg`,
-    markerObservation: `${BASE_V1}/markers/observation.svg`,
-    markerObstruction: `${BASE_V1}/markers/obstruction.svg`,
+    markerStart: iconMapPin,
+    markerEnd: iconFlag,
+    markerObservation: iconEye,
+    markerObstruction: iconWarning,
 
     // Badges
-    badgeBridgeSteel: `${BASE_V1}/badges/bridge_steel.svg`,
-    badgePowerTransmission: `${BASE_V1}/badges/power_transmission.svg`,
-    badgeRailGated: `${BASE_V1}/badges/rail_gated.svg`,
-    badgeUnknown: `${BASE_V1}/badges/unknown.svg`,
+    badgeBridgeSteel: iconBridge,
+    badgePowerTransmission: iconLightning,
+    badgeRailGated: iconBarricade,
+    badgeUnknown: iconQuestion,
 } as const;
 
 export type RsIconName = keyof typeof RsIcons;

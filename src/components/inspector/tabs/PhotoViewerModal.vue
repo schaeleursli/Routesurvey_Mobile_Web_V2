@@ -65,7 +65,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { PhX, PhCaretLeft, PhCaretRight } from '@phosphor-icons/vue';
 import OverlayRenderer from './OverlayRenderer.vue';
-import type { Photo } from '@routesurvey/survey-core';
+import type { Photo } from '@/lib/surveyCore';
 
 const props = defineProps<{
   photos: Photo[];

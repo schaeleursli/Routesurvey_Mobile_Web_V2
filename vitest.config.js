@@ -7,9 +7,7 @@ export default defineConfig({
     test: {
         globals: true,
         environment: 'jsdom',
-        setupFiles: ['./src/tests/setup.js'], // Will create this if needed, or remove if not. Let's stick to simple first.
-        // Actually, let's keep it simple for now as requested "Minimal".
-        // I won't add setupFiles unless I need them (e.g. for cleanup).
+        setupFiles: ['./src/tests/setup.js'],
         include: ['tests/unit/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}', 'tests/components/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
         coverage: {
             provider: 'v8',
@@ -28,8 +26,6 @@ export default defineConfig({
         },
         alias: {
             '@': path.resolve(__dirname, './src'),
-            '@testing-library/vue': path.resolve(__dirname, '../../node_modules/@testing-library/vue'),
-            '@testing-library/jest-dom': path.resolve(__dirname, '../../node_modules/@testing-library/jest-dom')
         }
     },
     resolve: {

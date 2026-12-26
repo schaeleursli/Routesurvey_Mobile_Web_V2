@@ -45,7 +45,7 @@ import { ref, computed } from 'vue';
 import { PhCamera, PhPencil, PhNote } from '@phosphor-icons/vue';
 import { useSurveyReviewStore } from '@/stores/surveyReviewStore';
 import PhotoViewerModal from './PhotoViewerModal.vue';
-import type { Photo } from '@routesurvey/survey-core';
+import type { Photo } from '@/lib/surveyCore';
 
 const store = useSurveyReviewStore();
 
@@ -72,7 +72,7 @@ function closeViewer() {
 function handleNotesUpdate(photoId: string, notes: string) {
   // Update photo notes in store draft
   const point = store.selectedPoint;
-  if (!point) return;
+  if (!point?.photos) return;
 
   const updatedPhotos = point.photos.map((p) =>
     p.id === photoId ? { ...p, photoNotes: notes } : p

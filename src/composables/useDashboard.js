@@ -297,7 +297,6 @@ export function useDashboard() {
         if (routeResponse && routeResponse.result) {
           routeData = routeResponse.data;
           routeType = "planned";
-        } else {
         }
       }
 

@@ -29,7 +29,7 @@
 
 <script setup>
 import { computed, markRaw } from 'vue';
-import { PhWarning, PhTextCursor, PhPaperclip, PhInfo, PhDotOutline, PhCaretRight } from '@phosphor-icons/vue';
+import { PhWarning, PhCursorText, PhPaperclip, PhInfo, PhDotOutline, PhCaretRight } from '@phosphor-icons/vue';
 
 const props = defineProps({
     rollup: {
@@ -105,7 +105,7 @@ const actions = computed(() => {
 
 const iconMap = {
     'conflict': markRaw(PhWarning),
-    'missing_field': markRaw(PhTextCursor),
+    'missing_field': markRaw(PhCursorText),
     'missing_attachment': markRaw(PhPaperclip),
     'warning': markRaw(PhInfo),
     'default': markRaw(PhDotOutline)

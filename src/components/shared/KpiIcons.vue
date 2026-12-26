@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { PhCamera, PhClipboardText, PhNote } from '@phosphor-icons/vue';
-import type { Kpis, KpiStatus } from '@routesurvey/survey-core';
+import type { Kpis, KpiStatus } from '@/lib/surveyCore';
 
 const props = withDefaults(
   defineProps<{
