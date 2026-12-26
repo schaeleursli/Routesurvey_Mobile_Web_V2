@@ -37,7 +37,7 @@ import KMLImportModal from '@/components/routes/KMLImportModal.vue';
 const showMessage = inject('showMessage');
 const showImportModal = ref(false);
 
-const handleRouteImported = (importedRoute) => {
+const handleRouteImported = () => {
     showMessage({ status: 'success', message: 'Route imported successfully' });
     // Option: Navigate to the route or just stay here.
     // For now, staying here is fine.

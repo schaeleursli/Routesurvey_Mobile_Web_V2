@@ -68,7 +68,6 @@ export const usePlanningStore = defineStore('planning', () => {
         if (validationResult.value.metrics.totalWeight_kg === null) return null;
         const cargoW = cargo.value.weight_kg || 0;
         const trailerW = equipment.value.trailer?.tare_weight_kg || 0;
-        const primeW = equipment.value.primeMover?.tare_weight_kg || 0;
         return cargoW + trailerW; // Trailer Load
     });
     const totalHeight = computed(() => validationResult.value.metrics?.totalHeight_m);

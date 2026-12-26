@@ -66,7 +66,7 @@ export function useUndoRedo() {
   };
 
   // Function to save current state with debouncing
-  const saveState = (state) => {
+  const saveState = () => {
     if (isUndoRedoOperation.value) {
       return; // Don't save during undo/redo operations
     }
@@ -114,7 +114,7 @@ export function useUndoRedo() {
   };
 
   // Function to force save state immediately (for important actions)
-  const forceSaveState = (state) => {
+  const forceSaveState = () => {
     if (isUndoRedoOperation.value) {
       return; // Don't save during undo/redo operations
     }

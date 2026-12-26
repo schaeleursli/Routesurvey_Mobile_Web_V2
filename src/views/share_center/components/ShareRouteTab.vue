@@ -63,7 +63,7 @@
 </template>
 
 <script setup>
-import { computed, ref, onMounted, inject } from 'vue';
+import { inject } from 'vue';
 import RouteUtils from '@/utils/route_utils';
 import { BasePanel, BaseButton } from '@/components/ui';
 import { useAuthStore } from '@/stores/auth';

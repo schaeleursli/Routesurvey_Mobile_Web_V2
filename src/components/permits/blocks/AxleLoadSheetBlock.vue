@@ -63,7 +63,7 @@ const props = defineProps({
     }
 });
 
-const emit = defineEmits(['update']);
+defineEmits(['update']);
 
 // Computed properties
 const hasAxleData = computed(() => {

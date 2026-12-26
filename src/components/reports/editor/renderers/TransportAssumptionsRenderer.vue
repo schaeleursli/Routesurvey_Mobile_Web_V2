@@ -210,7 +210,7 @@ const props = defineProps<{
   config: TransportAssumptionsConfig;
 }>();
 
-const emit = defineEmits(['configure']);
+defineEmits(['configure']);
 
 // SVG scaling for diagrams (pixels per meter)
 const scale = 15;

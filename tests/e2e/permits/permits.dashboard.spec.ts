@@ -1,4 +1,4 @@
-import { test, expect, loginToApp, navigateToPermitsDashboard } from './fixtures/global-fixtures';
+import { test, expect, loginToApp } from './fixtures/global-fixtures';
 
 /**
  * Permits Dashboard E2E Tests
@@ -120,7 +120,7 @@ test.describe('Permits Dashboard', () => {
         }
     });
 
-    test('should handle empty state when no cases exist', async ({ page, projectId, mode }) => {
+    test('should handle empty state when no cases exist', async ({ page, mode }) => {
         // Skip in mock mode (we always have fixtures)
         test.skip(mode === 'mock', 'Not applicable in mock mode');
 

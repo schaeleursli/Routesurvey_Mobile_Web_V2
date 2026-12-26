@@ -584,7 +584,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, inject, nextTick } from 'vue';
+import { ref, onMounted, watch, inject, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useManageTemplates } from '@/composables/templates/useManageTemplates';
@@ -612,7 +612,6 @@ const setGlobalLoading = inject('setGlobalLoading');
 const {
     reportSections,
     reportBlocks,
-    reportTitle,
     selectedBlockId,
     draggedBlockId,
     draggedOverBlockId,
@@ -624,7 +623,6 @@ const {
     reportHeader,
     reportFooter,
     reportLayout,
-    editorsLocked,
     canUndo,
     canRedo,
     initializeReportStructure,
@@ -647,9 +645,7 @@ const {
     resetSectionsToDefault,
     undo,
     redo,
-    flattenBlocks,
-    previewReport,
-    generateHTMLContent,
+    previewReport
 } = useReportBuilder();
 
 // Use template composable
@@ -663,8 +659,7 @@ const {
     addIsDefault,
     onAddTemplate,
     onAddAddTemplateMedia,
-    removeAddTemplateMedia,
-    clearAddTemplateFields,
+    removeAddTemplateMedia
 } = useManageTemplates();
 
 // Local state
@@ -929,7 +924,7 @@ const handleEditLoop = (loopType) => {
 };
 
 const handleLoopDropFromEditor = (data) => {
-    const { event, config, editorElement, blockId } = data;
+    const { config, editorElement } = data;
     const loopType = config?.type || 'point';
     targetEditorElement.value = editorElement;
     loopEditorType.value = loopType;

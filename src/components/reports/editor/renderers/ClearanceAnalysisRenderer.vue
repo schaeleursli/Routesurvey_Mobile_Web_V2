@@ -174,7 +174,7 @@ const props = defineProps<{
   clearances: ClearancePoint[];
 }>();
 
-const emit = defineEmits(['configure']);
+defineEmits(['configure']);
 
 // Effective threshold includes tolerance
 const effectiveThreshold = computed(() => {

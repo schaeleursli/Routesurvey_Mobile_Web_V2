@@ -493,8 +493,7 @@ import { useUndoRedo } from './composables/useUndoRedo.js';
 import { useCursorRadius } from './composables/useCursorRadius.js';
 
 // Import utilities
-import { formatDistance, formatTime } from './utils/calculations.js';
-import { calculateRoute } from './utils/routeCalculations.js';
+import { formatDistance } from './utils/calculations.js';
 
 // Import UI components
 import { BaseConfirmationModal } from '@/components/ui';
@@ -548,14 +547,10 @@ const {
     waypoints,
     routePath,
     routeInfo,
-    routeMarkers,
     loadingStartPoint,
     loadingEndPoint,
     loadingWaypoints,
-    loadingRoute,
-    clearRoute,
-    clearWaypoints,
-    clearRouteMarkers
+    loadingRoute
 } = useRouteState();
 
 // POI state
@@ -595,8 +590,6 @@ const toggleSearchField = () => {
 const {
     waypointMode,
     selectedWaypoint,
-    enableWaypointMode,
-    disableWaypointMode,
     onWaypointClick,
     clearSelection
 } = useWaypointMode();
@@ -617,7 +610,6 @@ const {
     triggerResize,
     zoomIn,
     zoomOut,
-    setCursor,
     cleanupResizeObserver
 } = useMapControls();
 
@@ -638,7 +630,6 @@ const {
     onSegmentLeave,
     clearSegmentSelection,
     snapSegmentToRoute,
-    unsnapSegmentToRoute,
     getSegmentColor,
     getSegmentWeight
 } = useRouteSegments();
@@ -677,7 +668,6 @@ const {
     forceSaveState,
     undo,
     redo,
-    clearHistory,
     setGetCurrentStateFunction,
     isUndoRedoOperation,
     undoStack,
@@ -704,9 +694,6 @@ const hasRoute = computed(() => {
 });
 
 // Computed property to check if route summary should be visible
-const hasRouteSummary = computed(() => {
-    return routeInfo.value || startPoint.value || endPoint.value;
-});
 
 // State for waypoint addition feedback
 const addingWaypoint = ref(false);
@@ -917,7 +904,6 @@ const {
     setStartPoint,
     setEndPoint,
     addWaypoint,
-    calculateFullRoute,
     onStartMarkerDragEnd,
     onEndMarkerDragEnd,
     onWaypointDragEnd,
@@ -960,10 +946,6 @@ const {
 useKeyboardEvents(selectedWaypoint, deleteWaypoint, hideContextMenu, clearSelection, clearSegmentSelection, performUndo, performRedo, () => props.editing);
 
 // Wrapper functions for map interactions
-const onMapClick = (event) => {
-    if (!props.editing) return;
-    onMapClickBase(event);
-};
 
 const onRouteClick = (event) => {
     if (!props.editing) return;
@@ -1087,21 +1069,6 @@ const confirmDeleteWaypoint = () => {
 };
 
 // Wrapper function for clear route with state saving
-const clearRouteWithState = () => {
-    if (!props.editing) return;
-    // Force save state before clearing
-    if (!isUndoRedoOperation.value) {
-        forceSaveState();
-    }
-    clearRoute();
-
-    // After clearing route, restore saved/default center
-    nextTick(() => {
-        if (mapRef.value && mapRef.value.leafletObject) {
-            mapRef.value.leafletObject.setView(mapCenter.value, zoom.value);
-        }
-    });
-};
 
 // Watch for route changes and update segments
 watch([routePath, waypoints, startPoint, endPoint], () => {
@@ -1175,7 +1142,7 @@ const updateMinimap = () => {
                 const centerLng = (minLng + maxLng) / 2;
                 minimap.setView([centerLat, centerLng], newZoom);
             }
-        } catch (error) {
+        } catch {
             // Fallback: center on route with appropriate zoom
             const centerLat = (minLat + maxLat) / 2;
             const centerLng = (minLng + maxLng) / 2;
@@ -1341,15 +1308,6 @@ onUnmounted(() => {
 });
 
 // POI functionality methods
-const togglePoiMode = () => {
-    if (!props.editing) return;
-    poiMode.value = !poiMode.value;
-    if (poiMode.value) {
-        disableWaypointMode();
-        clearSelection();
-        clearSegmentSelection();
-    }
-};
 
 const onPoiClick = (index) => {
     selectedPoi.value = index;

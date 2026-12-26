@@ -445,22 +445,6 @@ const onRouteClick = (event) => {
     });
 };
 
-const enableWaypointMode = () => {
-    waypointMode.value = true;
-    // Change cursor to indicate waypoint mode
-    if (mapRef.value && mapRef.value.leafletObject) {
-        mapRef.value.leafletObject.getContainer().style.cursor = 'crosshair';
-    }
-};
-
-const disableWaypointMode = () => {
-    waypointMode.value = false;
-    // Reset cursor
-    if (mapRef.value && mapRef.value.leafletObject) {
-        mapRef.value.leafletObject.getContainer().style.cursor = 'crosshair';
-    }
-};
-
 const setStartPoint = (lat, lng, addressInfo = null, shouldCenterMap = true) => {
     startPoint.value = {
         lat,
@@ -609,44 +593,6 @@ const calculateRoute = async (shouldCenterMap = true) => {
 };
 
 // Function to generate markers along the route path
-const generateRouteMarkers = () => {
-    if (!routePath.value || routePath.value.length < 2) {
-        routeMarkers.value = [];
-        return;
-    }
-
-    const markers = [];
-    const interval = Math.max(1, Math.floor(routePath.value.length / 10)); // Show ~10 markers along the route
-
-    for (let i = 0; i < routePath.value.length; i += interval) {
-        const point = routePath.value[i];
-        markers.push({
-            lat: point[0],
-            lng: point[1]
-        });
-    }
-
-    // Always include the last point
-    if (routePath.value.length > 0) {
-        const lastPoint = routePath.value[routePath.value.length - 1];
-        const lastMarker = {
-            lat: lastPoint[0],
-            lng: lastPoint[1]
-        };
-
-        // Only add if it's not already included
-        const isLastMarkerDuplicate = markers.some(marker =>
-            Math.abs(marker.lat - lastMarker.lat) < 0.0001 &&
-            Math.abs(marker.lng - lastMarker.lng) < 0.0001
-        );
-
-        if (!isLastMarkerDuplicate) {
-            markers.push(lastMarker);
-        }
-    }
-
-    routeMarkers.value = markers;
-};
 
 // Function to extract waypoints from route joints
 const extractWaypointsFromRoute = async (routeCoordinates) => {
@@ -758,153 +704,7 @@ const calculateDistance = (lat1, lng1, lat2, lng2) => {
     return R * c;
 };
 
-const onRouteMarkerDragEnd = (event, index) => {
-    const { lat, lng } = event.target.getLatLng();
-    routeMarkers.value[index] = { lat, lng };
-    updateModelValue();
-
-    // Update only the route segment affected by this route marker
-    if (startPoint.value && endPoint.value) {
-        updateRouteSegmentForMarker(index);
-    }
-};
-
 // Function to update route segment when a route marker is dragged
-const updateRouteSegmentForMarker = (markerIndex) => {
-    if (!routePath.value || routePath.value.length === 0) return;
-
-    const marker = routeMarkers.value[markerIndex];
-
-    // Find the closest point in the route path to this marker
-    let closestIndex = 0;
-    let minDistance = Infinity;
-
-    for (let i = 0; i < routePath.value.length; i++) {
-        const point = routePath.value[i];
-        const distance = calculateDistance(point[0], point[1], marker.lat, marker.lng);
-        if (distance < minDistance) {
-            minDistance = distance;
-            closestIndex = i;
-        }
-    }
-
-    // Update the route path to go through the dragged marker
-    const newPath = [...routePath.value];
-
-    // Find the position of this route marker in the overall route sequence
-    // Route sequence: Start -> Waypoints -> Route Markers -> End
-    const routeMarkerPosition = waypoints.value.length + markerIndex;
-
-    // Find the previous and next points in the route sequence
-    let prevPoint = null;
-    let nextPoint = null;
-
-    // Find previous point (could be a waypoint or start point)
-    if (routeMarkerPosition > 0) {
-        if (routeMarkerPosition <= waypoints.value.length) {
-            // Previous point is a waypoint
-            prevPoint = waypoints.value[routeMarkerPosition - 1];
-        } else {
-            // Previous point is the last waypoint or start point
-            prevPoint = waypoints.value.length > 0 ? waypoints.value[waypoints.value.length - 1] : startPoint.value;
-        }
-    } else {
-        // First route marker, previous point is start
-        prevPoint = startPoint.value;
-    }
-
-    // Find next point (could be a waypoint, route marker, or end point)
-    if (routeMarkerPosition < waypoints.value.length + routeMarkers.value.length - 1) {
-        const nextIndex = routeMarkerPosition + 1;
-        if (nextIndex < waypoints.value.length) {
-            // Next point is a waypoint
-            nextPoint = waypoints.value[nextIndex];
-        } else {
-            // Next point is a route marker
-            const routeMarkerIndex = nextIndex - waypoints.value.length;
-            nextPoint = routeMarkers.value[routeMarkerIndex];
-        }
-    } else {
-        // Last route marker, next point is end
-        nextPoint = endPoint.value;
-    }
-
-    let segmentStart = 0;
-    let segmentEnd = newPath.length - 1;
-
-    // Find segment start (previous point)
-    if (prevPoint) {
-        for (let i = 0; i < newPath.length; i++) {
-            const distance = calculateDistance(newPath[i][0], newPath[i][1], prevPoint.lat, prevPoint.lng);
-            if (distance < 0.001) {
-                segmentStart = i;
-                break;
-            }
-        }
-    }
-
-    // Find segment end (next point)
-    if (nextPoint) {
-        for (let i = newPath.length - 1; i >= 0; i--) {
-            const distance = calculateDistance(newPath[i][0], newPath[i][1], nextPoint.lat, nextPoint.lng);
-            if (distance < 0.001) {
-                segmentEnd = i;
-                break;
-            }
-        }
-    }
-
-    // Create a new segment that goes through the dragged marker
-    const newSegment = [];
-
-    // Get the start and end points of the segment
-    const segmentStartPoint = newPath[segmentStart];
-    const segmentEndPoint = newPath[segmentEnd];
-
-    // Create a path that goes from start to the dragged marker to end
-    newSegment.push(segmentStartPoint);
-
-    // Add intermediate points to create a smooth path to the dragged marker
-    const steps = 5; // Number of intermediate points
-    for (let i = 1; i <= steps; i++) {
-        const t = i / (steps + 1);
-        const lat = segmentStartPoint[0] + (marker.lat - segmentStartPoint[0]) * t;
-        const lng = segmentStartPoint[1] + (marker.lng - segmentStartPoint[1]) * t;
-        newSegment.push([lat, lng]);
-    }
-
-    // Add the dragged marker
-    newSegment.push([marker.lat, marker.lng]);
-
-    // Add intermediate points to create a smooth path from marker to end
-    for (let i = 1; i <= steps; i++) {
-        const t = i / (steps + 1);
-        const lat = marker.lat + (segmentEndPoint[0] - marker.lat) * t;
-        const lng = marker.lng + (segmentEndPoint[1] - marker.lng) * t;
-        newSegment.push([lat, lng]);
-    }
-
-    newSegment.push(segmentEndPoint);
-
-    // Replace the entire segment in the path
-    newPath.splice(segmentStart, segmentEnd - segmentStart + 1, ...newSegment);
-
-    routePath.value = newPath;
-
-    // Update distance and time
-    if (newPath.length > 1) {
-        const distance = calculateTotalDistance(newPath);
-        const averageSpeed = 50; // km/h
-        const estimatedTime = (distance / 1000) / averageSpeed * 3600;
-
-        routeInfo.value = {
-            distance: distance,
-            duration: estimatedTime
-        };
-    }
-
-    updateModelValue();
-};
 
 const onWaypointDragEnd = (event, index) => {
     const { lat, lng } = event.target.getLatLng();
@@ -1010,7 +810,7 @@ const deleteWaypoint = (index) => {
 };
 
 // Function to update only the route segment around the deleted waypoint
-const updateRouteSegmentAfterDeletion = (deletedIndex, deletedWaypoint) => {
+const updateRouteSegmentAfterDeletion = (deletedIndex) => {
     // Find the positions of the previous and next points in the route path
     let prevPoint = null;
     let nextPoint = null;
@@ -1134,7 +934,6 @@ const updateRouteSegment = (waypointIndex) => {
     if (waypointPositions[waypointIndex] !== undefined) {
         // Update the entire route segment that goes through this waypoint
         const newPath = [...routePath.value];
-        const waypointPos = waypointPositions[waypointIndex];
 
         // Find the previous and next waypoints to determine the segment boundaries
         const prevWaypointIndex = waypointIndex - 1;
@@ -1248,40 +1047,6 @@ const findWaypointPositionsInRoute = () => {
 };
 
 // Function to create a simple route path from points
-const updateRoutePath = () => {
-    const path = [];
-
-    // Add start point
-    if (startPoint.value) {
-        path.push([startPoint.value.lat, startPoint.value.lng]);
-    }
-
-    // Add waypoints in order
-    waypoints.value.forEach(waypoint => {
-        path.push([waypoint.lat, waypoint.lng]);
-    });
-
-    // Add end point
-    if (endPoint.value) {
-        path.push([endPoint.value.lat, endPoint.value.lng]);
-    }
-
-    routePath.value = path;
-
-    // Calculate simple distance and time estimates
-    if (path.length > 1) {
-        const distance = calculateTotalDistance(path);
-        const averageSpeed = 50; // km/h - average urban driving speed
-        const estimatedTime = (distance / 1000) / averageSpeed * 3600; // Convert to seconds
-
-        routeInfo.value = {
-            distance: distance,
-            duration: estimatedTime
-        };
-    }
-
-    updateModelValue();
-};
 
 // Function to calculate total distance of a path
 const calculateTotalDistance = (path) => {
@@ -1294,14 +1059,6 @@ const calculateTotalDistance = (path) => {
     }
 
     return totalDistance * 1000; // Convert to meters
-};
-
-const clearWaypoints = () => {
-    waypoints.value = [];
-    updateModelValue();
-    if (startPoint.value && endPoint.value) {
-        calculateRoute();
-    }
 };
 
 const clearRouteMarkers = () => {

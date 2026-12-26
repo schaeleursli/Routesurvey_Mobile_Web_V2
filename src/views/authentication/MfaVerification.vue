@@ -67,12 +67,11 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { useRouter } from 'vue-router'
 import mfa_controller from '../../controllers/auth/mfa_controller'
 import { getMfaCredentials, clearMfaCredentials } from '../../utils/mfa-utils'
 
 const router = useRouter()
-const route = useRoute()
 
 const isLoading = ref(false)
 const errorMessage = ref('')

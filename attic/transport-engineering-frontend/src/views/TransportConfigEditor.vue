@@ -234,7 +234,7 @@ function saveConfig() {
     const spec = JSON.parse(assemblyJson.value)
     // Would update config here
     console.log('Saving config:', spec)
-  } catch (error) {
+  } catch {
     alert('Invalid JSON')
   }
 }

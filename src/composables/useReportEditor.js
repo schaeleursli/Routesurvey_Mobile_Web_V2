@@ -1088,7 +1088,7 @@ function example() {
       }
       const res = await TemplatesController.getTemplates();
       if (res.result) {
-        const allTemplates = res.data
+        res.data
           .filter(
             (template) =>
               !templates.value.some(

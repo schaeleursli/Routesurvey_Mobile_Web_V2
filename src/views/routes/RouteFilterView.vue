@@ -309,7 +309,6 @@ import RoutesController from '@/controllers/routes/routes_controller';
 import { useI18n } from 'vue-i18n';
 import { useCursorRadius } from '@/components/planned_routes/composables/useCursorRadius.js';
 import BasePanel from '@/components/ui/BasePanel.vue';
-import BaseCard from '@/components/ui/BaseCard.vue';
 import BaseButton from '@/components/ui/BaseButton.vue';
 import ListItem from '@/components/ui/ListItem.vue';
 
@@ -360,10 +359,6 @@ const tileLayerUrl = computed(() => {
 const mapStyleLabel = computed(() => {
     if (mapStyle.value === 'satellite') return 'Satellite';
     return 'OpenStreetMap';
-});
-
-const drawnRoutePolyline = computed(() => {
-    return drawnRoute.value.length > 1 ? drawnRoute.value : [];
 });
 
 const visibleInterpolatedMarkers = computed(() => {
@@ -545,9 +540,6 @@ const {
 });
 
 // Convert degrees to meters (approximate)
-const degreesToMeters = (degrees) => {
-    return Math.round(degrees * 111000); // 1 degree ≈ 111km
-};
 
 // Convert meters to degrees
 const metersToDegrees = (meters) => {
@@ -810,16 +802,6 @@ const toggleDrawingMode = () => {
     }
 };
 
-const shouldShowMarker = (point, index, totalPoints) => {
-    // Always show start/end points
-    if (index === 0 || index === totalPoints - 1) {
-        return true;
-    }
-
-    // Show important survey points (e.g., bridges, powerlines, intersections)
-    return isImportantPoint(point);
-};
-
 const isImportantPoint = (point) => {
     return point.type === 'bridge' || point.type === 'powerline' || point.type === 'intersection' ||
         point.type === 'road' || point.type === 'overhead' || point.type === 'railroad' ||
@@ -878,11 +860,6 @@ const calculateInterpolatedRouteDistance = () => {
         totalDistance += calculateDistance(startPoint.lat, startPoint.lng, endPoint.lat, endPoint.lng);
     }
     return totalDistance;
-};
-
-const legendExpanded = ref(false);
-const toggleLegend = () => {
-    legendExpanded.value = !legendExpanded.value;
 };
 
 // Routes section toggle
@@ -1009,11 +986,6 @@ const cancelSaveRoute = () => {
 };
 
 // Handle escape key and click outside
-const handleModalKeydown = (event) => {
-    if (event.key === 'Escape' && showSaveModal.value) {
-        cancelSaveRoute();
-    }
-};
 
 const handleModalOverlayClick = (event) => {
     if (event.target.classList.contains('modal-overlay')) {

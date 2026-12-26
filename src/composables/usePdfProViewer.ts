@@ -239,7 +239,7 @@ export function usePdfProViewer() {
 
             pageTextCache.set(pageNumber, text);
             return text;
-        } catch (e) {
+        } catch {
             return "";
         }
     }

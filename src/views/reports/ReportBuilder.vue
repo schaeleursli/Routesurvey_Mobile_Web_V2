@@ -898,9 +898,9 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, onBeforeUnmount, inject, nextTick, watch } from 'vue';
+import { ref, computed, onMounted, onUnmounted, inject, nextTick, watch } from 'vue';
 import { useRouter, useRoute, onBeforeRouteLeave } from 'vue-router';
-import { useReportBuilder, BLOCK_TYPES, DATA_BLOCK_TYPES, TABLE_TYPES } from '@/composables/useReportBuilder';
+import { useReportBuilder, BLOCK_TYPES } from '@/composables/useReportBuilder';
 import RoutesController from '@/controllers/routes/routes_controller';
 import { BasePanel, BaseButton, BasePagination, BaseTable, BaseLoadingIndicator, BaseConfirmationModal, BaseFormField, BaseTabGroup, BaseEmptyState } from '@/components/ui';
 import routeUtils from '@/utils/route_utils';
@@ -950,8 +950,6 @@ const {
     createBlock,
     addBlockToSection,
     removeBlock,
-    moveBlock,
-    reorderBlocks,
     flattenBlocks,
     toggleSectionVisibility,
     toggleSectionCollapse,
@@ -974,7 +972,7 @@ const {
     loadSavedReport,
     saveReport,
     previewReport,
-    generateReport,
+    generateReport
 } = useReportBuilder();
 
 // Route selection state
@@ -1301,7 +1299,7 @@ async function handleTemplateSelect(templateId) {
                 if (parsed.structure) {
                     templateStructure = parsed;
                 }
-            } catch (e) {
+            } catch {
                 console.log('Template content is not JSON format');
                 showMessage({ status: 'error', message: 'Template format is not supported' });
                 setGlobalLoading(false);
@@ -1539,7 +1537,7 @@ function handleDragStart(event) {
     draggedBlockId.value = event.item.dataset.blockId || null;
 }
 
-function handleDragEnd(event) {
+function handleDragEnd() {
     draggedBlockId.value = null;
     draggedOverBlockId.value = null;
 }
@@ -1586,69 +1584,6 @@ function handleSectionBlocksReorder(sectionId, event) {
 }
 
 // Handle blocks reordering when using Vue.Draggable (legacy - kept for compatibility)
-function handleBlocksReorder(event) {
-    if (!event.moved) return;
-
-    // At this point, reportBlocks has already been reordered by Vue.Draggable
-    // We need to rebuild sections to match the new order in reportBlocks
-    const { element: movedBlock } = event.moved;
-
-    // Clear all section blocks first
-    reportSections.value.forEach(section => {
-        section.blocks = [];
-    });
-
-    // Rebuild sections by iterating through reportBlocks in their new order
-    // and grouping consecutive blocks that belong to the same section
-    let currentSectionId = null;
-    let currentSection = null;
-
-    reportBlocks.value.forEach((block) => {
-        // Determine which section this block should belong to
-        // by checking the previous block's section
-        if (currentSectionId && block.sectionId === currentSectionId) {
-            // Continue with current section
-            if (currentSection) {
-                currentSection.blocks.push(block);
-            }
-        } else {
-            // Start a new section group
-            // Use the block's existing sectionId, or find the appropriate section
-            let targetSectionId = block.sectionId;
-
-            // If block doesn't have a sectionId or it's the moved block, 
-            // determine section from context
-            if (!targetSectionId || block.id === movedBlock.id) {
-                // Find section by looking at surrounding blocks
-                const blockIndex = reportBlocks.value.findIndex(b => b.id === block.id);
-                if (blockIndex > 0) {
-                    const prevBlock = reportBlocks.value[blockIndex - 1];
-                    if (prevBlock && prevBlock.sectionId) {
-                        targetSectionId = prevBlock.sectionId;
-                    }
-                }
-                // If still no section, use first visible section
-                if (!targetSectionId) {
-                    const firstVisible = reportSections.value.find(s => s.visible);
-                    targetSectionId = firstVisible ? firstVisible.id : null;
-                }
-            }
-
-            if (targetSectionId) {
-                currentSectionId = targetSectionId;
-                currentSection = reportSections.value.find(s => s.id === targetSectionId);
-                if (currentSection) {
-                    block.sectionId = targetSectionId;
-                    currentSection.blocks.push(block);
-                }
-            }
-        }
-    });
-
-    // Re-flatten to ensure consistency (though it should already match)
-    flattenBlocks();
-    hasChanges.value = true;
-}
 
 function handleContentDragOver(event) {
     event.preventDefault();
@@ -2213,8 +2148,6 @@ async function updateTOCInEditor(editorElement) {
             ? itemStyle.replace('border-bottom: 1px solid #e0e0e0;', 'border-bottom: none;')
             : itemStyle;
 
-        const escapedTitle = section.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-
         tocHTML += `<li class="toc-item" style="${itemStyleWithLast}">`;
         tocHTML += `<span class="toc-section-title" style="${sectionTitleStyle}">${escapeHtml(section.title)}</span>`;
         tocHTML += '</li>';
@@ -2655,7 +2588,7 @@ function handleLoopDropFromEditor(data) {
 }
 
 // Loop editor handlers
-function handleEditLoop(loopType, loopTitle) {
+function handleEditLoop(loopType) {
     loopEditorType.value = loopType;
     showLoopEditor.value = true;
     // Don't clear pendingLoopDrop here - it might be set from a drag operation
@@ -2667,7 +2600,7 @@ function handleEditLoop(loopType, loopTitle) {
 
 // Row editor handler (for double-click from BlockLibrary)
 // Note: Drag-and-drop is handled directly in RichTextEditorCustom
-function handleEditRow(rowTitle) {
+function handleEditRow() {
     // For double-click, we need to find the active editor
     // Since RowBodyEditor is in RichTextEditorCustom, we'll trigger it via a custom event
     // or we can emit an event that the editor listens to
@@ -2927,7 +2860,7 @@ async function handleSave() {
         } else {
             showMessage({ status: 'error', message: result.message });
         }
-    } catch (error) {
+    } catch {
         showMessage({ status: 'error', message: 'Error saving report' });
     } finally {
         setGlobalLoading(false);
@@ -2960,7 +2893,7 @@ async function handleGenerate() {
         } else {
             showMessage({ status: 'error', message: result.message });
         }
-    } catch (error) {
+    } catch {
         showMessage({ status: 'error', message: 'Error generating report' });
     } finally {
         setGlobalLoading(false);
@@ -3170,7 +3103,7 @@ const handleSaveAndLeave = async () => {
         } else {
             showMessage({ status: 'error', message: result.message });
         }
-    } catch (error) {
+    } catch {
         showMessage({ status: 'error', message: 'Error saving report' });
     } finally {
         isSaving.value = false;
@@ -3178,7 +3111,7 @@ const handleSaveAndLeave = async () => {
 };
 
 // Listen for back button event from MainLayout
-const handleBackButtonEvent = (event) => {
+const handleBackButtonEvent = () => {
     if (selectedRoute.value) {
         // Check for unsaved changes before going back
         if (hasChanges.value) {

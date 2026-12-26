@@ -209,7 +209,7 @@ const engineeringStatus = ref(null);
 const { getEngineeringStatus, linkEngineering, syncEngineering } = useEngineeringIntegration();
 
 // Real-time Sync Detection
-const { isOutOfSync, startPolling, stopPolling } = useSyncDetection(caseId, {
+const { isOutOfSync, startPolling } = useSyncDetection(caseId, {
     intervalMs: 30000 // 30 seconds
 });
 

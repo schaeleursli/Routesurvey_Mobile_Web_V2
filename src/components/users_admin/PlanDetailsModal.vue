@@ -92,10 +92,9 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
 import { BaseCard, BaseButton, StatusIndicator } from '@/components/ui';
 
-const props = defineProps({
+defineProps({
     visible: Boolean,
     loading: Boolean,
     user: Object,

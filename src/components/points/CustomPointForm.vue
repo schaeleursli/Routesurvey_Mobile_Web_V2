@@ -74,7 +74,7 @@ import RsDimensionInput from '@/components/forms/RsDimensionInput.vue';
 
 const props = defineProps({ point: Object, isEdit: Boolean, isImperial: Boolean });
 const emit = defineEmits(['save', 'close']);
-const { t } = useI18n();
+useI18n();
 
 const form = reactive({
     roadAddress: '',

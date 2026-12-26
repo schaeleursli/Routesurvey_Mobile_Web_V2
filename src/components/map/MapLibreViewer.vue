@@ -43,12 +43,11 @@ const mapInstance = ref(null);
 const isMapReady = ref(false);
 
 // API Key (Should be in env var in production)
-const MAPTILER_KEY = 'YOUR_API_KEY'; // Placeholder
 
 // Helper to get style object or URL
 const getStyle = (styleName) => {
     switch (styleName) {
-        case 'dark':
+        case 'dark': {
             // Inject API Key into Tile URL
             const dark = JSON.parse(JSON.stringify(darkStyle));
             if(dark.sources.osm.tiles[0].includes('YOUR_API_KEY')) {
@@ -56,13 +55,15 @@ const getStyle = (styleName) => {
                  console.warn("API Key missing for MapTiler");
             }
             return dark;
-        case 'light':
+        }
+        case 'light': {
             const light = JSON.parse(JSON.stringify(lightStyle));
              if(light.sources.osm.tiles[0].includes('YOUR_API_KEY')) {
                  console.warn("API Key missing for MapTiler");
             }
             return light;
-        case 'satellite':
+        }
+        case 'satellite': {
             // Satellite Dark V1 Style (Vector + Raster)
             const sat = JSON.parse(JSON.stringify(satelliteStyle));
             
@@ -73,6 +74,7 @@ const getStyle = (styleName) => {
                  // console.warn("API Key missing for MapTiler in Satellite Style");
             }
             return sat;
+        }
         case 'standard':
         case 'osm':
         default:

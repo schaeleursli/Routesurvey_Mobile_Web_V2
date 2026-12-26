@@ -473,7 +473,7 @@ async function handleSave() {
         } else {
             showMessage({ status: 'error', message: result.message });
         }
-    } catch (error) {
+    } catch {
         showMessage({ status: 'error', message: 'Error saving report' });
     } finally {
         setGlobalLoading(false);
@@ -495,7 +495,7 @@ async function handleGenerate() {
         } else {
             showMessage({ status: 'error', message: result.message });
         }
-    } catch (error) {
+    } catch {
         showMessage({ status: 'error', message: 'Error generating report' });
     } finally {
         setGlobalLoading(false);

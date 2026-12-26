@@ -97,7 +97,7 @@ import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { LMap, LTileLayer, LMarker, LIcon, LPolyline, LPopup } from '@vue-leaflet/vue-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { BaseButton, BaseLoadingIndicator } from '@/components/ui'
+import { BaseButton } from '@/components/ui'
 import { useI18n } from 'vue-i18n'
 
 export default {
@@ -217,7 +217,6 @@ export default {
             return filteredRoutePoints.value
         })
 
-
         // Pre-computed route coordinates for better performance
         const routeCoordinates = computed(() => {
             return props.routePoints.map(p => [p.lat, p.lng])
@@ -255,7 +254,6 @@ export default {
         const handlePointInfo = (point) => {
             emit('point-info', point)
         }
-
 
         // Performance-optimized map initialization
         const onMapReady = () => {

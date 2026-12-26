@@ -61,7 +61,7 @@ export class CSRFTest {
       }
 
       // Test a simple GET request to check if headers are set
-      const response = await axios.get("Security/headers");
+      await axios.get("Security/headers");
 
       console.log("✅ Request completed with CSRF token in headers");
       this.testResults.push({ test: "Token in Headers", status: "PASS" });
@@ -85,7 +85,7 @@ export class CSRFTest {
 
     try {
       // This should work with CSRF token
-      const response = await axios.post("Security/csrf-token", {
+      await axios.post("Security/csrf-token", {
         test: "csrf_protection_test",
       });
 

@@ -65,19 +65,14 @@
 </template>
 
 <script setup>
-import { ref, computed, reactive, watch, inject } from 'vue';
+import { computed, reactive, watch, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { usePhotoViewer } from '@/composables/usePhotoViewer';
 import PhotoListManager from './PhotoListManager.vue';
 import FileManagementController from '@/controllers/file_management/file_management_controller';
 import type1Dim from '@/assets/img/type_1_dim.png';
-import type1Transparent from '@/assets/img/type_1_transparent.png';
 import type2Dim from '@/assets/img/type_2_dim.png';
-import type2Transparent from '@/assets/img/type_2_transparent.png';
 import type3Dim from '@/assets/img/type_3_dim.png';
-import type3Transparent from '@/assets/img/type_3_transparent.png';
 import type4Dim from '@/assets/img/type_4_dim.png';
-import type4Transparent from '@/assets/img/type_4_transparent.png';
 
 const props = defineProps({
     point: {
@@ -93,7 +88,6 @@ const props = defineProps({
 const emit = defineEmits(['save', 'cancel']);
 
 const { t } = useI18n();
-const { showPhoto } = usePhotoViewer();
 
 const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
@@ -141,14 +135,6 @@ const getIntersectionTypeImage = (type) => {
         'type_4': '/src/assets/img/type_4.png'
     };
     return imageMap[type] || '/src/assets/img/type_1.png';
-};
-
-const getPhotoUrl = (url) => {
-    return String(url).replace('10.0.2.2', 'localhost');
-};
-
-const viewPhoto = (url) => {
-    showPhoto(getPhotoUrl(url), 'Point photo');
 };
 
 // Watch for changes in point data and update form

@@ -241,40 +241,24 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, inject, watch, nextTick } from 'vue';
+import { ref, onMounted, onUnmounted, inject, watch, nextTick } from 'vue';
 import { useSearchContext } from "@/composables/useSearchContext";
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import RoutesController from '@/controllers/routes/routes_controller';
 import { useUnits } from '@/composables/useUnits';
-import { BaseCard, BaseButton, BasePanel, BaseTable, BasePagination, BaseLoadingIndicator, BaseConfirmationModal } from '@/components/ui';
-import RouteCardWithMap from '@/components/routes/RouteCardWithMap.vue';
+import { BaseCard, BaseButton, BasePanel, BaseTable, BasePagination, BaseLoadingIndicator } from '@/components/ui';
 
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
-import { 
-    PhSquaresFour, 
-    PhListBullets, 
-    PhPlus, 
-    PhWarning, 
-    PhEye,
-    PhPencilSimple,
-    PhTrash,
-    PhMapTrifold, 
-    PhBuildings, 
-    PhMapPin, 
-    PhPath,
-    PhCalendarBlank,
-    PhSignpost
-} from "@phosphor-icons/vue";
+import { PhSquaresFour, PhListBullets, PhWarning, PhEye, PhPencilSimple, PhTrash, PhMapTrifold, PhBuildings, PhMapPin, PhPath, PhSignpost } from "@phosphor-icons/vue";
 import { useAuthStore } from '@/stores/auth';
 
 const { t } = useI18n();
 const router = useRouter();
-const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
 const { formatDistance } = useUnits();
 const { registerSearchContext, clearSearchContext } = useSearchContext();
@@ -289,8 +273,6 @@ const searchTerm = ref('');
 const sortKey = ref('dateAdded');
 const sortOrder = ref('desc');
 
-
-
 // Delete Confirmation Modal
 const showDeleteModal = ref(false);
 const routeToDelete = ref(null);
@@ -300,7 +282,6 @@ const isDeletingRoute = ref(false);
 const userType = ref('User');
 
 // Computed property to check if user is admin
-const isAdmin = computed(() => userType.value === 'Admin');
 
 // Table columns configuration
 const tableColumns = [
@@ -396,7 +377,6 @@ const handleRowClick = (route) => {
     viewRoute(route.id);
 };
 
-
 const getStatusClass = (status) => {
     if (!status) return 'surveyed';
 
@@ -429,21 +409,11 @@ const getStatusText = (route) => {
     return 'surveyed'; // Default status for regular routes
 };
 
-const getClientInitial = (client) => {
-    return client ? client.charAt(0).toUpperCase() : '?';
-};
-
-
-
 const getRouteDistance = (route) => {
     if (route.distance) {
         return formatDistance(route.distance);
     }
     return 'N/A';
-};
-
-const getVehicleType = (route) => {
-    return route.vehicleType || 'Standard';
 };
 
 const addNewRoute = () => {
@@ -456,18 +426,6 @@ const viewRoute = (routeId) => {
 
 const editRoute = (routeId) => {
     router.push(`/routes/${routeId}/edit`);
-};
-
-const confirmRemoveRoute = (route) => {
-    routeToDelete.value = route;
-    showDeleteModal.value = true;
-};
-
-const confirmRemoveRouteById = (routeId) => {
-    const route = paginatedRoutes.value.find(r => r.id === routeId);
-    if (route) {
-        confirmRemoveRoute(route);
-    }
 };
 
 const confirmDelete = async () => {
@@ -492,8 +450,6 @@ const confirmDelete = async () => {
         isDeletingRoute.value = false;
     }
 };
-
-
 
 const getRoutes = async (page = 1) => {
     loading.value = true;

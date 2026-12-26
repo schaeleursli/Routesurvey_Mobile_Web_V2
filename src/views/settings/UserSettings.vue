@@ -94,7 +94,7 @@
 
 
 <script setup>
-import { ref, computed, reactive, inject, onMounted, watch } from 'vue';
+import { ref, computed, reactive, inject, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { BaseTabGroup, BasePanel, BaseFormField, BaseButton, BaseConfirmationModal } from '@/components/ui';
 import MfaSettings from '@/views/settings/MfaSettings.vue';

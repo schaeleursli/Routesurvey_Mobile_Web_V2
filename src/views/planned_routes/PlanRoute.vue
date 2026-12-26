@@ -229,26 +229,13 @@ import { useI18n } from 'vue-i18n';
 import { usePlannedRoutes } from '@/composables/usePlannedRoutes';
 import { useUnits } from '@/composables/useUnits';
 import { BaseCard, BaseButton, BasePanel, BaseTable, BasePagination, BaseLoadingIndicator } from '@/components/ui';
-import RouteCardWithMap from '@/components/planned_routes/RouteCardWithMap.vue';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import routeUtils from '@/utils/route_utils';
-import { 
-    PhSquaresFour, 
-    PhListBullets, 
-    PhPlus, 
-    PhWarning, 
-    PhCalendarBlank, 
-    PhMapTrifold, 
-    PhBuildings, 
-    PhMapPin, 
-    PhPath, 
-    PhPencilSimple 
-} from "@phosphor-icons/vue";
+import { PhSquaresFour, PhListBullets, PhPlus, PhWarning, PhCalendarBlank, PhMapTrifold, PhBuildings, PhMapPin, PhPath } from "@phosphor-icons/vue";
 
-const { t } = useI18n();
+useI18n();
 const router = useRouter();
-const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
 const { formatDistance } = useUnits();
 
@@ -257,8 +244,7 @@ const {
     plannedRoutes,
     loading,
     error,
-    fetchPlannedRoutes,
-    deletePlannedRoute
+    fetchPlannedRoutes
 } = usePlannedRoutes();
 
 // State
@@ -351,9 +337,6 @@ const goToPage = (page) => {
 };
 
 // Methods
-const handleSearch = () => {
-    // Search is handled by computed property
-};
 
 const sortBy = (key) => {
     if (sortKey.value === key) {
@@ -374,7 +357,6 @@ const handleSort = (column) => {
 const handleRowClick = (route) => {
     viewRoute(route.id);
 };
-
 
 const getStatusClass = (route) => {
     // Determine status based on route data
@@ -409,20 +391,6 @@ const getStatusText = (route) => {
     return 'planned'
 };
 
-const getClientInitial = (client) => {
-    return client ? client.charAt(0).toUpperCase() : '?';
-};
-
-const formatDate = (dateString) => {
-    if (!dateString) return 'No date';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric'
-    });
-};
-
 const getRouteDistance = (route) => {
     if (route.RouteData) {
         try {
@@ -438,20 +406,9 @@ const getRouteDistance = (route) => {
     return 'N/A';
 };
 
-const getVehicleType = (route) => {
-    if (route.TrailerType) {
-        return route.TrailerType;
-    }
-    if (route.CargoType) {
-        return route.CargoType;
-    }
-    return 'Standard';
-};
-
 const addNewRoute = () => {
     router.push('/planned-routes/add');
 };
-
 
 const editRoute = (routeId) => {
     router.push(`/planned-routes/${routeId}/edit`);

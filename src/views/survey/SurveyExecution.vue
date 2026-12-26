@@ -48,7 +48,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, computed, watch } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useSurveyStore } from '@/stores/surveyStore';
 import { useRoute } from 'vue-router';
 import RoutesController from '@/controllers/routes/routes_controller';

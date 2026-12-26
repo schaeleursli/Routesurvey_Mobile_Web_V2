@@ -340,12 +340,9 @@ const router = useRouter();
 const showMessage = inject('showMessage');
 
 const {
-    // State
-    organizations,
     searchQuery,
     filterType,
     sortBy,
-    sortDesc,
     currentPage,
     itemsPerPage,
     organizationForm,
@@ -356,7 +353,6 @@ const {
     isEditing,
     selectedOrganization,
     loading,
-    filteredOrganizations,
     paginatedOrganizations,
     totalPages,
     totalItems,
@@ -365,23 +361,18 @@ const {
     userTypeOptions,
     countryOptions,
     tableColumns,
-
-    // Methods
     getData,
     openOrganizationModal,
     closeOrganizationModal,
     handleOrganizationSubmit,
     deleteOrganization,
-    openUserAssignmentModal,
     closeUserAssignmentModal,
     handleUserAssignmentSubmit,
     openOrganizationDetails,
     closeOrganizationDetails,
-    resetOrganizationForm,
     goToPage,
     nextPage,
-    previousPage,
-    resetPagination
+    previousPage
 } = useOrganizationsAdmin(showMessage);
 
 // Custom dropdown state
@@ -451,7 +442,6 @@ const handleWindowResize = () => {
 const navigateToUserManagement = (organizationId) => {
     router.push(`/admin/organizations/${organizationId}/users`);
 };
-
 
 // Helper function to format dates
 const formatDate = (dateString) => {

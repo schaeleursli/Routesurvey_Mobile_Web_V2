@@ -143,7 +143,6 @@ import Drawer from 'primevue/drawer';
 import Button from 'primevue/button';
 import InputText from 'primevue/inputtext';
 import IconField from 'primevue/iconfield';
-import InputIcon from 'primevue/inputicon';
 import {
     PhRobot, PhMagnifyingGlass, PhCaretRight, PhSmileyMeh, PhSparkle,
     PhEnvelope, PhBook, PhBug, PhArrowsOut, PhLightbulb, PhX

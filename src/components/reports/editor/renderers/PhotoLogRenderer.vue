@@ -107,7 +107,7 @@ interface Photo {
   distance?: number;
 }
 
-const props = defineProps<{
+defineProps<{
   config: SectionConfiguration;
   photos: Photo[];
 }>();

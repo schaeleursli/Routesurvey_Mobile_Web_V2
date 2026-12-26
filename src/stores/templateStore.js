@@ -104,7 +104,7 @@ export const useTemplateStore = defineStore('template', () => {
                 currentTemplate.value = res.data;
                 isDirty.value = false;
             }
-        } catch (e) {
+        } catch {
             error.value = "Failed to save draft";
         } finally {
             saving.value = false;
@@ -125,7 +125,7 @@ export const useTemplateStore = defineStore('template', () => {
                 currentTemplate.value = res.data;
                 isDirty.value = false;
             }
-        } catch (e) {
+        } catch {
             error.value = "Publish failed";
         } finally {
             saving.value = false;

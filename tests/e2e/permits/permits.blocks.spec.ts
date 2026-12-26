@@ -138,7 +138,7 @@ test.describe('Permits: Block List and Navigation', () => {
 
             // Click a WIP block - should not navigate
             const firstWipBlock = wipBlocks.first();
-            const blockId = await firstWipBlock.getAttribute('data-testid');
+            await firstWipBlock.getAttribute('data-testid');
 
             await firstWipBlock.click();
 

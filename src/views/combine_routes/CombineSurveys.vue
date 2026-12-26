@@ -135,9 +135,8 @@ import BaseCard from '@/components/ui/BaseCard.vue';
 import BasePanel from '@/components/ui/BasePanel.vue';
 import BasePagination from '@/components/ui/BasePagination.vue';
 
-const { t } = useI18n();
+useI18n();
 const router = useRouter();
-const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
 
 // State
@@ -163,7 +162,6 @@ const selectedSurveysData = computed(() => {
 const totalDistance = computed(() => {
     return selectedSurveysData.value.reduce((total, survey) => total + (survey.distance || 0), 0);
 });
-
 
 // Methods
 const loadSurveys = async () => {
@@ -233,10 +231,6 @@ const toggleSurveySelection = (surveyId) => {
     }
 };
 
-const handleRowClick = (item) => {
-    toggleSurveySelection(item.id);
-};
-
 const formatDistance = (distance) => {
     if (!distance) return 'N/A';
     const distanceInKm = Number(distance) / 1000.0;
@@ -252,7 +246,6 @@ const formatDate = (dateString) => {
         day: '2-digit'
     });
 };
-
 
 const combineSurveys = () => {
     if (selectedSurveys.value.length < 2) {
@@ -270,11 +263,6 @@ const combineSurveys = () => {
 };
 
 const cancelCombine = () => {
-    // Navigate to Dashboard as the home/navigation root
-    router.push({ name: 'Dashboard' });
-};
-
-const goBack = () => {
     // Navigate to Dashboard as the home/navigation root
     router.push({ name: 'Dashboard' });
 };

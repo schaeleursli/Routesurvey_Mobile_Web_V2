@@ -75,7 +75,7 @@ function parseColor(colorValue) {
         }
 
         return chroma(colorValue);
-    } catch (e) {
+    } catch {
         return null;
     }
 }
@@ -102,7 +102,7 @@ function calculateContrast(bg, fg) {
             passesAAALarge: contrast >= WCAG_REQUIREMENTS.AAA_LARGE,
             level: contrast >= 7 ? 'AAA' : contrast >= 4.5 ? 'AA' : contrast >= 3 ? 'AA Large' : 'Fail'
         };
-    } catch (e) {
+    } catch {
         return null;
     }
 }

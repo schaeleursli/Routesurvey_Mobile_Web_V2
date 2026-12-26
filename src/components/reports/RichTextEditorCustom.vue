@@ -328,8 +328,6 @@ import BaseModal from '@/components/ui/BaseModal.vue';
 import BaseButton from '@/components/ui/BaseButton.vue';
 import FileManagementController from '@/controllers/file_management/file_management_controller';
 import RoutesController from '@/controllers/routes/routes_controller';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 import RowBodyEditor from './RowBodyEditor.vue';
 
 const props = defineProps({
@@ -385,7 +383,6 @@ const tableColumns = ref(3);
 const hoveredRows = ref(0);
 const hoveredColumns = ref(0);
 const isInsertingTable = ref(false); // Guard to prevent accidental insertion
-const tableMutationObserver = ref(null); // Observer to fix corrupted tables
 
 // Row body editor modal state
 const showRowBodyEditor = ref(false);
@@ -430,7 +427,6 @@ const resizeStartImageTop = ref(0);
 const resizeHandleType = ref(''); // 'se', 'sw', 'ne', 'nw'
 
 // Table of Contents state
-const tocMarker = 'data-toc-marker="true"'; // Marker to identify TOC in editor
 const tocUpdateTimeout = ref(null);
 
 // ContentEditable event handlers
@@ -710,7 +706,7 @@ function isFormatActive(command) {
     if (!range.collapsed) {
         try {
             return document.queryCommandState(command);
-        } catch (e) {
+        } catch {
             return false;
         }
     }
@@ -1017,7 +1013,7 @@ function execCommand(command, value = null) {
                                         if (range.intersectsNode(node)) {
                                             return NodeFilter.FILTER_ACCEPT;
                                         }
-                                    } catch (e) {
+                                    } catch {
                                         // Fallback: check if node is within range
                                         return NodeFilter.FILTER_ACCEPT;
                                     }
@@ -1223,7 +1219,7 @@ function formatBlock(tag) {
         try {
             selection.removeAllRanges();
             selection.addRange(savedRange);
-        } catch (e) {
+        } catch {
             hasSelection = false;
         }
     }
@@ -1283,7 +1279,7 @@ function setColor(command, color) {
         try {
             selection.removeAllRanges();
             selection.addRange(savedRange);
-        } catch (e) {
+        } catch {
             hasSelection = false;
         }
     }
@@ -1345,7 +1341,7 @@ function setFontSize(size) {
         try {
             selection.removeAllRanges();
             selection.addRange(savedRange);
-        } catch (e) {
+        } catch {
             hasSelection = false;
         }
     }
@@ -1386,7 +1382,7 @@ function setFontSize(size) {
 
                         try {
                             range.surroundContents(span);
-                        } catch (e) {
+                        } catch {
                             // If surroundContents fails (e.g., selection spans multiple nodes),
                             // extract contents and wrap them
                             const contents = range.extractContents();
@@ -1539,53 +1535,6 @@ function resetColor(command) {
     }
 }
 
-function createLink() {
-    if (!editorRef.value) return;
-
-    // Ensure editor has focus
-    editorRef.value.focus();
-
-    // Get current selection
-    const selection = window.getSelection();
-    if (selection.rangeCount === 0 || selection.toString().trim() === '') {
-        // No selection, ask for text and URL
-        const text = prompt('Enter link text:');
-        if (!text) return;
-
-        const url = prompt('Enter URL:');
-        if (!url) return;
-
-        // Insert link at cursor
-        const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : document.createRange();
-        if (selection.rangeCount === 0) {
-            range.selectNodeContents(editorRef.value);
-            range.collapse(false);
-        }
-
-        const link = document.createElement('a');
-        link.href = url;
-        link.textContent = text;
-        range.insertNode(link);
-        range.setStartAfter(link);
-        range.collapse(true);
-        selection.removeAllRanges();
-        selection.addRange(range);
-
-        editorRef.value.focus();
-        syncContent();
-    } else {
-        // Has selection, create link from selection
-        const url = prompt('Enter URL:');
-        if (url) {
-            const success = document.execCommand('createLink', false, url);
-            if (success) {
-                editorRef.value.focus();
-                syncContent();
-            }
-        }
-    }
-}
-
 function clearFormatting() {
     if (!editorRef.value) return;
 
@@ -1613,7 +1562,7 @@ function clearFormatting() {
         try {
             selection.removeAllRanges();
             selection.addRange(savedRange);
-        } catch (e) {
+        } catch {
             hasSelection = false;
         }
     }
@@ -1815,7 +1764,7 @@ function attachImageResizeHandler(img) {
     };
 
     // Drag end - restore appearance
-    const handleDragEnd = (e) => {
+    const handleDragEnd = () => {
         img.style.cursor = 'grab';
         img.style.opacity = '1';
 
@@ -1960,7 +1909,7 @@ function setupImageHandlers(immediate = false) {
             console.log(`setupImageHandlers: Found ${images.length} images to attach handlers to`);
         }
 
-        images.forEach((img, index) => {
+        images.forEach((img) => {
             // Always remove the attribute to force re-attachment
             img.removeAttribute('data-resize-handler-attached');
             // Ensure image is draggable and has proper cursor
@@ -1974,7 +1923,6 @@ function setupImageHandlers(immediate = false) {
     attachToAllImages();
 
     // Watch for new images and deleted images - debounced to avoid interfering with editing
-    const imageObserverTimeout = null;
     const observer = new MutationObserver((mutations) => {
         // Skip if user is actively editing
         if (isParsing.value || isResizing.value || isUpdatingContent.value) {
@@ -2081,7 +2029,6 @@ function showResizeHandles(imgElement) {
     // Get computed styles for colors
     const computedStyle = window.getComputedStyle(document.documentElement);
     const accentColor = computedStyle.getPropertyValue('--accent').trim() || '#00A7E1';
-    const bgSurface = computedStyle.getPropertyValue('--bg-surface').trim() || '#FFFFFF';
 
     // Create resize handles container - use fixed positioning from the start
     const handlesContainer = document.createElement('div');
@@ -2486,7 +2433,6 @@ function setupTableHandlers() {
     }, true);
 
     // Setup drag and drop for images into table cells
-    const draggedImage = null;
     let dragOverCell = null;
 
     // Handle drag over table cells - must check for image drags
@@ -2693,7 +2639,7 @@ function setupTableHandlers() {
                     sel.removeAllRanges();
                     sel.addRange(range);
                 }
-            } catch (error) {
+            } catch {
                 // Ignore cursor positioning errors
             }
 
@@ -2836,191 +2782,6 @@ onMounted(async () => {
 
     // Function to enforce inline styles on images and remove <p> wrappers
     // Only run when not actively editing to avoid interference
-    const enforceImageInlineStyles = () => {
-        if (!editorRef.value) return;
-
-        // Skip if user is actively editing
-        if (isParsing.value || isResizing.value || isUpdatingContent.value) {
-            return;
-        }
-
-        const editorRoot = editorRef.value;
-
-        // Wrap images in table cells first
-        wrapImagesInTableCells(editorRoot);
-
-        // Remove <p> tags around tables and images
-        const paragraphsToFix = Array.from(editorRoot.querySelectorAll('p'));
-        paragraphsToFix.forEach(p => {
-            const hasImages = p.querySelector('img');
-            const hasTables = p.querySelector('table');
-            const textContent = p.textContent?.trim() || '';
-
-            if ((hasImages || hasTables) && textContent === '') {
-                const span = document.createElement('span');
-                span.style.cssText = 'display: inline !important; white-space: normal !important; line-height: 0 !important;';
-                while (p.firstChild) {
-                    span.appendChild(p.firstChild);
-                }
-                if (p.parentNode) {
-                    p.parentNode.replaceChild(span, p);
-                }
-            }
-        });
-
-        const images = editorRoot.querySelectorAll('img');
-        const links = editorRoot.querySelectorAll('a[href][target="_blank"]');
-
-        // Force inline styles on all image links
-        links.forEach(link => {
-            const existingStyle = link.getAttribute('style') || '';
-            if (!existingStyle.includes('display: inline-block')) {
-                link.style.cssText = existingStyle + (existingStyle ? ' ' : '') + 'display: inline-block !important; vertical-align: middle !important; line-height: 0 !important; margin: 0 !important;';
-            }
-        });
-
-        // Force block display on images (but parent link is inline-block)
-        images.forEach(img => {
-            const existingStyle = img.getAttribute('style') || '';
-
-            // Check if this is a fit image (has width: 100% or should be fit)
-            const hasWidth100 = existingStyle.includes('width: 100%') || existingStyle.includes('width:100%');
-            const hasMaxWidth100 = existingStyle.includes('max-width: 100%') || existingStyle.includes('max-width:100%');
-            const hasExplicitWidth = existingStyle.match(/width\s*:\s*[\d.]+px/i);
-            const hasWidthAttr = img.hasAttribute('width');
-            const isFitImage = hasWidth100 || (hasMaxWidth100 && !hasExplicitWidth && !hasWidthAttr);
-
-            if (isFitImage) {
-                // Fit images - preserve fit behavior, don't override
-                let style = existingStyle;
-
-                // Only add missing properties, don't override existing ones
-                if (!existingStyle.includes('display: block') && !existingStyle.includes('display:block')) {
-                    style = style + (style ? ' ' : '') + 'display: block !important;';
-                }
-
-                if (!hasWidth100) {
-                    style = style.replace(/width\s*:\s*[^;]+;?/gi, '').trim();
-                    style = style.replace(/;;+/g, ';').replace(/^;|;$/g, '').trim();
-                    style = style + (style ? ' ' : '') + 'width: 100% !important;';
-                }
-
-                if (!hasMaxWidth100) {
-                    style = style.replace(/max-width\s*:\s*[^;]+;?/gi, '').trim();
-                    style = style.replace(/;;+/g, ';').replace(/^;|;$/g, '').trim();
-                    style = style + (style ? ' ' : '') + 'max-width: 100% !important;';
-                }
-
-                if (!existingStyle.includes('height: auto') && !existingStyle.includes('height:auto')) {
-                    style = style.replace(/height\s*:\s*[^;]+;?/gi, '').trim();
-                    style = style.replace(/;;+/g, ';').replace(/^;|;$/g, '').trim();
-                    style = style + (style ? ' ' : '') + 'height: auto !important;';
-                }
-
-                if (!existingStyle.includes('padding: 10px') && !existingStyle.includes('padding:10px')) {
-                    style = style + (style ? ' ' : '') + 'padding: 10px !important;';
-                }
-
-                if (!existingStyle.includes('box-sizing: border-box') && !existingStyle.includes('box-sizing:border-box')) {
-                    style = style + (style ? ' ' : '') + 'box-sizing: border-box !important;';
-                }
-
-                img.setAttribute('style', style);
-                img.style.cssText = style;
-            } else {
-                // Non-fit images - preserve existing dimensions, don't force max-width
-                let newStyle = existingStyle;
-
-                // Preserve existing width/height from style
-                const widthMatch = existingStyle.match(/width\s*:\s*([\d.]+)\s*(px|%)/i);
-                const heightMatch = existingStyle.match(/height\s*:\s*([\d.]+)\s*(px|%)/i);
-
-                if (!existingStyle.includes('display: block') && !existingStyle.includes('display:block')) {
-                    newStyle = newStyle + (newStyle ? ' ' : '') + 'display: block !important;';
-                }
-
-                // Don't add max-width to images with explicit pixel dimensions - let them overflow
-                // Only add max-width if there's no explicit width and it's not already there
-                if (!hasExplicitWidth && !hasWidthAttr && !existingStyle.includes('max-width')) {
-                    // Only add max-width if it's not a fit image
-                    if (!hasWidth100) {
-                        newStyle = newStyle + (newStyle ? ' ' : '') + 'max-width: 100% !important;';
-                    }
-                }
-
-                if (!heightMatch && !existingStyle.includes('height: auto') && !existingStyle.includes('height:auto')) {
-                    newStyle = newStyle + (newStyle ? ' ' : '') + 'height: auto !important;';
-                }
-
-                if (!existingStyle.includes('padding: 10px') && !existingStyle.includes('padding:10px')) {
-                    newStyle = newStyle + (newStyle ? ' ' : '') + 'padding: 10px !important;';
-                }
-
-                if (!existingStyle.includes('box-sizing: border-box') && !existingStyle.includes('box-sizing:border-box')) {
-                    newStyle = newStyle + (newStyle ? ' ' : '') + 'box-sizing: border-box !important;';
-                }
-
-                img.setAttribute('style', newStyle);
-                img.style.cssText = newStyle;
-            }
-        });
-
-        // Ensure table cells have proper styling
-        const tableCells = editorRoot.querySelectorAll('table td');
-        tableCells.forEach(td => {
-            const hasImage = td.querySelector('img');
-            if (hasImage) {
-                const existingStyle = td.getAttribute('style') || '';
-                if (!existingStyle.includes('padding: 5px')) {
-                    td.style.cssText = existingStyle + (existingStyle ? ' ' : '') + 'display: table-cell !important; padding: 5px !important; border: none !important; vertical-align: middle !important;';
-                }
-            }
-        });
-
-        // Remove <p> tags around images (second pass for any remaining)
-        const remainingParagraphs = Array.from(editorRoot.querySelectorAll('p'));
-        remainingParagraphs.forEach(p => {
-            const images = p.querySelectorAll('img');
-            const textContent = p.textContent?.trim() || '';
-
-            if (images.length > 0 && textContent === '') {
-                // Preserve styles
-                const styleMap = new Map();
-                images.forEach((img, idx) => {
-                    const imgStyles = img.getAttribute('style') || '';
-                    const link = img.closest('a');
-                    const linkStyles = link ? (link.getAttribute('style') || '') : '';
-                    styleMap.set(idx, { imgStyles, linkStyles, link });
-                });
-
-                // Create inline span
-                const span = document.createElement('span');
-                span.style.cssText = 'display: inline !important; white-space: normal !important; line-height: 0 !important;';
-                while (p.firstChild) {
-                    span.appendChild(p.firstChild);
-                }
-
-                // Restore styles
-                images.forEach((img, idx) => {
-                    const saved = styleMap.get(idx);
-                    if (saved) {
-                        if (saved.imgStyles) {
-                            const existingStyle = img.getAttribute('style') || '';
-                            img.setAttribute('style', existingStyle + (existingStyle ? ' ' : '') + saved.imgStyles);
-                        }
-                        if (saved.link && saved.linkStyles) {
-                            const existingLinkStyle = saved.link.getAttribute('style') || '';
-                            saved.link.setAttribute('style', existingLinkStyle + (existingLinkStyle ? ' ' : '') + 'display: inline-block !important; vertical-align: middle !important; line-height: 0 !important; margin: 0 5px !important;');
-                        }
-                    }
-                });
-
-                if (p.parentNode) {
-                    p.parentNode.replaceChild(span, p);
-                }
-            }
-        });
-    };
 
     // Set up a periodic check to ensure all images have handlers - but only when not editing
     // This is especially important for images loaded after initial mount
@@ -3110,9 +2871,6 @@ onBeforeUnmount(() => {
 });
 
 // Handle content update (no longer needed with contentEditable, but kept for compatibility)
-function handleContentUpdate(newValue) {
-    // This is handled by handleInput now
-}
 
 // Helper to save cursor position
 function saveCursorPosition() {
@@ -3187,7 +2945,7 @@ function restoreCursorPosition(savedPosition) {
         const selection = window.getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
-    } catch (e) {
+    } catch {
         // If restoration fails, place cursor at end
         const range = document.createRange();
         range.selectNodeContents(editorRef.value);
@@ -3355,48 +3113,6 @@ function toggleAutoParse() {
 }
 
 // Helper function to wrap images in inline spans for better inline control
-function wrapImagesInTableCells(editorRoot) {
-    if (!editorRoot) return;
-
-    const images = Array.from(editorRoot.querySelectorAll('img'));
-    images.forEach(img => {
-        // Check if already wrapped in inline-image-wrapper
-        if (img.closest('.inline-image-wrapper')) {
-            return;
-        }
-
-        // Check if in a table cell - if so, ensure table is inline
-        const existingCell = img.closest('td, th');
-        if (existingCell) {
-            const parentTable = existingCell.closest('table');
-            if (parentTable) {
-                const tableStyle = parentTable.getAttribute('style') || '';
-                if (!tableStyle.includes('display: inline-table')) {
-                    parentTable.style.cssText = tableStyle + (tableStyle ? ' ' : '') + 'display: inline-table !important; border-collapse: collapse !important; border: none !important; margin: 0 !important; padding: 0 !important; vertical-align: middle !important;';
-                }
-            }
-            return;
-        }
-
-        // Get the parent link if it exists
-        const link = img.closest('a');
-        const container = link || img;
-        const parent = container.parentNode;
-
-        if (!parent) return;
-
-        // Wrap in inline span instead of table
-        const wrapper = document.createElement('span');
-        wrapper.className = 'inline-image-wrapper';
-        wrapper.style.cssText = 'display: inline-block !important; margin: 0 5px !important; vertical-align: middle !important; line-height: 0 !important;';
-
-        // Move the container into the wrapper
-        wrapper.appendChild(container);
-
-        // Replace container with wrapper
-        parent.replaceChild(wrapper, container);
-    });
-}
 
 // Helper function to make consecutive images inline (remove unnecessary <p> tags)
 // In HTML, <img> tags are inline by default, but Quill wraps them in <p> tags which creates line breaks
@@ -3958,7 +3674,7 @@ async function handleDrop(event) {
         if (blockConfig) {
             try {
                 config = JSON.parse(blockConfig);
-            } catch (e) {
+            } catch {
                 if (typeof blockConfig === 'string' && blockConfig.trim()) {
                     config = { value: blockConfig };
                 } else {
@@ -4352,455 +4068,14 @@ const A4_USABLE_HEIGHT_MM = A4_HEIGHT_MM - A4_MARGIN_TOP_MM - A4_MARGIN_BOTTOM_M
 const MM_TO_PX = 3.779527559; // 96 DPI conversion
 
 // Calculate page number for an element based on A4 layout
-function calculatePageNumber(element, editorRoot) {
-    if (!element || !editorRoot) return 1;
-
-    // Create a temporary container with A4 dimensions for measurement
-    const tempContainer = document.createElement('div');
-    tempContainer.style.position = 'absolute';
-    tempContainer.style.width = `${A4_WIDTH_MM * MM_TO_PX}px`;
-    tempContainer.style.height = `${A4_HEIGHT_MM * MM_TO_PX}px`;
-    tempContainer.style.visibility = 'hidden';
-    tempContainer.style.top = '-9999px';
-    tempContainer.style.left = '-9999px';
-    tempContainer.style.padding = `${A4_MARGIN_TOP_MM * MM_TO_PX}px ${A4_MARGIN_BOTTOM_MM * MM_TO_PX}px`;
-    tempContainer.style.fontSize = '12pt';
-    tempContainer.style.lineHeight = '1.5';
-    tempContainer.style.fontFamily = 'system-ui, -apple-system, sans-serif';
-
-    // Clone the editor content up to the element
-    const clone = editorRoot.cloneNode(true);
-    const allElements = Array.from(clone.querySelectorAll('*'));
-
-    // Find the corresponding element in the clone
-    let targetElement = null;
-    const originalIndex = Array.from(editorRoot.querySelectorAll('*')).indexOf(element);
-    if (originalIndex >= 0 && originalIndex < allElements.length) {
-        targetElement = allElements[originalIndex];
-    }
-
-    if (!targetElement) {
-        // Fallback: find by tag name and text content
-        const tagName = element.tagName;
-        const textContent = element.textContent?.trim().substring(0, 50);
-        targetElement = Array.from(clone.querySelectorAll(tagName)).find(el =>
-            el.textContent?.trim().substring(0, 50) === textContent
-        );
-    }
-
-    if (!targetElement) {
-        document.body.removeChild(tempContainer);
-        return 1;
-    }
-
-    // Get all content before the target element
-    const beforeContent = document.createElement('div');
-    let currentNode = clone.firstChild;
-    while (currentNode && currentNode !== targetElement) {
-        if (currentNode.nodeType === Node.ELEMENT_NODE || currentNode.nodeType === Node.TEXT_NODE) {
-            const nodeClone = currentNode.cloneNode(true);
-            beforeContent.appendChild(nodeClone);
-        }
-        currentNode = currentNode.nextSibling || (currentNode.parentNode && currentNode.parentNode.nextSibling);
-    }
-
-    // Add content before target to temp container
-    tempContainer.appendChild(beforeContent);
-    document.body.appendChild(tempContainer);
-
-    // Calculate height
-    const contentHeight = tempContainer.scrollHeight;
-    const pageHeight = A4_USABLE_HEIGHT_MM * MM_TO_PX;
-    const pageNumber = Math.max(1, Math.ceil(contentHeight / pageHeight) + 1);
-
-    document.body.removeChild(tempContainer);
-    return pageNumber;
-}
 
 // Alternative simpler method: estimate based on element position
-function calculatePageNumberSimple(element, editorRoot) {
-    if (!element || !editorRoot) return 1;
-
-    // Try to get actual rendered positions if available
-    const elementRect = element.getBoundingClientRect();
-    const editorRect = editorRoot.getBoundingClientRect();
-
-    // If element is visible and we can get its position, use it
-    if (elementRect.height > 0 && editorRect.height > 0) {
-        // Get all elements before this one
-        const allElements = Array.from(editorRoot.querySelectorAll('*'));
-        const elementIndex = allElements.indexOf(element);
-
-        if (elementIndex > 0) {
-            let cumulativeHeight = 0;
-            for (let i = 0; i < elementIndex; i++) {
-                const el = allElements[i];
-                const rect = el.getBoundingClientRect();
-
-                // Use actual height if available, otherwise estimate
-                if (rect.height > 0) {
-                    cumulativeHeight += rect.height;
-                } else {
-                    // Fallback to estimation
-                    const tagName = el.tagName.toLowerCase();
-                    if (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(tagName)) {
-                        cumulativeHeight += 30;
-                    } else if (tagName === 'p') {
-                        cumulativeHeight += 20;
-                    } else if (tagName === 'img') {
-                        // Try to get actual image height
-                        const img = el.tagName === 'IMG' ? el : el.querySelector('img');
-                        if (img && img.complete && img.naturalHeight > 0) {
-                            // Use actual image height, scaled to display size
-                            const displayHeight = img.offsetHeight || img.naturalHeight;
-                            cumulativeHeight += displayHeight + 10;
-                        } else {
-                            cumulativeHeight += 200; // Default estimate
-                        }
-                    } else {
-                        cumulativeHeight += 20;
-                    }
-                }
-
-                // Check for page breaks
-                const textContent = el.textContent || '';
-                if (textContent.includes('@pagebreak') || textContent.includes('page-break')) {
-                    const pageHeight = A4_USABLE_HEIGHT_MM * MM_TO_PX;
-                    cumulativeHeight = Math.ceil(cumulativeHeight / pageHeight) * pageHeight;
-                }
-            }
-
-            const pageHeight = A4_USABLE_HEIGHT_MM * MM_TO_PX;
-            const pageNumber = Math.max(1, Math.ceil(cumulativeHeight / pageHeight) + 1);
-            return pageNumber;
-        }
-    }
-
-    // Fallback: estimate based on element position
-    const allElements = Array.from(editorRoot.querySelectorAll('*'));
-    const elementIndex = allElements.indexOf(element);
-
-    if (elementIndex < 0) return 1;
-
-    // Estimate: assume average line height of 20px and page height of ~750px (A4 usable height)
-    // This is a rough estimate
-    const estimatedLineHeight = 20;
-    const estimatedPageHeight = A4_USABLE_HEIGHT_MM * MM_TO_PX; // ~930px
-
-    // Count approximate lines before this element
-    let estimatedHeight = 0;
-    for (let i = 0; i < elementIndex; i++) {
-        const el = allElements[i];
-        const tagName = el.tagName.toLowerCase();
-
-        // Estimate height based on element type
-        if (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(tagName)) {
-            estimatedHeight += estimatedLineHeight * 1.5;
-        } else if (tagName === 'p') {
-            const textLength = el.textContent?.length || 0;
-            const lines = Math.max(1, Math.ceil(textLength / 80)); // ~80 chars per line
-            estimatedHeight += lines * estimatedLineHeight;
-        } else if (tagName === 'img') {
-            // Try to get actual image dimensions if loaded
-            const img = el.tagName === 'IMG' ? el : el.querySelector('img');
-            if (img && img.complete && img.naturalHeight > 0) {
-                const displayHeight = img.offsetHeight || img.naturalHeight;
-                estimatedHeight += displayHeight + estimatedLineHeight;
-            } else {
-                const imgHeight = parseInt(el.style.height) || parseInt(el.getAttribute('height')) || 200;
-                estimatedHeight += imgHeight + estimatedLineHeight;
-            }
-        } else if (tagName === 'table') {
-            const rows = el.querySelectorAll('tr').length;
-            estimatedHeight += rows * 30 + estimatedLineHeight;
-        } else {
-            estimatedHeight += estimatedLineHeight;
-        }
-
-        // Check for page breaks
-        const textContent = el.textContent || '';
-        if (textContent.includes('@pagebreak') || textContent.includes('page-break')) {
-            estimatedHeight = Math.ceil(estimatedHeight / estimatedPageHeight) * estimatedPageHeight;
-        }
-    }
-
-    const pageNumber = Math.max(1, Math.ceil(estimatedHeight / estimatedPageHeight) + 1);
-    return pageNumber;
-}
 
 // Calculate the height of a section by parsing all its HTML elements
-function calculateSectionHeight(sectionContent, pageHeight) {
-    if (!sectionContent) return 0;
-
-    let totalHeight = 0;
-
-    // Get all block wrappers first (most accurate)
-    const blockWrappers = Array.from(sectionContent.querySelectorAll('.report-block-wrapper'))
-        .filter(block => {
-            // Skip TOC blocks
-            return !block.querySelector('[data-toc-marker="true"]');
-        });
-
-    if (blockWrappers.length > 0) {
-        blockWrappers.forEach((block, blockIndex) => {
-            // Get the actual content within the block (the editor or block content)
-            const blockContent = block.querySelector('.rich-text-editor, .custom-editor-content, .ql-editor') ||
-                block.querySelector('[contenteditable="true"]') ||
-                block;
-
-            // Calculate height of this block's content
-            const blockHeight = calculateContentHeight(blockContent);
-
-            // Add block margin (spacing-xs = 8px typically, but check computed style)
-            const computedStyle = window.getComputedStyle(block);
-            const marginBottom = parseFloat(computedStyle.marginBottom) || 8;
-            const marginTop = parseFloat(computedStyle.marginTop) || 0;
-
-            totalHeight += blockHeight + marginTop + marginBottom;
-        });
-    } else {
-        // Fallback: parse all direct children of section content
-        const directChildren = Array.from(sectionContent.children).filter(child => {
-            // Skip TOC and headers
-            if (child.closest('[data-toc-marker="true"]')) return false;
-            if (child.classList.contains('base-panel__header')) return false;
-            return true;
-        });
-
-        directChildren.forEach(child => {
-            const height = calculateContentHeight(child);
-            totalHeight += height;
-        });
-    }
-
-    // Add section spacing (margin between sections)
-    totalHeight += 16; // spacing-sm
-
-    return totalHeight;
-}
 
 // Calculate height of content by parsing HTML elements recursively
-function calculateContentHeight(element) {
-    if (!element) return 0;
-
-    const tagName = element.tagName?.toLowerCase();
-
-    // Special handling for images - always use getElementHeight for accurate calculation
-    if (tagName === 'img') {
-        return getElementHeight(element);
-    }
-
-    // Check if element contains images - need special handling
-    const images = element.querySelectorAll('img');
-    const hasImages = images.length > 0;
-
-    // Try to get actual rendered height first
-    const rect = element.getBoundingClientRect();
-    const isRendered = rect.height > 0 && rect.width > 0;
-
-    if (isRendered && !hasImages) {
-        // Element is rendered and has no images, use actual height
-        const computedStyle = window.getComputedStyle(element);
-        const marginTop = parseFloat(computedStyle.marginTop) || 0;
-        const marginBottom = parseFloat(computedStyle.marginBottom) || 0;
-        return rect.height + marginTop + marginBottom;
-    }
-
-    // Element has images or not rendered - calculate from children for accuracy
-    const children = Array.from(element.children);
-    let height = 0;
-
-    if (children.length > 0) {
-        // Calculate height from children to get accurate image heights
-        children.forEach(child => {
-            height += calculateContentHeight(child);
-        });
-    } else {
-        // Leaf element, estimate based on content
-        height = getElementHeight(element);
-    }
-
-    // For elements with images, also check if rendered height is larger (might have spacing)
-    if (hasImages && isRendered) {
-        const computedStyle = window.getComputedStyle(element);
-        const renderedHeight = rect.height;
-        const marginTop = parseFloat(computedStyle.marginTop) || 0;
-        const marginBottom = parseFloat(computedStyle.marginBottom) || 0;
-        const totalRendered = renderedHeight + marginTop + marginBottom;
-
-        // Use the larger of calculated or rendered (rendered might include spacing we missed)
-        height = Math.max(height, totalRendered);
-    }
-
-    // Add element's own padding
-    const computedStyle = window.getComputedStyle(element);
-    const paddingTop = parseFloat(computedStyle.paddingTop) || 0;
-    const paddingBottom = parseFloat(computedStyle.paddingBottom) || 0;
-    const marginTop = parseFloat(computedStyle.marginTop) || 0;
-    const marginBottom = parseFloat(computedStyle.marginBottom) || 0;
-
-    return height + paddingTop + paddingBottom + marginTop + marginBottom;
-}
 
 // Get the height of a leaf element (doesn't recurse into children)
-function getElementHeight(element) {
-    if (!element) return 0;
-
-    // Try to get actual rendered height first
-    const rect = element.getBoundingClientRect();
-    if (rect.height > 0 && rect.width > 0) {
-        // Element is rendered, use actual height
-        const computedStyle = window.getComputedStyle(element);
-        const marginTop = parseFloat(computedStyle.marginTop) || 0;
-        const marginBottom = parseFloat(computedStyle.marginBottom) || 0;
-        const paddingTop = parseFloat(computedStyle.paddingTop) || 0;
-        const paddingBottom = parseFloat(computedStyle.paddingBottom) || 0;
-
-        return rect.height + marginTop + marginBottom + paddingTop + paddingBottom;
-    }
-
-    // If not rendered, estimate based on element type and content (leaf elements only)
-    const tagName = element.tagName?.toLowerCase();
-    const computedStyle = window.getComputedStyle(element);
-    const marginTop = parseFloat(computedStyle.marginTop) || 0;
-    const marginBottom = parseFloat(computedStyle.marginBottom) || 0;
-    const paddingTop = parseFloat(computedStyle.paddingTop) || 0;
-    const paddingBottom = parseFloat(computedStyle.paddingBottom) || 0;
-    const lineHeight = parseFloat(computedStyle.lineHeight) || 20;
-
-    let estimatedHeight = 0;
-
-    if (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(tagName)) {
-        // Headings: use font size + line height
-        const fontSize = parseFloat(computedStyle.fontSize) || 16;
-        estimatedHeight = Math.max(fontSize * 1.5, lineHeight);
-    } else if (tagName === 'p') {
-        // Paragraphs: calculate based on text length and width
-        const textContent = element.textContent || '';
-        const textLength = textContent.length;
-        // Use A4 width minus margins for calculation
-        const width = A4_WIDTH_MM * MM_TO_PX - (A4_MARGIN_TOP_MM * MM_TO_PX * 2); // ~750px
-        const fontSize = parseFloat(computedStyle.fontSize) || 16;
-        const charsPerLine = Math.floor(width / (fontSize * 0.6)); // Rough estimate
-        const lines = Math.max(1, Math.ceil(textLength / charsPerLine));
-        estimatedHeight = lines * lineHeight;
-    } else if (tagName === 'img') {
-        // Images: use actual display dimensions with proper scaling
-        const img = element.tagName === 'IMG' ? element : element.querySelector('img');
-        if (img) {
-            const computedStyle = window.getComputedStyle(img);
-
-            // Priority 1: Use actual rendered dimensions (most accurate)
-            const rect = img.getBoundingClientRect();
-            if (rect.height > 0 && rect.width > 0) {
-                estimatedHeight = rect.height;
-            }
-            // Priority 2: Use offsetHeight (actual display size)
-            else if (img.offsetHeight > 0) {
-                estimatedHeight = img.offsetHeight;
-            }
-            // Priority 3: Use computed style height
-            else {
-                const computedHeight = computedStyle.height;
-                if (computedHeight && computedHeight !== 'auto' && computedHeight !== '0px') {
-                    const heightValue = parseFloat(computedHeight);
-                    if (!isNaN(heightValue) && heightValue > 0) {
-                        estimatedHeight = heightValue;
-                    }
-                }
-            }
-
-            // If still no height, calculate from width and aspect ratio
-            if (estimatedHeight === 0 || isNaN(estimatedHeight)) {
-                // Try to get width first
-                let displayWidth = 0;
-                if (rect.width > 0) {
-                    displayWidth = rect.width;
-                } else if (img.offsetWidth > 0) {
-                    displayWidth = img.offsetWidth;
-                } else {
-                    const computedWidth = computedStyle.width;
-                    if (computedWidth && computedWidth !== 'auto' && computedWidth !== '0px') {
-                        displayWidth = parseFloat(computedWidth);
-                    }
-                }
-
-                // If we have natural dimensions, calculate from aspect ratio
-                if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-                    if (displayWidth > 0) {
-                        // Calculate height maintaining aspect ratio
-                        const aspectRatio = img.naturalHeight / img.naturalWidth;
-                        estimatedHeight = displayWidth * aspectRatio;
-                    } else {
-                        // Use natural height, but scale to A4 width if too wide
-                        const a4Width = A4_WIDTH_MM * MM_TO_PX - (A4_MARGIN_TOP_MM * MM_TO_PX * 2);
-                        if (img.naturalWidth > a4Width) {
-                            const aspectRatio = img.naturalHeight / img.naturalWidth;
-                            estimatedHeight = a4Width * aspectRatio;
-                        } else {
-                            estimatedHeight = img.naturalHeight;
-                        }
-                    }
-                }
-                // Try to get from style or attributes
-                else {
-                    const styleHeight = img.style.height;
-                    const heightAttr = img.getAttribute('height');
-                    const widthAttr = img.getAttribute('width');
-
-                    if (styleHeight) {
-                        const heightMatch = styleHeight.match(/(\d+(?:\.\d+)?)/);
-                        if (heightMatch) {
-                            estimatedHeight = parseFloat(heightMatch[1]);
-                            if (styleHeight.includes('%')) {
-                                // Percentage - estimate based on container
-                                const containerHeight = 800;
-                                estimatedHeight = (estimatedHeight / 100) * containerHeight;
-                            }
-                        }
-                    } else if (heightAttr) {
-                        estimatedHeight = parseInt(heightAttr);
-                    } else if (widthAttr) {
-                        // Calculate from width assuming 4:3 aspect ratio
-                        const width = parseInt(widthAttr);
-                        estimatedHeight = width * 0.75;
-                    } else {
-                        // Default: use A4 width with 4:3 aspect ratio
-                        const a4Width = A4_WIDTH_MM * MM_TO_PX - (A4_MARGIN_TOP_MM * MM_TO_PX * 2);
-                        estimatedHeight = a4Width * 0.75;
-                    }
-                }
-            }
-
-            // Add image margins and padding
-            const imgMarginTop = parseFloat(computedStyle.marginTop) || 0;
-            const imgMarginBottom = parseFloat(computedStyle.marginBottom) || 0;
-            const imgPaddingTop = parseFloat(computedStyle.paddingTop) || 0;
-            const imgPaddingBottom = parseFloat(computedStyle.paddingBottom) || 0;
-            estimatedHeight += imgMarginTop + imgMarginBottom + imgPaddingTop + imgPaddingBottom;
-        }
-    } else if (tagName === 'table') {
-        // Tables: calculate from rows
-        const rows = element.querySelectorAll('tr');
-        const rowHeight = 30; // Average row height
-        estimatedHeight = rows.length * rowHeight + 20; // Add padding
-    } else if (tagName === 'ul' || tagName === 'ol') {
-        // Lists: calculate from items
-        const items = element.querySelectorAll('li');
-        estimatedHeight = items.length * lineHeight + 10;
-    } else if (tagName === 'br') {
-        // Line breaks
-        estimatedHeight = lineHeight;
-    } else if (element.children.length === 0) {
-        // Leaf element with no children, use line height
-        estimatedHeight = lineHeight;
-    } else {
-        // Has children but not rendered - will be calculated by calculateContentHeight
-        estimatedHeight = 0;
-    }
-
-    return estimatedHeight + marginTop + marginBottom + paddingTop + paddingBottom;
-}
 
 // Calculate page numbers based on real rendered pages using A4 container simulation
 function calculateRenderedPages(sectionContainer, cumulativeHeightBefore) {
@@ -5137,7 +4412,6 @@ function generateTOC(sectionsData) {
     return tocHTML;
 }
 
-
 // Insert or update Table of Contents
 async function insertTableOfContents() {
     if (!editorRef.value) {
@@ -5404,45 +4678,6 @@ function updateTOCAfterContentLoad() {
 }
 
 // Setup MutationObserver to protect table from Quill corruption
-function setupTableProtection(table, expectedRows, expectedCols) {
-    if (!table || !editorRoot) return;
-
-    // Clean up existing observer
-    if (tableMutationObserver.value) {
-        tableMutationObserver.value.disconnect();
-    }
-
-    // Create observer to watch for table corruption
-    const observer = new MutationObserver((mutations) => {
-        if (isParsing.value) return; // Don't fix during our own parsing
-
-        const tbody = table.querySelector('tbody');
-        const bodyRows = tbody ? tbody.querySelectorAll('tr') : [];
-        const firstRowCells = bodyRows[0] ? bodyRows[0].querySelectorAll('td').length : 0;
-
-        // Check if table is corrupted (no headers, just check body rows)
-        if (bodyRows.length !== expectedRows || firstRowCells !== expectedCols) {
-            console.log('MutationObserver detected table corruption, fixing...');
-
-            // Prevent infinite loop
-            isParsing.value = true;
-
-            // Fix the table structure
-            fixTableStructure(table, expectedRows, expectedCols);
-
-            isParsing.value = false;
-        }
-    });
-
-    // Observe the table for changes
-    observer.observe(table, {
-        childList: true,
-        subtree: true,
-        attributes: false
-    });
-
-    tableMutationObserver.value = observer;
-}
 
 // Fix table structure - more aggressive version
 function fixTableStructure(table, rows, cols, editorRootParam = null) {
@@ -5592,7 +4827,6 @@ async function confirmTableInsert() {
 
         // Get current HTML BEFORE closing modal
         const editorRoot = editorInfo.root;
-        const currentHTML = editorRoot.innerHTML;
 
         // Get cursor position using Selection API
         const selection = window.getSelection();
@@ -5614,7 +4848,6 @@ async function confirmTableInsert() {
         isParsing.value = true;
 
         // Build table HTML - create elements in memory first to verify structure
-        const tempDiv = document.createElement('div');
         const table = document.createElement('table');
         table.style.cssText = 'border-collapse: collapse; width: 100%; margin: 1em 0; border: 1px solid var(--border, #ddd); display: table !important; table-layout: auto;';
 
@@ -6082,9 +5315,6 @@ async function confirmTableInsert() {
 
 // This function is no longer needed - we create tables directly in DOM
 // Keeping it for potential future use
-function generateTableHTML(rows, cols) {
-    return ''; // Not used anymore
-}
 
 // Image insertion functions
 function openImageModal() {
@@ -6121,7 +5351,7 @@ function openImageModal() {
                     cellRange.selectNodeContents(targetCell);
                     cellRange.setEnd(range.startContainer, range.startOffset);
                     offset = cellRange.toString().length;
-                } catch (e) {
+                } catch {
                     // If we can't calculate offset, use 0 (start of cell)
                     offset = 0;
                 }
@@ -6419,7 +5649,6 @@ async function insertImageIntoEditor(imgHtml) {
     isUpdatingContent.value = true;
 
     // Get current cursor position using Selection API
-    const selection = window.getSelection();
     let insertionRange = null;
     let targetCell = null;
 

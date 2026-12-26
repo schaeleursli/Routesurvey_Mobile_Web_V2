@@ -16,7 +16,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useSurveyStore } from '@/stores/surveyStore';
 import RouteMapViewer from '@/components/map/RouteMapViewer.vue';
 import L from 'leaflet';

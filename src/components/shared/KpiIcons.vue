@@ -28,7 +28,7 @@
 import { PhCamera, PhClipboardText, PhNote } from '@phosphor-icons/vue';
 import type { Kpis, KpiStatus } from '@/lib/surveyCore';
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     kpis: Kpis;
     size?: number;

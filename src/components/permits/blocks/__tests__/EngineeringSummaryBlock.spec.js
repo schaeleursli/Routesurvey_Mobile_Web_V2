@@ -4,7 +4,7 @@
  * Tests Phase 2.0 engineering integration display and sync functionality
  */
 
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import EngineeringSummaryBlock from '../EngineeringSummaryBlock.vue';
 

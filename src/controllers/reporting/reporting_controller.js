@@ -75,7 +75,7 @@ class ReportingController {
                 try {
                     const errorJson = JSON.parse(errorText);
                     return { result: false, message: errorJson.error || String(error) };
-                } catch (e) {
+                } catch {
                     return { result: false, message: String(error) };
                 }
             }

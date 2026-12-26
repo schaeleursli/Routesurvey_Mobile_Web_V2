@@ -72,7 +72,6 @@ const { checkFeatureAccess, getData: getSubscriptionData } = useSubscription();
 
 const { t } = useI18n();
 
-const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
 const router = useRouter();
 const route = useRoute();
@@ -97,7 +96,7 @@ const setupSignalRConnection = async () => {
         })
 
         // Handle new report generation
-        connection.value.on('ReportGenerationAdded', (newReport) => {
+        connection.value.on('ReportGenerationAdded', () => {
             // reports.value.unshift(newReport);
             // console.log(newReport);
             // if (newReport.status === "Success") {
@@ -196,19 +195,6 @@ const openReportViewer = (report) => {
             title: reportTitle
         }
     });
-};
-
-const deleteReport = async (report) => {
-    try {
-        const res = await ReportGenerationsController.deleteReport(report.id);
-        if (res.result) {
-            showMessage({ status: 'success', message: 'Report deleted successfully' });
-            await loadReports();
-        }
-    } catch (error) {
-        console.error('Error deleting report:', error);
-        showMessage({ status: 'error', message: 'Error deleting report' });
-    }
 };
 
 const formatDate = (date) => {

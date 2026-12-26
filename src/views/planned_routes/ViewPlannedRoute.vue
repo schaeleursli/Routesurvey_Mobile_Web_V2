@@ -329,7 +329,7 @@
 </template>
 
 <script setup>
-import { ref, inject, onMounted, onUnmounted, computed, nextTick } from "vue";
+import { ref, inject, onMounted, onUnmounted, computed } from "vue";
 import { useRouter, useRoute } from "vue-router";
 import { usePlannedRoutes } from "@/composables/usePlannedRoutes";
 import RoutesController from '@/controllers/routes/routes_controller';
@@ -355,7 +355,6 @@ const {
     updatePlannedRoute,
     editForm,
     validateEditForm,
-    clearEditForm,
     setEditFormData,
     loading,
     error,
@@ -398,26 +397,6 @@ const mapHeight = computed(() => {
 });
 
 // Computed
-const canSave = computed(() => {
-    return form.value.SurveyName.trim() &&
-        form.value.SurveyDate &&
-        form.value.ClientName.trim() &&
-        form.value.SurveyInstructions.trim() &&
-        form.value.CargoType.trim() &&
-        form.value.CargoWeight &&
-        form.value.CargoLength &&
-        form.value.CargoWidth &&
-        form.value.CargoHeight &&
-        form.value.CargoNotes.trim() &&
-        form.value.TrailerType.trim() &&
-        form.value.TrailerLength &&
-        form.value.TrailerNotes.trim() &&
-        // form.value.PrimeMoverType.trim() && // Optional?
-        // form.value.PrimeMoverLength && // Optional?
-        // form.value.PrimeMoverNotes.trim() && // Optional?
-        routeData.value.startPoint &&
-        routeData.value.endPoint;
-});
 
 // Helper functions
 const hasLocationData = (location) => {
@@ -844,11 +823,6 @@ const handleStartSurvey = async () => {
     } finally {
         setGlobalLoading(false);
     }
-};
-
-const handleCancel = () => {
-    // Navigate to Planned Routes List
-    router.push('/plan-route');
 };
 
 const toggleSidebar = () => {

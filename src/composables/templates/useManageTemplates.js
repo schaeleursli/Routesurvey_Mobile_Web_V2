@@ -431,7 +431,7 @@ export const useManageTemplates = () => {
     return false;
   };
 
-  const onUseTemplate = async (templateId) => {
+  const onUseTemplate = async () => {
     setGlobalLoading(true);
 
     try {

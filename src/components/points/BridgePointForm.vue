@@ -153,7 +153,7 @@
     </form>
 </template>
 <script setup>
-import { reactive, watch, inject, ref } from 'vue';
+import { reactive, watch, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PhotoListManager from './PhotoListManager.vue';
 import PointMetadata from './PointMetadata.vue';
@@ -164,7 +164,7 @@ const authStore = useAuthStore();
 
 const props = defineProps({ point: Object, isEdit: Boolean, isImperial: Boolean });
 const emit = defineEmits(['save', 'close']);
-const { t } = useI18n();
+useI18n();
 
 const currentUserData = ref(null);
 

@@ -130,7 +130,7 @@ async function saveOverrides() {
       overrides
     )
     showEditDrawer.value = false
-  } catch (error) {
+  } catch {
     alert('Invalid JSON in overrides')
   }
 }

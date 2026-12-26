@@ -139,7 +139,7 @@
                     :class="{ 'is-invalid': errors.acceptTerms }" required />
                   <label class="form-check-label" for="acceptTerms">
                     {{ t('acceptTerms') }}
-                    <a href="#" @click.prevent="showTermsModal = true">{{ t('termsAndConditions') }}</a>
+                    <a href="#termsModal" data-bs-toggle="modal">{{ t('termsAndConditions') }}</a>
                   </label>
                   <div v-if="errors.acceptTerms" class="invalid-feedback">
                     {{ errors.acceptTerms }}
@@ -205,7 +205,7 @@
 </template>
 
 <script>
-import { ref, reactive, onMounted } from 'vue';
+import { ref, reactive, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AccountRequestsController from '@/controllers/account_requests/account_requests_controller.js';
 import { Modal } from 'bootstrap';
@@ -234,12 +234,10 @@ export default {
     const success = ref(false);
     const error = ref('');
     const errors = reactive({});
-    const showTermsModal = ref(false);
 
     // References
     const requestForm = ref(null);
     const termsModal = ref(null);
-    let termsModalInstance = null;
 
     // Validation
     const validateForm = () => {
@@ -352,8 +350,8 @@ export default {
     };
 
     // Lifecycle
-    onMounted(() => {
-      termsModalInstance = new Modal(termsModal.value);
+    onBeforeUnmount(() => {
+      Modal.getInstance(termsModal.value)?.dispose();
     });
 
     return {
@@ -363,7 +361,6 @@ export default {
       success,
       error,
       errors,
-      showTermsModal,
       requestForm,
       termsModal,
       submitRequest

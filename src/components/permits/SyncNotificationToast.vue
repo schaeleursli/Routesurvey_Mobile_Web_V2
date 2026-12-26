@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, markRaw } from 'vue';
+import { computed, onMounted, watch, markRaw } from 'vue';
 import { PhArrowsClockwise, PhX, PhWarning, PhCheckCircle, PhInfo } from '@phosphor-icons/vue';
 
 const props = defineProps({

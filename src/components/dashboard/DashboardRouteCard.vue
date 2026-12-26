@@ -343,7 +343,7 @@ const extractRouteCoordinates = (route) => {
       if (data.pointsData && Array.isArray(data.pointsData)) {
         return data.pointsData.map(p => [p.lat, p.lng])
       }
-    } catch (e) { /* ignore parse errors */ }
+    } catch { /* ignore parse errors */ }
   }
   
   // Try start/end coordinates
@@ -356,7 +356,6 @@ const extractRouteCoordinates = (route) => {
   
   return []
 }
-
 
 const generateFallbackRoute = () => {
   // Generate deterministic sample route based on route ID
@@ -389,7 +388,7 @@ const onMapReady = () => {
             map.fitBounds(bounds, { padding: [20, 20], maxZoom: 14 })
           }
         }
-      } catch (e) { /* ignore bounds errors */ }
+      } catch { /* ignore bounds errors */ }
     }
   })
 }

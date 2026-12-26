@@ -6,16 +6,7 @@
  */
 
 import { ref, computed } from 'vue';
-import {
-    getCatalogItems,
-    getCatalogItemsByCategory,
-    getCatalogItemById,
-    searchCatalog,
-    getTractors,
-    getModules,
-    getSPMTs,
-    getAssemblyPresets
-} from '@/services/catalogService';
+import { getCatalogItemsByCategory, getCatalogItemById, searchCatalog, getTractors, getModules, getSPMTs, getAssemblyPresets } from '@/services/catalogService';
 
 export function useCatalog() {
     // Reactive state

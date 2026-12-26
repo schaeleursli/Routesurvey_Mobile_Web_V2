@@ -76,7 +76,7 @@
 </template>
 
 <script setup>
-import { ref, computed, inject, onMounted, onUnmounted, nextTick, watch } from 'vue';
+import { ref, computed, inject, onUnmounted, nextTick, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import SubscriptionPlansController from '@/controllers/subscription_plans/subscription_plans_controller';
 import { loadStripe } from '@stripe/stripe-js';
@@ -312,7 +312,7 @@ onUnmounted(() => {
     if (cardElement.value) {
         try {
             cardElement.value.unmount();
-        } catch (e) {
+        } catch {
             // ignore
         }
     }

@@ -14,7 +14,6 @@
             v-model="sections" 
             item-key="id"
             handle=".drag-handle"
-            @end="onReorder"
         >
             <template #item="{element: section}">
                 <div class="card mb-2 section-card" :class="{ 'opacity-75': !section.enabled }">
@@ -102,27 +101,15 @@ function onToggleRequired(section) {
 const props = defineProps({
     template: Object
 });
-const emit = defineEmits(['update']);
+const emit = defineEmits(['update:snapshot']);
 
 const sections = computed({
-    get: () => props.template?.snapshot?.sections || [],
-    set: (value) => {
-        if(props.template && props.template.snapshot) {
-            props.template.snapshot.sections = value;
-            onUpdate();
-        }
-    }
+    get: () => (props.template?.snapshot?.sections || []).map(item => ({ ...item })),
+    set: items => onUpdate(items.map((item, order) => ({ ...item, order })))
 });
 
-function onUpdate() {
-    emit('update');
-}
-
-function onReorder() {
-     sections.value.forEach((sec, index) => {
-        sec.order = index;
-    });
-    onUpdate();
+function onUpdate(items = sections.value) {
+    emit('update:snapshot', { ...props.template.snapshot, sections: items });
 }
 </script>
 

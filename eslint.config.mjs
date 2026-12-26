@@ -23,6 +23,11 @@ export default [
             }
         }
     },
+    {
+        // MSW regenerates this worker with an unconditional disable directive.
+        files: ['public/mockServiceWorker.js'],
+        linterOptions: { reportUnusedDisableDirectives: 'off' }
+    },
     js.configs.recommended,
     ...pluginVue.configs['flat/essential'],
     ...vueTs(),

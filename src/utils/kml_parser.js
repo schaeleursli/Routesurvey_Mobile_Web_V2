@@ -16,7 +16,7 @@ class KMLParser {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = (e) => resolve(e.target.result);
-      reader.onerror = (e) => reject(new Error("Failed to read file"));
+      reader.onerror = () => reject(new Error("Failed to read file"));
       reader.readAsText(file);
     });
   }
@@ -476,39 +476,6 @@ class KMLParser {
               }
 
               // Also try to extract specific fields that might be missed
-              const specificFields = [
-                "Point Type",
-                "Type of Surface",
-                "Number of lines",
-                "Road width",
-                "Approach",
-                "Crossing #",
-                "Carrier",
-                "Height Restriction",
-                "Crossing Width",
-                "Slope",
-                "Contact #",
-                "Point Notes",
-                "Type of Intersection",
-                "Secondary Road",
-                "Bridge Type",
-                "Number of Spans",
-                "Overall length",
-                "Condition",
-                "Type of Powerline",
-                "Type of Powerline :",
-                "Voltage",
-                "Height Above Ground",
-                "Type of Obstruction",
-                "Dismountable",
-                "Description of Obstruction",
-                "Height Notes",
-                "Width Notes",
-                "Length Notes",
-                "Area Notes",
-                "Ground Notes",
-                "Restriction Notes",
-              ];
 
               // Disable this extraction since paragraph parsing is working correctly
               // for (const field of specificFields) {

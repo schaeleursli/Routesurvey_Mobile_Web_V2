@@ -81,7 +81,7 @@
 import { ref } from 'vue';
 import { PhWarning, PhX, PhInfo, PhPencil } from '@phosphor-icons/vue';
 
-const props = defineProps({
+defineProps({
     fieldLabel: {
         type: String,
         required: true

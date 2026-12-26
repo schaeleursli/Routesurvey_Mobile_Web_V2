@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import { useAuthStore } from '@/stores/auth';
 
 const CURRENT_ONBOARDING_VERSION = 1;

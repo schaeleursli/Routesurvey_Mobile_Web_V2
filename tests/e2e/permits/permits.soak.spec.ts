@@ -105,9 +105,8 @@ test.describe('Permits Soak Test (Overnight)', () => {
         blockedCaseId,
         readyCaseId,
         mode,
-        consoleLogs,
         consoleErrors,
-        networkFailures,
+        networkFailures
     }) => {
         test.setTimeout(SOAK_ITERATIONS * 60 * 1000); // Dynamic timeout based on iterations
         test.info().annotations.push({ type: 'mode', description: mode });

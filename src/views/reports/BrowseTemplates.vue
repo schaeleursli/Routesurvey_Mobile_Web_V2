@@ -183,7 +183,7 @@
 </template>
 
 <script setup>
-import { ref, computed, inject, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, computed, inject, onMounted, onUnmounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import TemplatesController from '@/controllers/templates/templates_controller';
 import BaseCard from '@/components/ui/BaseCard.vue';
@@ -232,7 +232,6 @@ const tabs = computed(() => [
 
 // ... (other refs)
 const activeTab = ref('standard'); // Default to Standard (closest to "Last Project" intent for now)
-
 
 // Payment related state
 const showPaymentModal = ref(false);
@@ -311,7 +310,7 @@ const parseMedia = (mediaStr) => {
             return parsed.map(m => m.url ? m.url.replaceAll('http://10.0.2.2', 'http://localhost') : null).filter(url => url);
         }
         return [];
-    } catch (e) {
+    } catch {
         return [];
     }
 };

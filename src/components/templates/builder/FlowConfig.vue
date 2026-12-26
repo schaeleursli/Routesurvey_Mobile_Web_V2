@@ -17,7 +17,6 @@
             v-model="steps" 
             item-key="id"
             handle=".drag-handle"
-            @end="onReorder"
         >
             <template #item="{element: step}">
                 <div class="card mb-2 step-card" :class="{ 'opacity-75': !step.enabled }">
@@ -98,29 +97,15 @@ function onToggleWithHint(step) {
 const props = defineProps({
     template: Object
 });
-const emit = defineEmits(['update']);
+const emit = defineEmits(['update:snapshot']);
 
-// Proxy the steps array
 const steps = computed({
-    get: () => props.template?.snapshot?.steps || [],
-    set: (value) => {
-        if(props.template && props.template.snapshot) {
-            props.template.snapshot.steps = value;
-            onUpdate();
-        }
-    }
+    get: () => (props.template?.snapshot?.steps || []).map(item => ({ ...item })),
+    set: items => onUpdate(items.map((item, order) => ({ ...item, order })))
 });
 
-function onUpdate() {
-    emit('update');
-}
-
-function onReorder() {
-    // Update order property based on index
-    steps.value.forEach((step, index) => {
-        step.order = index;
-    });
-    onUpdate();
+function onUpdate(items = steps.value) {
+    emit('update:snapshot', { ...props.template.snapshot, steps: items });
 }
 </script>
 

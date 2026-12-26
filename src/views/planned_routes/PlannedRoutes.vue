@@ -114,7 +114,7 @@
 <script setup>
 import { ref, watch, onMounted, onUnmounted, inject, computed } from "vue";
 import { useSearchContext } from "@/composables/useSearchContext";
-import { useRoute, useRouter } from "vue-router";
+import { useRouter } from "vue-router";
 import { usePlannedRoutes } from "@/composables/usePlannedRoutes";
 import { useI18n } from "vue-i18n";
 import DashboardRouteCard from '@/components/dashboard/DashboardRouteCard.vue';
@@ -124,14 +124,12 @@ import { BaseButton, BasePanel, BaseFab } from '@/components/ui';
 const { t } = useI18n();
 const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
-const route = useRoute();
 const router = useRouter();
 const { registerSearchContext, clearSearchContext } = useSearchContext();
 
 const {
     plannedRoutes,
     loading,
-    error,
     fetchPlannedRoutes,
     deletePlannedRoute,
     archivePlannedRoute
@@ -149,13 +147,6 @@ const paginatedRoutes = computed(() => {
 });
 
 // Table Configuration
-const tableColumns = [
-    { key: 'SurveyName', label: t('surveyName'), sortable: true },
-    { key: 'ClientName', label: t('clientName'), sortable: true },
-    { key: 'SurveyDate', label: t('surveyDate'), sortable: true },
-    { key: 'createdAt', label: t('timeCreated'), sortable: true },
-    { key: 'actions', label: '', sortable: false }
-];
 
 // Sorting
 const sortKey = ref('createdAt');
@@ -200,11 +191,6 @@ const routeToArchive = ref(null);
 const openDeleteModal = (route) => {
     routeToDelete.value = route;
     showDeleteModal.value = true;
-};
-
-const openArchiveModal = (route) => {
-    routeToArchive.value = route;
-    showArchiveModal.value = true;
 };
 
 const confirmDelete = async () => {
@@ -264,7 +250,7 @@ const getPlannedRoutes = async () => {
         filteredRoutes.value = [...plannedRoutes.value];
         // Initial sort
         sortBy(sortKey.value);
-    } catch (error) {
+    } catch {
         filteredRoutes.value = [];
         showMessage({ status: 'error', message: t('somethingWentWrong') });
     }
@@ -292,11 +278,6 @@ function handleSearch() {
     currentPage.value = 1;
 }
 
-const formatDate = (dateString) => {
-    if (!dateString) return t('noDate');
-    return new Date(dateString).toLocaleDateString();
-};
-
 const addNewPlannedRoute = () => {
     router.push('/planned-routes/add');
 };
@@ -307,10 +288,6 @@ const viewPlannedRoute = (id) => {
 
 const editPlannedRoute = (id) => {
     router.push(`/planned-routes/${id}/edit`);
-};
-
-const handleRowClick = (item) => {
-    viewPlannedRoute(item.id);
 };
 
 const formatRouteForCard = (route) => {
@@ -340,7 +317,7 @@ const formatRouteForCard = (route) => {
             if (data.pointsData && Array.isArray(data.pointsData)) {
                 coordinates = data.pointsData;
             }
-        } catch (e) { /* ignore parse errors */ }
+        } catch { /* ignore parse errors */ }
     }
     
     // Extract start/end coordinates
@@ -370,7 +347,6 @@ const formatRouteForCard = (route) => {
         routePath: route.routePath
     };
 };
-
 
 const handleCardAction = ({ route, step }) => {
     switch (step) {

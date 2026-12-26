@@ -1,15 +1,6 @@
 <script setup>
-import { computed } from 'vue';
-import { 
-  PhosphorIcons, 
-  // We will dynamically import icons or register them globally if bundle size permits, 
-  // but for now let's assume we pass the component or name.
-  // Actually, @phosphor-icons/vue usually exports components. 
-  // A better pattern for a "GlIcon" wrapper with Phosphor is to accept the icon component itself
-  // or a string name if we map them.
-} from '@phosphor-icons/vue';
 
-const props = defineProps({
+defineProps({
   name: {
     type: String, // standardized name if we go that route, or we can use slots/component passing
     required: false

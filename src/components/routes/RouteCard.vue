@@ -122,7 +122,7 @@ const props = defineProps({
     isSelected: { type: Boolean, default: false }
 });
 
-const emit = defineEmits(['delete', 'select']);
+defineEmits(['delete', 'select']);
 
 const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
@@ -140,7 +140,7 @@ const toggleExpanded = async () => {
             reportGenerations.value = await ReportGenerationsController.getReportGenerations(props.route.id);
 
             // console.log(reportGenerations.value);
-        } catch (error) {
+        } catch {
             showMessage({ status: 'error', message: t('somethingWentWrong') });
         }
 

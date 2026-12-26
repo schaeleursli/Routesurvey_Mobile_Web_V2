@@ -49,7 +49,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 
-const props = defineProps({
+defineProps({
     showLeft: { type: Boolean, default: true },
     showRight: { type: Boolean, default: false }
 });

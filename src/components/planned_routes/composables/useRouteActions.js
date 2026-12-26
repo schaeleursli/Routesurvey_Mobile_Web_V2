@@ -261,7 +261,6 @@ export function useRouteActions(
     if (waypointPositions[waypointIndex] !== undefined) {
       // Update the entire route segment that goes through this waypoint
       const newPath = [...routePath.value];
-      const waypointPos = waypointPositions[waypointIndex];
 
       // Find the previous and next waypoints to determine the segment boundaries
       const prevWaypointIndex = waypointIndex - 1;

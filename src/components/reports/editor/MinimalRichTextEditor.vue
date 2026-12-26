@@ -55,7 +55,7 @@
 import { ref } from 'vue';
 import { PhTextBolder, PhList, PhListNumbers, PhTable, PhImage, PhLink } from '@phosphor-icons/vue';
 
-const props = defineProps<{
+defineProps<{
   modelValue: string,
   placeholder?: string
 }>();

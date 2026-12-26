@@ -84,7 +84,7 @@
 import { ref, computed, onMounted, inject, watch } from 'vue';
 import RoutesController from '@/controllers/routes/routes_controller';
 import { useRouter } from 'vue-router';
-import { BasePanel, BaseButton, BasePagination, BaseTable, BaseLoadingIndicator, BaseEmptyState } from '@/components/ui';
+import { BasePanel, BaseButton, BaseLoadingIndicator, BaseEmptyState } from '@/components/ui';
 import dashboardRouteCard from '@/components/dashboard/DashboardRouteCard.vue';
 import DashboardRouteListItem from '@/components/dashboard/DashboardRouteListItem.vue';
 
@@ -93,7 +93,6 @@ const DashboardRouteCard = dashboardRouteCard;
 
 // Inject global functions
 const showMessage = inject('showMessage');
-const setGlobalLoading = inject('setGlobalLoading');
 const router = useRouter();
 
 // Route listing logic
@@ -229,7 +228,7 @@ const formatRouteForCard = (route) => {
     };
 };
 
-const handleCardAction = ({ route, step }) => {
+const handleCardAction = ({ route }) => {
     // If the card is clicked or an action is triggered, select the route for reporting
     selectRoute(route);
 };

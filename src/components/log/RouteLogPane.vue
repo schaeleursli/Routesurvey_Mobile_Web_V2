@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useVirtualizer } from '@tanstack/vue-virtual';
 import { PhMagnifyingGlass } from '@phosphor-icons/vue';
 import { useSurveyReviewStore } from '@/stores/surveyReviewStore';

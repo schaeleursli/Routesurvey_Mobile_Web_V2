@@ -280,7 +280,7 @@
 </template>
 
 <script setup>
-import { ref, inject, computed } from "vue";
+import { ref, inject } from "vue";
 import { useRouter } from "vue-router";
 import { usePlannedRoutes } from "@/composables/usePlannedRoutes";
 import { useI18n } from "vue-i18n";
@@ -307,23 +307,6 @@ const routeData = ref({
 });
 
 // Computed
-const canSave = computed(() => {
-    return form.value.SurveyName.trim() &&
-        form.value.SurveyDate &&
-        form.value.ClientName.trim() &&
-        form.value.SurveyInstructions.trim() &&
-        form.value.CargoType.trim() &&
-        form.value.CargoWeight &&
-        form.value.CargoLength &&
-        form.value.CargoWidth &&
-        form.value.CargoHeight &&
-        form.value.CargoNotes.trim() &&
-        form.value.TrailerType.trim() &&
-        form.value.TrailerLength &&
-        form.value.TrailerNotes.trim() &&
-        routeData.value.startPoint &&
-        routeData.value.endPoint;
-});
 
 // Helper functions
 const formatLocation = (location) => {
@@ -428,11 +411,6 @@ const handleSubmit = async () => {
         loading.value = false;
         setGlobalLoading(false);
     }
-};
-
-const goBack = () => {
-    // Navigate to Dashboard as the home/navigation root
-    router.push({ name: 'Dashboard' });
 };
 
 const handleCancel = () => {

@@ -215,7 +215,7 @@ defineProps({
     }
 })
 
-const emit = defineEmits(['update:modelValue'])
+defineEmits(['update:modelValue'])
 
 const company = reactive({
     logo: '/img/company.png',
@@ -374,7 +374,7 @@ const savePersonalInfo = async () => {
         } else {
             showMessage({ status: 'error', message: t('somethingWentWrong') });
         }
-    } catch (error) {
+    } catch {
         showMessage({ status: 'error', message: t('somethingWentWrong') });
     }
 
@@ -406,7 +406,7 @@ const saveCompanyInfo = async () => {
         else {
             showMessage({ status: 'error', message: t('somethingWentWrong') });
         }
-    } catch (error) {
+    } catch {
         showMessage({ status: 'error', message: t('somethingWentWrong') });
     }
 
@@ -441,7 +441,6 @@ const getCurrentUserData = async () => {
         profile.aboutMe = userData.aboutMe || '';
         profile.skills = Array.isArray(userData.skills) ? [...userData.skills] : [];
         profile.surveyTypes = Array.isArray(userData.surveyTypes) ? [...userData.surveyTypes] : [];
-
 
         sameAsDefaultEmail.value = (userData.businessEmail === userData.email);
 

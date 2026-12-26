@@ -162,7 +162,7 @@ export default {
             if (res.success && res.data.length > 0) {
                 return JSON.parse(JSON.stringify(res.data[0].snapshot));
             }
-        } catch (e) { /* ignore */ }
+        } catch { /* ignore */ }
 
         return { orientation: 'portrait', steps: [], sections: [] };
     }

@@ -107,10 +107,7 @@ const {
     notifications,
     loading,
     error,
-    fetchNotifications,
-    sendSingleNotification,
-    sendMultiNotification,
-    logNotification
+    fetchNotifications
 } = useNotifications();
 
 // Local reactive data

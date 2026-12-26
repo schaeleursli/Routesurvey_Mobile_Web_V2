@@ -253,13 +253,17 @@ const {
   loadPdf,
   renderPageToCanvas,
   renderThumbnailToCanvas,
-  // zoomIn, zoomOut, // replaced by custom smooth zoom
   setScale,
   fitToWidth,
   flattenOutline,
   resolveDestToPage,
-  // Search
-  searchBusy, searchTotal, searchMatches, searchProgress, activeMatchIndex, runSearch, nextMatchPage, prevMatchPage
+  searchBusy,
+  searchTotal,
+  searchMatches,
+  searchProgress,
+  runSearch,
+  nextMatchPage,
+  prevMatchPage
 } = usePdfProViewer();
 
 const flatOutline = computed(() => flattenOutline(outline.value || []));

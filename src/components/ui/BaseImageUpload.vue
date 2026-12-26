@@ -17,7 +17,7 @@
 import { ref } from 'vue'
 import { PhPencilSimple } from '@phosphor-icons/vue';
 
-const props = defineProps({
+defineProps({
     imageUrl: {
         type: String,
         required: true

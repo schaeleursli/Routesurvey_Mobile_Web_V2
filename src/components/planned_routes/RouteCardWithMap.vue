@@ -111,7 +111,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick, watch, computed } from 'vue';
+import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import { LMap, LTileLayer, LMarker, LPolyline, LIcon } from '@vue-leaflet/vue-leaflet';
 import 'leaflet/dist/leaflet.css';
 import '@/utils/leaflet-icon-fix';
@@ -123,7 +123,7 @@ const props = defineProps({
     }
 });
 
-const emit = defineEmits(['editRoute']);
+defineEmits(['editRoute']);
 
 // Map state
 const mapRef = ref(null);
@@ -178,7 +178,6 @@ const getPoiIcon = (type) => {
     };
     return iconMap[type] || 'bi bi-geo-alt-fill';
 };
-
 
 const initializeMap = () => {
     try {
@@ -381,7 +380,6 @@ const extractRouteData = (route) => {
         routePath
     };
 };
-
 
 // Watch for route changes
 watch(() => props.route, (newRoute) => {

@@ -34,7 +34,6 @@ interface CustomWindow extends Window {
 // Environment detection
 const E2E_MODE = process.env.E2E_MODE || 'mock';
 const IS_MOCK_MODE = E2E_MODE === 'mock';
-const IS_REAL_MODE = E2E_MODE === 'real';
 
 // ES module compatibility
 const __filename = fileURLToPath(import.meta.url);
@@ -97,7 +96,7 @@ export const test = base.extend<PermitsTestContext>({
         await use(failures);
     },
 
-    page: async ({ page, context, consoleLogs, consoleErrors, networkFailures }, use, testInfo) => {
+    page: async ({ page, consoleLogs, consoleErrors, networkFailures }, use, testInfo) => {
 
 
         // Console log capture

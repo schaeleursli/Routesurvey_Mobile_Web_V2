@@ -117,7 +117,7 @@ async function handleImport() {
     })
     showDrawer.value = false
     router.push(`/projects/${projectId}/engineering/equipment`)
-  } catch (error) {
+  } catch {
     // Error handled by store
   }
 }

@@ -317,7 +317,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
 import { useSearchContext } from "@/composables/useSearchContext";
 import { useI18n } from 'vue-i18n';
 import { useManageTemplates } from '@/composables/templates/useManageTemplates';
@@ -334,7 +334,6 @@ const {
     templates,
     filteredTemplates,
     selectedId,
-    selectedTemplate,
     addName,
     addDescription,
     addPrice,
@@ -348,7 +347,6 @@ const {
     editMedia,
     editIsVisible,
     setSelectedTemplateId,
-    setAvailableTemplates,
     onAddTemplate,
     onEditTemplate,
     onRemoveTemplate,
@@ -358,7 +356,6 @@ const {
     removeEditTemplateMedia,
     clearAddTemplateFields,
     clearEditTemplateFields,
-    loadTemplates,
     getData
 } = useManageTemplates();
 

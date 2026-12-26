@@ -10,7 +10,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+path.dirname(__filename);
 
 // Define replacement mappings
 const replacements = [
@@ -73,7 +73,7 @@ function migrateFile(filePath) {
         let changed = false;
         let fileReplacements = 0;
 
-        replacements.forEach(({ pattern, replacement, comment }) => {
+        replacements.forEach(({ pattern, replacement }) => {
             const matches = content.match(pattern);
             if (matches) {
                 content = content.replace(pattern, replacement);

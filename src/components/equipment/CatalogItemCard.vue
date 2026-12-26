@@ -104,7 +104,7 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(['select']);
+defineEmits(['select']);
 
 const categoryLabel = computed(() => {
   const labels = {

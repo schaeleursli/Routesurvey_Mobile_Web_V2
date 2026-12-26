@@ -37,7 +37,7 @@
 import { BaseButton } from '@/components/ui';
 import { BLOCK_TYPES, DATA_BLOCK_TYPES } from '@/composables/useReportBuilder';
 
-const props = defineProps({
+defineProps({
     sections: {
         type: Array,
         required: true,

@@ -130,7 +130,7 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, nextTick, onMounted, onUnmounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue';
 import RichTextEditorCustom from './RichTextEditorCustom.vue';
 import BaseButton from '@/components/ui/BaseButton.vue';
 import { useReportEditor } from '@/composables/useReportEditor';
@@ -139,7 +139,6 @@ import { useReportEditor } from '@/composables/useReportEditor';
 const {
     routeVariables,
     pointVariables,
-    screenshotVariables,
     userVariables,
     dateVariables,
     formattingVariables
@@ -265,7 +264,7 @@ watch(() => props.show, (newVal) => {
 });
 
 // Function to prevent page opacity changes during drag
-function preventPageOpacityChange(event) {
+function preventPageOpacityChange() {
     // Force body and html to stay fully opaque during any drag operation
     if (props.show) {
         document.body.style.setProperty('opacity', '1', 'important');
@@ -317,7 +316,7 @@ function handleVariableDragStart(event, variableValue) {
     document.documentElement.style.setProperty('opacity', '1', 'important');
 }
 
-function handleVariableDragEnd(event) {
+function handleVariableDragEnd() {
     // Ensure opacity stays at 1 after drag ends
     document.body.style.setProperty('opacity', '1', 'important');
     document.documentElement.style.setProperty('opacity', '1', 'important');

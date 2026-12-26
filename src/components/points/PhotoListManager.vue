@@ -221,11 +221,6 @@ function toggleExclude() {
     }
 }
 
-function removeCurrentPhoto() {
-    if (localPhotos.value.length === 0) return;
-    removePhoto(currentIndex.value);
-}
-
 function showDeleteConfirm() {
     showDeleteModal.value = true;
 }
@@ -253,10 +248,6 @@ function viewCurrentPhoto() {
     };
 
     showPhoto(currentPhotoUrl.value, currentPhoto.value.note || 'Point photo', editCallback);
-}
-
-function viewPhoto(url) {
-    showPhoto(String(url).replace('10.0.2.2', 'localhost'), 'Point photo');
 }
 
 function triggerPhotoUploadInput() {

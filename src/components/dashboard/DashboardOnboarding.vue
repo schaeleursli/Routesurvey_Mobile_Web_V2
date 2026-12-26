@@ -25,7 +25,7 @@ import { useRouter } from 'vue-router'
 import { BaseButton } from '@/components/ui';
 
 const router = useRouter()
-const emit = defineEmits(['dismiss'])
+defineEmits(['dismiss'])
 
 const navigateToGuide = () => {
     router.push('/help-center/quick-start')

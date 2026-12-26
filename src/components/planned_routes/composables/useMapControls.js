@@ -58,7 +58,7 @@ export function useMapControls() {
         try {
           // console.log("Fitting bounds to points:", points.length, "points");
           mapRef.value.leafletObject.fitBounds(points, { padding: [20, 20] });
-        } catch (error) {
+        } catch {
           // console.warn("Error fitting bounds:", error);
         }
       }

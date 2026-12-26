@@ -11,7 +11,7 @@
                 <label class="checkbox-label">
                     <input
                         type="checkbox"
-                        v-model="payload.attachments.routeMapProvided"
+                        v-model="attachments.routeMapProvided"
                         @change="handleUpdate"
                     />
                     <span>Provided</span>
@@ -26,7 +26,7 @@
                 <label class="checkbox-label">
                     <input
                         type="checkbox"
-                        v-model="payload.attachments.loadPhotosProvided"
+                        v-model="attachments.loadPhotosProvided"
                         @change="handleUpdate"
                     />
                     <span>Provided</span>
@@ -41,7 +41,7 @@
                 <label class="checkbox-label">
                     <input
                         type="checkbox"
-                        v-model="payload.attachments.drawingsProvided"
+                        v-model="attachments.drawingsProvided"
                         @change="handleUpdate"
                     />
                     <span>Provided</span>
@@ -56,7 +56,7 @@
                 <label class="checkbox-label">
                     <input
                         type="checkbox"
-                        v-model="payload.attachments.weightDistProvided"
+                        v-model="attachments.weightDistProvided"
                         @change="handleUpdate"
                     />
                     <span>Provided</span>
@@ -67,7 +67,7 @@
         <div class="notes-section">
             <label>Additional Notes</label>
             <textarea
-                v-model="payload.attachments.notes"
+                v-model="attachments.notes"
                 @input="handleUpdate"
                 class="form-control"
                 rows="4"
@@ -78,6 +78,7 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { PhFilePdf, PhFileImage, PhFileText, PhTable } from '@phosphor-icons/vue';
 
 const props = defineProps({
@@ -89,19 +90,17 @@ const props = defineProps({
 
 const emit = defineEmits(['update']);
 
-// Ensure attachments object exists
-if (!props.payload.attachments) {
-    props.payload.attachments = {
-        routeMapProvided: false,
-        loadPhotosProvided: false,
-        drawingsProvided: false,
-        weightDistProvided: false,
-        notes: ''
-    };
-}
+const attachments = computed(() => ({
+    routeMapProvided: false,
+    loadPhotosProvided: false,
+    drawingsProvided: false,
+    weightDistProvided: false,
+    notes: '',
+    ...props.payload.attachments
+}));
 
 const handleUpdate = () => {
-    emit('update', props.payload);
+    emit('update', { ...props.payload, attachments: { ...attachments.value } });
 };
 </script>
 

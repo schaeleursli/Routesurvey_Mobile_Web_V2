@@ -72,7 +72,7 @@ const props = defineProps({
   }
 });
 
-const emit = defineEmits(['apply']);
+defineEmits(['apply']);
 
 const componentRefs = computed(() => {
   return props.preset.spec?.refs || [];

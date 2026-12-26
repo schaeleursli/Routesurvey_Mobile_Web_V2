@@ -565,7 +565,6 @@ const showMessage = inject('showMessage');
 
 // Use the organizations admin composable
 const {
-    getOrganization,
     getOrganizationUsers,
     getManagerUsers,
     addOrganizationUser,
@@ -577,7 +576,6 @@ const {
     deleteOrganizationUser,
     freezeOrganizationUser,
     unfreezeOrganizationUser,
-    removeUserFromOrganization,
     switchUserPlan,
     cancelUserPlan,
     getSubscriptionPlans,
@@ -585,7 +583,6 @@ const {
     closePlanModal,
     openCancelPlanModal,
     closeCancelPlanModal,
-    plans,
     planOptions,
     showPlanModal,
     showCancelPlanModal,
@@ -602,7 +599,6 @@ const organizationName = ref('');
 const searchQuery = ref('');
 const filterType = ref('');
 const sortBy = ref('');
-const sortDesc = ref(false);
 const currentPage = ref(1);
 const itemsPerPage = ref(10);
 const loading = ref(false);
@@ -706,17 +702,6 @@ const totalPages = computed(() =>
 const totalItems = computed(() => filteredUsers.value.length);
 
 // Permission checks
-const canCreateUsers = computed(() => {
-    return userType.value === 'Admin' || userType.value === 'OrgManager' || userType.value === 'OrgAdmin';
-});
-
-const canChangeRole = computed(() => {
-    return userType.value === 'Admin' || userType.value === 'OrgAdmin';
-});
-
-const canDeleteUser = computed(() => {
-    return userType.value === 'Admin' || userType.value === 'OrgAdmin' || userType.value === 'OrgManager';
-});
 
 const canDeleteAdmin = computed(() => {
     return userType.value === 'Admin';
@@ -987,7 +972,6 @@ const handleAddUserSubmit = async () => {
 
         console.log('Submitting user form:', addUserForm.value);
 
-
         const response = await addOrganizationUser(addUserForm.value);
         if (response.result) {
             showMessage?.({ message: t('userCreatedSuccessfully'), status: 'success' });
@@ -1027,15 +1011,6 @@ const closeEditUserModal = () => {
     showEditUserModal.value = false;
     selectedUser.value = null;
     resetEditUserForm();
-};
-
-const openEditUserRoleModal = (user) => {
-    selectedUser.value = user;
-    editUserRoleForm.value = {
-        userId: user.userId,
-        userType: user.userType
-    };
-    showEditUserRoleModal.value = true;
 };
 
 const closeEditUserRoleModal = () => {
@@ -1201,15 +1176,6 @@ const deleteUser = async (user) => {
     }
 };
 
-const openBulkAssignModal = () => {
-    bulkAssignForm.value = {
-        organizationId: '',
-        userIds: '',
-        userType: 'User'
-    };
-    showBulkAssignModal.value = true;
-};
-
 const closeBulkAssignModal = () => {
     showBulkAssignModal.value = false;
 };
@@ -1241,23 +1207,6 @@ const handleBulkAssignSubmit = async () => {
     } catch (error) {
         console.error('Error bulk assigning users:', error);
         showMessage?.({ message: t('errorBulkAssigningUsers'), status: 'error' });
-    }
-};
-
-const removeUserFromOrg = async (user) => {
-    if (!confirm(t('confirmRemoveUserFromOrganization'))) return;
-
-    try {
-        const response = await removeUserFromOrganization(organization.value?.id, user.userId);
-        if (response.result) {
-            showMessage?.({ message: t('userRemovedFromOrganization'), status: 'success' });
-            await loadOrganizationUsers(organization.value?.id);
-        } else {
-            showMessage?.({ message: response.message || t('errorRemovingUserFromOrganization'), status: 'error' });
-        }
-    } catch (error) {
-        console.error('Error removing user from organization:', error);
-        showMessage?.({ message: t('errorRemovingUserFromOrganization'), status: 'error' });
     }
 };
 
@@ -1341,10 +1290,6 @@ const formatDate = (dateString) => {
     return date.toLocaleDateString();
 };
 
-const getInitials = (firstName, lastName) => {
-    return `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase();
-};
-
 const getRoleStatus = (role) => {
     switch (role) {
         case 'OrgAdmin': return 'verified';
@@ -1422,7 +1367,7 @@ const getPlanPrice = (user) => {
             ? JSON.parse(subscription.planData)
             : subscription.planData;
         return planData?.price || 0;
-    } catch (e) {
+    } catch {
         return 0;
     }
 };
@@ -1434,7 +1379,7 @@ const getPlanTitleForDetails = () => {
             ? JSON.parse(userSubscriptionData.value.planData)
             : userSubscriptionData.value.planData;
         return planData?.name || t('unknownPlan');
-    } catch (e) {
+    } catch {
         return t('unknownPlan');
     }
 };
@@ -1576,11 +1521,6 @@ const handleCancelPlanSubmit = async () => {
 };
 
 // Method to set organization data from parent component
-const setOrganization = (orgData) => {
-    organization.value = orgData;
-    organizationName.value = orgData.name;
-    loadOrganizationUsers(orgData.id);
-};
 
 // Click outside handler
 const handleClickOutside = (event) => {

@@ -398,7 +398,6 @@ const stopResizing = () => {
     document.body.style.cursor = '';
 };
 
-
 const form = addForm;
 
 // Route data from the map component
@@ -730,20 +729,6 @@ const handleSubmit = async () => {
     } finally {
         loading.value = false;
         setGlobalLoading(false);
-    }
-};
-
-const goBack = () => {
-    // Navigate to Planned Routes List
-    router.push('/plan-route');
-};
-
-const handleCancel = () => {
-    if (hasUnsavedChanges()) {
-        showUnsavedChangesModal.value = true;
-        pendingNavigation.value = () => router.push('/plan-route');
-    } else {
-        router.push('/plan-route');
     }
 };
 

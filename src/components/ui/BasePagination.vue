@@ -66,14 +66,6 @@ const props = defineProps({
 const emit = defineEmits(['page-change'])
 
 // Computed properties
-const startItem = computed(() => {
-    return ((props.currentPage - 1) * props.itemsPerPage) + 1
-})
-
-const endItem = computed(() => {
-    const end = props.currentPage * props.itemsPerPage
-    return Math.min(end, props.totalItems)
-})
 
 const visiblePages = computed(() => {
     const pages = []

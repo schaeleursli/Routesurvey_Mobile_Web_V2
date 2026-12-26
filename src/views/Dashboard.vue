@@ -126,19 +126,16 @@
 import { onMounted, ref, computed, nextTick, reactive, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useDashboard } from '@/composables/useDashboard'
-import { useUnits } from '@/composables/useUnits'
-import { BaseCard, BaseButton, BasePanel, BaseLoadingIndicator, BaseEmptyState } from '@/components/ui';
+import { BaseButton, BasePanel, BaseLoadingIndicator, BaseEmptyState } from '@/components/ui';
 import DashboardRouteCard from '@/components/dashboard/DashboardRouteCard.vue';
 import DashboardRouteListItem from '@/components/dashboard/DashboardRouteListItem.vue';
 import DashboardOnboarding from '@/components/dashboard/DashboardOnboarding.vue';
 import DashboardKpiBadge from '@/components/dashboard/DashboardKpiBadge.vue';
-import routeUtils from '@/utils/route_utils';
 
 import { useRouteContextStore } from '@/stores/routeContext';
 import { PhArrowsClockwise, PhListBullets, PhGridFour, PhMapTrifold } from "@phosphor-icons/vue";
 
 const router = useRouter()
-const { formatDistance } = useUnits()
 const routeContextStore = useRouteContextStore()
 
 // Last viewed route tracking
@@ -163,10 +160,6 @@ const setLastViewedRouteId = (routeId) => {
 
 const lastViewedRouteId = ref(getLastViewedRouteId())
 
-const isLastViewedRoute = (routeId) => {
-    return lastViewedRouteId.value && String(routeId) === String(lastViewedRouteId.value)
-}
-
 // Onboarding State
 const showOnboarding = ref(localStorage.getItem('onboardingDismissed') !== 'true');
 
@@ -182,17 +175,8 @@ const viewMode = ref('table')
 const activeFilter = ref(null)
 
 // Sorting state
-const sortColumn = ref('')
-const sortDirection = ref('asc')
 
 // Table columns configuration
-const tableColumns = [
-    { key: 'name', label: 'ROUTE NAME', sortable: true },
-    { key: 'location', label: 'START / END', sortable: false },
-    { key: 'distance', label: 'DISTANCE', sortable: true },
-    { key: 'status', label: 'STATUS', sortable: true },
-    { key: 'updated', label: 'UPDATED', sortable: true }
-]
 
 // Use dashboard composable
 const {
@@ -203,9 +187,7 @@ const {
     allDashboardRoutes,
     fetchDashboardData,
     fetchAndAddRoute,
-    routeExistsInDashboard,
-    formatDate,
-    getStatusClass
+    routeExistsInDashboard
 } = useDashboard()
 
 // Animated stats
@@ -296,21 +278,7 @@ const routesToDisplay = computed(() => {
     return routes
 })
 
-
-
 // Sort function for BaseTable
-const handleSort = (column) => {
-    if (sortColumn.value === column) {
-        // Toggle direction if same column
-        sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc'
-    } else {
-        // New column, default to ascending
-        sortColumn.value = column
-        sortDirection.value = 'asc'
-    }
-}
-
-
 
 // Filter functions
 const setFilter = (filterType, event) => {
@@ -332,10 +300,6 @@ const setFilter = (filterType, event) => {
     nextTick(() => {
         console.log('After nextTick, activeFilter:', activeFilter.value)
     })
-}
-
-const clearFilter = () => {
-    activeFilter.value = null
 }
 
 const getFilterTitle = (filterType) => {

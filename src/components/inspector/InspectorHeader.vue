@@ -144,11 +144,6 @@ function handleDelete() {
 }
 
 // Close overflow on outside click
-function handleClickOutside(e: MouseEvent) {
-  if (showOverflow.value) {
-    showOverflow.value = false;
-  }
-}
 </script>
 
 <style scoped>

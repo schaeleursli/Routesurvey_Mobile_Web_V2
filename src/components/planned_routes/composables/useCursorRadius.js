@@ -1,4 +1,4 @@
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref } from "vue";
 
 export function useCursorRadius(
   mapRef,
@@ -17,14 +17,6 @@ export function useCursorRadius(
   const isMouseOnMap = ref(false);
 
   // Convert meters to degrees (approximate)
-  const metersToRadius = (meters, lat) => {
-    // Convert meters to degrees
-    // 1 degree latitude ≈ 111,111 meters
-    // 1 degree longitude varies by latitude: ≈ 111,111 * cos(latitude)
-    const latRadius = meters / 111111;
-    const lngRadius = meters / (111111 * Math.cos((lat * Math.PI) / 180));
-    return { latRadius, lngRadius };
-  };
 
   // Handle mouse move on map
   const handleMouseMove = (event) => {

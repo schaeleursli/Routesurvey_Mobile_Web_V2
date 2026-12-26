@@ -1,5 +1,5 @@
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { useMapState } from '@/components/planned_routes/composables/useMapState';
 import { nextTick } from 'vue';
 
@@ -27,7 +27,7 @@ Object.defineProperty(window, 'localStorage', {
 // Mock window events
 const addEventListenerSpy = vi.spyOn(window, 'addEventListener');
 const removeEventListenerSpy = vi.spyOn(window, 'removeEventListener');
-const dispatchEventSpy = vi.spyOn(window, 'dispatchEvent');
+vi.spyOn(window, 'dispatchEvent');
 
 describe('useMapState', () => {
 

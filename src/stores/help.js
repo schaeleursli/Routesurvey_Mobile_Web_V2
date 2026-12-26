@@ -1,11 +1,10 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 
 export const useHelpStore = defineStore('help', () => {
     const isOpen = ref(false);
     const route = useRoute();
-    const router = useRouter();
 
     // Knowledge Base Data
     // In a real AI app, this would be vector embeddings. We mock it with structured tags.
@@ -78,7 +77,6 @@ export const useHelpStore = defineStore('help', () => {
 
     // Logic to determine current context from route
     const currentContext = computed(() => {
-        const name = route.name || '';
         const path = route.path || '';
 
         if (path.includes('plan')) return 'plan-route';

@@ -1,4 +1,4 @@
-import { ref, watch, onMounted, onBeforeUnmount, type Ref } from 'vue';
+import { ref, onBeforeUnmount, type Ref } from 'vue';
 
 /**
  * Composable for trapping focus within a container element

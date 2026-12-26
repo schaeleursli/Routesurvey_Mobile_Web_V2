@@ -166,7 +166,6 @@
 
 <script setup>
 import { ref } from 'vue';
-import { DATA_BLOCK_TYPES } from '@/composables/useReportBuilder';
 import { useReportEditor } from '@/composables/useReportEditor';
 
 const emit = defineEmits(['insert-block', 'edit-loop']);

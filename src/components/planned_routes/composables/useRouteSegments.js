@@ -185,24 +185,6 @@ export function useRouteSegments() {
   };
 
   // Function to create straight line coordinates between two points
-  const createStraightLineCoordinates = (
-    startLat,
-    startLng,
-    endLat,
-    endLng
-  ) => {
-    const coordinates = [];
-    const steps = 10; // Number of intermediate points for smooth line
-
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const lat = startLat + (endLat - startLat) * t;
-      const lng = startLng + (endLng - startLng) * t;
-      coordinates.push([lat, lng]);
-    }
-
-    return coordinates;
-  };
 
   // Function to calculate distance of a segment
   const calculateSegmentDistance = (coordinates) => {

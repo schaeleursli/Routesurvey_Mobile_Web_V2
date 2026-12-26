@@ -224,15 +224,11 @@ const equipment = computed({
 });
 
 // Catalog state
-const { 
-  tractors, 
-  presets, 
+const {
+  tractors,
+  presets,
   tractorsByRegion,
-  loadAll, 
-  loadByCategory,
-  findByName,
-  loading,
-  error
+  loadAll
 } = useCatalog();
 
 const useCatalogMode = ref(false);

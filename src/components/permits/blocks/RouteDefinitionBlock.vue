@@ -7,7 +7,7 @@
                 <label>Origin</label>
                 <input
                     type="text"
-                    :modelValue="payload.route.origin"
+                    :value="payload.route?.origin"
                     @input="updateRoute('origin', $event.target.value)"
                     class="form-control"
                     placeholder="City, State"
@@ -18,7 +18,7 @@
                 <label>Destination</label>
                 <input
                     type="text"
-                    :modelValue="payload.route.destination"
+                    :value="payload.route?.destination"
                     @input="updateRoute('destination', $event.target.value)"
                     class="form-control"
                     placeholder="City, State"
@@ -43,8 +43,8 @@
             <div class="field-group">
                 <label>Route Type</label>
                 <select
-                    v-model="payload.route.type"
-                    @change="handleUpdate"
+                    :value="payload.route?.type"
+                    @change="updateRoute('type', $event.target.value)"
                     class="form-control"
                 >
                     <option value="highway">Interstate/Highway</option>
@@ -77,7 +77,7 @@
                     <input
                         type="text"
                         v-model="waypoint.name"
-                        @input="handleUpdate"
+                        @input="updateRoute('waypoints', waypoints)"
                         class="form-control"
                         placeholder="Waypoint name"
                     />
@@ -115,41 +115,23 @@ const updateRoute = (field, value) => {
 
 const distanceMiles = ref(0);
 
-const waypoints = computed(() => {
-    return props.payload.route?.waypoints || [];
-});
-
-watch(() => props.payload, (val) => {
-    if (val && val.route) {
-        if (!val.route.waypoints) val.route.waypoints = [];
-    }
-}, { immediate: true });
+const waypoints = computed(() => (props.payload.route?.waypoints || []).map(point => ({ ...point })));
 
 // Convert km to miles for display
-watch(() => props.payload.route.distance_km, (km) => {
-    distanceMiles.value = Math.round(km * 0.621371);
+watch(() => props.payload.route?.distance_km, (km) => {
+    distanceMiles.value = Math.round((km || 0) * 0.621371);
 }, { immediate: true });
 
 const updateDistanceKm = () => {
-    props.payload.route.distance_km = Math.round(distanceMiles.value / 0.621371);
-    handleUpdate();
+    updateRoute('distance_km', Math.round(distanceMiles.value / 0.621371));
 };
 
 const addWaypoint = () => {
-    waypoints.value.push({
-        name: '',
-        coordinates: null
-    });
-    handleUpdate();
+    updateRoute('waypoints', [...waypoints.value, { name: '', coordinates: null }]);
 };
 
 const removeWaypoint = (idx) => {
-    waypoints.value.splice(idx, 1);
-    handleUpdate();
-};
-
-const handleUpdate = () => {
-    emit('update', props.payload);
+    updateRoute('waypoints', waypoints.value.filter((_, index) => index !== idx));
 };
 </script>
 

@@ -195,7 +195,7 @@ import { ref, onMounted, inject, computed, onUnmounted, nextTick } from 'vue';
 import SubscriptionPlansController from "@/controllers/subscription_plans/subscription_plans_controller";
 // AuthController removed
 import { loadStripe } from '@stripe/stripe-js';
-import { BaseCard, BaseButton, BasePanel, StatusIndicator } from '@/components/ui';
+import { BaseCard, BaseButton, BasePanel } from '@/components/ui';
 import BaseModal from "@/components/ui/BaseModal.vue";
 import BaseConfirmationModal from "@/components/ui/BaseConfirmationModal.vue";
 import { useAuthStore } from '@/stores/auth';
@@ -482,33 +482,6 @@ const isCurrentPlan = (plan) => {
     return false;
 };
 
-const getStatusVariant = (status) => {
-    const variants = {
-        active: 'success',
-        expired: 'danger',
-        pending: 'warning'
-    };
-    return variants[status] || 'secondary';
-};
-
-const getStatusIndicatorType = (status) => {
-    const statusMap = {
-        active: 'verified',
-        expired: 'blocked',
-        pending: 'caution'
-    };
-    return statusMap[status] || 'caution';
-};
-
-const getStatusDescription = (status) => {
-    const descriptions = {
-        active: 'Subscription is active and working',
-        expired: 'Subscription has expired',
-        pending: 'Subscription is pending activation'
-    };
-    return descriptions[status] || 'Unknown status';
-};
-
 const formatDate = (date) => {
     return new Date(date).toLocaleDateString();
 };
@@ -535,15 +508,6 @@ const subscribeToPlan = async (plan) => {
     await createPaymentIntent();
 };
 
-const closeSubscriptionModal = () => {
-    showSubscriptionModal.value = false;
-    paymentError.value = null;
-    if (cardElement.value) {
-        cardElement.value.unmount();
-        cardElement.value = null;
-    }
-};
-
 const createPaymentIntent = async () => {
     if (!selectedPlan.value) return;
 
@@ -553,7 +517,6 @@ const createPaymentIntent = async () => {
 
     try {
         await new Promise(resolve => setTimeout(resolve, 300));
-
 
         // Initialize Stripe if not already initialized
         if (!stripe.value) {
@@ -614,9 +577,8 @@ const confirmSubscription = async () => {
 
     try {
 
-
         // 1. Create payment method
-        const { paymentMethod, error } = await stripe.value.createPaymentMethod({
+        const { paymentMethod } = await stripe.value.createPaymentMethod({
             type: 'card',
             card: cardElement.value,
         });
@@ -644,7 +606,6 @@ const confirmSubscription = async () => {
     }
 
     setGlobalLoading(false);
-
 
 };
 
@@ -681,18 +642,6 @@ const checkUserTrailExpired = async () => {
         remainingDays.value = res.remainingDays;
         expireDate.value = res.expireDate;
     }
-};
-
-const showOtherPlans = () => {
-    setTimeout(() => {
-        const plansSection = document.querySelector('.subscription-plans');
-        if (plansSection) {
-            plansSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    }, 100);
 };
 
 const confirmCancelSubscription = () => {

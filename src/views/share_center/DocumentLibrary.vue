@@ -105,7 +105,7 @@ import RoutesController from '@/controllers/routes/routes_controller'
 import { BaseButton, BaseDropdown, BaseEmptyState, BaseLoadingIndicator } from '@/components/ui'
 
 const router = useRouter()
-const emit = defineEmits(['select-document'])
+defineEmits(['select-document'])
 
 // State
 const loading = ref(true)
@@ -188,7 +188,7 @@ const formatDate = (date) => {
     })
 }
 
-const getVersionClass = (version) => {
+const getVersionClass = () => {
     return 'version-default' // Add specific logic if needed
 }
 

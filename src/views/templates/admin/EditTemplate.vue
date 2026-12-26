@@ -592,7 +592,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, inject, nextTick } from 'vue';
+import { ref, onMounted, watch, inject, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter, useRoute, onBeforeRouteLeave } from 'vue-router';
 import { useManageTemplates } from '@/composables/templates/useManageTemplates';
@@ -622,7 +622,6 @@ const setGlobalLoading = inject('setGlobalLoading');
 const {
     reportSections,
     reportBlocks,
-    reportTitle,
     selectedBlockId,
     draggedBlockId,
     draggedOverBlockId,
@@ -634,7 +633,6 @@ const {
     reportHeader,
     reportFooter,
     reportLayout,
-    editorsLocked,
     canUndo,
     canRedo,
     initializeReportStructure,
@@ -658,8 +656,7 @@ const {
     undo,
     redo,
     flattenBlocks,
-    previewReport,
-    generateHTMLContent,
+    previewReport
 } = useReportBuilder();
 
 // Use template composable
@@ -672,13 +669,11 @@ const {
     editMedia,
     editIsVisible,
     editIsDefault,
-    selectedId,
     setSelectedTemplateId,
     onEditTemplate,
     onAddEditTemplateMedia,
     removeEditTemplateMedia,
-    clearEditTemplateFields,
-    loadTemplates,
+    loadTemplates
 } = useManageTemplates();
 
 // Local state
@@ -791,7 +786,7 @@ onMounted(async () => {
                         if (parsed.structure) {
                             templateStructure = parsed;
                         }
-                    } catch (e) {
+                    } catch {
                         // Content is not JSON, treat as legacy format
                         console.log('Template content is not JSON, initializing default structure');
                     }
@@ -1081,7 +1076,7 @@ const handleEditLoop = (loopType) => {
 };
 
 const handleLoopDropFromEditor = (data) => {
-    const { event, config, editorElement, blockId } = data;
+    const { config, editorElement } = data;
     const loopType = config?.type || 'point';
     targetEditorElement.value = editorElement;
     loopEditorType.value = loopType;
@@ -1175,7 +1170,6 @@ async function insertIntoEditor(editorElement, content) {
         }
     }
 }
-
 
 // Header/Footer
 const handleHeaderUpdate = (value) => {

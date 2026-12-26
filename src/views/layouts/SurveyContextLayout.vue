@@ -57,13 +57,12 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, inject, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { ref, computed, onMounted, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import RoutesController from '@/controllers/routes/routes_controller';
 import { useI18n } from 'vue-i18n';
 
 const route = useRoute();
-const router = useRouter();
 const { t } = useI18n();
 
 const routeId = computed(() => route.params.id);
@@ -84,10 +83,6 @@ const fetchRouteDetails = async () => {
     } catch (error) {
         console.error('Error fetching survey details for header:', error);
     }
-};
-
-const exitContext = () => {
-    router.push({ name: 'Dashboard' });
 };
 
 watch(() => routeId.value, () => {

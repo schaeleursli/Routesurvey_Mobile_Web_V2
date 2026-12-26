@@ -30,7 +30,7 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted } from 'vue'
+import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n';
 import { inject } from 'vue';
 import { BaseCard } from '@/components/ui'
@@ -88,7 +88,7 @@ const openPointInfo = (point) => {
     showPointModal.value = true;
 }
 
-const onPointSave = (updatedPoint) => {
+const onPointSave = () => {
     // This is a read-only view, so we won't actually save changes
     // Just close the modal
     showPointModal.value = false;
@@ -162,7 +162,7 @@ const handleCopyLink = async (link) => {
     try {
         await navigator.clipboard.writeText(link)
         showMessage({ status: "success", message: "Link copied to clipboard" });
-    } catch (e) {
+    } catch {
         showMessage({ status: "error", message: "Failed to copy link" });
     }
 }
@@ -175,16 +175,6 @@ const handleOpenQr = (url) => {
 const closeQr = () => { showQr.value = false }
 
 // Format date for display
-const formatDate = (date) => {
-    if (!date) return 'Never'
-    return new Date(date).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-    })
-}
 
 const getMapRouteShares = async () => {
     if (!props.selectedRoute) return;

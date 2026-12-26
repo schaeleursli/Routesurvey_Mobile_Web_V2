@@ -16,10 +16,9 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
 import FieldSourceChip from '@/components/permits/FieldSourceChip.vue';
 
-const props = defineProps({
+defineProps({
     label: {
         type: String,
         default: ''

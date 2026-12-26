@@ -331,10 +331,8 @@ const savedMapState = loadRouteMapStateFromStorage();
 const minZoom = ref(4);
 const maxZoom = ref(18);
 const mapStyle = ref(savedMapState.style);
-const showPointsList = ref(false);
 
 const useMapLibre = computed(() => ['dark', 'light', 'standard', 'osm', 'satellite'].includes(mapStyle.value));
-
 
 // Map initialization state
 const isMapReady = ref(false);
@@ -378,7 +376,6 @@ const obstructionTypes = ref([
 // Edit mode state
 const isDragging = ref(false);
 const dragStartPosition = ref(null);
-const isUpdatingMarkers = ref(false);
 const draggedPointId = ref(null);
 let markerUpdateTimeout = null;
 
@@ -389,14 +386,6 @@ const tileLayerUrl = computed(() => {
         'satellite': 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     };
     return tileLayers[mapStyle.value];
-});
-
-const mapStyleLabel = computed(() => {
-    const labels = {
-        'osm': 'OpenStreetMap',
-        'satellite': 'Satellite'
-    };
-    return labels[mapStyle.value];
 });
 
 // Handle map state change from other components
@@ -553,7 +542,7 @@ const initializeLeafletMap = () => {
 };
 
 // Map methods
-const onMapReady = (mapInstance) => {
+const onMapReady = () => {
     console.log('Map is ready');
     isMapReady.value = true;
     
@@ -592,7 +581,7 @@ const onMapReady = (mapInstance) => {
                                 map.value.setView(center, zoomLevel);
                                 return;
                             }
-                        } catch (e) {
+                        } catch {
                             // Fall through - will keep current position
                         }
                     }
@@ -777,13 +766,13 @@ const addSegmentsToMap = () => {
             updateSegmentStyling();
         });
 
-        polyline.on('mouseover', (e) => {
+        polyline.on('mouseover', () => {
             hoveredSegment.value = segment;
             emit('segment-hover', segment, index);
             updateSegmentStyling();
         });
 
-        polyline.on('mouseout', (e) => {
+        polyline.on('mouseout', () => {
             hoveredSegment.value = null;
             emit('segment-leave', segment, index);
             updateSegmentStyling();
@@ -852,7 +841,7 @@ const updateSegmentStyling = () => {
 };
 
 // Create a marker with custom icon
-const createMarker = (point, type, index) => {
+const createMarker = (point, type) => {
     if (!point.lat || !point.lng || isNaN(point.lat) || isNaN(point.lng)) {
         return null;
     }
@@ -880,7 +869,6 @@ const createMarker = (point, type, index) => {
     let iconAnchor = [16, 16];
     
     // Get dynamic color or default
-    const borderColor = point.color || '#333B56';
 
     if (type === 'start' || type === 'end') {
         // Use standardized marker location image
@@ -958,7 +946,7 @@ const createMarker = (point, type, index) => {
     if (props.editMode) {
         // Drag functionality is enabled via marker options
 
-        marker.on('dragstart', (e) => {
+        marker.on('dragstart', () => {
             isDragging.value = true;
             draggedPointId.value = point.id;
             // Use the marker's current position as start position
@@ -977,7 +965,7 @@ const createMarker = (point, type, index) => {
             });
         });
 
-        marker.on('dragend', (e) => {
+        marker.on('dragend', () => {
             if (isDragging.value) {
                 // Use the marker's current position instead of event latlng
                 const newPos = marker.getLatLng();
@@ -1032,7 +1020,7 @@ const createMarker = (point, type, index) => {
         });
 
         // Add click handler for selection
-        marker.on('click', (e) => {
+        marker.on('click', () => {
             // Prevent single click if double-click was just detected
             if (isDoubleClick) {
                 return;
@@ -1054,7 +1042,7 @@ const createMarker = (point, type, index) => {
         });
     } else {
         // View mode - only click handler
-        marker.on('click', (e) => {
+        marker.on('click', () => {
             // Prevent single click if double-click was just detected
             if (isDoubleClick) {
                 return;
@@ -1107,7 +1095,7 @@ const getVisibleSurveyPoints = () => {
         const viewportPoints = validPoints.filter(point => {
             try {
                 return bounds.contains([point.lat, point.lng]);
-            } catch (error) {
+            } catch {
                 return false;
             }
         });
@@ -1179,7 +1167,7 @@ const getVisibleRoutePoints = () => {
         const viewportPoints = validPoints.filter(point => {
             try {
                 return bounds.contains([point.lat, point.lng]);
-            } catch (error) {
+            } catch {
                 return false;
             }
         });
@@ -1387,13 +1375,13 @@ const snapSegmentToRoute = async (segment) => {
                     updateSegmentStyling();
                 });
 
-                newPolyline.on('mouseover', (e) => {
+                newPolyline.on('mouseover', () => {
                     hoveredSegment.value = segments.value[segmentIndex];
                     emit('segment-hover', segments.value[segmentIndex], segmentIndex);
                     updateSegmentStyling();
                 });
 
-                newPolyline.on('mouseout', (e) => {
+                newPolyline.on('mouseout', () => {
                     hoveredSegment.value = null;
                     emit('segment-leave', segments.value[segmentIndex], segmentIndex);
                     updateSegmentStyling();
@@ -1935,7 +1923,7 @@ const updateMinimap = () => {
                     [maxLat, maxLng]
                 );
                 minimap.value.fitBounds(bounds, { padding: [20, 20] });
-            } catch (error) {
+            } catch {
                 // Fallback: center on route with appropriate zoom
                 const centerLat = (minLat + maxLat) / 2;
                 const centerLng = (minLng + maxLng) / 2;
@@ -2119,7 +2107,7 @@ const centerMap = () => {
                             map.value.setView(center, zoomLevel);
                             return;
                         }
-                    } catch (e) {
+                    } catch {
                         // Fall through - will keep current position
                     }
                 }

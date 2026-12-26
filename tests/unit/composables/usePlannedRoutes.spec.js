@@ -1,7 +1,6 @@
 
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { usePlannedRoutes } from '@/composables/usePlannedRoutes';
-import { MOCK_PLANNED_ROUTES } from '@/mocks/mock_planned_routes';
 
 // Mock the backend adapters
 // We need to mock the module paths that are imported in the composable
@@ -93,7 +92,7 @@ describe('usePlannedRoutes', () => {
         });
 
         it('handles errors during fetch', async () => {
-            const { fetchPlannedRoutes, error } = usePlannedRoutes();
+            const { fetchPlannedRoutes } = usePlannedRoutes();
             const mockError = new Error('Network error');
 
             // We need to ensure USE_MOCK_DATA logic doesn't override the error

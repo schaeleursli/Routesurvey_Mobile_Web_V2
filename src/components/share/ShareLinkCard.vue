@@ -170,7 +170,7 @@
 import { ref, watch } from 'vue'
 import { BaseCard, BaseButton, BaseFormField, StatusIndicator } from '@/components/ui'
 
-const props = defineProps({
+defineProps({
     lastSharedLink: {
         type: Object,
         default: null
@@ -214,7 +214,7 @@ const copyLink = async (link) => {
         copySuccess.value = true
         setTimeout(() => (copySuccess.value = false), 1200)
         emit('copy-link', link)
-    } catch (e) {
+    } catch {
         copySuccess.value = false
     }
 }

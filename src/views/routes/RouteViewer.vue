@@ -30,8 +30,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, onUnmounted } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { ref, onMounted, onUnmounted } from 'vue';
+import { useRoute } from 'vue-router';
 import { useSurveyStore } from '@/stores/surveyStore';
 import { useAuthStore } from '@/stores/auth';
 import { useSubscription } from "@/composables/subscription/useSubscription";
@@ -43,13 +43,11 @@ import SurveyLayout from '@/components/survey/SurveyLayout.vue';
 import SurveyMap from '@/components/survey/SurveyMap.vue';
 import PointListPanel from '@/components/survey/PointListPanel.vue';
 import PointDetailDrawer from '@/components/survey/PointDetailDrawer.vue';
-import { BaseButton } from '@/components/ui';
 
 const { checkFeatureAccess } = useSubscription();
 
 // Hooks
 const route = useRoute();
-const router = useRouter();
 const store = useSurveyStore();
 const authStore = useAuthStore();
 
@@ -58,12 +56,8 @@ const isLoading = ref(true);
 const routeData = ref(null);
 const routeGeometry = ref([]); // The polyline path
 const initialItemsJSON = ref(''); // For dirty checking
-const isSaving = ref(false);
 
 // Computed
-const hasUnsavedChanges = computed(() => {
-    return JSON.stringify(store.points) !== initialItemsJSON.value;
-});
 
 // Initialization
 onMounted(async () => {
@@ -90,7 +84,7 @@ onMounted(async () => {
             
             // Separate Geometry and Items
             routeGeometry.value = allPoints.filter(p => p.type === 'route_point');
-            const items = allPoints.filter(p => p.type !== 'route_point');
+            allPoints.filter(p => p.type !== 'route_point');
             
             // Calculate Distances (using route utils)
             const calculatedPoints = routeUtils.calculateRoutePointsDistances(allPoints);
@@ -113,45 +107,6 @@ onMounted(async () => {
 });
 
 // Save Functionality
-const saveRoute = async () => {
-    if (!routeData.value) return;
-    
-    try {
-        isSaving.value = true;
-        
-        // Re-combine Geometry and Items
-        // We MUST preserve order if possible, but usually route points are sorted by index/order?
-        // If 'route_point' types define the path, and items are POIs.
-        // We can just concatenate. The backend or map usage usually handles them.
-        // If order matters (e.g. items inserted BETWEEN route points), we need `index` or `distance` sorting.
-        // `RouteMapViewer` used `routePoints` array.
-        // We'll rely on distance sorting or just save them as is.
-        // If the backend expects a flat list.
-        
-        const allPoints = [...routeGeometry.value, ...store.points];
-        
-        // We might need to sort them if index matters?
-        // Assuming they have 'index' property? Or we resort by distance?
-        // Safe bet: sort if we have reliable distance, otherwise append.
-        // For now, let's just save.
-        
-        const updatedRoute = {
-            ...routeData.value,
-            route_points: allPoints
-        };
-        
-        const res = await RoutesController.updateRoute(routeData.value.id, updatedRoute);
-        if (res && res.result) {
-             // Update checkpoint
-             initialItemsJSON.value = JSON.stringify(store.points);
-             // Maybe show toast?
-        }
-    } catch (e) {
-        console.error("Save failed", e);
-    } finally {
-        isSaving.value = false;
-    }
-};
 
 onUnmounted(() => {
     // Clear store or reset?

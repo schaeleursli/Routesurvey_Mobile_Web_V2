@@ -85,7 +85,7 @@ const pointData = computed(() => {
             return JSON.parse(props.point.data);
         }
         return props.point.data;
-    } catch (e) {
+    } catch {
         return {};
     }
 });

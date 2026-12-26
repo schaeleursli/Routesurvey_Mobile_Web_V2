@@ -142,7 +142,7 @@ const props = defineProps<{
   syncStatus?: 'synced' | 'syncing' | 'error';
 }>();
 
-const emit = defineEmits<{
+defineEmits<{
   (e: 'view-change', view: 'map' | 'list'): void;
 }>();
 

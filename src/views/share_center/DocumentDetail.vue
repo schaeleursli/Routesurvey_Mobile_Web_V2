@@ -156,7 +156,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, watch } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import RoutesController from '@/controllers/routes/routes_controller'
 import ReportGenerationsController from '@/controllers/report_generations/report_generations_controller'
@@ -170,7 +170,7 @@ const props = defineProps({
     }
 })
 
-const emit = defineEmits(['back'])
+defineEmits(['back'])
 const router = useRouter()
 
 // State

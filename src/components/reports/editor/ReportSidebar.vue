@@ -84,12 +84,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
 import { useReportStore } from '@/stores/reportStore';
 import draggable from 'vuedraggable';
 import type { SectionGroup, ReportSection } from '@/types/report';
 
-const props = defineProps({
+defineProps({
   collapsed: {
     type: Boolean,
     default: false

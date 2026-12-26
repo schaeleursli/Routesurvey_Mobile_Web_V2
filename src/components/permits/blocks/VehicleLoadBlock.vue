@@ -51,7 +51,6 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
 import ImperialDimensionInput from '@/components/permits/inputs/ImperialDimensionInput.vue';
 import ImperialWeightInput from '@/components/permits/inputs/ImperialWeightInput.vue';
 import InputWithSource from '@/components/permits/InputWithSource.vue';
@@ -64,11 +63,6 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['update']);
-
-const handleUpdate = () => {
-    // Emit update to parent (legacy hook if needed, but we mostly use specific updates now)
-    emit('update', props.payload);
-};
 
 const updateOverall = (field, value) => {
     // Immutable update pattern

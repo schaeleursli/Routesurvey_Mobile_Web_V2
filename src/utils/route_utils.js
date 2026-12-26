@@ -806,7 +806,7 @@ class RouteUtils {
     );
   }
 
-  generateCSVContent(routePoints, routeName, imperial = false) {
+  generateCSVContent(routePoints) {
     // Define CSV headers
     const headers = [
       "Point Number",
@@ -1020,7 +1020,7 @@ class RouteUtils {
     };
 
     // 1. Create "Route Points" sheet with all points
-    const allPointsData = pointsWithDistance.map((point, index) => {
+    const allPointsData = pointsWithDistance.map((point) => {
       const parsedData = getParsedData(point);
       const roadName =
         parsedData.roadAddress || parsedData.primaryRoadAddress || "";

@@ -365,22 +365,18 @@ import { useRoute } from 'vue-router';
 import RoutesController from '@/controllers/routes/routes_controller';
 // AuthController removed
 import RouteMapScreenshotsController from '@/controllers/route_map_screenshots/route_map_screenshots_controller';
-import FileManagementController from '@/controllers/file_management/file_management_controller';
 import BasePointForm from '@/components/points/BasePointForm.vue';
-import PointDisplay from '@/components/points/PointDisplay.vue';
 import RouteInfoModal from '@/components/routes/RouteInfoModal.vue';
 import RouteMapViewer from '@/components/map/RouteMapViewer.vue';
-import { BaseCard, BaseButton, BasePanel, ListItem, BaseModal, BaseConfirmationModal } from '@/components/ui';
+import { BaseButton, BasePanel, ListItem, BaseModal, BaseConfirmationModal } from '@/components/ui';
 import { useI18n } from 'vue-i18n';
 import { useSubscription } from "@/composables/subscription/useSubscription";
-import { useRouter } from 'vue-router';
 import routeUtils from '@/utils/route_utils';
 import { useAuthStore } from '@/stores/auth';
 
 const { checkFeatureAccess, getData: getSubscriptionData } = useSubscription();
 const { t } = useI18n();
 
-const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
 
 const authStore = useAuthStore();
@@ -388,16 +384,11 @@ const authStore = useAuthStore();
 // Router and route data
 const route = useRoute();
 const currentUserData = computed(() => authStore.user);
-const router = useRouter();
 // Map and view state
 const viewMode = ref('map');
 const mapRef = ref(null);
-const pointDisplayRef = ref(null);
 const zoom = ref(15);
-const minZoom = ref(10);
-const maxZoom = ref(20);
 const mapCenter = ref([0, 0]);
-const mapStyle = ref('osm');
 const editMode = ref(false); // Always false for view-only mode
 
 const showRouteInfoModal = ref(false);
@@ -405,15 +396,9 @@ const showRouteInfoModal = ref(false);
 const isImperial = ref(false);
 
 // Map initialization state
-const isMapReady = ref(false);
-const isMapInitialized = ref(false);
 const isComponentMounted = ref(true);
 const isUnmounting = ref(false);
 const componentHealth = ref('healthy'); // 'healthy', 'degraded', 'critical'
-
-// Reactive trigger for viewport updates
-
-const MAX_ERRORS = 5; // Maximum errors before complete shutdown
 
 // Global error handler for layer management errors
 const handleLayerError = (error) => {
@@ -425,11 +410,11 @@ const handleLayerError = (error) => {
             nextTick(() => {
                 try {
                     viewportUpdateTrigger.value++;
-                } catch (refreshError) {
+                } catch {
                     // Handle refresh errors but don't disable
                 }
             });
-        } catch (silentError) {
+        } catch {
             // Handle errors but don't disable functionality
         }
 
@@ -437,10 +422,6 @@ const handleLayerError = (error) => {
     }
     return false; // Error not handled
 };
-
-
-
-
 
 // Set up global error handler
 onMounted(() => {
@@ -533,12 +514,6 @@ onUnmounted(() => {
         // Disable marker updates to prevent errors during cleanup
         markerUpdatesDisabled.value = true;
 
-        // Clear any pending timeouts
-        if (errorRecoveryTimeout) {
-            clearTimeout(errorRecoveryTimeout);
-            errorRecoveryTimeout = null;
-        }
-
         // Map cleanup now handled by RouteMapViewer component
 
         // Restore original error handlers
@@ -563,58 +538,19 @@ onUnmounted(() => {
 // Route styling properties - handled by RouteMapViewer component
 
 // Segment state for highlighting and manipulation
-const selectedSegment = ref(null);
-const hoveredSegment = ref(null);
 
 // Marker state for highlighting
 const selectedMarker = ref(null);
 
 // Mouse position for popup positioning
-const mousePosition = ref({ x: 0, y: 0 });
 
 // Context menu state
-const contextMenu = ref({
-    visible: false,
-    x: 0,
-    y: 0,
-    targetType: null, // 'segment', 'marker'
-    targetIndex: null,
-    clickLatLng: null, // Store the clicked coordinates for inserting points
-});
 
 // Loading state for snapping
 
-
 // Computed properties
-const routePath = computed(() => {
-    const validPoints = routePoints.value
-        .filter(point =>
-            point.lat && point.lng &&
-            !isNaN(point.lat) && !isNaN(point.lng) &&
-            point.lat >= -90 && point.lat <= 90 &&
-            point.lng >= -180 && point.lng <= 180
-        );
-
-    // Only return path if we have at least 2 valid points
-    if (validPoints.length < 2) {
-        return [];
-    }
-
-    const path = validPoints.map(point => [point.lat, point.lng]);
-    return path;
-});
 
 // Check if route path is valid for rendering
-const isRoutePathValid = computed(() => {
-    const isValid = routePath.value.length >= 2;
-    console.log('Route path validation:', {
-        pathLength: routePath.value.length,
-        isValid: isValid,
-        firstPoint: routePath.value[0],
-        lastPoint: routePath.value[routePath.value.length - 1]
-    });
-    return isValid;
-});
 
 const nonRoutePointsCount = computed(() => {
     return routePoints.value.filter(point => point.type !== 'route_point').length;
@@ -650,299 +586,12 @@ const hasNextObstruction = computed(() => {
 });
 
 // Performance optimization: Viewport-based marker rendering
-const visibleSurveyPoints = computed(() => {
-    // Skip if component is unmounted or unmounting
-    if (!isComponentMounted.value || isUnmounting.value) {
-        return [];
-    }
-
-    // If component health is critical, show very limited markers
-    if (componentHealth.value === 'critical') {
-        return filteredRoutePoints.value.slice(0, 10); // Very conservative fallback
-    }
-
-    // Use viewportUpdateTrigger to force reactivity (only if updates are enabled)
-    if (!markerUpdatesDisabled.value) {
-        void viewportUpdateTrigger.value;
-    }
-
-    if (!isMapReady.value || !isMapInitialized.value) {
-        return filteredRoutePoints.value.slice(0, 25); // Safe fallback during initialization
-    }
-
-    if (!map) {
-        return filteredRoutePoints.value.slice(0, 50);
-    }
-
-    // If marker updates are disabled, show limited markers (fallback mode)
-    if (markerUpdatesDisabled.value) {
-        return filteredRoutePoints.value.slice(0, 50); // Show fewer markers to prevent errors
-    }
-
-    try {
-        const bounds = map.getBounds();
-        const currentZoom = zoom.value;
-
-        // Safety check for bounds
-        if (!bounds || !bounds.isValid()) {
-            return filteredRoutePoints.value.slice(0, 50);
-        }
-
-        // Much more conservative marker limits to prevent errors with many markers
-        let maxMarkers;
-        if (currentZoom < 8) maxMarkers = 20;   // Very low zoom - minimal markers
-        else if (currentZoom < 10) maxMarkers = 40;
-        else if (currentZoom < 12) maxMarkers = 60;
-        else if (currentZoom < 14) maxMarkers = 80;
-        else maxMarkers = 100; // Increased to match absolute max
-
-        // Apply health-based reductions
-        if (componentHealth.value === 'degraded') {
-            maxMarkers = Math.floor(maxMarkers * 0.5); // 50% reduction for degraded health
-        } else if (componentHealth.value === 'critical') {
-            maxMarkers = Math.min(maxMarkers, 10); // Very conservative for critical health
-        }
-
-        // If there are many markers in viewport, reduce limits even further
-        const totalMarkers = filteredRoutePoints.value.length;
-        if (totalMarkers > 1000) {
-            maxMarkers = Math.min(maxMarkers, 50); // Ultra conservative for large datasets
-        } else if (totalMarkers > 500) {
-            maxMarkers = Math.min(maxMarkers, 70); // Conservative for medium datasets
-        }
-
-        // Ultra-aggressive limiting for marker-dense areas (low zoom levels)
-        if (currentZoom < 10) {
-            maxMarkers = Math.min(maxMarkers, 30); // Never more than 30 at low zoom
-        } else if (currentZoom < 12) {
-            maxMarkers = Math.min(maxMarkers, 50); // Never more than 50 at medium zoom
-        }
-
-        // Filter out invalid coordinates and get viewport-based subset
-        const validPoints = filteredRoutePoints.value.filter(point => {
-            if (!point.lat || !point.lng || isNaN(point.lat) || isNaN(point.lng)) {
-                return false;
-            }
-            if (point.lat < -90 || point.lat > 90 || point.lng < -180 || point.lng > 180) {
-                return false;
-            }
-            try {
-                return bounds.contains([point.lat, point.lng]);
-            } catch (error) {
-                return false;
-            }
-        });
-
-        // Ultra-aggressive safety: detect marker density and apply extreme limits
-        let finalPoints = validPoints;
-
-        // If we have many markers in viewport, use extreme sampling
-        if (validPoints.length > maxMarkers) {
-            // Calculate viewport area to determine density
-            const bounds = map.getBounds();
-            const viewportArea = bounds.getNorthEast().distanceTo(bounds.getSouthWest());
-            const markerDensity = validPoints.length / (viewportArea / 1000); // markers per km²
-
-            // Ultra-conservative limits for dense areas
-            let actualMaxMarkers = maxMarkers;
-            if (markerDensity > 100) { // Very dense area
-                actualMaxMarkers = Math.min(actualMaxMarkers, 5);
-            } else if (markerDensity > 50) { // Dense area
-                actualMaxMarkers = Math.min(actualMaxMarkers, 8);
-            } else if (markerDensity > 20) { // Medium density
-                actualMaxMarkers = Math.min(actualMaxMarkers, 12);
-            }
-
-            // Use step-based sampling with ultra-conservative limits
-            const step = Math.max(1, Math.floor(validPoints.length / actualMaxMarkers));
-            finalPoints = validPoints.filter((_, index) => index % step === 0);
-
-            // Ensure we have at least some points but never more than our limit
-            if (finalPoints.length === 0 && validPoints.length > 0) {
-                finalPoints = validPoints.slice(0, Math.min(3, validPoints.length));
-            } else if (finalPoints.length > actualMaxMarkers) {
-                finalPoints = finalPoints.slice(0, actualMaxMarkers);
-            }
-        }
-
-        // Final safety net: never exceed absolute maximum
-        const ABSOLUTE_MAX_MARKERS = 100; // Hard limit that can never be exceeded
-        if (finalPoints.length > ABSOLUTE_MAX_MARKERS) {
-            finalPoints = finalPoints.slice(0, ABSOLUTE_MAX_MARKERS);
-        }
-
-        // Showing markers based on viewport and performance limits
-        return finalPoints;
-    } catch (error) {
-        console.warn('Error in visibleSurveyPoints computation:', error);
-        return filteredRoutePoints.value.slice(0, 50);
-    }
-});
-
-
-const visibleRoutePoints = computed(() => {
-    // Skip if component is unmounted or unmounting
-    if (!isComponentMounted.value || isUnmounting.value) {
-        return [];
-    }
-
-    // If component health is critical, show very limited route points
-    if (componentHealth.value === 'critical') {
-        // Component health is critical, showing minimal route points
-        return routePoints.value
-            .filter(point => point.type === 'route_point')
-            .slice(0, 5); // Very conservative fallback
-    }
-
-    // Use viewportUpdateTrigger to force reactivity (only if updates are enabled)
-    if (!markerUpdatesDisabled.value) {
-        void viewportUpdateTrigger.value;
-    }
-
-    // Temporarily disable viewport-based rendering for route points
-    // Only show route points at high zoom levels
-    const currentZoom = zoom.value;
-    if (currentZoom < 15) return [];
-
-    // Filter out invalid coordinates to prevent rendering errors
-    return routePoints.value
-        .filter(point => point.type === 'route_point')
-        .filter(point =>
-            point.lat && point.lng &&
-            !isNaN(point.lat) && !isNaN(point.lng) &&
-            point.lat >= -90 && point.lat <= 90 &&
-            point.lng >= -180 && point.lng <= 180
-        )
-        .slice(0, 100); // Limit route points
-});
 
 // Performance optimization: Dynamic marker sizing based on zoom level
-const getMarkerSize = (currentZoom) => {
-    if (currentZoom < 10) return [20, 20];
-    if (currentZoom < 12) return [25, 25];
-    if (currentZoom < 14) return [28, 28];
-    return [30, 30];
-};
-
-const getIconSize = (currentZoom) => {
-    if (currentZoom < 10) return 12;
-    if (currentZoom < 12) return 14;
-    if (currentZoom < 14) return 16;
-    return 18;
-};
-
-const getMarkerClass = (currentZoom) => {
-    if (currentZoom < 10) return 'marker-small';
-    if (currentZoom < 12) return 'marker-medium';
-    return 'marker-large';
-};
-
-const routeSegments = computed(() => {
-    if (routePoints.value.length < 2) return [];
-
-    const segments = [];
-    // Include start and end points, and filter out route points for the middle
-    const nonRoutePoints = routePoints.value.filter(p =>
-        p.type !== 'route_point' ||
-        p.id === routePoints.value[0].id ||
-        p.id === routePoints.value[routePoints.value.length - 1].id
-    );
-
-    // Calculate segments between non-route points
-
-    for (let i = 0; i < nonRoutePoints.length - 1; i++) {
-        const currentPoint = nonRoutePoints[i];
-        const nextPoint = nonRoutePoints[i + 1];
-
-        // Find the indices of these points in the full routePoints array
-        const currentIndex = routePoints.value.findIndex(p => p.id === currentPoint.id);
-        const nextIndex = routePoints.value.findIndex(p => p.id === nextPoint.id);
-
-        // Process segment
-
-        if (currentIndex === -1 || nextIndex === -1) {
-            console.warn(`Could not find point indices for segment ${i}`);
-            continue;
-        }
-
-        // Get all points between current and next (including route points)
-        const segmentCoordinates = [];
-        for (let j = currentIndex; j <= nextIndex; j++) {
-            const point = routePoints.value[j];
-            segmentCoordinates.push([point.lat, point.lng]);
-        }
-
-        segments.push({
-            id: `segment-${i}`,
-            index: i,
-            startPoint: currentPoint,
-            endPoint: nextPoint,
-            coordinates: segmentCoordinates,
-            isSnapped: false // Default to straight line
-        });
-    }
-
-    // Segment calculation complete
-
-    return segments;
-});
 
 // Computed properties for undo/redo button states
-const canUndo = computed(() => undoStack.value.length > 0);
-const canRedo = computed(() => redoStack.value.length > 0);
 
 // Map options and tile layer - optimized for performance with many markers
-const mapOptions = computed(() => ({
-    zoomControl: false,
-    attributionControl: true,
-    // Use canvas renderer for better performance with many markers
-    preferCanvas: true,
-    // Enable canvas rendering for markers
-    renderer: window.L.canvas(),
-    // Performance optimizations
-    maxZoom: 20,
-    minZoom: 1,
-    // Disable clustering to maintain individual marker interaction
-    markerCluster: false,
-    cluster: false,
-    // Ensure individual marker interaction
-    interactive: true,
-    // Performance settings
-    zoomSnap: 0.5,
-    zoomDelta: 0.5,
-    // Reduce marker rendering overhead
-    markerZoomAnimation: false,
-    // Optimize for large datasets
-    worldCopyJump: false,
-    // Reduce memory usage
-    fadeAnimation: false,
-    zoomAnimation: true
-}));
-
-const tileLayerUrl = computed(() => {
-    const tileLayers = {
-        'osm': 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        'satellite': 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        'terrain': 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png'
-    };
-    return tileLayers[mapStyle.value] || tileLayers['osm'];
-});
-
-const mapStyleLabel = computed(() => {
-    const labels = {
-        'osm': 'OpenStreetMap',
-        'satellite': 'Satellite',
-        'terrain': 'Terrain'
-    };
-    return labels[mapStyle.value] || labels['osm'];
-});
-
-const truncatedNotes = computed(() => {
-    if (!routeData.value?.note) return '-';
-    return routeData.value.note.length > 50
-        ? routeData.value.note.substring(0, 50) + '...'
-        : routeData.value.note;
-});
 
 // Methods
 const fetchRouteData = async () => {
@@ -993,8 +642,6 @@ const fetchCurrentUserData = async () => {
 
 // Note: selectPoint method removed - original RouteViewer uses right-click context menu for selection
 
-
-
 // Helper function to ensure all route points have unique IDs
 const ensureRoutePointIds = () => {
     const generateUniqueId = () => {
@@ -1009,38 +656,17 @@ const ensureRoutePointIds = () => {
     }));
 };
 
-
-
 // Map functionality now handled by RouteMapViewer component
 
 // Map control functions now handled by RouteMapViewer component
 
-
-
 // Segment methods
-
-
-
-
-
-
-
-
-
-
-
 
 // Action methods
 
-
-
 // Title and notes editing functions
 
-
 // Screenshot functions
-
-
-
 
 // Load screenshots for the current route
 const loadScreenshots = async () => {
@@ -1062,10 +688,6 @@ const loadScreenshots = async () => {
         console.error('Error loading screenshots:', error);
     }
 };
-
-
-
-
 
 // Initialize with first point selected
 // Mobile map resize handler
@@ -1107,7 +729,6 @@ onMounted(async () => {
 // Marker interactivity now handled by RouteMapViewer component
 
 // Navigation methods
-
 
 // Watch for sidebar collapse changes to resize map
 watch(isSidebarCollapsed, () => {

@@ -1,7 +1,5 @@
-import { LocalMaslUtility } from "./local_masl_utility";
 import RoutesController from "@/controllers/routes/routes_controller";
 import { useAuthStore } from "@/stores/auth";
-import { marked } from "marked";
 import route_map_screenshots_controller from "../controllers/route_map_screenshots/route_map_screenshots_controller";
 import RouteUtils from "./route_utils";
 import PlannedRoutesController from "@/controllers/planned_routes/planned_routes_controller";
@@ -907,9 +905,7 @@ export class MASLUtility {
   }
 
   static _processPointNoteImageIteration(
-    textToProcess,
-    note,
-    imperial = false
+    textToProcess, note
   ) {
     const imageRegex = /@noteimg\('([^']*)'\)/g;
     return textToProcess.replaceAll(imageRegex, (match, word) => {
@@ -973,7 +969,7 @@ export class MASLUtility {
     });
   }
 
-  static async _processSurveyData(htmlContent, id, range = null) {
+  static async _processSurveyData(htmlContent, id) {
     try {
       if (this.surveyData === null) {
         const res = await RoutesController.getRoute(id);
@@ -1377,7 +1373,7 @@ export class MASLUtility {
 
     // Calculate bounding box
     const bbox = this._calculateBoundingBox(points);
-    const center = this._calculateCenter(bbox);
+    this._calculateCenter(bbox);
 
     // Create markers string for all points
     const markers = points

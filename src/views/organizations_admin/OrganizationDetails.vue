@@ -258,7 +258,7 @@
 
 <script setup>
 import { onMounted, ref, computed, inject } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import OrganizationsAdminController from '@/controllers/organizations_admin/organizations_admin_controller';
 import {
@@ -272,7 +272,6 @@ import {
 
 const { t } = useI18n();
 const route = useRoute();
-const router = useRouter();
 
 // Inject showMessage from global state
 const showMessage = inject('showMessage');

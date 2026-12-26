@@ -63,7 +63,7 @@ export function normalizeRouteData(route) {
             }
 
             normalized.RouteData = parsed;
-        } catch (error) {
+        } catch {
             // Keep original RouteData if parsing fails.
         }
     }

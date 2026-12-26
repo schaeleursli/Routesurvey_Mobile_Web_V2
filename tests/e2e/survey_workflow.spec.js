@@ -96,7 +96,7 @@ test.describe('Survey Workflow (Redesign)', () => {
         // Initially Draft (stepper inactive/pending)
         // Check Obstruction Toggle
         const obstructionBtn = page.locator('.toggle-option.obstruction');
-        const observationBtn = page.locator('.toggle-option.observation');
+        page.locator('.toggle-option.observation');
 
         // Since type is 'bridge', store might inferred 'obstruction'. 
         // Let's verify if toggle is active.

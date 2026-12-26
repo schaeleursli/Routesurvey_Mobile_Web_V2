@@ -1,8 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { mount } from '@vue/test-utils';
 import { useEngineeringIntegration } from '@/composables/useEngineeringIntegration';
-import { setupServer } from 'msw/node';
-import { http, HttpResponse } from 'msw';
 
 describe('useEngineeringIntegration', () => {
     let composable;
@@ -43,7 +40,7 @@ describe('useEngineeringIntegration', () => {
 
             try {
                 await composable.linkEngineering(caseId, calcJobId);
-            } catch (err) {
+            } catch {
                 // Error should be caught and set
             }
 

@@ -288,7 +288,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
-import type { SectionType, SectionConfiguration, ConfigField } from '@/types/report';
+import type { SectionType, SectionConfiguration } from '@/types/report';
 import type { ConfigTemplate } from '@/types/configTemplate';
 import { getSectionConfigSchema, getDefaultConfiguration } from './config/sectionConfigSchemas';
 import { validateField } from './config/validationRules';
@@ -320,8 +320,6 @@ const templateForm = ref({
   tagsInput: ''
 });
 const isSaving = ref(false);
-const modalRef = ref<HTMLElement | null>(null);
-const firstInputRef = ref<HTMLElement | null>(null);
 
 const configSchema = computed(() => {
   if (!props.sectionType) return null;

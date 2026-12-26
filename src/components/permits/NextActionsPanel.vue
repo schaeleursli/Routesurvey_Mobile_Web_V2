@@ -38,7 +38,7 @@ const props = defineProps({
     }
 });
 
-const emit = defineEmits(['action-click']);
+defineEmits(['action-click']);
 
 const actions = computed(() => {
     if (!props.rollup) return [];

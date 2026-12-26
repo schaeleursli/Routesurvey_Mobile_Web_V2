@@ -1,4 +1,4 @@
-import { ref, watch, onMounted } from 'vue';
+import { ref, onMounted } from 'vue';
 
 /**
  * Composable for managing application theme (light/dark mode)

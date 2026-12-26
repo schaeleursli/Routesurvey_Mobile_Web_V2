@@ -59,7 +59,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { BaseButton } from '@/components/ui'; // Assuming these exist
 import templateService from '@/services/templateService';

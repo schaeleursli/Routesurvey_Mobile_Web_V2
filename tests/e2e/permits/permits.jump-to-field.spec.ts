@@ -1,4 +1,4 @@
-import { test, expect, loginToApp, jumpToField } from './fixtures/global-fixtures';
+import { test, expect, loginToApp } from './fixtures/global-fixtures';
 
 /**
  * Permits: Jump-to-Field E2E Tests

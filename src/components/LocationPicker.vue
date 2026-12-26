@@ -238,7 +238,7 @@ watch(() => props.modelValue, (newValue) => {
       };
       searchQuery.value = newValue.display_name || '';
     }
-  } catch (error) {
+  } catch {
     // console.error('Error updating location:', error);
   }
 }, { immediate: true });

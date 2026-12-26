@@ -1,3 +1,8 @@
+# Planned route editor integration notes
+
+These snippets describe a proposed integration and depend on the surrounding editor scope.
+
+```js
 /**
  * Planned Route Editor - Additional JavaScript Logic for Phase 3 Enhancements
  * This file contains the new functions and state needed for all enhancements
@@ -355,3 +360,5 @@ const formatTemplateDate = (dateString) => {
 
     return date.toLocaleDateString();
 };
+
+```

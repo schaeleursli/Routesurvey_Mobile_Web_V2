@@ -56,7 +56,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import PlannedRouteMapRefactored from '../PlannedRouteMapRefactored.vue';
 
 // Import composables
@@ -79,7 +79,6 @@ const {
     startPoint,
     endPoint,
     waypoints,
-    routePath,
     routeInfo,
     clearRoute
 } = useRouteState();

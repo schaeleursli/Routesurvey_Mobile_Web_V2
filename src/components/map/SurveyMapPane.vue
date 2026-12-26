@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
+import { ref, computed } from 'vue';
 import { PhCrosshairSimple, PhPlus, PhMinus } from '@phosphor-icons/vue';
 import { useSurveyReviewStore } from '@/stores/surveyReviewStore';
 import RouteMapViewer from '@/components/map/RouteMapViewer.vue';
@@ -47,7 +47,7 @@ if (!leafletWindow.L) {
   leafletWindow.L = L;
 }
 
-const props = defineProps<{
+defineProps<{
   showCenterButton?: boolean;
 }>();
 

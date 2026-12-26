@@ -124,7 +124,6 @@ export const permitsHandlers = [
 
         // Status flip simulation: Blocked → Ready
         const attachments = merged.payload_json?.attachments || {};
-        const validation = merged.rollup_json?.validation || { blockingIssues: [], warnings: [] };
 
         // If critical attachments are now provided, clear blocking status
         if (attachments.kmlProvided && attachments.clearanceEvidenceProvided) {

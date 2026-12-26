@@ -638,11 +638,9 @@ import { useRouter, useRoute } from 'vue-router';
 // import Cookies from 'js-cookie';
 import { useAuthStore } from "@/stores/auth";
 import { useOnboardingStore } from "@/stores/onboarding";
-import SubscriptionPlansController from "@/controllers/subscription_plans/subscription_plans_controller";
 import { useI18n } from 'vue-i18n';
 import { useSubscription } from "@/composables/subscription/useSubscription";
 import { useGlobalState } from "@/composables/useGlobalState";
-import SecurityStatus from "@/components/SecurityStatus.vue";
 import { BaseLoadingIndicator, BaseButton } from '@/components/ui';
 import routes_controller from "@/controllers/routes/routes_controller";
 import { useNotifications } from "@/composables/useNotifications";
@@ -650,18 +648,9 @@ import TipsAndTricksModal from "@/components/planned_routes/TipsAndTricksModal.v
 import { useSearchContext } from "@/composables/useSearchContext";
 import HelpDrawer from "@/components/help/HelpDrawer.vue";
 import OnboardingModal from "@/components/onboarding/OnboardingModal.vue";
-import { useHelpStore } from "@/stores/help";
 import { useRouteContextStore } from "@/stores/routeContext";
 import KMLImportModal from "@/components/routes/KMLImportModal.vue";
-import { 
-    PhHouse, PhMapTrifold, PhClipboardText, PhGridFour, PhRuler, PhFileText, 
-    PhShareNetwork, PhStorefront, PhGear, PhUsers, PhUserPlus, PhBell, 
-    PhToolbox, PhBug, PhUpload, PhBuildings, PhList, PhArrowLeft, PhMagnifyingGlass, 
-    PhX, PhSparkle, PhCaretDown, PhSignOut, PhQuestion, PhSun, PhMoon, PhFlag, 
-    PhCheckCircle, PhWarning, PhInfo, PhXCircle, PhCaretRight, PhCaretLeft, 
-    PhPerson, PhShieldCheck, PhShield, PhPlus, PhArrowUUpLeft, PhArrowRight,
-    PhLightning, PhStar
-} from "@phosphor-icons/vue";
+import { PhHouse, PhMapTrifold, PhClipboardText, PhGridFour, PhRuler, PhFileText, PhShareNetwork, PhStorefront, PhGear, PhUsers, PhUserPlus, PhBell, PhToolbox, PhBug, PhUpload, PhBuildings, PhList, PhArrowLeft, PhMagnifyingGlass, PhX, PhSparkle, PhCaretDown, PhSignOut, PhQuestion, PhSun, PhMoon, PhFlag, PhCheckCircle, PhWarning, PhInfo, PhXCircle, PhCaretRight, PhCaretLeft, PhPerson, PhShieldCheck, PhShield, PhArrowUUpLeft, PhArrowRight, PhLightning, PhStar } from "@phosphor-icons/vue";
 
 const router = useRouter();
 const route = useRoute();
@@ -701,7 +690,7 @@ const goBack = () => {
 };
 
 const { globalLoading, messageBox, setGlobalLoading, showMessage } = useGlobalState();
-const { subscription, getData: getSubscriptionData, isTrailExpired, remainingDays, expireDate, checkFeatureAccess } = useSubscription();
+const { getData: getSubscriptionData, checkFeatureAccess } = useSubscription();
 const { notifications, loading: notificationsLoading, fetchNotifications: fetchNotificationsData } = useNotifications();
 
 // State
@@ -711,7 +700,6 @@ const isMobileMenuOpen = ref(false);
 const isMobile = ref(false);
 const currentTheme = ref(localStorage.getItem('theme') || 'light');
 const selectedUnit = ref(localStorage.getItem('unit') || 'metric');
-const isLanguageDropdownOpen = ref(false);
 const isNotificationsMenuOpen = ref(false);
 const viewedNotificationIds = ref(new Set());
 const showTipsModal = ref(false);
@@ -740,11 +728,6 @@ const contextResults = ref([]);
 const smartActions = ref([]);
 
 // Sidebar expandable sections
-const expandedSections = ref({
-    plan: false,
-    survey: false,
-    crm: true  // Temporarily set to true for debugging
-});
 
 // User data (replace with actual user data from your auth system)
 const userName = ref('Account');
@@ -753,14 +736,8 @@ const userType = ref('User');
 const currentUserData = ref(null);
 
 // Computed
-const currentPageTitle = computed(() => {
-    return t(route.meta.pageTitle) || t('dashboard');
-});
 
 // Development mode check
-const isDevelopment = computed(() => {
-    return import.meta.env.DEV;
-});
 
 // Determine tips context based on current route
 const tipsContext = computed(() => {
@@ -790,10 +767,6 @@ const tipsContext = computed(() => {
 });
 
 // Methods
-const toggleTheme = () => {
-    currentTheme.value = currentTheme.value === 'light' ? 'dark' : 'light';
-    localStorage.setItem('theme', currentTheme.value);
-};
 
 const setTheme = (theme) => {
     currentTheme.value = theme;
@@ -837,24 +810,6 @@ const setUnit = async (unit) => {
     window.dispatchEvent(new CustomEvent('unit-changed', {
         detail: { unit, isImperial }
     }));
-};
-
-const setLocale = (newLocale) => {
-    locale.value = newLocale;
-    localStorage.setItem('appLanguage', newLocale);
-    isLanguageDropdownOpen.value = false;
-};
-
-const toggleLanguageDropdown = () => {
-    isLanguageDropdownOpen.value = !isLanguageDropdownOpen.value;
-};
-
-const closeLanguageDropdown = () => {
-    isLanguageDropdownOpen.value = false;
-};
-
-const toggleSection = (section) => {
-    expandedSections.value[section] = !expandedSections.value[section];
 };
 
 // Check if a navigation item should be active based on current route
@@ -1059,10 +1014,7 @@ watch(currentTheme, (newTheme) => {
     document.documentElement.setAttribute('data-bs-theme', newTheme);
 });
 
-
-
 // Load current subscription
-
 
 const getCurrentUserData = async () => {
     // If not initialized, try to init store or fetch profile
@@ -1365,10 +1317,6 @@ const displayedNotifications = computed(() => {
         .slice()
         .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
         .slice(0, 5); // Show only latest 5 notifications
-});
-
-const unreadCount = computed(() => {
-    return notifications.value.filter(n => n.active && !viewedNotificationIds.value.has(n.id)).length;
 });
 
 onMounted(async () => {

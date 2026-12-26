@@ -40,11 +40,10 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
 import BaseModal from './BaseModal.vue';
 import BaseButton from './BaseButton.vue';
 
-const props = defineProps({
+defineProps({
     visible: {
         type: Boolean,
         default: false

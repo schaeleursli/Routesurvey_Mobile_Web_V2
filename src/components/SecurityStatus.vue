@@ -51,7 +51,7 @@ import { useCsrf } from '@/composables/useCsrf';
 import Cookies from 'js-cookie';
 
 // Props
-const props = defineProps({
+defineProps({
     showSecurityStatus: {
         type: Boolean,
         default: false
@@ -61,7 +61,6 @@ const props = defineProps({
 // Composables
 const {
     isCsrfAvailable,
-    isCsrfInitialized,
     csrfError,
     refreshCsrfToken,
     checkCsrfAvailability
@@ -78,9 +77,6 @@ const isAuthenticated = computed(() => {
 });
 
 // Development mode check
-const isDevelopment = computed(() => {
-    return import.meta.env.DEV;
-});
 
 // Methods
 const toggleDetails = () => {

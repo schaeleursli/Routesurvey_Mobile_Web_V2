@@ -116,30 +116,27 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted, inject, computed } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { ref, onMounted, inject } from "vue";
+import { useRouter } from "vue-router";
 import RoutesController from "@/controllers/routes/routes_controller";
 import { useAuthStore } from '@/stores/auth';
 import { useI18n } from "vue-i18n";
 import dashboardRouteCard from '@/components/dashboard/DashboardRouteCard.vue';
 import DashboardRouteListItem from '@/components/dashboard/DashboardRouteListItem.vue';
 import { useSubscription } from "@/composables/subscription/useSubscription";
-import { BaseButton, BasePanel, BaseTable } from '@/components/ui';
-import routeUtils from '@/utils/route_utils';
+import { BaseButton, BasePanel } from '@/components/ui';
 
 // Alias specifically for usage in template if needed, though direct import works
 const DashboardRouteCard = dashboardRouteCard;
 
-const { checkFeatureAccess, getData: getSubscriptionData } = useSubscription();
+const { getData: getSubscriptionData } = useSubscription();
 
 const { t } = useI18n();
 const setGlobalLoading = inject('setGlobalLoading')
 const showMessage = inject('showMessage');
-const route = useRoute();
 const router = useRouter();
 
 const authStore = useAuthStore();
-const currentUserData = computed(() => authStore.user);
 
 const routes = ref([]);
 const filteredRoutes = ref([]);
@@ -213,11 +210,6 @@ const openFilterView = () => {
 
 const showDeleteModal = ref(false);
 const routeToDelete = ref(null);
-
-const openDeleteModal = (route) => {
-    routeToDelete.value = route;
-    showDeleteModal.value = true;
-}
 
 const confirmDelete = async () => {
     if (!routeToDelete.value) return;
@@ -335,21 +327,8 @@ function handleSearch() {
     currentPage.value = 1;
 }
 
-const formatDate = (dateString) => {
-    if (!dateString) return t('noDate');
-    return new Date(dateString).toLocaleDateString();
-};
-
 const viewRoute = (id) => {
      router.push({ name: 'RouteViewer', params: { id } });
-};
-
-const editRoute = (id) => {
-    // Implement edit route if needed
-};
-
-const handleRowClick = (item) => {
-    viewRoute(item.id);
 };
 
 const formatRouteForCard = (route) => {
@@ -398,7 +377,6 @@ const handleCardAction = ({ route, step }) => {
             break;
     }
 };
-
 
 onMounted(() => {
     getData();

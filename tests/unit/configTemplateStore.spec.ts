@@ -372,7 +372,7 @@ describe('configTemplateStore', () => {
                 configuration: {}
             });
 
-            const t2 = store.createTemplate({
+            store.createTemplate({
                 name: 'Template 2',
                 description: 'Desc 2',
                 sectionType: 'Photo_Log',

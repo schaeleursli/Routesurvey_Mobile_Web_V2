@@ -32,7 +32,6 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import { BaseCard, BaseButton } from '@/components/ui'
 import QrcodeVue from 'qrcode.vue'
 

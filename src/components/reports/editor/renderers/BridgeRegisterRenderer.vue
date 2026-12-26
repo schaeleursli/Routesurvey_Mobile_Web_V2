@@ -144,7 +144,7 @@ const props = defineProps<{
   bridges: Bridge[];
 }>();
 
-const emit = defineEmits(['configure']);
+defineEmits(['configure']);
 
 // Apply configuration filters
 const filteredBridges = computed(() => {

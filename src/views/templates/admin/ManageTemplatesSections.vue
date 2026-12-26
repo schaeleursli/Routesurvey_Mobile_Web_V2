@@ -191,7 +191,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useManageTemplates } from '@/composables/templates/useManageTemplates';
@@ -209,31 +209,8 @@ const {
     templates,
     filteredTemplates,
     selectedId,
-    selectedTemplate,
-    addName,
-    addDescription,
-    addPrice,
-    addContent,
-    addMedia,
-    addIsVisible,
-    editName,
-    editDescription,
-    editPrice,
-    editContent,
-    editMedia,
-    editIsVisible,
     setSelectedTemplateId,
-    setAvailableTemplates,
-    onAddTemplate,
-    onEditTemplate,
     onRemoveTemplate,
-    onAddAddTemplateMedia,
-    removeAddTemplateMedia,
-    onAddEditTemplateMedia,
-    removeEditTemplateMedia,
-    clearAddTemplateFields,
-    clearEditTemplateFields,
-    loadTemplates,
     getData
 } = useManageTemplates();
 

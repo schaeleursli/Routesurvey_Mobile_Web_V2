@@ -2,17 +2,7 @@ import { getAddressFromCoordinates } from "../utils/geocoding.js";
 import { calculateDistance } from "../utils/calculations.js";
 
 export function useMapInteractions(
-  startPoint,
-  endPoint,
-  waypoints,
-  waypointMode,
-  loadingStartPoint,
-  loadingEndPoint,
-  loadingWaypoints,
-  setStartPoint,
-  setEndPoint,
-  addWaypoint,
-  setMapCenter
+  startPoint, endPoint, waypoints, waypointMode, loadingStartPoint, loadingEndPoint, loadingWaypoints, setStartPoint, setEndPoint, addWaypoint
 ) {
   const onMapClick = async (event) => {
     const { lat, lng } = event.latlng;

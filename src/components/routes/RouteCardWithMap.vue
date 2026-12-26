@@ -115,7 +115,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick, watch, computed } from 'vue';
+import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import { LMap, LTileLayer, LMarker, LPolyline, LIcon } from '@vue-leaflet/vue-leaflet';
 import { normalizeRoutePoints } from '@/utils/routeDataNormalizer';
 import 'leaflet/dist/leaflet.css';
@@ -127,7 +127,7 @@ const props = defineProps({
     }
 });
 
-const emit = defineEmits(['editRoute', 'removeRoute']);
+defineEmits(['editRoute', 'removeRoute']);
 
 // Methods
 const viewRoute = () => {

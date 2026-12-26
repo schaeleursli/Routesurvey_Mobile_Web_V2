@@ -198,7 +198,7 @@ export function useMapState() {
   };
 
   // Listen for custom events (from same window)
-  const handleMapStateChanged = (e) => {
+  const handleMapStateChanged = () => {
     updateStateFromStorage();
   };
 

@@ -106,7 +106,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useNotifications } from '@/composables/useNotifications';
 import usersAdminController from '@/controllers/users_admin/users_admin_controller';
@@ -120,8 +120,7 @@ const { t } = useI18n();
 
 const {
     sendSingleNotification: sendSingle,
-    sendMultiNotification: sendMulti,
-    logNotification
+    sendMultiNotification: sendMulti
 } = useNotifications();
 
 const { registerSearchContext, clearSearchContext } = useSearchContext();
@@ -192,13 +191,6 @@ const searchUsers = () => {
 const handleUserSearch = (value) => {
     userSearchQuery.value = value;
     searchUsers();
-};
-
-const toggleUserDropdown = () => {
-    showUserDropdown.value = !showUserDropdown.value;
-    if (showUserDropdown.value && users.value.length === 0) {
-        fetchUsers();
-    }
 };
 
 const handleInputClick = (event) => {

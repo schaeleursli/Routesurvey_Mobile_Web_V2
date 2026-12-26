@@ -119,11 +119,11 @@ const handleFileSelect = async (event) => {
     }
 };
 
-const handleDragOver = (event) => {
+const handleDragOver = () => {
     isDragOver.value = true;
 };
 
-const handleDragLeave = (event) => {
+const handleDragLeave = () => {
     isDragOver.value = false;
 };
 
@@ -173,10 +173,6 @@ const formatFileSize = (bytes) => {
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-};
-
-const isRoutePoint = (point, routePath) => {
-    return routePath.some(p => p.lat === point.lat && p.lng === point.lng);
 };
 
 const importRoute = async () => {
@@ -232,7 +228,6 @@ const importRoute = async () => {
         });
 
         // console.log('Total route points:', totalRoutePoints);
-
 
         const routeData = {
             Title: parsedData.value.name,

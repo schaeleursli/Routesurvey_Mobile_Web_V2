@@ -179,7 +179,7 @@ export class RoadIdentityService {
      * @returns {Promise<{road: Object, meta: Object}>} Road identity result
      */
     async resolve(lat, lng, options = {}) {
-        const { existingRoad, forceRefresh = false, countryHint, languageHint } = options;
+        const { existingRoad, forceRefresh = false, countryHint } = options;
         const startTime = Date.now();
         const timings = { osrmNearest: 0, tagsFetch: 0, reverseGeocode: 0, total: 0 };
 

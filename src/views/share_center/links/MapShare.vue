@@ -83,9 +83,7 @@
 
 <script setup>
 // MapShare page component for public viewing
-import { useRoute } from "vue-router";
-import { decrypt } from "@/utils/crypto";
-import { onMounted, ref, watch, nextTick, computed } from "vue";
+import { onMounted, ref } from "vue";
 import ShareCenterController from "@/controllers/share_center/share_center_controller";
 import BasePointForm from '@/components/points/BasePointForm.vue';
 import { BaseCard, BaseButton, BaseFormField, BasePanel } from '@/components/ui';
@@ -113,17 +111,6 @@ const showPointModal = ref(false);
 const selectedPoint = ref(null);
 
 // Helper functions for point data processing
-const getPointAddress = (point) => {
-    try {
-        if (point.data) {
-            const data = typeof point.data === 'string' ? JSON.parse(point.data) : point.data
-            return data.roadAddress || data.primaryRoadAddress || data.secondaryRoadAddress || 'No address available'
-        }
-        return 'No address available'
-    } catch (e) {
-        return 'No address available'
-    }
-}
 
 // Point information modal functions
 const openPointInfo = (point) => {
@@ -137,7 +124,7 @@ const openPointInfo = (point) => {
     showPointModal.value = true;
 }
 
-const onPointSave = (updatedPoint) => {
+const onPointSave = () => {
     // This is a read-only view, so we won't actually save changes
     // Just close the modal
     showPointModal.value = false;
@@ -302,7 +289,6 @@ const getData = async () => {
         uiStore.stopLoading();
     }
 }
-
 
 onMounted(() => {
     getData();

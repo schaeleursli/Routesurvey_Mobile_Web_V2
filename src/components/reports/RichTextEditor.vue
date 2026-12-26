@@ -287,7 +287,6 @@ const tableColumns = ref(3);
 const hoveredRows = ref(0);
 const hoveredColumns = ref(0);
 const isInsertingTable = ref(false); // Guard to prevent accidental insertion
-const tableMutationObserver = ref(null); // Observer to fix corrupted tables
 
 // Image insertion modal state
 const showImageModal = ref(false);
@@ -332,7 +331,7 @@ function setupQuillListener() {
         // Remove existing listener if any (if we're re-setting up)
         try {
             quillInstance.value.off('text-change');
-        } catch (e) {
+        } catch {
             // Ignore if listener doesn't exist
         }
 
@@ -508,7 +507,7 @@ function attachImageResizeHandler(img) {
     };
 
     // Drag end - restore appearance
-    const handleDragEnd = (e) => {
+    const handleDragEnd = () => {
         img.style.cursor = 'grab';
         img.style.opacity = '1';
 
@@ -739,7 +738,6 @@ function showResizeHandles(imgElement) {
     // Get computed styles for colors
     const computedStyle = window.getComputedStyle(document.documentElement);
     const accentColor = computedStyle.getPropertyValue('--accent').trim() || '#00A7E1';
-    const bgSurface = computedStyle.getPropertyValue('--bg-surface').trim() || '#FFFFFF';
 
     // Create resize handles container - use fixed positioning from the start
     const handlesContainer = document.createElement('div');
@@ -1127,7 +1125,6 @@ function setupTableHandlers() {
     }, true);
 
     // Setup drag and drop for images into table cells
-    const draggedImage = null;
     let dragOverCell = null;
 
     // Handle drag over table cells - must check for image drags
@@ -1322,7 +1319,7 @@ function setupTableHandlers() {
                     sel.removeAllRanges();
                     sel.addRange(range);
                 }
-            } catch (error) {
+            } catch {
                 // Ignore cursor positioning errors
             }
 
@@ -2351,7 +2348,7 @@ async function handleDrop(event) {
         if (blockConfig) {
             try {
                 config = JSON.parse(blockConfig);
-            } catch (e) {
+            } catch {
                 if (typeof blockConfig === 'string' && blockConfig.trim()) {
                     config = { value: blockConfig };
                 } else {
@@ -2460,45 +2457,6 @@ function closeTableModal() {
 }
 
 // Setup MutationObserver to protect table from Quill corruption
-function setupTableProtection(table, expectedRows, expectedCols) {
-    if (!table || !editorRoot) return;
-
-    // Clean up existing observer
-    if (tableMutationObserver.value) {
-        tableMutationObserver.value.disconnect();
-    }
-
-    // Create observer to watch for table corruption
-    const observer = new MutationObserver((mutations) => {
-        if (isParsing.value) return; // Don't fix during our own parsing
-
-        const tbody = table.querySelector('tbody');
-        const bodyRows = tbody ? tbody.querySelectorAll('tr') : [];
-        const firstRowCells = bodyRows[0] ? bodyRows[0].querySelectorAll('td').length : 0;
-
-        // Check if table is corrupted (no headers, just check body rows)
-        if (bodyRows.length !== expectedRows || firstRowCells !== expectedCols) {
-            console.log('MutationObserver detected table corruption, fixing...');
-
-            // Prevent infinite loop
-            isParsing.value = true;
-
-            // Fix the table structure
-            fixTableStructure(table, expectedRows, expectedCols);
-
-            isParsing.value = false;
-        }
-    });
-
-    // Observe the table for changes
-    observer.observe(table, {
-        childList: true,
-        subtree: true,
-        attributes: false
-    });
-
-    tableMutationObserver.value = observer;
-}
 
 // Fix table structure - more aggressive version
 function fixTableStructure(table, rows, cols, editorRootParam = null) {
@@ -2703,22 +2661,8 @@ async function confirmTableInsert() {
             editorInfo.quill = retryInfo.quill;
         }
 
-        // Get current HTML BEFORE closing modal
+        // Keep the editor root available after closing the modal
         const editorRoot = editorInfo.root;
-        const currentHTML = editorRoot.innerHTML;
-
-        // Get cursor position if we have Quill instance
-        let insertIndex = currentHTML.length; // Default to end
-        if (editorInfo.quill) {
-            try {
-                const range = editorInfo.quill.getSelection(true);
-                if (range) {
-                    insertIndex = range.index;
-                }
-            } catch (e) {
-                console.warn('Could not get selection, using end of content');
-            }
-        }
 
         // Now close the modal
         showTableModal.value = false;
@@ -2733,7 +2677,6 @@ async function confirmTableInsert() {
         isParsing.value = true;
 
         // Build table HTML - create elements in memory first to verify structure
-        const tempDiv = document.createElement('div');
         const table = document.createElement('table');
         table.style.cssText = 'border-collapse: collapse; width: 100%; margin: 1em 0; border: 1px solid var(--border, #ddd); display: table !important; table-layout: auto;';
 
@@ -3207,9 +3150,6 @@ async function confirmTableInsert() {
 
 // This function is no longer needed - we create tables directly in DOM
 // Keeping it for potential future use
-function generateTableHTML(rows, cols) {
-    return ''; // Not used anymore
-}
 
 // Image insertion functions
 function openImageModal() {
@@ -3252,7 +3192,7 @@ function openImageModal() {
                     cellRange.selectNodeContents(targetCell);
                     cellRange.setEnd(range.startContainer, range.startOffset);
                     offset = cellRange.toString().length;
-                } catch (e) {
+                } catch {
                     // If we can't calculate offset, use 0 (start of cell)
                     offset = 0;
                 }
@@ -3274,7 +3214,7 @@ function openImageModal() {
                                 index: quillRange.index
                             };
                         }
-                    } catch (e) {
+                    } catch {
                         // Fallback: store range
                         storedInsertionTarget.value = {
                             type: 'range',
@@ -3298,14 +3238,14 @@ function openImageModal() {
                         index: quillRange.index
                     };
                 }
-            } catch (e) {
+            } catch {
                 // Use end of document
                 try {
                     storedInsertionTarget.value = {
                         type: 'index',
                         index: quillInstance.value.getLength() || 0
                     };
-                } catch (e2) {
+                } catch {
                     // Can't determine position
                 }
             }
@@ -3518,7 +3458,7 @@ async function insertImageIntoEditor(imgHtml) {
                         if (quillRange && quillRange.index !== null) {
                             insertionIndex = quillRange.index;
                         }
-                    } catch (e) {
+                    } catch {
                         // Fallback to range
                         insertionRange = range;
                     }
@@ -3535,7 +3475,7 @@ async function insertImageIntoEditor(imgHtml) {
                 } else {
                     insertionIndex = quillInstance.value.getLength() || 0;
                 }
-            } catch (e) {
+            } catch {
                 insertionIndex = quillInstance.value.getLength() || 0;
             }
         }
@@ -3545,7 +3485,7 @@ async function insertImageIntoEditor(imgHtml) {
         if (quillInstance.value) {
             try {
                 insertionIndex = quillInstance.value.getLength() || 0;
-            } catch (e) {
+            } catch {
                 insertionIndex = 0;
             }
         }
@@ -3649,11 +3589,11 @@ async function insertImageIntoEditor(imgHtml) {
                 // If no selection, insert at end
                 index = quillInstance.value.getLength() || 0;
             }
-        } catch (error) {
+        } catch {
             // If getSelection fails, use length or 0
             try {
                 index = quillInstance.value.getLength() || 0;
-            } catch (e) {
+            } catch {
                 index = 0;
             }
         }
@@ -3696,7 +3636,7 @@ async function insertImageIntoEditor(imgHtml) {
                 quillInstance.value.setSelection(newLength - 1, 'user');
             }
         }
-    } catch (error) {
+    } catch {
         // Ignore selection errors - cursor will stay where it is
     }
 

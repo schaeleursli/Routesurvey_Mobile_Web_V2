@@ -201,12 +201,11 @@ import { ref, reactive, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import Cookies from 'js-cookie'
 import mfa_controller from '../../controllers/auth/mfa_controller'
-import { clearMfaCredentials, resetMfaWarningDismissed, emitMfaStatusChange } from '../../utils/mfa-utils'
+import { clearMfaCredentials, emitMfaStatusChange } from '../../utils/mfa-utils'
 
 const router = useRouter()
 
 // Reference to the MFA banner component (if available)
-const mfaBannerRef = ref(null)
 
 const mfaStatus = reactive({
     isEnabled: false,
@@ -217,7 +216,6 @@ const mfaStatus = reactive({
 const showBackupModal = ref(false)
 const showBackupCodesModal = ref(false)
 const showDisableModal = ref(false)
-const isLoading = ref(false)
 const isGenerating = ref(false)
 const isDisabling = ref(false)
 const showPassword = ref(false)

@@ -17,7 +17,6 @@ vi.mock('@meforma/vue-toaster', () => ({
 
 describe('UIStore', () => {
     let store;
-    let mockToast;
 
     beforeEach(async () => {
         // Mock localStorage

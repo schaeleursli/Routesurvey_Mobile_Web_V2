@@ -67,6 +67,7 @@
                             :is="activeConfigComponent" 
                             :template="store.currentTemplate"
                             @update="store.markDirty"
+                            @update:snapshot="updateSnapshot"
                         />
                     </keep-alive>
                 </div>
@@ -160,6 +161,11 @@ const template = computed(() => store.currentTemplate);
 const showPublishSummary = ref(false);
 const showSafetyBanner = ref(true); // Default to true, let user dismiss
 const isGeneratingPdf = ref(false);
+
+function updateSnapshot(snapshot) {
+    store.currentTemplate.snapshot = snapshot;
+    store.markDirty();
+}
 
 const activeConfigComponent = computed(() => {
     switch(currentMode.value) {

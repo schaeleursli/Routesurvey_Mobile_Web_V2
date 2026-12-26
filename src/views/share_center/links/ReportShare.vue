@@ -109,7 +109,6 @@
 </template>
 
 <script setup>
-import { useRoute } from "vue-router";
 import { onMounted, ref } from "vue";
 import ShareCenterController from "@/controllers/share_center/share_center_controller";
 

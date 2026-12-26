@@ -506,14 +506,11 @@ const showMessage = inject('showMessage');
 const organizationId = computed(() => route.params.id);
 
 const {
-    // State
-    organizations,
     loading,
     getOrganization,
     getOrganizationUsers,
     addOrganizationUser,
     updateOrganizationUser,
-    removeUserFromOrganization,
     changeUserRole,
     updateOrganizationAdmin,
     updateOrganizationManager,
@@ -604,14 +601,6 @@ const userType = ref('Admin'); // This should come from your auth context
 // Computed properties
 const canCreateUsers = computed(() => {
     return userType.value === 'Admin' || userType.value === 'OrgManager' || userType.value === 'OrgAdmin';
-});
-
-const canChangeRole = computed(() => {
-    return userType.value === 'Admin' || userType.value === 'OrgAdmin';
-});
-
-const canDeleteUser = computed(() => {
-    return userType.value === 'Admin' || userType.value === 'OrgAdmin' || userType.value === 'OrgManager';
 });
 
 const canDeleteAdmin = computed(() => {
@@ -918,15 +907,6 @@ const closeEditUserModal = () => {
     resetEditUserForm();
 };
 
-const openChangeRoleModal = (user) => {
-    selectedUser.value = user;
-    roleChangeForm.value = {
-        userId: user.userId,
-        role: user.role
-    };
-    showChangeRoleModal.value = true;
-};
-
 const closeChangeRoleModal = () => {
     showChangeRoleModal.value = false;
     selectedUser.value = null;
@@ -1062,7 +1042,7 @@ const handleChangeRoleSubmit = async () => {
         showMessage(t('userRoleChangedSuccessfully'), 'success');
         closeChangeRoleModal();
         getData();
-    } catch (error) {
+    } catch {
         showMessage(t('errorChangingUserRole'), 'error');
     }
 };
@@ -1101,16 +1081,6 @@ const toggleUserStatus = async (user) => {
     } catch (error) {
         console.error('Error toggling user status:', error);
         showMessage(t('errorUpdatingUserStatus'), 'error');
-    }
-};
-
-const removeUserFromOrg = async (user) => {
-    try {
-        await removeUserFromOrganization(organizationId.value, user.userId);
-        showMessage(t('userRemovedFromOrganization'), 'success');
-        getData();
-    } catch (error) {
-        showMessage(t('errorRemovingUserFromOrganization'), 'error');
     }
 };
 
@@ -1245,7 +1215,7 @@ const getPlanName = (user) => {
             ? JSON.parse(user.plan.planData)
             : user.plan.planData;
         return planData?.name || t('unknownPlan');
-    } catch (e) {
+    } catch {
         return t('unknownPlan');
     }
 };
@@ -1289,7 +1259,7 @@ const getPlanPrice = (user) => {
             ? JSON.parse(subscription.planData)
             : subscription.planData;
         return planData?.price || 0;
-    } catch (e) {
+    } catch {
         return 0;
     }
 };
@@ -1301,7 +1271,7 @@ const getPlanTitleForDetails = () => {
             ? JSON.parse(userSubscriptionData.value.planData)
             : userSubscriptionData.value.planData;
         return planData?.name || t('unknownPlan');
-    } catch (e) {
+    } catch {
         return t('unknownPlan');
     }
 };

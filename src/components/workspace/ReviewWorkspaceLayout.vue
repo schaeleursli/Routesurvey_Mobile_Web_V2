@@ -84,7 +84,7 @@ import PointInspector from '@/components/inspector/PointInspector.vue';
 import SelectedPointEvidence from '@/features/scan3d/SelectedPointEvidence.vue';
 import UnsavedChangesModal from '@/components/inspector/UnsavedChangesModal.vue';
 
-const props = defineProps<{
+defineProps<{
   routeName?: string;
 }>();
 
@@ -100,7 +100,6 @@ const drawerState = ref<'collapsed' | 'half' | 'full'>('collapsed');
 
 const isSmallScreen = computed(() => windowWidth.value < 1280);
 const isNormalScreen = computed(() => windowWidth.value >= 1280 && windowWidth.value < 1600);
-const isWideScreen = computed(() => windowWidth.value >= 1600);
 const drawerMode = computed(() => isNormalScreen.value);
 
 const layoutClass = computed(() => {

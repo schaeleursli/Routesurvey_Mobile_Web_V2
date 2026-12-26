@@ -1,16 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref, watch } from 'vue';
-import type {
-    ReportModel,
-    ReportType,
-    SectionType,
-    ReportSection,
-    SectionGroup,
-    ReportMetadata,
-    Appendix,
-    SectionConfiguration,
-    SectionStatus
-} from '@/types/report';
+import type { ReportModel, ReportType, ReportSection, SectionGroup, ReportMetadata, SectionConfiguration, SectionStatus } from '@/types/report';
 import {
     REQUIRED_SECTIONS,
     ALL_SECTIONS_CONFIG,
@@ -217,7 +207,7 @@ export const useReportStore = defineStore('report', () => {
     const currentRouteId = ref<string | null>(null);
 
     // Debounce timer for auto-save to localStorage
-    let saveTimeout: NodeJS.Timeout | null = null;
+    let saveTimeout: ReturnType<typeof setTimeout> | null = null;
 
     watch([activeReport, isDirty], ([newReport, dirty]) => {
         if (!newReport || !currentRouteId.value || !dirty) return;

@@ -89,13 +89,12 @@
 <script setup>
 import { ref, computed, watch, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
-import JSZip from 'jszip';
 import shareCenterController from '@/controllers/share_center/share_center_controller';
 import { BasePanel, BaseButton, BaseCard, PhotoViewer } from '@/components/ui';
 
 const showMessage = inject('showMessage')
 const setGlobalLoading = inject('setGlobalLoading')
-const i18n = useI18n()
+useI18n()
 
 const props = defineProps({
     selectedRoute: {

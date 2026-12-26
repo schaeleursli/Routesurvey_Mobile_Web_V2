@@ -239,7 +239,7 @@ import { onMounted, onUnmounted, ref, inject, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useUsersAdmin } from '@/composables/users_admin/useUsersAdmin';
 import { useSearchContext } from "@/composables/useSearchContext";
-import { BaseButton, BaseCard, BaseTable, BasePagination, BaseFormField, BaseDropdown, StatusIndicator, BasePanel, BaseEmptyState } from '@/components/ui';
+import { BaseButton, BaseCard, BaseTable, BasePagination, BaseFormField, BaseDropdown, BasePanel, BaseEmptyState } from '@/components/ui';
 import UserFormModal from '@/components/users_admin/UserFormModal.vue';
 import UserPasswordChangeModal from '@/components/users_admin/UserPasswordChangeModal.vue';
 import UserPlanSwitchModal from '@/components/users_admin/UserPlanSwitchModal.vue';
@@ -248,7 +248,6 @@ import UserFreezeModal from '@/components/users_admin/UserFreezeModal.vue';
 import PlanDetailsModal from '@/components/users_admin/PlanDetailsModal.vue';
 import SubscriptionPlansController from '@/controllers/subscription_plans/subscription_plans_controller';
 import { useAuthStore } from '@/stores/auth';
-import { COUNTRIES_WITH_FLAGS } from '@/constants/countries';
 import { 
     PhPlus, PhCalendarBlank, PhCheckCircle, PhPauseCircle, 
     PhPencilSimple, PhKey, PhPlayCircle, PhTrash, 
@@ -329,14 +328,6 @@ const userTypeOptions = computed(() => userType.value === 'Admin' ? [
     { value: 'User', label: t('user') },
 ] : []);
 
-const countryOptions = computed(() => [
-    { value: '', label: t('selectCountry') },
-    ...countriesWithFlags.map(country => ({
-        value: country.name,
-        label: `${country.flag} ${t(country.name)}`
-    }))
-]);
-
 const planOptions = computed(() => [
     // { value: "", label: t('selectPlan'), disabled: true },
     ...plans.value.map(plan => ({
@@ -346,8 +337,6 @@ const planOptions = computed(() => [
 ]);
 
 const {
-    // State
-    users,
     searchQuery,
     filterType,
     sortBy,
@@ -370,14 +359,10 @@ const {
     totalPages,
     totalItems,
     plans,
-
-    // Functions
     getData,
     freezeUser,
     unfreezeUser,
     deleteUser,
-
-    // Form management
     openUserModal,
     openPasswordModal,
     openPlanModal,
@@ -385,37 +370,18 @@ const {
     openFreezeModal,
     closeFreezeModal,
     closeCancelPlanModal,
-
-
-
-    // Pagination
-    goToPage,
-    nextPage,
-    previousPage,
-    resetPagination,
+    goToPage
 } = useUsersAdmin(showMessage);
 
 const { registerSearchContext, clearSearchContext } = useSearchContext();
 
 // Helper functions for new components
-const getPlanStatus = (user) => {
-    if (user.isExpired) return 'blocked';
-    if (user.plan) return 'verified';
-    return 'caution';
-};
 
 const getPlanTitle = (user) => {
     if (user.plan) {
         return t(String(JSON.parse(user.plan.planData).name).toLowerCase());
     }
     return user.isExpired ? t('trailExpired') : t('trail');
-};
-
-const getPlanDescription = (user) => {
-    if (user.plan) {
-        return t('activeSubscription');
-    }
-    return user.isExpired ? t('trialExpiredDescription') : t('trialDescription');
 };
 
 const getUserTypeClass = (userType) => {
@@ -495,7 +461,7 @@ const getPlanPrice = (user) => {
             ? JSON.parse(subscription.planData)
             : subscription.planData;
         return planData?.price || 0;
-    } catch (e) {
+    } catch {
         return 0;
     }
 };
@@ -507,7 +473,7 @@ const getPlanTitleForDetails = () => {
             ? JSON.parse(userSubscriptionData.value.planData)
             : userSubscriptionData.value.planData;
         return planData?.name || t('unknownPlan');
-    } catch (e) {
+    } catch {
         return t('unknownPlan');
     }
 };
@@ -596,50 +562,8 @@ const confirmDeleteUser = async (user) => {
 };
 
 // Generate visible page numbers for pagination
-const getVisiblePages = () => {
-    const pages = [];
-    const maxVisiblePages = 5;
-
-    if (totalPages.value <= maxVisiblePages) {
-        // Show all pages if total is small
-        for (let i = 1; i <= totalPages.value; i++) {
-            pages.push(i);
-        }
-    } else {
-        // Show pages around current page with ellipsis
-        const start = Math.max(1, currentPage.value - Math.floor(maxVisiblePages / 2));
-        const end = Math.min(totalPages.value, start + maxVisiblePages - 1);
-
-        if (start > 1) {
-            pages.push(1);
-            if (start > 2) {
-                pages.push('...');
-            }
-        }
-
-        for (let i = start; i <= end; i++) {
-            pages.push(i);
-        }
-
-        if (end < totalPages.value) {
-            if (end < totalPages.value - 1) {
-                pages.push('...');
-            }
-            pages.push(totalPages.value);
-        }
-    }
-
-    return pages;
-};
 
 // Toggle plan dropdown
-const togglePlanDropdown = (userId) => {
-    if (activePlanDropdown.value === userId) {
-        activePlanDropdown.value = null;
-    } else {
-        activePlanDropdown.value = userId;
-    }
-};
 
 // Close dropdown when clicking outside
 const closeDropdowns = () => {

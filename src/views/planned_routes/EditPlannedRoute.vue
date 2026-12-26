@@ -436,13 +436,12 @@
 </template>
 
 <script setup>
-import { ref, inject, onMounted, onBeforeUnmount, computed, nextTick } from "vue";
+import { ref, inject, onMounted, onBeforeUnmount, computed } from "vue";
 import { useRouter, useRoute, onBeforeRouteLeave } from "vue-router";
 import { usePlannedRoutes } from "@/composables/usePlannedRoutes";
 import { useI18n } from "vue-i18n";
 import PlannedRouteMapRefactored from "@/components/planned_routes/PlannedRouteMapRefactored.vue";
 import { BasePanel, BaseCard, BaseButton, BaseLoadingIndicator, BaseDatePicker, BaseConfirmationModal, BaseTabGroup, BaseFormField, BaseModal } from "@/components/ui";
-import { LocationSearch, ValidationFeedback } from '@/components/routes';
 import { useAuthStore } from "@/stores/auth";
 
 const { t } = useI18n();
@@ -461,7 +460,6 @@ const {
     deletePlannedRoute,
     editForm,
     validateEditForm,
-    clearEditForm,
     setEditFormData,
     loading,
     error,
@@ -595,10 +593,6 @@ const toggleExportDropdown = (event) => {
     showExportDropdown.value = !showExportDropdown.value;
 };
 
-const closeExportDropdown = () => {
-    showExportDropdown.value = false;
-};
-
 const exportAs = (format) => {
     const exportData = {
         points: [
@@ -627,14 +621,6 @@ const exportAs = (format) => {
     }
 
     showExportDropdown.value = false;
-};
-
-const handleLocationSelect = (location) => {
-    if (location && location.lat && location.lng) {
-        if (mapRef.value && mapRef.value.centerMap) {
-            mapRef.value.centerMap([location.lat, location.lng], 15);
-        }
-    }
 };
 
 const toggleOfflineMode = async () => {
@@ -774,28 +760,10 @@ const formatTemplateDate = (dateString) => {
 
 // END ENHANCED LOGIC
 
-
 // Track last saved time
 const lastSavedTime = ref(null);
 
 // Computed
-const canSave = computed(() => {
-    return form.value.SurveyName.trim() &&
-        form.value.SurveyDate &&
-        form.value.ClientName.trim() &&
-        form.value.SurveyInstructions.trim() &&
-        form.value.CargoType.trim() &&
-        form.value.CargoWeight &&
-        form.value.CargoLength &&
-        form.value.CargoWidth &&
-        form.value.CargoHeight &&
-        form.value.CargoNotes.trim() &&
-        form.value.TrailerType.trim() &&
-        form.value.TrailerLength &&
-        form.value.TrailerNotes.trim() &&
-        routeData.value.startPoint &&
-        routeData.value.endPoint;
-});
 
 // Helper functions
 const hasLocationData = (location) => {
@@ -1290,7 +1258,6 @@ const toggleSidebar = () => {
 const toggleSidebarExpanded = () => {
     isSidebarExpanded.value = !isSidebarExpanded.value;
 };
-
 
 // Delete confirmation modal handlers
 const showDeleteConfirmModal = () => {

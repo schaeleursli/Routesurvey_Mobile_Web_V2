@@ -21,7 +21,7 @@
                 <label>Prepared By</label>
                 <input
                     type="text"
-                    v-model="payload.compliance.preparedBy"
+                    v-model="compliance.preparedBy"
                     @input="handleUpdate"
                     class="form-control"
                     placeholder="Name"
@@ -32,7 +32,7 @@
                 <label>Survey Date</label>
                 <input
                     type="date"
-                    v-model="payload.compliance.surveyDate"
+                    v-model="compliance.surveyDate"
                     @input="handleUpdate"
                     class="form-control"
                 />
@@ -57,13 +57,13 @@
             <div class="route-info">
                 <div class="info-item">
                     <span class="label">Route ID:</span>
-                    <span class="value">{{ payload.route.id }}</span>
+                    <span class="value">{{ route.id }}</span>
                 </div>
                 <div class="info-item">
                     <span class="label">Route Name:</span>
                     <input
                         type="text"
-                        v-model="payload.route.name"
+                        v-model="route.name"
                         @input="handleUpdate"
                         class="form-control inline"
                         placeholder="Route name"
@@ -90,6 +90,8 @@ const props = defineProps({
 
 const emit = defineEmits(['update', 'update-title']);
 
+const compliance = computed(() => ({ ...props.payload.compliance }));
+const route = computed(() => ({ ...props.payload.route }));
 const localTitle = ref('');
 
 const states = computed(() => {
@@ -101,7 +103,7 @@ watch(() => props.payload.title, (newVal) => {
 }, { immediate: true });
 
 const handleUpdate = () => {
-    emit('update', props.payload);
+    emit('update', { ...props.payload, compliance: { ...compliance.value }, route: { ...route.value } });
     
     if (localTitle.value) {
         emit('update-title', localTitle.value);

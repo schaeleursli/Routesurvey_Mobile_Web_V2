@@ -69,7 +69,7 @@ import type4Transparent from '@/assets/img/type_4_transparent.png';
 
 const props = defineProps({ point: Object, isEdit: Boolean, isImperial: Boolean });
 const emit = defineEmits(['save', 'close']);
-const { t } = useI18n();
+useI18n();
 
 const form = reactive({
     primaryRoadAddress: '',

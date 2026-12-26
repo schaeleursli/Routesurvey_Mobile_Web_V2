@@ -7,7 +7,6 @@ import { test, expect } from '@playwright/test';
  */
 
 test.describe('Engineering Integration', () => {
-    let caseId: string;
 
     test.beforeEach(async ({ page }) => {
         // Create a test permit case
@@ -21,9 +20,6 @@ test.describe('Engineering Integration', () => {
 
         await page.waitForURL(/\/permits\/us\/cases\/.+/);
 
-        // Extract case ID
-        const url = page.url();
-        caseId = url.match(/cases\/([^/]+)/)?.[1] || '';
     });
 
     test('should show "not linked" status initially', async ({ page }) => {

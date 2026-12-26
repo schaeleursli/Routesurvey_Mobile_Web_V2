@@ -36,7 +36,7 @@ const props = defineProps({
     }
 });
 
-const emit = defineEmits(['link', 'sync']);
+defineEmits(['link', 'sync']);
 
 const isLinked = computed(() => {
     return props.engineeringStatus?.is_linked || false;

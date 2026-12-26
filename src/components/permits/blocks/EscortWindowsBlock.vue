@@ -6,10 +6,10 @@
             <div class="summary-item">
                 <span class="label">Required Escort Level:</span>
                 <select
-                    v-model="payload.escort.required"
+                    v-model="escort.required"
                     @change="handleUpdate"
                     class="form-control inline"
-                    :class="`escort-${payload.escort.required.toLowerCase()}`"
+                    :class="`escort-${escort.required.toLowerCase()}`"
                 >
                     <option value="NONE">None</option>
                     <option value="PILOT_1">Pilot (1 vehicle)</option>
@@ -111,7 +111,7 @@
 </template>
 
 <script setup>
-import { computed, watch } from 'vue';
+import { computed } from 'vue';
 import { PhPlusCircle, PhX } from '@phosphor-icons/vue';
 
 const props = defineProps({
@@ -123,23 +123,15 @@ const props = defineProps({
 
 const emit = defineEmits(['update']);
 
-// Ensure escort object exists
-if (!props.payload.escort) {
-    props.payload.escort = {
-        required: 'NONE',
-        travelWindows: []
-    };
-}
-
-const travelWindows = computed(() => {
-    return props.payload.escort?.travelWindows || [];
-});
-
-watch(() => props.payload, (val) => {
-    if (val && val.escort) {
-         if (!val.escort.travelWindows) val.escort.travelWindows = [];
-    }
-}, { immediate: true });
+const escort = computed(() => ({
+    required: 'NONE',
+    ...props.payload.escort,
+    travelWindows: (props.payload.escort?.travelWindows || []).map(window => ({
+        ...window,
+        days: [...(window.days || [])]
+    }))
+}));
+const travelWindows = computed(() => escort.value.travelWindows);
 
 const daysOfWeek = [
     { value: 'MON', label: 'M' },
@@ -167,7 +159,7 @@ const removeWindow = (idx) => {
 };
 
 const handleUpdate = () => {
-    emit('update', props.payload);
+    emit('update', { ...props.payload, escort: escort.value });
 };
 </script>
 

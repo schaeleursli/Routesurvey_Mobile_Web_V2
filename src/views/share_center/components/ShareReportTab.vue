@@ -66,7 +66,7 @@
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n';
 import { inject } from 'vue';
-import { BaseCard, BaseButton, BaseFormField } from '@/components/ui'
+import { BaseCard, BaseButton } from '@/components/ui'
 import ShareCenterController from "@/controllers/share_center/share_center_controller";
 import ReportGenerationsController from "@/controllers/report_generations/report_generations_controller";
 import EncryptionUtils from '@/utils/encryption_utils';
@@ -176,7 +176,7 @@ const handleCopyLink = async (link) => {
     try {
         await navigator.clipboard.writeText(link)
         showMessage({ status: "success", message: "Link copied to clipboard" });
-    } catch (e) {
+    } catch {
         showMessage({ status: "error", message: "Failed to copy link" });
     }
 }

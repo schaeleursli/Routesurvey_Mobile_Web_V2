@@ -241,10 +241,9 @@
 </template>
 
 <script setup>
-import { ref, computed, reactive, watch, inject } from 'vue';
+import { computed, reactive, watch, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PhotoListManager from './PhotoListManager.vue';
-import { usePhotoViewer } from '@/composables/usePhotoViewer';
 import FileManagementController from '@/controllers/file_management/file_management_controller';
 
 const props = defineProps({
@@ -261,13 +260,11 @@ const props = defineProps({
 const emit = defineEmits(['save', 'cancel']);
 
 const { t } = useI18n();
-const { showPhoto } = usePhotoViewer();
 
 const setGlobalLoading = inject('setGlobalLoading');
 const showMessage = inject('showMessage');
 
 const pointType = computed(() => props.point?.type || 'custom');
-
 
 const form = reactive({
     roadAddress: '',
@@ -351,14 +348,6 @@ const getApproachLabel = (type) => {
         'see_notes': t('seeNotes')
     };
     return typeMap[type] || type || 'Not specified';
-};
-
-const getPhotoUrl = (url) => {
-    return String(url).replace('10.0.2.2', 'localhost');
-};
-
-const viewPhoto = (url) => {
-    showPhoto(getPhotoUrl(url), 'Point photo');
 };
 
 // Watch for changes in point data and update form

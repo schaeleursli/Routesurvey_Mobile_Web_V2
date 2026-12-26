@@ -158,10 +158,6 @@ const filteredCalcJobs = computed(() => {
     );
 });
 
-const selectedCalcJob = computed(() => {
-    return calcJobs.value.find(j => j.id === selectedCalcJobId.value);
-});
-
 const fetchCalcJobs = async () => {
     loading.value = true;
     error.value = null;

@@ -1,4 +1,4 @@
-import { test, expect, type Page, type ConsoleMessage, type Route } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Release Candidate Smoke Test', () => {
@@ -206,14 +206,9 @@ test.describe('Release Candidate Smoke Test', () => {
         // await page.getByPlaceholder('Search').fill('Test Route');
     });
 
-    test('05. Open Route Detail', async ({ page }) => {
-        // await page.goto('/routes/1');
-        // await expect(page.locator('.map-container')).toBeVisible();
-    });
+    test.fixme('05. Open Route Detail', async () => {});
 
-    test('06. Primary Actions Gating', async ({ page }) => {
-        // Check buttons are disabled/enabled as expected
-    });
+    test.fixme('06. Primary Actions Gating', async () => {});
 
     test('07. Create Manual Route (CRUD)', async ({ page }) => {
         // --- MOCK SETUP ---
@@ -233,7 +228,6 @@ test.describe('Release Candidate Smoke Test', () => {
 
             // 2. Mock Get Routes (Initial Empty & After Save)
             // We use a simple variable to toggle state if needed, or just return based on call count
-            const callCount = 0;
             // Mock User Data (Missing piece!)
             await page.route('**/api/Users/GetUserData**', async route => {
                 console.log('Mock hit: Users/GetUserData');
@@ -441,8 +435,6 @@ test.describe('Release Candidate Smoke Test', () => {
         await expect(page.getByText('New Planned Survey')).toBeVisible();
     });
 
-    test('09. Permissions', async ({ page }) => {
-        // Mock user role to 'viewer'
-    });
+    test.fixme('09. Permissions', async () => {});
 
 });

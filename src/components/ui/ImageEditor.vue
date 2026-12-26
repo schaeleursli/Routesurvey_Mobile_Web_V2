@@ -50,7 +50,6 @@ import {
 // Import fabric.js - v7 uses namespace export
 import * as fabric from 'fabric';
 
-
 const props = defineProps({
     imageUrl: {
         type: String,
@@ -365,14 +364,6 @@ watch(() => props.imageUrl, async (newUrl, oldUrl) => {
 }, { immediate: true });
 
 // Store shape drawing state
-const shapeDrawingState = ref({
-    isDrawing: false,
-    currentShape: null,
-    startX: 0,
-    startY: 0,
-    moveHandler: null,
-    upHandler: null
-});
 
 const setupEventListeners = () => {
     if (!canvas.value) return;
@@ -432,7 +423,7 @@ const setupEventListeners = () => {
     });
 
     // Listen for path creation during drawing
-    canvas.value.on('path:created', (e) => {
+    canvas.value.on('path:created', () => {
         console.log('Path created during drawing');
         saveState();
         emit('change');
@@ -895,7 +886,7 @@ const applyCrop = () => {
     const cropCanvas = document.createElement('canvas');
     cropCanvas.width = cropBounds.width;
     cropCanvas.height = cropBounds.height;
-    const ctx = cropCanvas.getContext('2d');
+    cropCanvas.getContext('2d');
 
     // Draw the cropped area
     canvas.value.renderAll();

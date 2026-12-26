@@ -81,13 +81,13 @@ async function runTests() {
             hasCors,
             hasCors ? 'CORS enabled' : 'CORS not configured'
         );
-    } catch (error) {
+    } catch {
         // OPTIONS might not be supported, try GET
         try {
             const response = await axios.get(`${FASTAPI_URL}/health`);
             const hasCors = response.headers['access-control-allow-origin'] !== undefined;
             logTest('CORS Configuration', hasCors, 'Checked via GET request');
-        } catch (e) {
+        } catch (error) {
             logTest('CORS Configuration', false, error.message);
         }
     }

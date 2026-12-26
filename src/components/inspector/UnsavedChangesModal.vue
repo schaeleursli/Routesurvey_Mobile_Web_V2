@@ -55,11 +55,6 @@ onMounted(() => {
 });
 
 // Handle Escape key
-function handleKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') {
-    e.preventDefault();
-  }
-}
 </script>
 
 <style scoped>
