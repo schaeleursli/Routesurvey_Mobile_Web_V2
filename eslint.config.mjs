@@ -44,5 +44,12 @@ export default [
             '@typescript-eslint/consistent-type-assertions': 'warn'
         }
     },
+    {
+        // Playwright parses destructured fixture parameters, including {} for no dependencies.
+        files: ['tests/e2e/**/fixtures/*.ts'],
+        rules: {
+            'no-empty-pattern': ['error', { allowObjectPatternsAsParameters: true }]
+        }
+    },
     prettier
 ];
