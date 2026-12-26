@@ -1,3 +1,4 @@
+import { checkTrailer } from '@/utils/fm01';
 import { defineStore } from 'pinia';
 import { ref, computed, watch } from 'vue';
 import { validateTransport } from '@/utils/planning_validation';
@@ -64,15 +65,16 @@ export const usePlanningStore = defineStore('planning', () => {
     // Real-time metrics from validation
     const totalWeight = computed(() => {
         // Calculate based on store state if validation hasn't run, or use validation result
+        if (validationResult.value.metrics.totalWeight_kg === null) return null;
         const cargoW = cargo.value.weight_kg || 0;
         const trailerW = equipment.value.trailer?.tare_weight_kg || 0;
         const primeW = equipment.value.primeMover?.tare_weight_kg || 0;
         return cargoW + trailerW; // Trailer Load
     });
-    const totalHeight = computed(() => validationResult.value.metrics?.totalHeight_m || 0);
-    const totalLength = computed(() => validationResult.value.metrics?.totalLength_m || 0);
-    const totalWidth = computed(() => validationResult.value.metrics?.totalWidth_m || 0);
-    const axleLoad = computed(() => validationResult.value.metrics?.axleLoad_kg || 0);
+    const totalHeight = computed(() => validationResult.value.metrics?.totalHeight_m);
+    const totalLength = computed(() => validationResult.value.metrics?.totalLength_m);
+    const totalWidth = computed(() => validationResult.value.metrics?.totalWidth_m);
+    const axleLoad = computed(() => validationResult.value.metrics?.axleLoad_kg);
 
     const hasCriticalErrors = computed(() => {
         return validationResult.value.status === 'error';
@@ -161,7 +163,7 @@ export const usePlanningStore = defineStore('planning', () => {
             // Equipment
             TrailerType: equipment.value.trailer.type,
             TrailerLength: equipment.value.trailer.length_m,
-            TrailerNotes: `${equipment.value.trailer.num_axles}-Axle ${equipment.value.trailer.name}`,
+            TrailerNotes: (equipment.value.trailer.fm01 ? `FM-01 HOLD ${equipment.value.trailer.fm01.key} · ${equipment.value.trailer.fm01.revision} · ` : '') + `${equipment.value.trailer.num_axles}-Axle ${equipment.value.trailer.name}`,
 
             // Route
             Distance: routeData.value.routeInfo?.distance || 0,
@@ -183,6 +185,10 @@ export const usePlanningStore = defineStore('planning', () => {
     }
 
     async function savePlan() {
+        if (equipment.value.trailer?.fm01) {
+            const problem = checkTrailer(equipment.value.trailer);
+            if (problem) return { result: false, message: problem };
+        }
         const payload = mapStateToApiPayload();
         try {
             const res = await PlannedRoutesController.addPlannedRoute(payload);

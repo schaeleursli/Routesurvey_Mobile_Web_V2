@@ -5,6 +5,8 @@
  * STRICTLY SI UNITS (Meters, Kilograms) internally.
  */
 
+import { checkTrailer } from './fm01.js';
+
 export const ValidationSeverity = {
     INFO: 'info',
     WARNING: 'warning',
@@ -34,6 +36,17 @@ export function validateTransport(cargo, equipment) {
 
     if (!cargo || !equipment) {
         return result;
+    }
+
+    if (equipment.trailer?.fm01) {
+        const problem = checkTrailer(equipment.trailer);
+        if (problem) {
+            return { isValid: false, status: 'error', messages: [
+                { severity: 'error', field: 'equipment', message: 'FM-01 HOLD · ' + problem }
+            ], metrics: Object.fromEntries(Object.keys(result.metrics).map(k => [k, null])) };
+        }
+        result.messages.push({severity:'warning', field:'equipment',
+            message:'FM-01 HOLD · Estimated geometry. Average axle load excludes coupling transfer. Verify the actual vehicle and route.'});
     }
 
     // --- 1. Metric Calculations ---
@@ -67,7 +80,7 @@ export function validateTransport(cargo, equipment) {
     const cargoLength = Number(cargo.length_m || 0);
     // Total L is tricky without Prime Mover, but let's assumeTrailer L is dominant or Cargo overhang
     // Simple verification: max of both
-    result.metrics.totalLength_m = Math.max(deckLength, cargoLength);
+    result.metrics.totalLength_m = Math.max(deckLength, cargoLength, equipment.trailer?.fm01 ? equipment.trailer.length_m : 0);
 
 
     // --- 2. Validation Rules ---

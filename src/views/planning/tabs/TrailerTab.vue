@@ -1,5 +1,6 @@
 <template>
   <div class="trailer-tab">
+    <FaymonvillePicker :current="internalData.fm01?.key" @apply="applyTrailer" />
     <div class="row g-3">
       <div class="col-12">
         <BaseFormField label="Trailer Model / Name" required>
@@ -79,9 +80,15 @@
 </template>
 
 <script setup>
+import FaymonvillePicker from '../components/FaymonvillePicker.vue';
 import { ref, watch } from 'vue';
 import BaseFormField from '@/components/ui/BaseFormField.vue';
 import PdfUpload from '../components/PdfUpload.vue';
+
+function applyTrailer(trailer) {
+  internalData.value = trailer;
+  emitChange();
+}
 
 const props = defineProps({
   modelValue: {

@@ -22,6 +22,7 @@
       </div>
     </div>
 
+    <FaymonvillePicker :current="equipment.trailer.fm01?.key" @apply="applyTrailer" />
     <!-- Main Equipment Selection -->
     <div class="row g-3">
       <!-- Prime Mover Column -->
@@ -199,9 +200,14 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
+import FaymonvillePicker from './FaymonvillePicker.vue';
 import { useCatalog } from '@/composables/useCatalog';
 import CatalogBrowserModal from '@/components/equipment/CatalogBrowserModal.vue';
 import AssemblyPresetCard from '@/components/equipment/AssemblyPresetCard.vue';
+
+function applyTrailer(trailer) {
+  equipment.value = { ...equipment.value, trailer };
+}
 
 const props = defineProps({
   modelValue: {

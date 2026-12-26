@@ -17,7 +17,7 @@
     <div class="content-scroll">
       <div class="section-card">
         <h3><i class="bi bi-truck me-2"></i> Trailer Configuration</h3>
-        <TrailerTab v-model="planningStore.trailer" />
+        <TrailerTab v-model="planningStore.equipment.trailer" />
       </div>
 
       <div class="section-card">

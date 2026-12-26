@@ -82,11 +82,13 @@ const metrics = computed(() => props.result.metrics || {});
 
 // Formatting Helpers
 const formatWeight = (val) => {
+    if (val === null) return 'Unknown';
     if (!val) return '0 t';
     return (val / 1000).toFixed(1) + ' t';
 };
 
 const formatDim = (val) => {
+    if (val === null) return 'Unknown';
     if (!val) return '0.00 m';
     return val.toFixed(2) + ' m';
 };
