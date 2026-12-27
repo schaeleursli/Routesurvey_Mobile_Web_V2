@@ -158,3 +158,9 @@ Permit traffic defaults to the console origin. There are two deployment options.
 - For a separate service, build with `VITE_FASTAPI_URL` set to its trusted HTTPS origin. Allow the console origin, credentials and the required HTTP methods and headers, including `Authorization`, `Content-Type`, `Cache-Control` and `X-CSRF-Token`, on that service.
 
 The gateway reserves `/health` and `/api/v1/` even when no upstream is defined. A successful health check requires JSON with a status of `healthy` or `ok`. See [the verification commands](tests/e2e/permits/README.md#backend-verification) for public, signed-in and isolated write checks.
+
+### Apache release bundle
+
+Run `npm run release:console` from the intended checkout with Node 22. This builds the canonical console and same-origin permit gateway, leaves the archive, checksum and manifest under `releases/` and makes no remote changes. Run `npm run test:release` to exercise the packaged files with synthetic credentials and intercepted HTTP requests. Run `npm run verify:live:release` to compare the live entry module with the packaged one and check service health. See [the activation and rollback instructions](docs/console-release.md).
+
+The packaging command skips local environment files and pins the canonical authentication endpoint. Supply any site-specific public build settings, including reporting, maps and payments, through the build process environment. These integrations are outside the sign-in and permit checks.

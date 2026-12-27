@@ -32,3 +32,4 @@ playwright-report/
 
 .env.e2e
 .env.production.bak
+/releases/
