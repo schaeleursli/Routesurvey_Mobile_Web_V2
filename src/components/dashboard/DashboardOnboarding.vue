@@ -5,14 +5,14 @@
                 <i class="bi bi-rocket-takeoff-fill"></i>
             </div>
             <div class="onboarding-text">
-                <h3>Welcome to RouteSurvey!</h3>
+                <h2>Welcome to RouteSurvey!</h2>
                 <p>New here? Check out our <strong>Quick Start Guide</strong> to master the basics in 5 minutes.</p>
             </div>
             <div class="onboarding-actions">
                 <BaseButton variant="primary" @click="navigateToGuide">
                     Get Started
                 </BaseButton>
-                <button class="dismiss-btn" @click="$emit('dismiss')">
+                <button class="dismiss-btn" aria-label="Dismiss" @click="$emit('dismiss')">
                     <i class="bi bi-x"></i>
                 </button>
             </div>
@@ -34,7 +34,7 @@ const navigateToGuide = () => {
 
 <style scoped>
 .onboarding-widget {
-    background: linear-gradient(135deg, var(--palette-cyan-61) 0%, var(--palette-white) 100%);
+    background: var(--bg-surface);
     border: 1px solid var(--palette-sky-171);
     border-radius: var(--radius-lg);
     padding: 1.5rem;
@@ -66,7 +66,7 @@ const navigateToGuide = () => {
     flex: 1;
 }
 
-.onboarding-text h3 {
+.onboarding-text h2 {
     margin: 0 0 0.25rem;
     font-size: var(--font-size-1-25rem);
     color: var(--text-primary);
@@ -74,7 +74,7 @@ const navigateToGuide = () => {
 
 .onboarding-text p {
     margin: 0;
-    color: var(--text-secondary);
+    color: var(--text-primary);
 }
 
 .onboarding-actions {
@@ -86,7 +86,7 @@ const navigateToGuide = () => {
 .dismiss-btn {
     background: none;
     border: none;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-size: var(--font-size-1-25rem);
     cursor: pointer;
     padding: 0.5rem;

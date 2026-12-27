@@ -57,7 +57,7 @@ const handleClick = (event) => {
 
 .base-tab--active {
     background: var(--bg-surface);
-    color: var(--accent);
+    color: var(--text-primary);
     border-bottom: 3px solid var(--accent);
 }
 

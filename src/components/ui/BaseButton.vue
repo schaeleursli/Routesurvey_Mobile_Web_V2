@@ -75,7 +75,7 @@ const handleClick = (event) => {
 
 /* Button Variants */
 .base-button--primary {
-    background: var(--accent);
+    background: var(--palette-blue-671);
     color: var(--palette-white);
 }
 

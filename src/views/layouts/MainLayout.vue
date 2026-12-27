@@ -27,7 +27,7 @@
                     <img src="@/assets/logo.png" alt="RouteSurvey Logo" class="logo" />
                     <span class="sidebar-title" :class="{ 'hidden': isSidebarCollapsed }">RouteSurvey</span>
                 </div>
-                <button class="collapse-btn" @click="toggleSidebar">
+                <button aria-label="Toggle sidebar" class="collapse-btn" @click="toggleSidebar">
                     <PhCaretRight v-if="isSidebarCollapsed" :size="16" />
                     <PhCaretLeft v-else :size="16" />
                 </button>
@@ -1354,6 +1354,15 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.skip-link {
+    position: absolute;
+    transform: translateY(-150%);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    z-index: var(--layer-2000);
+}
+.skip-link:focus { transform: none; }
+
 .layout-wrapper {
     display: flex;
     min-height: 100vh;

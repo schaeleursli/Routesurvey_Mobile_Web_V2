@@ -4495,7 +4495,7 @@ onUnmounted(() => {
 
 .status-progress {
     background: var(--palette-route-blue-a20);
-    color: var(--accent);
+    color: var(--text-primary);
 }
 
 .status-planned {
@@ -4510,7 +4510,7 @@ onUnmounted(() => {
 
 .status-reported {
     background: var(--palette-route-blue-a20);
-    color: var(--accent);
+    color: var(--text-primary);
 }
 
 .header-status-badge {

@@ -19,8 +19,9 @@ test('every planning selection opens on HOLD with the matching revision', async 
     expect(keys.sort()).toEqual(fleet.choices.map(item => item.key).sort());
     for (const { key } of fleet.choices) {
         await variant.selectOption(key);
-        expect(await page.locator('#basis').textContent()).toContain(key + ' · HOLD');
-        expect(new URL(page.url()).hash).toBe(new URL(selection(key)).hash);
+        await expect(page.locator('#basis')).toContainText(key + ' · HOLD');
+        // Listen for the fragment change instead of polling 114 times in sequence.
+        await page.waitForURL(url => url.href === selection(key), { timeout: 5000 });
         await expect(page.locator('#saveCase')).toBeDisabled();
     }
     expect(errors).toEqual([]);

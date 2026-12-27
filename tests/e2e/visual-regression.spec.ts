@@ -1,5 +1,6 @@
-import { test, expect, Page } from '@playwright/test';
-import percySnapshot from '@percy/playwright';
+import { test, expect, signInFixture as mockAuth } from './browser';
+import { capture } from './capture';
+import { verifyPage } from './pages';
 
 /**
  * Visual Regression Testing Suite
@@ -23,22 +24,13 @@ const CRITICAL_PAGES = [
     { path: '/', name: 'Home/Login', requiresAuth: false },
     { path: '/dashboard', name: 'Dashboard', requiresAuth: true },
     { path: '/routes', name: 'Routes List', requiresAuth: true },
-    { path: '/settings/user', name: 'User Settings', requiresAuth: true },
+    { path: '/user/settings', name: 'User Settings', requiresAuth: true },
     { path: '/planning', name: 'Planning View', requiresAuth: true },
     { path: '/reporting', name: 'Reporting', requiresAuth: true },
     // Add more critical pages as needed
 ];
 
 // Mock authentication for testing
-async function mockAuth(page: Page) {
-    await page.addInitScript(() => {
-        localStorage.setItem('access_token', JSON.stringify({
-            access_token: 'mock-token',
-            refresh_token: 'mock-refresh',
-            expires_at: Date.now() + 3600000
-        }));
-    });
-}
 
 test.describe('Visual Regression Tests', () => {
     // Test each combination of theme, viewport, and page
@@ -56,36 +48,14 @@ test.describe('Visual Regression Tests', () => {
                             await mockAuth(page);
                         }
 
-                        // Set theme before navigation
-                        await page.goto('/');
-                        await page.evaluate((themeValue) => {
-                            document.documentElement.setAttribute('data-bs-theme', themeValue);
-                            localStorage.setItem('theme', themeValue);
-                        }, theme);
-
-                        // Navigate to the page
-                        try {
-                            await page.goto(pageConfig.path, {
-                                waitUntil: 'networkidle',
-                                timeout: 10000
-                            });
-
-                            // Wait for any animations to complete
-                            await page.waitForTimeout(500);
-
-                            // Take Percy snapshot
-                            await percySnapshot(page, `${pageConfig.name} - ${theme} - ${viewport.name}`, {
-                                widths: [viewport.width],
-                                minHeight: viewport.height
-                            });
-
-                            // Verify page loaded correctly
-                            await expect(page.locator('body')).toBeVisible();
-                        } catch (error: unknown) {
-                            const message = error instanceof Error ? error.message : String(error);
-                            console.error(`Failed to test ${pageConfig.name}:`, message);
-                            throw error;
-                        }
+                        await page.addInitScript(value => localStorage.setItem('theme', value), theme);
+                        await page.goto(pageConfig.path, { waitUntil: 'networkidle' });
+                        await verifyPage(page, pageConfig.path === '/' ? '/login' : pageConfig.path);
+                        await expect(page.locator('html')).toHaveAttribute('data-bs-theme', theme);
+                        await capture(page, `${pageConfig.name} - ${theme} - ${viewport.name}`, {
+                            widths: [viewport.width],
+                            minHeight: viewport.height
+                        });
                     });
                 }
             });
@@ -115,7 +85,7 @@ test.describe('Component Visual Tests', () => {
       `;
         });
 
-        await percySnapshot(page, 'Button States - Light');
+        await capture(page, 'Button States - Light');
 
         // Test dark mode
         await page.evaluate(() => {
@@ -124,7 +94,7 @@ test.describe('Component Visual Tests', () => {
             if (h1) h1.textContent = 'Button States - Dark Mode';
         });
 
-        await percySnapshot(page, 'Button States - Dark');
+        await capture(page, 'Button States - Dark');
     });
 
     test('Form inputs in all states', async ({ page }) => {
@@ -150,7 +120,7 @@ test.describe('Component Visual Tests', () => {
       `;
         });
 
-        await percySnapshot(page, 'Form Inputs - Light');
+        await capture(page, 'Form Inputs - Light');
 
         // Test dark mode
         await page.evaluate(() => {
@@ -159,34 +129,34 @@ test.describe('Component Visual Tests', () => {
             if (h1) h1.textContent = 'Form Input States - Dark Mode';
         });
 
-        await percySnapshot(page, 'Form Inputs - Dark');
+        await capture(page, 'Form Inputs - Dark');
     });
 });
 
 test.describe('Theme Toggle Visual Tests', () => {
     test('Theme toggle functionality', async ({ page }) => {
-        await page.goto('/dashboard');
         await mockAuth(page);
+        await page.goto('/dashboard');
 
         // Capture light mode
         await page.evaluate(() => {
             document.documentElement.setAttribute('data-bs-theme', 'light');
         });
         await page.waitForTimeout(300);
-        await percySnapshot(page, 'Dashboard - Light Mode');
+        await capture(page, 'Dashboard - Light Mode');
 
         // Toggle to dark mode
         await page.evaluate(() => {
             document.documentElement.setAttribute('data-bs-theme', 'dark');
         });
         await page.waitForTimeout(300);
-        await percySnapshot(page, 'Dashboard - Dark Mode');
+        await capture(page, 'Dashboard - Dark Mode');
 
         // Toggle back to light
         await page.evaluate(() => {
             document.documentElement.setAttribute('data-bs-theme', 'light');
         });
         await page.waitForTimeout(300);
-        await percySnapshot(page, 'Dashboard - Back to Light');
+        await capture(page, 'Dashboard - Back to Light');
     });
 });

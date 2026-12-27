@@ -1,4 +1,5 @@
-import { test, expect, type Page, type Route } from '@playwright/test';
+import { jsPDF } from 'jspdf';
+import { test, expect, type Page, type Route } from './browser';
 
 test.describe('PDF Generation Pipeline', () => {
 
@@ -6,7 +7,7 @@ test.describe('PDF Generation Pipeline', () => {
     const mockPdfResponse = (page: Page) => {
         return page.route('**/api/reports/*/render-pdf', async (route: Route) => {
             // Return a dummy PDF buffer
-            const pdfBuffer = Buffer.from('%PDF-1.4\n%EOF');
+            const pdfBuffer = Buffer.from(new jsPDF().output('arraybuffer'));
             await route.fulfill({
                 status: 200,
                 contentType: 'application/pdf',
@@ -54,22 +55,20 @@ test.describe('PDF Generation Pipeline', () => {
     });
 
     test('Route Report V2 triggers PDF generation', async ({ page }) => {
-        // Mock data loading
-        await page.route('**/api/routes/*', async route => {
-            await route.fulfill({ json: { result: true, data: { id: 'test-route', title: 'Test Route' } } });
-        });
-
+        await page.route('**/Routes/GetRouteReportData/999', route => route.fulfill({
+            json: { result: true, data: { reportData: JSON.stringify({
+                metadata: { title: 'Test report', reportType: 'Desktop Route Review', revision: 'A' },
+                sections: [{ id: 'cover', title: 'Cover', status: 'Complete', enabled: true, required: true, content: {} }]
+            }) } }
+        }));
         await mockPdfResponse(page);
-
-        // Navigate to Route Report
-        // Note: URL might need adjustment based on real routing, assuming /routes/:id/reports/edit or similar
-        await page.goto('/routes/test-route/report');
+        await page.goto('/surveys/999/report');
 
         // Check for Generate PDF action
         const actionsBtn = page.locator('button', { hasText: 'Actions' });
         await actionsBtn.click();
 
-        const generateBtn = page.locator('button', { hasText: 'Generate PDF' });
+        const generateBtn = page.locator('button', { hasText: 'View PDF' });
         await expect(generateBtn).toBeVisible();
 
         // Click and verify network call

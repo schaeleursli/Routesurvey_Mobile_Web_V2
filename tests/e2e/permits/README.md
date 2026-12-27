@@ -1,207 +1,41 @@
-# Permits E2E Test Suite
+# Permit browser tests
 
-**Comprehensive, unattended overnight testing for the Permits module**
+Run `npm run test:e2e:permits` from the RouteSurvey root. Playwright builds the app in E2E mode and starts a local preview on port 5174. Install the matching Chromium, Firefox and WebKit binaries with `npx playwright install chromium firefox webkit` if necessary.
 
-## 📋 Overview
+## Local data
 
-This test suite provides:
+Each test gets its own browser context and an in-memory copy of the records in [permits.fixtures.json](fixtures/permits.fixtures.json). The [fixture server](fixtures/server.ts) handles requests to the permit and engineering endpoints. The other application requests use [the shared browser fixture](../browser.ts). Requests to third-party mapping services are intercepted locally.
 
-- ✅ Full UI automation for Permits Phase 1/1.1
-- ✅ Dual-mode support: **MOCK (MSW)** and **REAL (.Net Live API - Refer to docs/backend)**
-- ✅ Stress testing with randomized workflows
-- ✅ Console error detection and network failure tracking
-- ✅ Accessibility smoke checks
-- ✅ Detailed HTML reports + JSON artifacts
+The tests use the project dashboard at `/projects/:projectId/permits` and the workspace at `/projects/:projectId/permits/us/:caseId`. Reloading the page preserves saved records for that test. A new test starts with fresh data.
 
----
+The ready, blocked and draft states, readiness scores, calculations and authority decisions are synthetic. These tests check the browser's response to the API. They do not validate an engineering calculation, issue a permit or generate a permit bundle. A draft can become ready after its evidence is completed. Adding evidence to a case with an unresolved blocking conflict must leave export disabled.
 
-## 🚀 Quick Start
+## Focused checks
 
-### Run All Permits Tests (Mock Mode)
-
-```bash
-npm run test:e2e:permits
-```
-
-### Run Against Real Backend (.Net refer to docs/backend)
-
-```bash
-# Set environment variables first
-export E2E_MODE=real
-export E2E_TEST_EMAIL=your@email.com
-export E2E_TEST_PASSWORD=yourpassword
-export E2E_TEST_PROJECT_ID=your-project-id
-
-npm run test:e2e:permits:real
-```
-
-### Run Overnight Soak Test (100 iterations)
-
-```bash
+```sh
+npx playwright test tests/e2e/permits/permits.dashboard.spec.ts --project chromium
+npx playwright test tests/e2e/permits/engineering-integration.spec.ts
 npm run test:e2e:permits:soak
 ```
 
-### Custom Soak Test (200 iterations, 8+ hours)
+The dedicated soak command runs 100 iterations in Chromium. For a shorter local diagnostic across all three browsers, use the following command.
 
-```bash
-E2E_SOAK_ITERS=200 npm run test:e2e:permits:soak
+```sh
+E2E_SOAK_ITERS=3 E2E_SOAK_DELAY=0 npx playwright test tests/e2e/permits/permits.soak.spec.ts
 ```
 
-### Interactive UI Mode
+The stress test opens alternating cases, selects a section and requirements tab, toggles evidence, waits for the save response and returns to the dashboard. The normal delay between actions is 500 ms. Each browser writes a summary to `test-results/soak-<browser>.json`. Open the standard browser report with `npx playwright show-report`.
 
-```bash
-npm run test:e2e:ui
-```
+## Real backend
 
----
+Use a disposable test project with seeded cases. These workflows create and modify records, including title and attachment edits. Configure the API endpoints for that environment and supply credentials through the environment. Keep credentials and saved sessions out of version control.
 
-## 📂 Test Structure
+| Variable | Use |
+| --- | --- |
+| `E2E_MODE` | Defaults to local fixtures. The real backend command selects `real`. |
+| `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD` | Sign in through the login form in real mode |
+| `E2E_TEST_PROJECT_ID` | Project containing the seeded cases |
+| `E2E_BLOCKED_CASE_ID` and `E2E_READY_CASE_ID` | Cases available in that project |
+| `VITE_API_URL` and `VITE_FASTAPI_URL` | Application and permit API bases for the test deployment |
 
-```
-tests/e2e/permits/
-├── fixtures/
-│   ├── global-fixtures.ts         # Shared test context, console tracking, helpers
-│   └── permits.fixtures.json      # Mock data for MSW mode
-├── permits.dashboard.spec.ts      # Dashboard navigation, case list
-├── permits.case.blocked-ready.spec.ts  # Blocking → Ready flow, attachments
-├── permits.jump-to-field.spec.ts  # Click-to-focus behavior
-├── permits.blocks.spec.ts         # Block selection, navigation
-├── permits.requirements.spec.ts   # Requirements panel, tabs, next actions
-├── permits.imperial-inputs.spec.ts # Ft/in normalization, formatting
-└── permits.soak.spec.ts           # Overnight stress test (randomized)
-```
-
----
-
-## 🎯 Test Coverage
-
-### A) Dashboard Tests
-
-- [x] Navigate to project permits dashboard
-- [x] Display cases list with correct count
-- [x] Show status pills (blocked + ready)
-- [x] Open blocked case and verify workspace loaded
-- [x] Display readiness scores
-
-### B) Blocked → Ready Flow
-
-- [x] Verify blocked case has Export disabled
-- [x] Show blocking issues in requirements panel
-- [x] Fill missing attachments and transition to READY
-- [x] Click Export and show placeholder toast
-- [x] Show conflicts with side-by-side windows
-
-### C) Jump-to-Field
-
-- [x] Jump to field when clicking missing Required Item
-- [x] Scroll to field that is off-screen
-- [x] Highlight field temporarily after jump
-- [x] Handle nested field paths
-- [x] Support multiple jumps in sequence
-
-### D) Block List & Navigation
-
-- [x] Display all blocks in left panel
-- [x] Select block and update editor
-- [x] Navigate through multiple blocks sequentially
-- [x] Show locked icon for required blocks
-- [x] Show WIP badge for unimplemented blocks
-- [x] Persist selected block on page reload
-
-### E) Requirements Panel
-
-- [x] Display Rolled-up tab with blocking issues
-- [x] Switch to By Jurisdiction tab and show authority cards
-- [x] Display Next Actions panel with actionable items
-- [x] Focus relevant field when clicking Next Action
-- [x] Show authority decision badges (approved/conditional/pending)
-- [x] Update requirements panel when case data changes
-
-### F) Imperial Inputs
-
-- [x] Normalize inches overflow to feet (14" → +1'2")
-- [x] Display formatted imperial values (19'-2" format)
-- [x] Not show metric values by default in UI
-- [x] Handle edge cases (0 inches, >12 inches)
-- [x] Preserve precision when converting internally
-
-### G) Soak Test (Overnight)
-
-- [x] Run 50-200+ iterations unattended
-- [x] Randomize workflows (dashboard, cases, blocks, tabs, fields)
-- [x] Detect console errors and network failures
-- [x] Ensure UI remains responsive (no freezes)
-- [x] Generate detailed JSON summary report
-
----
-
-## ⚙️ Configuration
-
-### Environment Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `E2E_MODE` | `mock` | `mock` or `real` |
-| `E2E_BASE_URL` | `http://localhost:5173` | Frontend URL |
-| `E2E_SOAK` | `false` | Enable soak test mode |
-| `E2E_SOAK_ITERS` | `100` | Number of soak iterations |
-| `E2E_SOAK_DELAY` | `500` | Delay between actions (ms) |
-| `E2E_TEST_EMAIL` | - | Login email (real mode) |
-| `E2E_TEST_PASSWORD` | - | Login password (real mode) |
-| `E2E_TEST_PROJECT_ID` | - | Project ID (real mode) |
-| `E2E_BLOCKED_CASE_ID` | - | Blocked case ID (real mode) |
-| `E2E_READY_CASE_ID` | - | Ready case ID (real mode) |
-
----
-
-## 📊 Reporting
-
-### HTML Report
-
-```bash
-npx playwright show-report
-```
-
-### Soak Test Summary
-
-After running a soak test, check:
-
-```
-test-results/soak-summary.json
-```
-
----
-
-## 🔍 Required Selectors (data-testid)
-
-Tests use `data-testid` attributes for stability. These must be added to components:
-
-### Navigation & Layout
-
-- `nav-permits`, `permits-dashboard`, `permits-workspace`
-- `permits-block-list`, `permits-block-editor`, `permits-requirements-panel`
-
-### Cases
-
-- `permit-case-{caseId}`, `permits-case-title`, `permits-status-badge`
-- `permits-readiness-score`, `permits-export-btn`
-
-### Blocks
-
-- `permits-block-item-{blockId}` (e.g., `permits-block-item-permit_summary`)
-
-### Fields
-
-- `field-attachments-kmlProvided`, `field-attachments-clearanceEvidenceProvided`
-- `field-transport-width-ft`, `field-transport-width-in`, etc.
-
-### Requirements Panel
-
-- `permits-blocking-issues`, `permits-required-items`
-- `required-item-{path}`, `permits-authority-cards`, `permits-next-actions`
-
-See full list in README body.
-
----
-
-**Happy Testing! 🎉**
+Run `npm run test:e2e:permits:real` only against that test environment. Assertions that rely on specific fixture values require matching seed data. The workspace also needs same-origin access to `/api/v1`. No real backend credentials are required for the default suite.

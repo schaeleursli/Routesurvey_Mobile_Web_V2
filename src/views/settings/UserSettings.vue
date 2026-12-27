@@ -225,6 +225,7 @@ const savePreferences = async () => {
 
 <style scoped>
 .user-settings {
+    background: var(--bg-surface);
     padding: var(--spacing-lg);
     max-width: 1200px;
     margin: 0 auto;

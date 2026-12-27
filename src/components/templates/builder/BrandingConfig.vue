@@ -39,7 +39,7 @@
 
         <div class="mb-4">
             <label class="form-label small fw-bold">Header & Footer</label>
-            <select class="form-select" v-model="branding.headerFooterPreset" @change="emit('update')">
+            <select class="form-select" :value="branding.headerFooterPreset" @change="setBranding('headerFooterPreset', $event.target.value)">
                 <option value="A">Standard (Logo Left)</option>
                 <option value="B">Minimal (Text Only)</option>
                 <option value="C">Compact</option>
@@ -49,13 +49,13 @@
          <div class="mb-4">
             <label class="form-label small fw-bold">Signature Block</label>
              <div class="btn-group w-100" role="group">
-                <input type="radio" class="btn-check" name="sig" id="sig1" value="None" v-model="branding.signaturePreset" @change="emit('update')">
+                <input type="radio" class="btn-check" name="sig" id="sig1" :checked="branding.signaturePreset === 'None'" @change="setBranding('signaturePreset', 'None')">
                 <label class="btn btn-outline-secondary" for="sig1">None</label>
 
-                <input type="radio" class="btn-check" name="sig" id="sig2" value="Simple" v-model="branding.signaturePreset" @change="emit('update')">
+                <input type="radio" class="btn-check" name="sig" id="sig2" :checked="branding.signaturePreset === 'Simple'" @change="setBranding('signaturePreset', 'Simple')">
                 <label class="btn btn-outline-secondary" for="sig2">Simple</label>
 
-                <input type="radio" class="btn-check" name="sig" id="sig3" value="Full" v-model="branding.signaturePreset" @change="emit('update')">
+                <input type="radio" class="btn-check" name="sig" id="sig3" :checked="branding.signaturePreset === 'Full'" @change="setBranding('signaturePreset', 'Full')">
                 <label class="btn btn-outline-secondary" for="sig3">Full</label>
             </div>
         </div>
@@ -68,36 +68,19 @@ import { computed } from 'vue';
 const props = defineProps({
     template: Object
 });
-const emit = defineEmits(['update']);
+const emit = defineEmits(['update:snapshot']);
 
 const branding = computed(() => props.template?.snapshot?.branding || {});
 
 function setBranding(key, value) {
-    if (props.template?.snapshot?.branding) {
-        const newTemplate = {
-            ...props.template,
-            snapshot: {
-                ...props.template.snapshot,
-                branding: {
-                    ...props.template.snapshot.branding,
-                    [key]: value
-                }
-            }
-        };
-        emit('update', newTemplate);
-    }
+    emit('update:snapshot', {
+        ...props.template.snapshot,
+        branding: { ...branding.value, [key]: value }
+    });
 }
-function updateOrientation(val) {
-    if (props.template?.snapshot) {
-        const newTemplate = {
-            ...props.template,
-            snapshot: {
-                ...props.template.snapshot,
-                orientation: val
-            }
-        };
-        emit('update', newTemplate);
-    }
+
+function updateOrientation(orientation) {
+    emit('update:snapshot', { ...props.template.snapshot, orientation });
 }
 </script>
 

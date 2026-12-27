@@ -5,30 +5,33 @@
             
             <InputWithSource
                 label="Width"
-                :meta="payload.transport.overall?._width_m_meta"
+                :meta="overall._width_m_meta"
             >
                 <ImperialDimensionInput
-                    :modelValue="payload.transport.overall.width_m"
+                    field-id="transport.overall.width_m" aria-label="Width" show-formatted
+                    :modelValue="overall.width_m"
                     @update:modelValue="updateOverall('width_m', $event)"
                 />
             </InputWithSource>
             
             <InputWithSource
                 label="Height"
-                :meta="payload.transport.overall?._height_m_meta"
+                :meta="overall._height_m_meta"
             >
                 <ImperialDimensionInput
-                    :modelValue="payload.transport.overall.height_m"
+                    field-id="transport.overall.height_m" aria-label="Height" show-formatted
+                    :modelValue="overall.height_m"
                     @update:modelValue="updateOverall('height_m', $event)"
                 />
             </InputWithSource>
             
             <InputWithSource
                 label="Length"
-                :meta="payload.transport.overall?._length_m_meta"
+                :meta="overall._length_m_meta"
             >
                 <ImperialDimensionInput
-                    :modelValue="payload.transport.overall.length_m"
+                    field-id="transport.overall.length_m" aria-label="Length" show-formatted
+                    :modelValue="overall.length_m"
                     @update:modelValue="updateOverall('length_m', $event)"
                 />
             </InputWithSource>
@@ -39,10 +42,11 @@
             
             <InputWithSource
                 label="Gross Weight"
-                :meta="payload.transport.overall?._gross_kg_meta"
+                :meta="overall._gross_kg_meta"
             >
                 <ImperialWeightInput
-                    :modelValue="payload.transport.overall.gross_kg"
+                    field-id="transport.overall.gross_kg"
+                    :modelValue="overall.gross_kg"
                     @update:modelValue="updateOverall('gross_kg', $event)"
                 />
             </InputWithSource>
@@ -51,6 +55,7 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import ImperialDimensionInput from '@/components/permits/inputs/ImperialDimensionInput.vue';
 import ImperialWeightInput from '@/components/permits/inputs/ImperialWeightInput.vue';
 import InputWithSource from '@/components/permits/InputWithSource.vue';
@@ -64,22 +69,15 @@ const props = defineProps({
 
 const emit = defineEmits(['update']);
 
+const overall = computed(() => props.payload.transport?.overall ?? {});
 const updateOverall = (field, value) => {
-    // Immutable update pattern
-    const newPayload = { ...props.payload };
-    
-    // Ensure nested objects exist
-    if (!newPayload.transport) newPayload.transport = {};
-    if (!newPayload.transport.overall) newPayload.transport.overall = {};
-    
-    // Shallow copy nested objects
-    newPayload.transport = { ...newPayload.transport };
-    newPayload.transport.overall = { ...newPayload.transport.overall };
-    
-    // Update field
-    newPayload.transport.overall[field] = value;
-    
-    emit('update', newPayload);
+    const next = { ...overall.value, [field]: value };
+    const key = `_${field}_meta`;
+    if (next[key]) next[key] = { source: 'MANUAL' };
+    emit('update', {
+        ...props.payload,
+        transport: { ...props.payload.transport, overall: next }
+    });
 };
 </script>
 

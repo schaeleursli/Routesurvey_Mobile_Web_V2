@@ -297,7 +297,7 @@ const getTooltip = (addr) => {
 }
 .status-surveyed {
     background: var(--palette-route-blue-a10);
-    color: var(--accent);
+    color: var(--text-primary);
     border: 1px solid var(--palette-route-blue-a20);
 }
 .status-manual {

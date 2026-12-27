@@ -5,7 +5,7 @@ import { ref, onMounted } from 'vue';
  * Provides theme state, toggle functionality, and persistence via localStorage
  */
 export function useTheme() {
-    const STORAGE_KEY = 'app-theme';
+    const STORAGE_KEY = 'theme';
     const theme = ref('light');
 
     /**
@@ -17,11 +17,7 @@ export function useTheme() {
         theme.value = validTheme;
 
         // Update data attribute for CSS
-        if (validTheme === 'dark') {
-            document.documentElement.setAttribute('data-bs-theme', 'dark');
-        } else {
-            document.documentElement.removeAttribute('data-bs-theme');
-        }
+        document.documentElement.setAttribute('data-bs-theme', validTheme);
 
         // Store in localStorage
         try {
@@ -54,7 +50,7 @@ export function useTheme() {
         // Check localStorage first
         let savedTheme = null;
         try {
-            savedTheme = localStorage.getItem(STORAGE_KEY);
+            savedTheme = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem('app-theme');
         } catch (e) {
             console.warn('Unable to read theme preference:', e);
         }
@@ -81,7 +77,7 @@ export function useTheme() {
             const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
             const handleChange = (e) => {
                 // Only auto-switch if user hasn't manually selected a theme
-                const savedTheme = localStorage.getItem(STORAGE_KEY);
+                const savedTheme = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem('app-theme');
                 if (!savedTheme) {
                     applyTheme(e.matches ? 'dark' : 'light');
                 }

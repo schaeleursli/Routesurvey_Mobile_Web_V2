@@ -348,7 +348,7 @@ const goToMfaSetup = () => {
 }
 
 .secondary-link {
-    color: var(--text-tertiary);
+    color: var(--text-primary);
     font-size: var(--font-size-0-8rem);
     text-decoration: none;
     transition: var(--motion-color-200ms);

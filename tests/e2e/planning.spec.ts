@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './browser';
 import fleet from '../../src/data/fm01.json' with { type: 'json' };
 
 test.use({ storageState: { cookies: [], origins: [] }, serviceWorkers: 'block' });

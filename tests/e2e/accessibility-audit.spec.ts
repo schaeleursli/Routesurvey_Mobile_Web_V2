@@ -1,4 +1,6 @@
-import { test, expect, Page } from '@playwright/test';
+import { servePermits } from './permits/fixtures/server';
+import { verifyPage, settleStyles } from './pages';
+import { test, expect, type Page, signInFixture as mockAuth } from './browser';
 import AxeBuilder from '@axe-core/playwright';
 
 /**
@@ -18,18 +20,8 @@ const ROUTES_TO_TEST = [
     { path: '/routes', name: 'Routes', requiresAuth: true },
     { path: '/planning', name: 'Planning', requiresAuth: true },
     { path: '/reporting', name: 'Reporting', requiresAuth: true },
-    { path: '/settings/user', name: 'User Settings', requiresAuth: true },
+    { path: '/user/settings', name: 'User Settings', requiresAuth: true },
 ];
-
-async function mockAuth(page: Page) {
-    await page.addInitScript(() => {
-        localStorage.setItem('access_token', JSON.stringify({
-            access_token: 'mock-token',
-            refresh_token: 'mock-refresh',
-            expires_at: Date.now() + 3600000
-        }));
-    });
-}
 
 test.describe('WCAG 2.1 AA Compliance Tests', () => {
     for (const route of ROUTES_TO_TEST) {
@@ -38,14 +30,13 @@ test.describe('WCAG 2.1 AA Compliance Tests', () => {
                 await mockAuth(page);
             }
 
+            await page.addInitScript(() => localStorage.setItem('theme', 'light'));
             await page.goto(route.path, { waitUntil: 'networkidle' });
-
-            // Ensure light mode
-            await page.evaluate(() => {
-                document.documentElement.setAttribute('data-bs-theme', 'light');
-            });
+            await verifyPage(page, route.path === '/' ? '/login' : route.path);
+            await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'light');
 
             // Run axe accessibility scan
+            await settleStyles(page);
             const accessibilityScanResults = await new AxeBuilder({ page })
                 .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
                 .analyze();
@@ -71,14 +62,12 @@ test.describe('WCAG 2.1 AA Compliance Tests', () => {
                 await mockAuth(page);
             }
 
+            await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
             await page.goto(route.path, { waitUntil: 'networkidle' });
+            await verifyPage(page, route.path === '/' ? '/login' : route.path);
+            await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
 
-            // Ensure dark mode
-            await page.evaluate(() => {
-                document.documentElement.setAttribute('data-bs-theme', 'dark');
-            });
-
-            // Run axe accessibility scan
+            await settleStyles(page);
             const accessibilityScanResults = await new AxeBuilder({ page })
                 .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
                 .analyze();
@@ -103,6 +92,7 @@ test.describe('WCAG 2.1 AAA Compliance Tests', () => {
         await mockAuth(page);
         await page.goto('/dashboard', { waitUntil: 'networkidle' });
 
+        await settleStyles(page);
         const accessibilityScanResults = await new AxeBuilder({ page })
             .withTags(['wcag2aaa', 'wcag21aaa'])
             .analyze();
@@ -122,13 +112,12 @@ test.describe('WCAG 2.1 AAA Compliance Tests', () => {
 
 test.describe('Color Contrast Tests', () => {
     test('Text contrast - Light mode', async ({ page }) => {
-        await page.goto('/dashboard');
         await mockAuth(page);
+        await page.addInitScript(() => localStorage.setItem('theme', 'light'));
+        await page.goto('/dashboard', { waitUntil: 'networkidle' });
+        await expect(page.locator('.dashboard')).toBeVisible();
 
-        await page.evaluate(() => {
-            document.documentElement.setAttribute('data-bs-theme', 'light');
-        });
-
+        await settleStyles(page);
         const accessibilityScanResults = await new AxeBuilder({ page })
             .withTags(['cat.color'])
             .analyze();
@@ -148,13 +137,12 @@ test.describe('Color Contrast Tests', () => {
     });
 
     test('Text contrast - Dark mode', async ({ page }) => {
-        await page.goto('/dashboard');
         await mockAuth(page);
+        await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+        await page.goto('/dashboard', { waitUntil: 'networkidle' });
+        await expect(page.locator('.dashboard')).toBeVisible();
 
-        await page.evaluate(() => {
-            document.documentElement.setAttribute('data-bs-theme', 'dark');
-        });
-
+        await settleStyles(page);
         const accessibilityScanResults = await new AxeBuilder({ page })
             .withTags(['cat.color'])
             .analyze();
@@ -170,10 +158,19 @@ test.describe('Color Contrast Tests', () => {
     });
 });
 
+async function openPermitDialog(page: Page) {
+    await mockAuth(page);
+    await servePermits(page);
+    await page.goto('/projects/proj_01234567890/permits');
+    await page.locator('.page-header button').click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+}
+
 test.describe('Keyboard Navigation Tests', () => {
     test('Tab navigation - Dashboard', async ({ page }) => {
         await mockAuth(page);
         await page.goto('/dashboard');
+        await expect(page.locator('.dashboard')).toBeVisible();
 
         // Get all focusable elements
         const focusableElements = await page.locator(
@@ -207,28 +204,10 @@ test.describe('Keyboard Navigation Tests', () => {
     });
 
     test('Escape key closes modals', async ({ page }) => {
-        await mockAuth(page);
-        await page.goto('/dashboard');
-
-        // Look for any modal triggers
-        const modalTriggers = await page.locator('[data-bs-toggle="modal"]').all();
-
-        if (modalTriggers.length > 0) {
-            // Click first modal trigger
-            await modalTriggers[0].click();
-            await page.waitForTimeout(300);
-
-            // Verify modal is open
-            const modal = page.locator('.modal.show');
-            await expect(modal).toBeVisible();
-
-            // Press Escape
-            await page.keyboard.press('Escape');
-            await page.waitForTimeout(300);
-
-            // Verify modal is closed
-            await expect(modal).not.toBeVisible();
-        }
+        await openPermitDialog(page);
+        await page.keyboard.press('Escape');
+        await expect(page.getByRole('dialog')).toBeHidden();
+        await expect(page.locator('.page-header button')).toBeFocused();
     });
 });
 
@@ -236,7 +215,9 @@ test.describe('Screen Reader Tests', () => {
     test('ARIA labels present', async ({ page }) => {
         await mockAuth(page);
         await page.goto('/dashboard');
+        await expect(page.locator('.dashboard')).toBeVisible();
 
+        await settleStyles(page);
         const accessibilityScanResults = await new AxeBuilder({ page })
             .withTags(['cat.aria'])
             .analyze();
@@ -254,6 +235,7 @@ test.describe('Screen Reader Tests', () => {
     test('Landmark regions', async ({ page }) => {
         await mockAuth(page);
         await page.goto('/dashboard');
+        await expect(page.locator('.dashboard')).toBeVisible();
 
         // Check for main landmark
         const main = page.locator('main, [role="main"]');
@@ -267,6 +249,7 @@ test.describe('Screen Reader Tests', () => {
     test('Heading hierarchy', async ({ page }) => {
         await mockAuth(page);
         await page.goto('/dashboard');
+        await expect(page.locator('.dashboard')).toBeVisible();
 
         // Check that there's exactly one h1
         const h1Count = await page.locator('h1').count();
@@ -288,42 +271,21 @@ test.describe('Screen Reader Tests', () => {
 
 test.describe('Focus Management Tests', () => {
     test('Focus trap in modals', async ({ page }) => {
-        await mockAuth(page);
-        await page.goto('/dashboard');
-
-        const modalTriggers = await page.locator('[data-bs-toggle="modal"]').all();
-
-        if (modalTriggers.length > 0) {
-            await modalTriggers[0].click();
-            await page.waitForTimeout(300);
-
-            const modal = page.locator('.modal.show');
-            await expect(modal).toBeVisible();
-
-            // Verify focus is inside modal
-            const focusedInsideModal = await page.evaluate(() => {
-                const activeEl = document.activeElement;
-                const modal = document.querySelector('.modal.show');
-                return modal?.contains(activeEl);
-            });
-
-            expect(focusedInsideModal).toBeTruthy();
-        }
+        await openPermitDialog(page);
+        await expect(page.locator('#case-title')).toBeFocused();
+        await page.keyboard.press('Tab');
+        await expect(page.locator('#case-route')).toBeFocused();
+        await page.locator('.page-header button').evaluate(button => button.focus());
+        await expect(page.locator('#case-route')).toBeFocused();
     });
 
     test('Skip links present', async ({ page }) => {
-        await page.goto('/');
-
-        // Check for skip to main content link
-        const skipLink = page.locator('a[href="#main"], a[href="#main-content"]');
-
-        // Skip link should exist (even if visually hidden)
-        const skipLinkCount = await skipLink.count();
-
-        if (skipLinkCount > 0) {
-            console.log('✅ Skip link found');
-        } else {
-            console.log('⚠️  No skip link found - consider adding one for keyboard users');
-        }
+        await mockAuth(page);
+        await page.goto('/dashboard');
+        const skip = page.locator('a[href="#main-content"]');
+        await skip.focus();
+        await expect(skip).toBeInViewport();
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#main-content')).toBeFocused();
     });
 });

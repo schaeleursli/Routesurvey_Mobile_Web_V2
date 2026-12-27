@@ -1,28 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './browser';
 
 test.describe('Visual Audit: Sidebar & Icons', () => {
 
     // Login via Form
+    test.use({ signedIn: true });
     test.beforeEach(async ({ page }) => {
-        // Go to login page
-        await page.goto('/login');
-
-        // Check if already logged in (redirected to dashboard)
-        if (page.url().includes('/dashboard')) {
-            console.log('Already on dashboard');
-        } else {
-            // Fill Login Form
-            // Selectors based on BaseFormField labels or types
-            await page.getByLabel('Email').fill('demo@routesurvey.app');
-            await page.getByLabel('Password').fill('demo123');
-
-            // Click Login
-            await page.getByRole('button', { name: 'Login' }).click();
-
-            // Wait for navigation
-            await page.waitForURL(/\/dashboard|^\/$/, { timeout: 15000 });
-        }
-
+        await page.goto('/dashboard');
         // Force light mode
         await page.evaluate(() => {
             localStorage.setItem('theme', 'light');
@@ -40,12 +23,12 @@ test.describe('Visual Audit: Sidebar & Icons', () => {
         await expect(sidebar).not.toHaveClass(/collapsed/);
 
         // Take screenshot of sidebar
-        await sidebar.screenshot({ path: 'tests/e2e/visual-results/sidebar-expanded.png' });
+        await sidebar.screenshot({ path: test.info().outputPath('sidebar-expanded.png') });
 
         // Check local nav items alignment
         const navItem = page.locator('.nav-item').first();
         await expect(navItem).toBeVisible();
-        await navItem.screenshot({ path: 'tests/e2e/visual-results/nav-item-expanded.png' });
+        await navItem.screenshot({ path: test.info().outputPath('nav-item-expanded.png') });
     });
 
     test('Sidebar Collapsed State', async ({ page }) => {
@@ -62,22 +45,22 @@ test.describe('Visual Audit: Sidebar & Icons', () => {
         await expect(sidebar).toHaveClass(/collapsed/);
 
         // Take screenshot
-        await sidebar.screenshot({ path: 'tests/e2e/visual-results/sidebar-collapsed.png' });
+        await sidebar.screenshot({ path: test.info().outputPath('sidebar-collapsed.png') });
 
         // Check icon centering
         const navItem = page.locator('.nav-item').first();
-        await navItem.screenshot({ path: 'tests/e2e/visual-results/nav-item-collapsed.png' });
+        await navItem.screenshot({ path: test.info().outputPath('nav-item-collapsed.png') });
     });
 
     test('Active vs Inactive State', async ({ page }) => {
         // Dashboard should be active
         const dashboardLink = page.locator('a.nav-item[href="/dashboard"]');
         await expect(dashboardLink).toHaveClass(/active/);
-        await dashboardLink.screenshot({ path: 'tests/e2e/visual-results/nav-item-active.png' });
+        await dashboardLink.screenshot({ path: test.info().outputPath('nav-item-active.png') });
 
         // Settings/Other should be inactive
         const planningLink = page.locator('a.nav-item[href="/planning"]');
         await expect(planningLink).not.toHaveClass(/active/);
-        await planningLink.screenshot({ path: 'tests/e2e/visual-results/nav-item-inactive.png' });
+        await planningLink.screenshot({ path: test.info().outputPath('nav-item-inactive.png') });
     });
 });

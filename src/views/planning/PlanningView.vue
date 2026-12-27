@@ -55,7 +55,7 @@
                      </div>
                      <div class="form-group mb-3">
                          <label class="form-label">Date</label>
-                         <input v-model="project.date" type="date" class="form-control" />
+                         <input aria-label="Date" v-model="project.date" type="date" class="form-control" />
                      </div>
                  </div>
              </div>
@@ -275,7 +275,7 @@ async function savePlan() {
 .step-item {
     display: flex;
     align-items: center;
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     font-weight: var(--font-weight-medium);
     font-size: var(--font-size-0-9rem);
 }
@@ -294,7 +294,7 @@ async function savePlan() {
     height: 24px;
     border-radius: var(--radius-50pct);
     background: var(--border);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;

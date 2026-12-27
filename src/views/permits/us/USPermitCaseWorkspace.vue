@@ -25,6 +25,8 @@
                 </div>
             </div>
             <div class="header-actions">
+                <span v-if="saveError" role="alert">{{ saveError }}</span>
+                <span v-else-if="saving" role="status">Saving…</span>
                 <!-- Phase 2.0: Link Engineering Action -->
                 <button
                     v-if="!engineeringStatus?.is_linked && caseData"
@@ -67,6 +69,11 @@
                         :key="block.id"
                         :data-testid="`permits-block-item-${block.id}`"
                         class="block-list-item"
+                        :draggable="!block.required"
+                        @dragstart="dragged = block.id"
+                        @dragover.prevent
+                        @drop="moveSection(block)"
+                        @dragend="dragged = null"
                         :class="{
                             active: selectedBlockId === block.id,
                             required: block.required,
@@ -104,6 +111,7 @@
                         :is="selectedBlockComponent"
                         v-if="selectedBlockComponent"
                         :payload="caseData.payload_json"
+                        :title="caseData.title"
                         :rollup="caseData.rollup_json"
                         :case-id="caseData.id"
                         @update="handlePayloadUpdate"
@@ -177,7 +185,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { debounce } from 'lodash-es';
 import RequirementsPanel from '@/components/permits/RequirementsPanel.vue';
@@ -193,13 +201,18 @@ import { useSyncDetection } from '@/composables/useSyncDetection';
 import template from '@/features/permits/us/templates/us_permit_template_v1.json';
 
 const route = useRoute();
-const caseId = route.params.id;
+const caseId = route.params.caseId;
+const storageKey = `permit-section:${caseId}`;
+const saving = ref(false);
+const saveError = ref('');
+const dragged = ref(null);
+let highlightTimer;
 
 // State
 const loading = ref(true);
 const error = ref(null);
 const caseData = ref(null);
-const selectedBlockId = ref('vehicle_load');
+const selectedBlockId = ref(sessionStorage.getItem(storageKey) || 'vehicle_load');
 
 // Phase 2.0: Engineering Integration
 const showLinkModal = ref(false);
@@ -214,7 +227,7 @@ const { isOutOfSync, startPolling } = useSyncDetection(caseId, {
 });
 
 // Load template blocks
-const blocks = ref(template.blocks);
+const blocks = ref([...template.blocks]);
 
 // Computed
 const states = computed(() => {
@@ -223,7 +236,7 @@ const states = computed(() => {
 
 const isExportDisabled = computed(() => {
     const rollup = caseData.value?.rollup_json;
-    if (!rollup) return true;
+    if (!rollup || saving.value || saveError.value || caseData.value.status?.toLowerCase() !== 'ready') return true;
     
     const validation = rollup.validation || {};
     const blockingIssues = validation.blockingIssues || [];
@@ -266,7 +279,7 @@ const loadCase = async () => {
     
     try {
         // TODO: Replace with actual API call
-        const response = await fetch(`/api/v1/permit-cases/${caseId.value}`);
+        const response = await fetch(`/api/v1/permit-cases/${caseId}`);
         
         if (!response.ok) {
             throw new Error('Failed to load permit case');
@@ -280,44 +293,72 @@ const loadCase = async () => {
     }
 };
 
-const debouncedUpdate = debounce(async (payload) => {
-    try {
-        const response = await fetch(`/api/v1/permit-cases/${caseId.value}`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ payload_json: payload })
-        });
-        
-        if (response.ok) {
+// Serialize edits so an older PATCH cannot replace a newer local change.
+let revision = 0;
+let pending = Promise.resolve();
+const debouncedUpdate = debounce(() => {
+    const version = revision;
+    const body = JSON.stringify({ title: caseData.value.title, payload_json: caseData.value.payload_json });
+    pending = pending.then(async () => {
+        try {
+            const response = await fetch(`/api/v1/permit-cases/${caseId}`, {
+                method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body
+            });
+            if (!response.ok) throw new Error('Failed to save permit changes');
             const updated = await response.json();
-            caseData.value = updated;
+            if (version === revision) caseData.value = updated;
+        } catch {
+            if (version === revision) saveError.value = 'Changes could not be saved. Edit again to retry.';
+        } finally {
+            if (version === revision) saving.value = false;
         }
-    } catch (err) {
-        console.error('Failed to update permit case:', err);
-    }
+    });
 }, 400);
-
-const handlePayloadUpdate = (payload) => {
-    // Optimistic update
+const handlePayloadUpdate = payload => {
     caseData.value.payload_json = payload;
-    
-    // Debounced save
-    debouncedUpdate(payload);
+    revision++;
+    saving.value = true;
+    saveError.value = '';
+    debouncedUpdate();
 };
+const handleTitleUpdate = title => {
+    caseData.value.title = title;
+    handlePayloadUpdate(caseData.value.payload_json);
+};
+onBeforeUnmount(() => {
+    debouncedUpdate.flush();
+    clearTimeout(highlightTimer);
+});
 
 const handleExport = () => {
     alert('Bundle export not implemented in Phase 1');
 };
 
-const handleItemClick = (item) => {
-    // TODO: Jump to relevant field based on item.path
-    console.log('Item clicked:', item);
+
+
+const moveSection = target => {
+    const from = blocks.value.findIndex(block => block.id === dragged.value);
+    const to = blocks.value.indexOf(target);
+    if (target.required || from < 0 || blocks.value[from].required || to < 0) return;
+    blocks.value.splice(to, 0, blocks.value.splice(from, 1)[0]);
+};
+const handleItemClick = async item => {
+    const path = item.path || '';
+    const section = { attachments: 'evidence_annex', compliance: 'permit_summary', transport: 'vehicle_load' }[path.split('.')[0]];
+    if (!section) return;
+    handleBlockSelect({ id: section, type: section });
+    await nextTick();
+    const field = document.getElementById(path);
+    if (!field) return;
+    document.querySelector('.permit-highlight')?.classList.remove('permit-highlight');
+    field.scrollIntoView({ block: 'center' });
+    field.focus();
+    field.classList.add('permit-highlight');
+    clearTimeout(highlightTimer);
+    highlightTimer = setTimeout(() => field.classList.remove('permit-highlight'), 2000);
 };
 
 const handleActionClick = (action) => {
-    // Handle next action click (jump to context)
-    console.log('Action clicked:', action);
-    
     if (action.type === 'missing_field' || action.type === 'missing_attachment') {
         handleItemClick(action.context);
     }
@@ -329,6 +370,7 @@ const handleBlockSelect = (block) => {
         return;
     }
     selectedBlockId.value = block.id;
+    sessionStorage.setItem(storageKey, block.id);
 };
 
 const formatDate = (dateStr) => {
@@ -436,6 +478,11 @@ watch(isOutOfSync, (newVal, oldVal) => {
 </script>
 
 <style scoped>
+:deep(.permit-highlight) {
+    outline: 3px solid var(--text-primary);
+    outline-offset: 3px;
+}
+
 .us-permit-workspace {
     display: flex;
     flex-direction: column;

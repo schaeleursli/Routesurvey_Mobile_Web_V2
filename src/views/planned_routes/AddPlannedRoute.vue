@@ -719,7 +719,7 @@ const handleSubmit = async () => {
             initialRouteDataState.value = deepClone(routeData.value);
             // Allow navigation after save
             shouldBlockNavigation.value = false;
-            router.push('/plan-route');
+            router.push('/planned-routes');
         } else {
             showMessage({ status: 'error', message: res.message });
         }

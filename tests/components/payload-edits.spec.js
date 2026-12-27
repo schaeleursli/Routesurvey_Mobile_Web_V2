@@ -1,5 +1,8 @@
 import { expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
+import Branding from '@/components/templates/builder/BrandingConfig.vue';
+import Vehicle from '@/components/permits/blocks/VehicleLoadBlock.vue';
+import { metersToFeetInches, feetInchesToMeters } from '@/utils/imperialUnits';
 import Escort from '@/components/permits/blocks/EscortWindowsBlock.vue';
 import Evidence from '@/components/permits/blocks/EvidenceAnnexBlock.vue';
 import Summary from '@/components/permits/blocks/PermitSummaryBlock.vue';
@@ -61,5 +64,41 @@ it.each([[Flow, 'steps'], [Content, 'sections']])('emits a reordered template sn
     wrapper.getComponent(draggable).vm.$emit('update:modelValue', [...entries].reverse());
     expect(wrapper.emitted('update:snapshot')[0][0]).toEqual({
         [key]: [{ id: 'b', order: 0 }, { id: 'a', order: 1 }], title: 'Report'
+    });
+});
+
+it('rounds total inches before splitting a dimension into feet and inches', () => {
+    expect(metersToFeetInches(feetInchesToMeters(19, 0))).toEqual({ feet: 19, inches: 0 });
+    expect(metersToFeetInches(11.9 * 0.0254)).toEqual({ feet: 1, inches: 0 });
+    expect(metersToFeetInches(feetInchesToMeters(19, 25))).toEqual({ feet: 21, inches: 1 });
+});
+
+it('can edit a new vehicle without mutating a partially initialized transport', async () => {
+    const payload = immutable({ transport: { name: 'Trailer' } });
+    const wrapper = mount(Vehicle, { props: { payload } });
+    await wrapper.get('input').setValue('12');
+    expect(wrapper.emitted('update')[0][0].transport).toEqual({
+        name: 'Trailer', overall: { width_m: 144 * 0.0254 }
+    });
+});
+
+it('marks only the edited engineering value as manual', async () => {
+    const source = { source: 'ENGINEERING', calcJobId: 'test' };
+    const payload = immutable({ transport: { overall: {
+        width_m: 3, _width_m_meta: source, _length_m_meta: source
+    } } });
+    const wrapper = mount(Vehicle, { props: { payload } });
+    await wrapper.get('input').setValue('14');
+    expect(wrapper.emitted('update')[0][0].transport.overall).toMatchObject({
+        _width_m_meta: { source: 'MANUAL' }, _length_m_meta: source
+    });
+});
+
+it('emits a full snapshot for the first cover selection on a blank template', async () => {
+    const template = immutable({ snapshot: { orientation: 'portrait', sections: [] } });
+    const wrapper = mount(Branding, { props: { template } });
+    await wrapper.findAll('.preset-card')[1].trigger('click');
+    expect(wrapper.emitted('update:snapshot')[0][0]).toEqual({
+        ...template.snapshot, branding: { coverPreset: 'cover_technical_b' }
     });
 });

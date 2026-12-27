@@ -12,9 +12,9 @@ export function metersToFeetInches(meters) {
         return { feet: null, inches: null };
     }
 
-    const totalInches = meters * 39.3701; // 1m = 39.3701in
+    const totalInches = Math.round(meters / 0.0254);
     const feet = Math.floor(totalInches / 12);
-    const inches = Math.round(totalInches % 12);
+    const inches = totalInches % 12;
 
     return { feet, inches };
 }
@@ -30,7 +30,7 @@ export function feetInchesToMeters(feet, inches) {
     if (inches === null || inches === undefined) inches = 0;
 
     const totalInches = (feet * 12) + inches;
-    return totalInches / 39.3701;
+    return totalInches * 0.0254;
 }
 
 /**

@@ -62,6 +62,14 @@
                     <span>Provided</span>
                 </label>
             </div>
+            <label class="checkbox-label">
+                <input type="checkbox" id="attachments.kmlProvided" v-model="attachments.kmlProvided" @change="handleUpdate" />
+                KML route file provided
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="attachments.clearanceEvidenceProvided" v-model="attachments.clearanceEvidenceProvided" @change="handleUpdate" />
+                Clearance evidence provided
+            </label>
         </div>
 
         <div class="notes-section">

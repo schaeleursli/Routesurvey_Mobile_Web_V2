@@ -51,5 +51,5 @@ export function getBlockComponent(blockType) {
  * @returns {boolean} True if implemented
  */
 export function isBlockImplemented(blockType) {
-    return BLOCK_REGISTRY[blockType] !== null;
+    return Object.hasOwn(BLOCK_REGISTRY, blockType) && Boolean(BLOCK_REGISTRY[blockType]);
 }

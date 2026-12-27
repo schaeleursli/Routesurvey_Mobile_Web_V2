@@ -1,7 +1,7 @@
 <template>
   <div id="app-layout" class="app-layout">
     <div id="app-content">
-      <router-view />
+      <router-view :key="['USPermitCase', 'ProjectPermits'].includes($route.name) ? $route.path : undefined" />
       <div v-if="uiStore.isLoading" class="loading-wave my-overlay">
         <div class="my-custom-wave"></div>
         <div class="my-custom-wave"></div>

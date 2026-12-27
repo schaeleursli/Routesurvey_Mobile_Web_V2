@@ -13,7 +13,7 @@
                     <PhShield :size="16" />
                     Setup MFA
                 </button>
-                <button @click="dismissWarning" class="dismiss-btn">
+                <button @click="dismissWarning" class="dismiss-btn" aria-label="Dismiss">
                     <PhX :size="16" />
                     Dismiss
                 </button>

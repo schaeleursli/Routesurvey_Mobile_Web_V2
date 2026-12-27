@@ -1,11 +1,11 @@
 <template>
-    <div class="permits-home">
+    <div class="permits-home" data-testid="permits-dashboard">
         <div class="page-header">
             <div>
                 <h1>{{ $t('permits') || 'Permits' }}</h1>
                 <p class="text-secondary">Manage permit applications for your routes</p>
             </div>
-            <button class="btn btn-primary" @click="showCreateModal = true">
+            <button class="btn btn-primary" @click="openCreateDialog">
                 <i class="bi bi-plus-circle"></i>
                 {{ $t('createPermitCase') || 'Create Permit Case' }}
             </button>
@@ -13,15 +13,16 @@
 
         <!-- Permit cases list -->
         <div class="permits-list" v-if="!loading && cases.length > 0">
-            <div class="card" v-for="permitCase in cases" :key="permitCase.id">
+            <div class="card" v-for="permitCase in cases" :key="permitCase.id" :data-testid="`permit-case-${permitCase.id}`">
                 <div class="card-body">
                     <div class="permit-card-header">
                         <div>
+                            <span v-if="permitCase.readiness_score != null" data-testid="permits-readiness-score">{{ permitCase.readiness_score }}%</span>
                             <h3 class="permit-title">{{ permitCase.title }}</h3>
                             <div class="permit-meta">
                                 <span class="meta-item">
                                     <i class="bi bi-geo-alt"></i>
-                                    States: {{ (permitCase.payload?.route?.statesInRoute || []).join(', ') || 'Unknown' }}
+                                    States: {{ ((permitCase.payload_json ?? permitCase.payload)?.route?.statesInRoute || []).join(', ') || 'Unknown' }}
                                 </span>
                                 <span class="meta-item">
                                     <i class="bi bi-calendar"></i>
@@ -29,7 +30,7 @@
                                 </span>
                             </div>
                         </div>
-                        <span class="status-badge" :class="`status-${permitCase.status}`">
+                        <span data-testid="permits-status-badge" class="status-badge" :class="`status-${permitCase.status}`">
                             {{ permitCase.status.toUpperCase() }}
                         </span>
                     </div>
@@ -51,7 +52,7 @@
             <i class="bi bi-file-earmark-text empty-icon"></i>
             <h3>No permit cases yet</h3>
             <p>Create your first permit case to get started</p>
-            <button class="btn btn-primary" @click="showCreateModal = true">
+            <button class="btn btn-primary" @click="openCreateDialog">
                 <i class="bi bi-plus-circle"></i>
                 Create Permit Case
             </button>
@@ -64,26 +65,26 @@
         </div>
 
         <!-- Create Modal -->
-        <div class="modal" :class="{ show: showCreateModal }" v-if="showCreateModal" @click.self="showCreateModal = false">
+        <dialog ref="createDialog" class="modal" aria-labelledby="create-heading" @click.self="createDialog.close()">
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">Create US Permit Case</h5>
-                        <button type="button" class="btn-close" @click="showCreateModal = false"></button>
+                        <h5 id="create-heading" class="modal-title">Create US Permit Case</h5>
+                        <button type="button" aria-label="Close" class="btn-close" @click="createDialog.close()"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Title</label>
+                            <label class="form-label" for="case-title">Title</label>
                             <input 
                                 type="text" 
                                 class="form-control" 
-                                v-model="newCase.title"
+                                autofocus id="case-title" v-model="newCase.title"
                                 placeholder="e.g., TX-CA Oversize Load Permit"
                             />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Select Route</label>
-                            <select class="form-select" v-model="newCase.routeId">
+                            <label class="form-label" for="case-route">Select Route</label>
+                            <select id="case-route" class="form-select" v-model="newCase.routeId">
                                 <option value="">Choose a route...</option>
                                 <option v-for="route in availableRoutes" :key="route.id" :value="route.id">
                                     {{ route.name || route.Name || `Route ${route.id}` }}
@@ -92,27 +93,34 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" @click="showCreateModal = false">Cancel</button>
+                        <button type="button" class="btn btn-secondary" @click="createDialog.close()">Cancel</button>
                         <button type="button" class="btn btn-primary" @click="createNewCase" :disabled="!canCreate">
                             Create Case
                         </button>
                     </div>
                 </div>
             </div>
-        </div>
+        </dialog>
     </div>
 </template>
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { usePermitCaseStore } from '@/stores/permits/usPermitCaseStore';
 import RoutesController from '@/controllers/routes/routes_controller';
 
 const router = useRouter();
+const route = useRoute();
+const projectId = computed(() => route.params.projectId || 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa');
 const permitStore = usePermitCaseStore();
 
-const showCreateModal = ref(false);
+const createDialog = ref(null);
+const openCreateDialog = event => {
+    // WebKit does not focus clicked buttons. Give the dialog a return target.
+    event.currentTarget.focus({ preventScroll: true });
+    createDialog.value.showModal();
+};
 const availableRoutes = ref([]);
 const loading = ref(false);
 
@@ -136,10 +144,7 @@ const formatDate = (dateStr) => {
 const loadRoutes = async () => {
     try {
         // Load available routes from the existing routes controller
-        const response = await RoutesController.getRoutes();
-        if (response && response.result) {
-            availableRoutes.value = response.data || [];
-        }
+        availableRoutes.value = await RoutesController.getCurrentUserRoutes();
     } catch (error) {
         console.error('Error loading routes:', error);
     }
@@ -148,10 +153,7 @@ const loadRoutes = async () => {
 const loadCases = async () => {
     loading.value = true;
     try {
-        // For now, load all cases (in production, filter by project)
-        // Using a default project ID for demo
-        const projectId = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
-        await permitStore.loadProjectCases(projectId);
+        await permitStore.loadProjectCases(projectId.value);
     } catch (error) {
         console.error('Error loading permit cases:', error);
     } finally {
@@ -161,16 +163,13 @@ const loadCases = async () => {
 
 const createNewCase = async () => {
     try {
-        // Use a default project ID for demo
-        const projectId = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
-        
         const createdCase = await permitStore.createCase(
-            projectId,
+            projectId.value,
             newCase.value.routeId,
             newCase.value.title
         );
         
-        showCreateModal.value = false;
+        createDialog.value.close();
         newCase.value = { title: '', routeId: '' };
         
         // Navigate to the new case
@@ -306,7 +305,11 @@ onMounted(() => {
 }
 
 /* Modal styles */
-.modal.show {
+.modal[open] {
+    border: none;
+    padding: 0;
+    max-width: none;
+    max-height: none;
     display: block;
     background-color: var(--palette-black-a50);
 }

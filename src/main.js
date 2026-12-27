@@ -7,6 +7,7 @@ import router from "./router";
 // Import global design system
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "bootstrap/dist/css/bootstrap.css";
+import "bootstrap/js/dist/dropdown";
 
 // Import global design system (Must be after frameworks to override)
 import "./assets/css/design-system.css";

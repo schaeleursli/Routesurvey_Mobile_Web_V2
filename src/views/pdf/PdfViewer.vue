@@ -551,10 +551,18 @@ onMounted(async () => {
   const titleParam = route.query.title as string | undefined;
   if (titleParam) documentTitle.value = titleParam;
 
-  if (!base64Url) return;
+  if (!base64Url) {
+    loading.value = false;
+    error.value = 'No document selected';
+    return;
+  }
 
   const decoded = base64Decode(base64Url);
-  if (!decoded || !decoded.endsWith(".pdf")) return;
+  if (!decoded || (!decoded.endsWith('.pdf') && !decoded.startsWith(`blob:${location.origin}/`))) {
+    loading.value = false;
+    error.value = 'Invalid PDF link';
+    return;
+  }
 
   await loadPdf(decoded);
 

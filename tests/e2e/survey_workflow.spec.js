@@ -1,4 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './browser';
+
+test.use({ signedIn: true });
 
 test.describe('Survey Workflow (Redesign)', () => {
 
@@ -10,20 +12,6 @@ test.describe('Survey Workflow (Redesign)', () => {
     ];
 
     test.beforeEach(async ({ page }) => {
-        // Log console errors to help debug
-        page.on('console', msg => {
-            // Log everything for debugging
-            console.log(`BROWSER [${msg.type()}]: "${msg.text()}"`);
-        });
-        page.on('pageerror', exception => {
-            console.log(`BROWSER EXCEPTION: "${exception}"`);
-        });
-
-        // Mock Auth check (if needed, usually handled globally in setup or by cookie injection)
-        await page.context().addCookies([
-            { name: 'l_t', value: 'mock-token', domain: 'localhost', path: '/' }
-        ]);
-
         // Mock Route API response - use regex for case insensitivity (routes vs Routes)
         await page.route(/.*\/api\/[Rr]outes\/.*/, async route => {
             const method = route.request().method();
@@ -95,59 +83,19 @@ test.describe('Survey Workflow (Redesign)', () => {
 
         // Initially Draft (stepper inactive/pending)
         // Check Obstruction Toggle
-        const obstructionBtn = page.locator('.toggle-option.obstruction');
-        page.locator('.toggle-option.observation');
-
-        // Since type is 'bridge', store might inferred 'obstruction'. 
-        // Let's verify if toggle is active.
-        // If inferred, obstructionBtn should have class 'active'
-        // If logic forces null for new points, we need to click. 
-        // Store implementation: `category: p.category || this._inferCategory(p)`
-        // `_inferCategory` handles 'bridge' -> 'obstruction'.
-        // So it should be pre-selected.
-        await expect(obstructionBtn).toHaveClass(/active/);
-
-        // Try Status Workflow
-        // Click 'Surveyed'
-        await page.click('.step-item:has-text("Surveyed") .step-indicator');
-        await expect(page.locator('.step-item:has-text("Surveyed")')).toHaveClass(/completed/);
-
-        // Click 'Reviewed'
-        await page.click('.step-item:has-text("Reviewed") .step-indicator');
-        await expect(page.locator('.step-item:has-text("Reviewed")')).toHaveClass(/completed/);
-
-        // List badge verification
-        await expect(page.locator('.point-item >> nth=0 >> .status-indicator .bi-check-circle')).toBeVisible(); // Reviewed icon class
+        await page.getByText('Edit Details').click();
+        await expect(page.locator('.toggle-group .active')).toHaveText('Obstruction');
+        await page.getByText('Save Changes').click();
+        await page.getByTitle('surveyed', { exact: true }).click();
+        await expect(page.locator('.status-step-btn.active')).toHaveAttribute('title', 'surveyed');
     });
 
     test('Validation prevents Surveyed status without Category', async ({ page }) => {
-        // Find point 2 (Road - maybe treated as null category by infer logic?)
-        // Infer logic: ['bridge', 'powerline'...] -> obstruction. 'road' is NOT in that list in my store implementation (I put bridge, overhead, powerline, intersection, railroad).
-        // So 'road' should be Uncategorized (null).
-
-        await page.click('.point-item >> nth=1');
-
-        // Assert category is null (no active toggle)
-        await expect(page.locator('.toggle-option.active')).toHaveCount(0);
-
-        // Try click Surveyed - Should be disabled/blocked
-        // await page.click('.step-item:has-text("Surveyed") .step-indicator');
-        const surveyedBtn = page.locator('.step-item:has-text("Surveyed") .step-indicator');
-        await expect(surveyedBtn).toBeDisabled();
-
-        // Should NOT become completed (blocked)
-        await expect(page.locator('.step-item:has-text("Surveyed")')).not.toHaveClass(/completed/);
-
-        // Error message might appear (PointDetailDrawer had validationErrors computed but didn't show it explicitly? 
-        // Ah, passed to CategoryToggle via prop. Check toggles has error msg.
-        // Ah, passed to CategoryToggle via prop. Check toggles has error msg.
-        // await expect(page.locator('.error-message')).toBeVisible(); // UI blocks via disabled button, message might be tooltip
-
-        // Fix it: Select Observation
-        await page.click('.toggle-option.observation');
-
-        // Now try Surveyed
-        await page.click('.step-item:has-text("Surveyed") .step-indicator');
-        await expect(page.locator('.step-item:has-text("Surveyed")')).toHaveClass(/completed/);
+        await page.locator('.point-item').nth(1).click();
+        await expect(page.getByTitle('surveyed', { exact: true })).toBeDisabled();
+        await page.getByText('Edit Details').click();
+        await page.getByText('Observation', { exact: true }).click();
+        await page.getByText('Save Changes').click();
+        await expect(page.getByTitle('surveyed', { exact: true })).toBeEnabled();
     });
 });

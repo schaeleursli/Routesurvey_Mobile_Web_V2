@@ -60,16 +60,29 @@
                 >
                     <div class="conflict-header">
                         <span class="severity-badge">{{ conflict.severity }}</span>
-                        <span class="conflict-message">{{ conflict.message }}</span>
+                        <span class="conflict-message">{{ conflict.message || conflict.type }}</span>
                     </div>
                 </div>
             </section>
 
+            <section v-if="blockingIssues.length">
+                <h4>Blocking issues</h4>
+                <button v-for="issue in blockingIssues" :key="issue.itemId || issue.path"
+                    class="blocking-issue" @click="handleItemClick(issue)">{{ issue.message }}</button>
+            </section>
+            <section v-if="activeTab === 'byJurisdiction'">
+                <article v-for="decision in rollup.decisions" :key="decision.jurisdiction" class="jurisdiction">
+                    <h4>{{ decision.jurisdictionName || decision.jurisdiction }}</h4>
+                    <p>{{ decision.decision }}</p>
+                    <button v-for="item in requiredItems.filter(i => [i.requiredBy].flat().includes(decision.jurisdiction))"
+                        :key="item.id" @click="handleItemClick(item)">{{ item.message }}</button>
+                </article>
+            </section>
             <!-- Required Items Section -->
-            <section class="section">
-                <h4>Required Items ({{ filteredRequiredItems.length }})</h4>
+            <section v-else class="section">
+                <h4>Required Items ({{ requiredItems.length }})</h4>
                 <div
-                    v-for="item in filteredRequiredItems"
+                    v-for="item in requiredItems"
                     :key="item.id"
                     class="required-item"
                     :class="{ missing: isItemMissing(item) }"
@@ -165,15 +178,6 @@ const blockingConflicts = computed(() => conflicts.value.filter(c => c.severity 
 const requiredItems = computed(() => {
     if (!props.rollup?.rollup) return [];
     return props.rollup.rollup.requiredItems || [];
-});
-
-const filteredRequiredItems = computed(() => {
-    if (activeTab.value === 'rolled') {
-        return requiredItems.value;
-    } else {
-        // TODO: Filter/group by jurisdiction
-        return requiredItems.value;
-    }
 });
 
 // Methods

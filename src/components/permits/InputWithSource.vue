@@ -8,7 +8,7 @@
             />
         </div>
         <slot></slot>
-        <div v-if="showOverrideWarning" class="override-warning">
+        <div v-if="showOverrideWarning || meta?.source === 'ENGINEERING'" class="override-warning">
             <i class="bi bi-exclamation-triangle"></i>
             <span>Editing will override engineering data</span>
         </div>

@@ -4,6 +4,8 @@
         <div class="weight-field">
             <input
                 type="number"
+                :id="fieldId"
+                :aria-label="label || 'Weight in pounds'"
                 v-model.number="localLbs"
                 @input="handleInput"
                 :placeholder="placeholder"
@@ -24,6 +26,7 @@ import { ref, watch, computed } from 'vue';
 import { kgToLbs, lbsToKg, formatWeight } from '@/utils/imperialUnits';
 
 const props = defineProps({
+    fieldId: String,
     modelValue: {
         type: Number, // kilograms
         default: null

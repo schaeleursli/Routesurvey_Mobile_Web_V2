@@ -180,6 +180,12 @@ const testingRoutes = [
     }
   },
   {
+    path: '/testing/api-mocks',
+    name: 'ApiMockManager',
+    component: () => import('@/views/testing/ApiMockManager.vue'),
+    meta: { pageTitle: 'API Mocks', requiresAdmin: true }
+  },
+  {
     path: '/testing/visual-regression',
     name: 'VisualRegressionView',
     component: () => import('@/views/testing/VisualRegressionView.vue'),

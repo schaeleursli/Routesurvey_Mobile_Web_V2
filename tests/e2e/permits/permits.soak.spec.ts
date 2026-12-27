@@ -9,16 +9,17 @@ import * as path from 'path';
  * console errors, and navigation failures over extended periods
  * 
  * Run with: npm run test:e2e:permits:soak
- * or: E2E_SOAK=true E2E_SOAK_ITERS=200 npx playwright test tests/e2e/permits/permits.soak.spec.ts
+ * or: E2E_SOAK_ITERS=200 npx playwright test tests/e2e/permits/permits.soak.spec.ts
  * 
  * Duration: Configurable (50-200+ iterations), typically 4-8 hours overnight
  * 
  * Outputs:
- * - test-results/soak-summary.json (iteration stats, failures, avg times)
+ * - test-results/soak-<browser>.json (iteration stats, failures, avg times)
  * - Full traces, videos, screenshots (on failure)
  */
 
-const SOAK_ITERATIONS = parseInt(process.env.E2E_SOAK_ITERS || '100');
+const SOAK_ITERATIONS = Number(process.env.E2E_SOAK_ITERS || 100);
+if (!Number.isSafeInteger(SOAK_ITERATIONS) || SOAK_ITERATIONS < 1) throw new Error('Invalid soak iteration count');
 const SOAK_DELAY_MS = parseInt(process.env.E2E_SOAK_DELAY || '500'); // Delay between actions
 
 interface SoakStats {
@@ -80,8 +81,9 @@ test.describe('Permits Soak Test (Overnight)', () => {
         const summaryPath = path.join(
             process.cwd(),
             'test-results',
-            'soak-summary.json'
+            `soak-${test.info().project.name}.json`
         );
+        fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
         fs.writeFileSync(summaryPath, JSON.stringify(soakStats, null, 2));
 
         console.log('\n╔═══════════════════════════════════════════════════════════╗');
@@ -124,17 +126,17 @@ test.describe('Permits Soak Test (Overnight)', () => {
 
                 // Action 1: Navigate to dashboard
                 const navStart = Date.now();
-                await page.goto(`/projects/${projectId}/permits`);
+                if (i === 1 || !page.url().endsWith(`/projects/${projectId}/permits`)) {
+                    await page.goto(`/projects/${projectId}/permits`);
+                }
                 await expect(page.getByTestId('permits-dashboard')).toBeVisible({ timeout: 15000 });
-                const navTime = Date.now() - navStart;
-                soakStats.navigationTimes.push(navTime);
-                console.log(`  ✓ Dashboard loaded (${navTime}ms)`);
 
-                // Action 2: Open a random case
-                const randomCaseId = caseIds[Math.floor(Math.random() * caseIds.length)];
-                await page.goto(`/permits/cases/${randomCaseId}`);
+                // Alternate cases so every run exercises both statuses.
+                const caseId = caseIds[(i - 1) % caseIds.length];
+                await page.getByTestId('permit-case-' + caseId).getByRole('link').click();
                 await expect(page.getByTestId('permits-workspace')).toBeVisible({ timeout: 15000 });
-                console.log(`  ✓ Case ${randomCaseId} opened`);
+                soakStats.navigationTimes.push(Date.now() - navStart);
+                console.log(`  ✓ Case ${caseId} opened`);
 
                 await page.waitForTimeout(SOAK_DELAY_MS);
 
@@ -148,11 +150,8 @@ test.describe('Permits Soak Test (Overnight)', () => {
                 const randomBlock = blocks[Math.floor(Math.random() * blocks.length)];
                 const blockItem = page.getByTestId(`permits-block-item-${randomBlock}`);
 
-                if (await blockItem.isVisible({ timeout: 3000 }).catch(() => false)) {
-                    await blockItem.click();
-                    await expect(page.getByTestId('permits-block-editor')).toBeVisible();
-                    console.log(`  ✓ Block ${randomBlock} selected`);
-                }
+                await blockItem.click();
+                await expect(page.getByTestId('permits-block-editor')).toBeVisible();
 
                 await page.waitForTimeout(SOAK_DELAY_MS);
 
@@ -161,34 +160,20 @@ test.describe('Permits Soak Test (Overnight)', () => {
                 const randomTab = tabs[Math.floor(Math.random() * tabs.length)];
                 const tabRegex = randomTab === 'rolled-up' ? /rolled.?up/i : /by jurisdiction/i;
 
-                const tab = page.getByRole('tab', { name: tabRegex });
-                if (await tab.isVisible({ timeout: 3000 }).catch(() => false)) {
-                    await tab.click();
-                    console.log(`  ✓ Tab ${randomTab} clicked`);
-                }
-
+                const tab = page.getByRole('button', { name: tabRegex });
+                await tab.click();
+                await expect(tab).toHaveClass(/active/);
                 await page.waitForTimeout(SOAK_DELAY_MS);
 
-                // Action 5: Edit a random field (if visible)
-                const editableFields = await page.locator('input[type="checkbox"]').all();
-                if (editableFields.length > 0) {
-                    const randomField =
-                        editableFields[Math.floor(Math.random() * editableFields.length)];
-                    if (await randomField.isVisible({ timeout: 1000 }).catch(() => false)) {
-                        const isChecked = await randomField.isChecked();
-                        if (isChecked) {
-                            await randomField.uncheck();
-                        } else {
-                            await randomField.check();
-                        }
-                        console.log(`  ✓ Field toggled`);
-                    }
-                }
-
-                await page.waitForTimeout(SOAK_DELAY_MS);
+                // Exercise a real edit and wait for the PATCH before leaving.
+                await page.getByTestId('permits-block-item-evidence_annex').click();
+                const field = page.getByLabel('KML route file provided');
+                const saved = page.waitForResponse(response => response.request().method() === 'PATCH');
+                await field.click();
+                expect((await saved).ok()).toBe(true);
 
                 // Action 6: Navigate back to dashboard
-                await page.goto(`/projects/${projectId}/permits`);
+                await page.locator('.workspace-header .btn-back').click();
                 await expect(page.getByTestId('permits-dashboard')).toBeVisible({ timeout: 15000 });
                 console.log(`  ✓ Returned to dashboard`);
 
@@ -227,7 +212,7 @@ test.describe('Permits Soak Test (Overnight)', () => {
                 const screenshotPath = path.join(
                     process.cwd(),
                     'test-results',
-                    `soak-failure-iter${i}.png`
+                    `soak-${test.info().project.name}-failure-iter${i}.png`
                 );
                 await page.screenshot({ path: screenshotPath, fullPage: true });
 

@@ -21,7 +21,8 @@
                 <label>Prepared By</label>
                 <input
                     type="text"
-                    v-model="compliance.preparedBy"
+                    id="compliance.preparedBy.name"
+                    v-model="preparedBy"
                     @input="handleUpdate"
                     class="form-control"
                     placeholder="Name"
@@ -78,6 +79,7 @@
 import { ref, computed, watch } from 'vue';
 
 const props = defineProps({
+    title: String,
     payload: {
         type: Object,
         required: true
@@ -91,6 +93,13 @@ const props = defineProps({
 const emit = defineEmits(['update', 'update-title']);
 
 const compliance = computed(() => ({ ...props.payload.compliance }));
+const preparedBy = computed({
+    get: () => compliance.value.preparedBy?.name ?? compliance.value.preparedBy ?? '',
+    set: name => {
+        const value = compliance.value.preparedBy;
+        compliance.value.preparedBy = value && typeof value === 'object' ? { ...value, name } : name;
+    }
+});
 const route = computed(() => ({ ...props.payload.route }));
 const localTitle = ref('');
 
@@ -98,14 +107,14 @@ const states = computed(() => {
     return props.payload.route?.statesInRoute || [];
 });
 
-watch(() => props.payload.title, (newVal) => {
+watch(() => props.title ?? props.payload.title, (newVal) => {
     localTitle.value = newVal || '';
 }, { immediate: true });
 
 const handleUpdate = () => {
     emit('update', { ...props.payload, compliance: { ...compliance.value }, route: { ...route.value } });
     
-    if (localTitle.value) {
+    if (localTitle.value.trim() && localTitle.value !== props.title) {
         emit('update-title', localTitle.value);
     }
 };

@@ -177,6 +177,7 @@
                     v-for="status in ['draft', 'surveyed', 'reviewed', 'ready']" 
                     :key="status"
                     class="status-step-btn"
+                    :disabled="status === 'surveyed' && !point.category"
                     :class="{ 
                         'active': point.workflowStatus === status,
                         'completed': getStatusIndex(point.workflowStatus) > getStatusIndex(status)

@@ -11,7 +11,7 @@ export default async function globalSetup(config: FullConfig) {
     writeFileSync(target, JSON.stringify({ cookies: [], origins: [] }), { mode: 0o600 });
     const email = process.env.E2E_TEST_EMAIL;
     const password = process.env.E2E_TEST_PASSWORD;
-    if (!email && !password) return;
+    if (process.env.E2E_MODE !== 'real') return;
     if (!email || !password) throw new Error('Set both E2E_TEST_EMAIL and E2E_TEST_PASSWORD for authenticated tests.');
 
     const browser = await chromium.launch();

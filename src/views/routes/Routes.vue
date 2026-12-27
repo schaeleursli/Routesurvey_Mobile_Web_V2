@@ -343,6 +343,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
+
 .routes-page {
     max-width: 1700px;
     margin: 0 auto;
@@ -595,7 +596,7 @@ onMounted(() => {
     font-weight: var(--font-weight-bold);
     text-transform: uppercase;
     letter-spacing: var(--letter-spacing-0-05em);
-    color: var(--text-secondary);
+    color: var(--text-primary);
 }
 
 .routes-list-header.selectable-header {

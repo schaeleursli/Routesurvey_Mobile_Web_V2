@@ -1,5 +1,5 @@
 
-import { test, expect } from '@playwright/test';
+import { test, expect, login } from './browser';
 
 test.describe('Authentication & Onboarding Flow', () => {
 
@@ -10,21 +10,9 @@ test.describe('Authentication & Onboarding Flow', () => {
     });
 
     test('should login and go through full 7-step onboarding', async ({ page }) => {
-        // 1. Login
-        await page.goto('/login');
-        await page.getByPlaceholder('name@company.com').fill('mock@routesurvey.app');
-        await page.getByPlaceholder('Enter your password').fill('password123');
-        await page.locator('button[type="submit"]').click();
-
-        // 2. Redirect to Onboarding (or Dashboard if already done)
-        await expect(page).toHaveURL(/.*\/onboarding|.*\/dashboard/, { timeout: 10000 });
-
-        if (page.url().includes('dashboard')) {
-            console.log('Skipping onboarding test - user already onboarded in this env');
-            return;
-        }
-
-        // --- Step 1: Role ---
+        await login(page);
+        // The wizard is optional and can still be opened directly.
+        await page.goto('/onboarding');
         await expect(page.getByText("What's your primary role?")).toBeVisible();
         await page.getByText('Transport Engineer').click();
         await page.getByRole('button', { name: 'Continue' }).click();

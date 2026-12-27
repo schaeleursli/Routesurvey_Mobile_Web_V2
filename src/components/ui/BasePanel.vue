@@ -7,7 +7,7 @@
         <div v-if="$slots.header || title || $slots['actions-view']" class="base-panel__header">
             <div class="base-panel__header-main">
                 <div v-if="title" class="base-panel__title">
-                    <h4>{{ title }}</h4>
+                    <component :is="headingTag">{{ title }}</component>
                     <span v-if="subtitle" class="base-panel__subtitle">{{ subtitle }}</span>
                 </div>
                 <div v-if="$slots.header" class="base-panel__header-content">
@@ -31,6 +31,7 @@
 
 <script setup>
 defineProps({
+    headingTag: { type: String, default: 'h4' },
     title: {
         type: String,
         default: null
@@ -95,7 +96,7 @@ defineProps({
     gap: var(--spacing-sm);
 }
 
-.base-panel__title h4 {
+.base-panel__title :is(h2, h3, h4) {
     margin: 0;
     font-size: var(--font-size-2xl); /* Refined size */
     font-weight: var(--font-weight-semibold);

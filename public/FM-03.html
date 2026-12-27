@@ -726,7 +726,18 @@ document.querySelector('nav').onclick=e=>{
  const link=e.target.closest('a');if(!link)return;
  e.preventDefault();$(link.hash.slice(1))?.scrollIntoView();
 };
+// Coalesce rapid changes below WebKit's history write limit. Rendering stays synchronous.
+let linkTimer,lastLinkWrite=-Infinity;
+function queueSelectionLink(hash){
+ clearTimeout(linkTimer);
+ if(location.hash===hash)return;
+ linkTimer=setTimeout(()=>{
+  history.replaceState(null,'',location.pathname+location.search+hash);
+  lastLinkWrite=performance.now();
+ },Math.max(0,125-(performance.now()-lastLinkWrite)));
+}
 window.addEventListener('hashchange',()=>{
+ clearTimeout(linkTimer);
  const next=new URLSearchParams(location.hash.slice(1));
  if(next.has('key')||next.has('source'))location.reload();
 });
@@ -1131,7 +1142,7 @@ function screen(d){
  select.onchange=event=>{
   const c=row();engineeringDetails(c);placementTests(c);lineTests(c);sweepPanel(c);referenceReview(c);form.reset();form.hidden=!c;$('saveCase').disabled=true;
   $('partFields').hidden=true;$('datasheet').hidden=true;
-  if(event&&publicView)history.replaceState(null,'',c?'#'+new URLSearchParams({key:c.key,source:d.sourceSha256}):location.pathname);
+  if(event&&publicView)queueSelectionLink(c?'#'+new URLSearchParams({key:c.key,source:d.sourceSha256}):'');
   for(const id of ['basis','facts','notes','compare','balance','margin','band','reactions'])$(id).replaceChildren();
   if(!c)return;
   if(/^https:\/\/www\.faymonville\.com\//.test(c.source)){

@@ -5,6 +5,8 @@
             <div class="field-group">
                 <input
                     type="number"
+                    :id="fieldId"
+                    :aria-label="`${ariaLabel || label} feet`"
                     v-model.number="localFeet"
                     @input="handleInput"
                     :placeholder="placeholder"
@@ -17,6 +19,7 @@
             <div class="field-group">
                 <input
                     type="number"
+                    :aria-label="`${ariaLabel || label} inches`"
                     v-model.number="localInches"
                     @input="handleInput"
                     placeholder="0"
@@ -39,6 +42,8 @@ import { ref, watch, computed } from 'vue';
 import { metersToFeetInches, feetInchesToMeters, formatDimension } from '@/utils/imperialUnits';
 
 const props = defineProps({
+    fieldId: String,
+    ariaLabel: String,
     modelValue: {
         type: Number, // meters
         default: null

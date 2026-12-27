@@ -1,5 +1,6 @@
 <template>
     <div class="dashboard">
+        <h1 class="visually-hidden">Dashboard</h1>
         <!-- Loading State -->
         <div v-if="loading" class="d-flex justify-content-center align-items-center p-5">
             <BaseLoadingIndicator message="Loading dashboard data..." size="large" />
@@ -33,7 +34,7 @@
 
             <!-- Routes Section -->
             <div class="routes-section">
-                <BasePanel :title="activeFilter ? `${getFilterTitle(activeFilter)} Routes` : 'Recent Routes'"
+                <BasePanel heading-tag="h2" :title="activeFilter ? `${getFilterTitle(activeFilter)} Routes` : 'Recent Routes'"
                     :subtitle="`${routesToDisplay.length} routes${activeFilter ? ' (filtered)' : ''}`"
                     elevation="level2">
                     <template #header>
@@ -75,7 +76,7 @@
                         <div class="list-col-status">Status</div>
                         <div class="list-col-actions">Actions</div>
                     </div>
-                    <div v-if="routesToDisplay.length === 0" class="p-4 text-center text-muted">
+                    <div v-if="routesToDisplay.length === 0" class="p-4 text-center">
                         No routes found
                     </div>
                      <DashboardRouteListItem 
@@ -418,6 +419,11 @@ const isRouteSelected = (route) => {
 </script>
 
 <style scoped>
+.dashboard :deep(.base-panel__subtitle),
+.dashboard :deep(.kpi-label) {
+    color: var(--text-primary);
+}
+
 /* Design System CSS Variables */
 
 /* Design System CSS Variables are now global in @/assets/css/design-system.css */
@@ -1131,7 +1137,7 @@ const isRouteSelected = (route) => {
     font-weight: var(--font-weight-bold);
     text-transform: uppercase;
     letter-spacing: var(--letter-spacing-0-05em);
-    color: var(--text-secondary);
+    color: var(--text-primary);
 }
 
 .routes-list-header > div {

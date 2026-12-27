@@ -3,6 +3,7 @@
         <div class="card-header">
             <div class="authority-info">
                 <h4>{{ authority.name }}</h4>
+                <span v-if="decision.decision" class="decision">{{ decision.decision }}</span>
                 <span class="authority-label">{{ authority.authorityLabel }}</span>
             </div>
             <div v-if="blockingCount > 0" class="blocking-badge">
