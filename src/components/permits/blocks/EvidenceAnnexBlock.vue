@@ -11,7 +11,7 @@
                 <label class="checkbox-label">
                     <input
                         type="checkbox"
-                        v-model="attachments.routeMapProvided"
+                        id="attachments.routeMapProvided" v-model="attachments.routeMapProvided"
                         @change="handleUpdate"
                     />
                     <span>Provided</span>

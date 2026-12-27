@@ -65,9 +65,9 @@
 </template>
 
 <script setup>
-import { ref, inject, onMounted, onUnmounted } from 'vue';
+import { defineAsyncComponent, ref, inject, onMounted, onUnmounted } from 'vue';
 import { photoViewerState, usePhotoViewer } from '@/composables/usePhotoViewer';
-import TuiImageEditor from '@/components/ui/TuiImageEditor.vue';
+const TuiImageEditor = defineAsyncComponent(() => import('@/components/ui/TuiImageEditor.vue'));
 import { BaseModal, BaseButton } from '@/components/ui';
 import FileManagementController from '@/controllers/file_management/file_management_controller';
 import {

@@ -105,6 +105,7 @@ export const test = base.extend<{ signedIn: boolean }>({
             const templates = new Map<string, Record<string, unknown>>();
             await page.context().route('**/*', route => localRequest(route, origin, templates));
             await page.addInitScript(() => {
+                sessionStorage.setItem('rs.publicMapLookups', 'yes');
                 localStorage.setItem('rs_onboarding_completed', 'true');
                 localStorage.setItem('rs_onboarding_version', '1');
                 localStorage.setItem('disclaimerAcceptedVersion', '2026-01-30-v1');

@@ -150,11 +150,13 @@
 </template>
 
 <script setup>
+import { mapRequest } from '@/services/mapRequests';
 import { paint } from '@/design-system/paint';
 import { ref, onMounted, computed, nextTick, onUnmounted, watch } from 'vue';
 import { BaseButton } from '@/components/ui';
 import { getAddressFromCoordinates } from '@/components/planned_routes/utils/geocoding.js';
-import MapLibreViewer from './MapLibreViewer.vue';
+import { defineAsyncComponent } from 'vue';
+const MapLibreViewer = defineAsyncComponent(() => import('./MapLibreViewer.vue'));
 
 // Props
 const props = defineProps({
@@ -1237,7 +1239,7 @@ const calculateSegmentRoute = async (startPoint, endPoint) => {
         // Build coordinates string for OSRM (just start and end)
         const coordinates = `${startPoint.lng},${startPoint.lat};${endPoint.lng},${endPoint.lat}`;
 
-        const response = await fetch(
+        const response = await mapRequest(
             `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson`
         );
 

@@ -22,7 +22,7 @@
                             <div class="permit-meta">
                                 <span class="meta-item">
                                     <i class="bi bi-geo-alt"></i>
-                                    States: {{ ((permitCase.payload_json ?? permitCase.payload)?.route?.statesInRoute || []).join(', ') || 'Unknown' }}
+                                    States: {{ (permitCase.states_in_route ?? (permitCase.payload_json ?? permitCase.payload)?.route?.statesInRoute ?? []).join(', ') || 'Unknown' }}
                                 </span>
                                 <span class="meta-item">
                                     <i class="bi bi-calendar"></i>
@@ -165,7 +165,7 @@ const createNewCase = async () => {
     try {
         const createdCase = await permitStore.createCase(
             projectId.value,
-            newCase.value.routeId,
+            String(newCase.value.routeId),
             newCase.value.title
         );
         

@@ -1,3 +1,4 @@
+import { mapRequest } from '@/services/mapRequests';
 /**
  * RoadIdentityService - resolves road identity from GPS coordinates
  *
@@ -283,7 +284,7 @@ export class RoadIdentityService {
         const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
         try {
-            const response = await fetch(url, { signal: controller.signal });
+            const response = await mapRequest(url, { signal: controller.signal });
             clearTimeout(timeoutId);
 
             if (!response.ok) {
@@ -329,7 +330,7 @@ export class RoadIdentityService {
         const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
         try {
-            const response = await fetch(url, { signal: controller.signal });
+            const response = await mapRequest(url, { signal: controller.signal });
             clearTimeout(timeoutId);
 
             if (!response.ok) {
@@ -377,7 +378,7 @@ export class RoadIdentityService {
         const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
         try {
-            const response = await fetch(url, {
+            const response = await mapRequest(url, {
                 signal: controller.signal,
                 headers: {
                     'User-Agent': 'RouteSurvey/1.0',

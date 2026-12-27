@@ -15,7 +15,6 @@ import "./assets/css/utilities.css";
 
 import "viewerjs/dist/viewer.css";
 import VueViewer from "v-viewer";
-import PhosphorIcons from "@/plugins/phosphor";
 
 // Import PrimeVue
 import PrimeVue from "primevue/config";
@@ -90,7 +89,6 @@ const mountApp = () => {
     app.use(VueAxios, axios);
 
     app.use(VueViewer);
-    app.use(PhosphorIcons);
 
     app.use(createPinia());
 

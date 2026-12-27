@@ -67,14 +67,14 @@
 
             <section v-if="blockingIssues.length">
                 <h4>Blocking issues</h4>
-                <button v-for="issue in blockingIssues" :key="issue.itemId || issue.path"
+                <button v-for="issue in blockingIssues" :key="issue.itemId || issue.path || issue.message"
                     class="blocking-issue" @click="handleItemClick(issue)">{{ issue.message }}</button>
             </section>
             <section v-if="activeTab === 'byJurisdiction'">
-                <article v-for="decision in rollup.decisions" :key="decision.jurisdiction" class="jurisdiction">
-                    <h4>{{ decision.jurisdictionName || decision.jurisdiction }}</h4>
+                <article v-for="decision in rollup.decisions" :key="decision.jurisdiction?.code || decision.jurisdiction" class="jurisdiction">
+                    <h4>{{ decision.jurisdictionName || decision.jurisdiction?.name || decision.jurisdiction }}</h4>
                     <p>{{ decision.decision }}</p>
-                    <button v-for="item in requiredItems.filter(i => [i.requiredBy].flat().includes(decision.jurisdiction))"
+                    <button v-for="item in requiredItems.filter(i => [i.requiredBy].flat().includes(decision.jurisdiction?.code || decision.jurisdiction))"
                         :key="item.id" @click="handleItemClick(item)">{{ item.message }}</button>
                 </article>
             </section>
@@ -170,7 +170,12 @@ const statusLabel = computed(() => {
 });
 
 const validation = computed(() => props.rollup?.validation || {});
-const blockingIssues = computed(() => validation.value.blockingIssues || []);
+// Older FastAPI releases return text instead of structured issue objects.
+const blockingIssues = computed(() => (validation.value.blockingIssues || []).map(issue => {
+    if (typeof issue !== 'string') return issue;
+    const item = requiredItems.value.find(entry => issue.startsWith('Missing: ' + entry.message + ' (required by:'));
+    return { message: issue, itemId: item?.id, path: item?.path };
+}));
 const warnings = computed(() => validation.value.warnings || []);
 const conflicts = computed(() => props.rollup?.conflicts || []);
 const blockingConflicts = computed(() => conflicts.value.filter(c => c.severity === 'block'));

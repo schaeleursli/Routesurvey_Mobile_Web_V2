@@ -1,0 +1,12 @@
+// Coalesce rapid changes below WebKit's history write limit. Rendering stays synchronous.
+let linkTimer,lastLinkWrite=-Infinity;
+function queueSelectionLink(hash){
+ clearTimeout(linkTimer);
+ if(location.hash===hash)return;
+ linkTimer=setTimeout(()=>{
+  history.replaceState(null,'',location.pathname+location.search+hash);
+  lastLinkWrite=performance.now();
+ },Math.max(0,125-(performance.now()-lastLinkWrite)));
+}
+window.addEventListener('hashchange',()=>{
+ clearTimeout(linkTimer);

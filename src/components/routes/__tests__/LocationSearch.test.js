@@ -34,6 +34,7 @@ describe('LocationSearch.vue', () => {
     let mockFetch;
 
     beforeEach(() => {
+        sessionStorage.setItem("rs.publicMapLookups", "yes");
         // Mock fetch API
         mockFetch = vi.fn();
         global.fetch = mockFetch;
@@ -87,10 +88,10 @@ describe('LocationSearch.vue', () => {
         await nextTick();
 
         expect(mockFetch).toHaveBeenCalledWith(
-            expect.stringContaining('nominatim.openstreetmap.org/search')
+            expect.stringContaining('nominatim.openstreetmap.org/search'), expect.objectContaining({ credentials: 'omit' })
         );
         expect(mockFetch).toHaveBeenCalledWith(
-            expect.stringContaining('New%20York')
+            expect.stringContaining('New%20York'), expect.objectContaining({ credentials: 'omit' })
         );
     });
 

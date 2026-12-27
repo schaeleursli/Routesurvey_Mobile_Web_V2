@@ -54,11 +54,17 @@
                     :title="exportTooltip"
                 >
                     <i class="bi bi-download"></i>
-                    Export Bundle
+                    {{ exporting ? 'Preparing ZIP…' : 'Export Bundle' }}
                 </button>
             </div>
         </div>
 
+        <div v-if="exportError" role="alert">{{ exportError }}</div>
+        <details v-if="canExport(caseData) && !saving">
+            <summary>Supporting files for review ZIP (optional)</summary>
+            <p>Only selected files are included. Evidence checkboxes record declarations. Nothing is uploaded or submitted.</p>
+            <label>Local files (50 MiB total) <input type="file" multiple :disabled="exporting" @change="supportingFiles = Array.from($event.target.files)" /></label>
+        </details>
         <div class="workspace-body">
             <!-- Left: Block List (simplified for Phase 1) -->
             <aside class="block-list-panel">
@@ -186,6 +192,7 @@
 
 <script setup>
 import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue';
+import { canExport, buildReviewBundle } from '@/features/permits/us/reviewBundle';
 import { useRoute } from 'vue-router';
 import { debounce } from 'lodash-es';
 import RequirementsPanel from '@/components/permits/RequirementsPanel.vue';
@@ -234,23 +241,14 @@ const states = computed(() => {
     return caseData.value?.payload_json?.route?.statesInRoute || [];
 });
 
-const isExportDisabled = computed(() => {
-    const rollup = caseData.value?.rollup_json;
-    if (!rollup || saving.value || saveError.value || caseData.value.status?.toLowerCase() !== 'ready') return true;
-    
-    const validation = rollup.validation || {};
-    const blockingIssues = validation.blockingIssues || [];
-    const conflicts = rollup.conflicts || [];
-    const blockingConflicts = conflicts.filter(c => c.severity === 'block');
-    
-    return blockingIssues.length > 0 || blockingConflicts.length > 0;
-});
-
-const exportTooltip = computed(() => {
-    return isExportDisabled.value
-        ? 'Cannot export: blocking issues or conflicts present'
-        : 'Export permit application bundle';
-});
+const exporting = ref(false);
+const exportError = ref('');
+const supportingFiles = ref([]);
+const isExportDisabled = computed(() => exporting.value || saving.value || Boolean(saveError.value)
+    || isOutOfSync.value || engineeringStatus.value?.is_out_of_sync || !canExport(caseData.value));
+const exportTooltip = computed(() => isExportDisabled.value
+    ? 'Save a READY case and resolve outstanding issues before exporting'
+    : 'Download the saved application and validation for review');
 
 const selectedBlockComponent = computed(() => {
     const selectedBlock = blocks.value.find(b => b.id === selectedBlockId.value);
@@ -264,8 +262,8 @@ const authorityCards = computed(() => {
     
     return decisions.map(decision => ({
         authority: {
-            jurisdiction: decision.jurisdiction,
-            name: decision.jurisdictionName || decision.jurisdiction,
+            jurisdiction: decision.jurisdiction?.code || decision.jurisdiction,
+            name: decision.jurisdictionName || decision.jurisdiction?.name || decision.jurisdiction,
             authorityLabel: decision.authorityLabel || 'DOT'
         },
         decision
@@ -278,14 +276,17 @@ const loadCase = async () => {
     error.value = null;
     
     try {
-        // TODO: Replace with actual API call
         const response = await fetch(`/api/v1/permit-cases/${caseId}`);
         
         if (!response.ok) {
             throw new Error('Failed to load permit case');
         }
         
-        caseData.value = await response.json();
+        const saved = await response.json();
+        if (saved.id !== caseId || saved.project_id !== route.params.projectId) {
+            throw new Error('The permit does not match this project.');
+        }
+        caseData.value = saved;
     } catch (err) {
         error.value = err.message;
     } finally {
@@ -315,6 +316,8 @@ const debouncedUpdate = debounce(() => {
     });
 }, 400);
 const handlePayloadUpdate = payload => {
+    exportError.value = '';
+    supportingFiles.value = [];
     caseData.value.payload_json = payload;
     revision++;
     saving.value = true;
@@ -325,16 +328,41 @@ const handleTitleUpdate = title => {
     caseData.value.title = title;
     handlePayloadUpdate(caseData.value.payload_json);
 };
+let disposed = false;
 onBeforeUnmount(() => {
+    disposed = true;
     debouncedUpdate.flush();
     clearTimeout(highlightTimer);
 });
 
-const handleExport = () => {
-    alert('Bundle export not implemented in Phase 1');
+const handleExport = async () => {
+    if (isExportDisabled.value) return;
+    const version = revision;
+    exporting.value = true;
+    exportError.value = '';
+    try {
+        const response = await fetch(`/api/v1/permit-cases/${caseId}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('Unable to verify the saved case. Retry the export.');
+        const saved = await response.json();
+        if (saved.id !== caseId || saved.project_id !== route.params.projectId
+            || saved.updated_at !== caseData.value.updated_at || !canExport(saved)) {
+            throw new Error('The saved case changed or is no longer ready. Reload before exporting.');
+        }
+        const zip = await buildReviewBundle(saved, supportingFiles.value);
+        if (version !== revision || isOutOfSync.value || disposed) {
+            throw new Error('Case edited during export. Review the saved case and try again.');
+        }
+        const link = document.createElement('a');
+        link.download = 'permit-' + caseId.replace(/[^a-zA-Z0-9_-]/g, '_') + '.zip';
+        link.href = URL.createObjectURL(zip);
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    } catch (err) {
+        exportError.value = err.message;
+    } finally {
+        exporting.value = false;
+    }
 };
-
-
 
 const moveSection = target => {
     const from = blocks.value.findIndex(block => block.id === dragged.value);
@@ -343,7 +371,7 @@ const moveSection = target => {
     blocks.value.splice(to, 0, blocks.value.splice(from, 1)[0]);
 };
 const handleItemClick = async item => {
-    const path = item.path || '';
+    const path = item.path === 'compliance.preparedBy' ? 'compliance.preparedBy.name' : item.path || '';
     const section = { attachments: 'evidence_annex', compliance: 'permit_summary', transport: 'vehicle_load' }[path.split('.')[0]];
     if (!section) return;
     handleBlockSelect({ id: section, type: section });

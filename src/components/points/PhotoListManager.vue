@@ -123,11 +123,11 @@
 </template>
 
 <script setup>
-import { ref, watch, computed, inject } from 'vue';
+import { defineAsyncComponent, ref, watch, computed, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { usePhotoViewer } from '@/composables/usePhotoViewer';
 import { BaseButton, BaseFormField, BaseModal } from '@/components/ui';
-import TuiImageEditor from '@/components/ui/TuiImageEditor.vue';
+const TuiImageEditor = defineAsyncComponent(() => import('@/components/ui/TuiImageEditor.vue'));
 import FileManagementController from '@/controllers/file_management/file_management_controller';
 
 const props = defineProps({

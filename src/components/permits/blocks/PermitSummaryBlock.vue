@@ -33,7 +33,7 @@
                 <label>Survey Date</label>
                 <input
                     type="date"
-                    v-model="compliance.surveyDate"
+                    id="compliance.surveyDate" v-model="compliance.surveyDate"
                     @input="handleUpdate"
                     class="form-control"
                 />

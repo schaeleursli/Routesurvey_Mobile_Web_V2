@@ -10,6 +10,10 @@
                 <!-- General Settings (Preferences) -->
                 <div class="settings-section mb-5">
                     <h3 class="section-title">{{ t('preferences') }}</h3>
+                    <label v-if="!privateMaps" class="setting-item">
+                        <input type="checkbox" :checked="publicLookupsAllowed()" @change="setPublicLookups($event.target.checked)" />
+                        Allow public map lookups in this tab. OSRM, Nominatim and Overpass may receive route coordinates or place searches.
+                    </label>
                     <div class="settings-grid">
                         <BasePanel :title="$t('regional')" icon="fas fa-globe">
                             <div class="setting-item">
@@ -94,6 +98,7 @@
 
 
 <script setup>
+import { privateMaps, publicLookupsAllowed, setPublicLookups } from '@/services/mapRequests';
 import { ref, computed, reactive, inject, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { BaseTabGroup, BasePanel, BaseFormField, BaseButton, BaseConfirmationModal } from '@/components/ui';

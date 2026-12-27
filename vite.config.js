@@ -2,8 +2,53 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import path from "path";
 
+let privateMaps = false;
+
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    {
+      name: "private-map-policy",
+      configResolved(config) {
+        privateMaps = config.env.VITE_PRIVATE_MAP_SERVICES === "true";
+      },
+      transformIndexHtml(html) {
+        return privateMaps ? html.replace("https://router.project-osrm.org https://nominatim.openstreetmap.org https://overpass-api.de ", "") : html;
+      },
+    },
+    {
+      name: "legacy-editor-css",
+      enforce: "pre",
+      transform(css, id) {
+        // Correct the packaged styles without changing the installed dependencies.
+        if (id.endsWith("/tui-color-picker/dist/tui-color-picker.css")) {
+          return css.replaceAll("*display: inline;", "");
+        }
+        if (id.endsWith("/tui-image-editor/dist/tui-image-editor.css")) {
+          return css.replaceAll("backbround-color:", "background-color:");
+        }
+      },
+    },
+  ],
+  build: {
+    rollupOptions: {
+      output: {
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          if (!id.includes("/node_modules/")) return;
+          if (id.includes("/leaflet/")) return "leaflet";
+          if (/\/node_modules\/(?:@vue|vue|vue-router|pinia|vue-i18n|@intlify)\//.test(id)) return "vue-runtime";
+          if (/\/(?:@primeuix|@primevue|primevue)\//.test(id)) return "prime";
+          if (/\/(?:axios|bootstrap|@popperjs|viewerjs)\//.test(id)) return "browser-libs";
+        },
+      },
+    },
+  },
+  preview: {
+    proxy: process.env.RS_TEST_PERMIT_PORT && /^\d{1,5}$/.test(process.env.RS_TEST_PERMIT_PORT)
+      ? { "/api/v1/": "http://127.0.0.1:" + process.env.RS_TEST_PERMIT_PORT }
+      : {},
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

@@ -1,10 +1,16 @@
 <template>
-    <div class="map-libre-viewer" ref="mapContainer"></div>
+    <div class="map-libre-viewer" ref="mapContainer">
+        <p v-if="loadError" role="alert">Map unavailable. Reload to retry.</p>
+    </div>
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted, watch, markRaw } from 'vue';
-import maplibregl from 'maplibre-gl';
+import mapUrl from 'maplibre-gl/dist/maplibre-gl-csp.js?url';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-csp-worker.js?url';
+import { loadVendorScript } from '@/utils/vendorScript';
+let maplibregl;
+const loadError = ref(false);
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 // Import local styles
@@ -251,8 +257,16 @@ const updateRouteSource = () => {
     updateMarkers(); // Update markers whenever points change
 };
 
-onMounted(() => {
-    initializeMap();
+onMounted(async () => {
+    try {
+        await loadVendorScript(mapUrl);
+        if (!mapContainer.value) return;
+        maplibregl = window.maplibregl;
+        maplibregl.setWorkerUrl(workerUrl);
+        initializeMap();
+    } catch {
+        loadError.value = true;
+    }
 });
 
 onUnmounted(() => {

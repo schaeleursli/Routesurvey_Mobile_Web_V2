@@ -1,3 +1,4 @@
+import { mapRequest } from '@/services/mapRequests';
 import { ref } from "vue";
 
 export function useSearchState() {
@@ -14,7 +15,7 @@ export function useSearchState() {
     showResults.value = true;
 
     try {
-      const response = await fetch(
+      const response = await mapRequest(
         `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
           searchQuery.value
         )}&limit=5`

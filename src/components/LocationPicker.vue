@@ -50,6 +50,7 @@
 </template>
 
 <script setup>
+import { mapRequest } from '@/services/mapRequests';
 import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import L from 'leaflet';
@@ -131,7 +132,7 @@ const searchLocation = async () => {
   showResults.value = true;
 
   try {
-    const response = await fetch(
+    const response = await mapRequest(
       `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery.value)}&limit=5`
     );
     const data = await response.json();
@@ -172,7 +173,7 @@ const selectSearchResult = (result) => {
 // Reverse geocoding
 const reverseGeocode = async (lat, lng) => {
   try {
-    const response = await fetch(
+    const response = await mapRequest(
       `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`
     );
     const data = await response.json();

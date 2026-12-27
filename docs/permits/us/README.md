@@ -401,3 +401,19 @@ Using Playwright:
 
 **Last Updated**: 2026-01-27  
 **Version**: Phase 1 + Phase 1.1 Complete
+
+## Review ZIP
+
+Open a saved READY case, expand **Supporting files for review ZIP** to add any local evidence, then select **Export Bundle**. Supporting files are optional and limited to 50 MiB combined. Select them after saving edits. The browser creates the archive locally. Selecting files does not upload them, retain them after closing the case, or change any evidence declarations.
+
+The archive contains the saved metric payload in `application.json`, the server rollup in `validation.json`, and a manifest with the project, route, case revision, declarations and included file list. The `evidence/` directory contains only the files selected for this download. The ZIP can contain sensitive cargo and route details. A readiness status and a review ZIP confer no permit or movement authority.
+
+A failed or pending save, incomplete validation, blocking conflict or known out-of-sync engineering link disables export. The browser checks the server copy again before generating the archive. After an intervening edit, reload and review the case.
+
+## Local API verification
+
+Run `npm run test:permits:integration` from RouteSurvey with Node 22, Playwright browsers, Git, uv, curl and the PostgreSQL 17 command-line tools on PATH. The test requires read access to the older RouteSurvey web repository. To use an existing local clone, set `RS_LEGACY_REPO` to the clone root. The runner reads revision `a4b928ab8d35d860a893b56a5b1dedc58d655a3c` of `schaeleursli/RoutSurvey_Monile_Web_V01`. It extracts only the permit service dependencies into a private temporary directory and leaves the source checkout unchanged.
+
+The test drives the UI through creation, validation, field navigation, editing and reload. Permit requests go through the Vite preview proxy to a loopback FastAPI server, the Node rules engine and a fresh PostgreSQL database using a private Unix socket. The runner cleans up its database and processes on exit. Sign-in and the route picker use synthetic records. The legacy service supplies sample route segments. The test verifies persistence and the handling of a blocked case. It does not verify deployment authentication, a surveyed route, or the jurisdictional correctness of the sample rules.
+
+The integration-only patch handles duplicate index declarations during setup, corrects the legacy merge and route lookup, supports editing the title, resolves the US rules filename and lets the Node CLI finish writing its result. A requirement without a field path remains unsatisfied. The service rejects edits to linked engineering cases because the older provider lacks the required update methods. No changes are deployed to an external API by this test.

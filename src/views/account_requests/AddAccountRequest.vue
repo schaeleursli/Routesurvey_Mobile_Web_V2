@@ -208,7 +208,7 @@
 import { ref, reactive, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AccountRequestsController from '@/controllers/account_requests/account_requests_controller.js';
-import { Modal } from 'bootstrap';
+import Modal from 'bootstrap/js/dist/modal';
 
 export default {
   name: 'AddAccountRequest',

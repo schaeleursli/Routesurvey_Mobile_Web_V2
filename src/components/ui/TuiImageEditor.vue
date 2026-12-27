@@ -1,17 +1,18 @@
 <template>
     <div class="tui-image-editor-wrapper">
-        <tui-image-editor ref="tuiImageEditorRef" :use-default-ui="false" :options="editorOptions"
-            @addText="handleChange" @objectMoved="handleChange" @objectScaled="handleChange"
-            @objectActivated="handleChange" @undoStackChanged="handleChange" @redoStackChanged="handleChange" />
+        <p v-if="loadError" role="alert">Unable to load the image editor. Close and reopen to retry.</p>
+        <div v-else ref="host" class="tui-image-editor-wrapper"></div>
     </div>
 </template>
 
 <script setup>
 import { paint } from '@/design-system/paint';
-import { ref, onMounted, computed, nextTick, watch } from 'vue';
+import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
 import 'tui-color-picker/dist/tui-color-picker.css';
 import 'tui-image-editor/dist/tui-image-editor.css';
-import TuiImageEditor from '@tudan110/vue3-image-editor';
+import pickerUrl from 'tui-color-picker/dist/tui-color-picker.min.js?url';
+import editorUrl from 'tui-image-editor/dist/tui-image-editor.min.js?url';
+import { loadVendorScript } from '@/utils/vendorScript';
 
 const props = defineProps({
     imageUrl: {
@@ -30,8 +31,9 @@ const props = defineProps({
 
 const emit = defineEmits(['ready', 'change']);
 
-const tuiImageEditorRef = ref(null);
-const isReady = ref(false);
+const host = ref(null);
+const loadError = ref(false);
+let editor;
 
 // Detect current app theme
 const isDarkMode = computed(() => {
@@ -44,7 +46,7 @@ const getThemeColors = () => {
     if (isDarkMode.value) {
         // Dark theme - matching app dark mode
         return {
-            'common.bi.image': 'https://uicdn.toast.com/toastui/img/tui-image-editor-bi.png',
+            'common.bi.image': 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=',
             'common.bisize.width': '251px',
             'common.bisize.height': '21px',
             'common.backgroundImage': 'none',
@@ -124,7 +126,7 @@ const getThemeColors = () => {
     } else {
         // Light theme - matching app light mode
         return {
-            'common.bi.image': 'https://uicdn.toast.com/toastui/img/tui-image-editor-bi.png',
+            'common.bi.image': 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=',
             'common.bisize.width': '251px',
             'common.bisize.height': '21px',
             'common.backgroundImage': 'none',
@@ -230,70 +232,30 @@ const editorOptions = computed(() => {
     };
 });
 
-// Handle all change events
-const handleChange = () => {
-    emit('change');
-};
-
-// Watch for theme changes and update editor theme
-watch(isDarkMode, () => {
-    if (tuiImageEditorRef.value?.invoke && isReady.value) {
-        try {
-            // Try to update theme dynamically
-            const newTheme = getThemeColors();
-            tuiImageEditorRef.value.invoke('changeTheme', newTheme);
-        } catch (error) {
-            // If changeTheme is not available, the editor will use the computed options on next render
-            console.warn('Could not update theme dynamically:', error);
+onMounted(async () => {
+    try {
+        await loadVendorScript(pickerUrl);
+        await loadVendorScript(editorUrl);
+        if (!host.value) return;
+        editor = new window.tui.ImageEditor(host.value, { ...editorOptions.value, usageStatistics: false });
+        for (const name of ['addText', 'objectMoved', 'objectScaled', 'objectActivated', 'undoStackChanged', 'redoStackChanged']) {
+            editor.on(name, () => emit('change'));
         }
+        emit('ready');
+    } catch {
+        loadError.value = true;
     }
 });
-
-// Initialize editor
-onMounted(async () => {
-    await nextTick();
-
-    // Wait for editor to be ready
-    const checkEditor = setInterval(() => {
-        if (tuiImageEditorRef.value?.getRootElement?.()) {
-            clearInterval(checkEditor);
-            isReady.value = true;
-
-            // Load image if URL is provided
-            if (props.imageUrl && tuiImageEditorRef.value?.invoke) {
-                try {
-                    // tuiImageEditorRef.value.invoke('loadImageFromURL', props.imageUrl, 'Screenshot');
-                    // console.log(tuiImageEditorRef.value);
-                    // tuiImageEditorRef.value.addImageObject(props.imageUrl).then(() => {
-                    //     console.log('Image loaded');
-                    // });
-
-                    const headerButtons = tuiImageEditorRef.value.getRootElement().querySelector('.tui-image-editor-header-buttons');
-                    headerButtons.style.display = 'none';
-                    const logoArea = tuiImageEditorRef.value.getRootElement().querySelector('.tui-image-editor-header-logo');
-                    logoArea.style.display = 'none';
-                } catch (error) {
-                    console.error('Error loading image:', error);
-                }
-            }
-        }
-    }, 100);
-
-    // Timeout after 5 seconds
-    setTimeout(() => {
-        clearInterval(checkEditor);
-        if (!isReady.value) {
-            console.warn('Editor did not initialize');
-            emit('ready');
-        }
-    }, 5000);
+onBeforeUnmount(() => {
+    editor?.destroy();
+    editor = null;
 });
 
 // Expose methods
 const getImageDataURL = () => {
-    if (!tuiImageEditorRef.value?.invoke) return null;
+    if (!editor) return null;
     try {
-        return tuiImageEditorRef.value.invoke('toDataURL');
+        return editor.toDataURL();
     } catch (error) {
         console.error('Error getting image data URL:', error);
         return null;
@@ -305,8 +267,9 @@ const getImageBlob = async () => {
     if (!dataURL) return null;
 
     try {
-        const response = await fetch(dataURL);
-        return await response.blob();
+        const [header, encoded] = dataURL.split(',');
+        const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+        return new Blob([bytes], { type: header.slice(5).split(';')[0] });
     } catch (error) {
         console.error('Error converting to blob:', error);
         return null;
@@ -323,6 +286,11 @@ defineExpose({
 .tui-image-editor-wrapper {
     width: 100%;
     height: 100%;
+}
+
+.tui-image-editor-wrapper :deep(.tui-image-editor-header-buttons),
+.tui-image-editor-wrapper :deep(.tui-image-editor-header-logo) {
+    display: none;
 }
 
 /* Hide load button */

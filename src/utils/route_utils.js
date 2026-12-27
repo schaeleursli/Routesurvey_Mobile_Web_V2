@@ -1,4 +1,4 @@
-import * as XLSX from "xlsx";
+
 import { normalizeRoutePoints } from "@/utils/routeDataNormalizer";
 
 class RouteUtils {
@@ -65,7 +65,7 @@ class RouteUtils {
 
     routePoints = this.calculateRoutePointsDistances(routePoints);
 
-    const excelContent = this.generateExcelContent(
+    const excelContent = await this.generateExcelContent(
       routePoints,
       routeName,
       imperial
@@ -952,7 +952,8 @@ class RouteUtils {
     return csvContent;
   }
 
-  generateExcelContent(routePoints, routeName, imperial = false) {
+  async generateExcelContent(routePoints, routeName, imperial = false) {
+    const XLSX = await import("xlsx");
     // Create workbook
     const workbook = XLSX.utils.book_new();
 

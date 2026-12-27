@@ -176,6 +176,7 @@
 </template>
 
 <script setup>
+import { mapRequest } from '@/services/mapRequests';
 import { paint } from '@/design-system/paint';
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -553,7 +554,7 @@ const calculateRoute = async (shouldCenterMap = true) => {
         // Add end point
         coordinates += `;${endPoint.value.lng},${endPoint.value.lat}`;
 
-        const response = await fetch(
+        const response = await mapRequest(
             `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson`
         );
 
@@ -1087,7 +1088,7 @@ const searchLocation = async () => {
     showResults.value = true;
 
     try {
-        const response = await fetch(
+        const response = await mapRequest(
             `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery.value)}&limit=5`
         );
         const data = await response.json();
@@ -1245,7 +1246,7 @@ defineExpose({
 // Function to get address information from coordinates using reverse geocoding
 const getAddressFromCoordinates = async (lat, lng) => {
     try {
-        const response = await fetch(
+        const response = await mapRequest(
             `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`
         );
         const data = await response.json();

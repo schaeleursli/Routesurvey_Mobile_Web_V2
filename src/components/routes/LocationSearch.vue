@@ -82,6 +82,7 @@
 </template>
 
 <script setup>
+import { mapRequest } from '@/services/mapRequests';
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { BaseFormField, BaseLoadingIndicator } from '@/components/ui';
@@ -159,7 +160,7 @@ const handleSearch = async () => {
 
     try {
         // Search using OpenStreetMap Nominatim API
-        const response = await fetch(
+        const response = await mapRequest(
             `https://nominatim.openstreetmap.org/search?` +
             `format=json&q=${encodeURIComponent(searchQuery.value)}&limit=${props.maxResults}`
         );

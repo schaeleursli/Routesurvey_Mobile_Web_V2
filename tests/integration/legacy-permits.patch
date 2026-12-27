@@ -1,0 +1,59 @@
+diff --git a/apps/web/backend/app/schemas/permits.py b/apps/web/backend/app/schemas/permits.py
+index 180e3f4..262d374 100644
+--- a/apps/web/backend/app/schemas/permits.py
++++ b/apps/web/backend/app/schemas/permits.py
+@@ -49,0 +50 @@ class PermitCaseUpdate(BaseModel):
++    title: str | None = Field(None, min_length=1, max_length=255)
+diff --git a/apps/web/backend/app/services/permits_service.py b/apps/web/backend/app/services/permits_service.py
+index bc63f58..5919832 100644
+--- a/apps/web/backend/app/services/permits_service.py
++++ b/apps/web/backend/app/services/permits_service.py
+@@ -184 +184 @@ async def update_permit_case(
+-    updated_payload = deep_merge(case.payload_json, update_data.payload_json)
++    updated_payload = _deep_merge(case.payload_json, update_data.payload_json)
+@@ -187,15 +187,9 @@ async def update_permit_case(
+-    route_segments = await get_route_segments(case.route_id, db)
+-
+-    # Populate engineering performance data if needed
+-    updated_payload = EngineeringProvider.populate_performance_data(
+-        str(case_id),
+-        updated_payload
+-    )
+-
+-    # Populate swept-path data for critical segments
+-    updated_payload = EngineeringProvider.populate_swept_path_data(
+-        str(case_id),
+-        updated_payload,
+-        route_segments
+-    )
+-
++    route_segments = await get_route_segments(db, case.route_id)
++
++    # The legacy provider has no performance/sweep population methods.
++    # Never synthesize or silently discard linked engineering results.
++    if case.engineering_job_id:
++        raise RuntimeError("Linked case updates require an engineering provider")
++    if update_data.title is not None:
++        case.title = update_data.title
++
+diff --git a/apps/web/server/src/domains/permits/us_permit/cli.js b/apps/web/server/src/domains/permits/us_permit/cli.js
+index cdbe14f..5e4b591 100644
+--- a/apps/web/server/src/domains/permits/us_permit/cli.js
++++ b/apps/web/server/src/domains/permits/us_permit/cli.js
+@@ -66 +66 @@ process.stdin.on('end', async () => {
+-        process.exit(0);
++        process.exitCode = 0;
+diff --git a/apps/web/server/src/domains/permits/us_permit/rules_engine.js b/apps/web/server/src/domains/permits/us_permit/rules_engine.js
+index 7f09589..323c6df 100644
+--- a/apps/web/server/src/domains/permits/us_permit/rules_engine.js
++++ b/apps/web/server/src/domains/permits/us_permit/rules_engine.js
+@@ -23 +23 @@ export async function loadRules(jurisdictionCode) {
+-        const ruleFile = path.join(RULES_DIR, `${jurisdictionCode}.json`);
++        const ruleFile = path.join(RULES_DIR, `${jurisdictionCode === "US" ? "US_BASE" : jurisdictionCode}.json`);
+diff --git a/apps/web/server/src/domains/permits/us_permit/validations.js b/apps/web/server/src/domains/permits/us_permit/validations.js
+index 6764c32..6b9fc40 100644
+--- a/apps/web/server/src/domains/permits/us_permit/validations.js
++++ b/apps/web/server/src/domains/permits/us_permit/validations.js
+@@ -19 +19 @@ export function validatePayload(payload, requiredItems) {
+-        const hasField = hasPayloadField(payload, item.path);
++        const hasField = item.path && hasPayloadField(payload, item.path);

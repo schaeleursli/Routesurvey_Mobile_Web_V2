@@ -131,3 +131,19 @@ For full instructions, see **[Switching to Legacy APIs](./docs/developer/API_SWI
 ---
 
 *© 2026 RouteSurvey.app*
+
+### Routing privacy and optional tools
+
+Public routing and place lookups require opt-in for the current tab. Change the choice under **Settings → Preferences**. Declining prevents requests to the public OSRM, Nominatim and Overpass endpoints. Public lookups omit credentials and the page referrer. Base map tiles and other map layers have separate providers.
+
+For private deployment, build with `VITE_PRIVATE_MAP_SERVICES=true`. Configure the application origin to proxy these prefixes to your own services and strip the prefix when forwarding. Do not forward application cookies or authorization headers to a map provider.
+
+| Prefix | Service | Example upstream path |
+| --- | --- | --- |
+| `/geo/osrm` | OSRM | `/route/v1/driving/…` |
+| `/geo/nominatim` | Nominatim | `/reverse` |
+| `/geo/overpass` | Overpass | `/api/interpreter` |
+
+The private build removes public lookup hosts from the page connection policy and ignores prior opt-in. Provision the proxies before enabling this build option. No public fallback is used.
+
+Vite serves the MapLibre browser distribution, its worker, and the photo editor as versioned local assets. Deploy the whole build directory so those on-demand files remain available. See [permit review and API verification](docs/permits/us/README.md#review-zip) and [FM-03 refresh instructions](docs/FM-01.md#refreshing-the-calculator).

@@ -1,3 +1,4 @@
+import { mapRequest } from '@/services/mapRequests';
 import {
   calculateDistance,
   calculateAngle,
@@ -31,7 +32,7 @@ export const calculateRoute = async (
     // Add end point
     coordinates += `;${endPoint.lng},${endPoint.lat}`;
 
-    const response = await fetch(
+    const response = await mapRequest(
       `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson`
     );
 
@@ -67,7 +68,7 @@ export const calculateSegmentRoute = async (startPoint, endPoint) => {
     // Build coordinates string for OSRM (just start and end)
     const coordinates = `${startPoint.lng},${startPoint.lat};${endPoint.lng},${endPoint.lat}`;
 
-    const response = await fetch(
+    const response = await mapRequest(
       `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson`
     );
 
