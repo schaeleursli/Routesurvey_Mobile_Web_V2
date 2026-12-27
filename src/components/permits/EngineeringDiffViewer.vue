@@ -156,6 +156,7 @@
 </template>
 
 <script setup>
+import { fastApiFetch } from '@/utils/fastApiClient';
 import { ref, computed, onMounted } from 'vue';
 import { PhArrowsLeftRight, PhX, PhWarning, PhCheckCircle, PhArrowsClockwise, PhArrowLeft, PhCheck } from '@phosphor-icons/vue';
 import FieldSourceChip from '@/components/permits/FieldSourceChip.vue';
@@ -231,7 +232,7 @@ const fetchDiff = async () => {
     
     try {
         // Fetch latest engineering data from calc job
-        const response = await fetch(`/api/v1/calc-jobs/${props.calcJobId}`);
+        const response = await fastApiFetch(`/api/v1/calc-jobs/${props.calcJobId}`);
         
         if (!response.ok) {
             throw new Error('Failed to load engineering data');

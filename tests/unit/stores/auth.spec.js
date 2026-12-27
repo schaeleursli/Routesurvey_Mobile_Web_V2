@@ -34,6 +34,7 @@ describe('AuthStore', () => {
         const store = useAuthStore();
         Cookies.get.mockReturnValue('mock-token'); // Simulate cookie being set by controller
         auth_controller.loginWithCredentials.mockResolvedValue({ result: true });
+        auth_controller.getCurrentUserData.mockResolvedValue({ result: true, data: { id: 1 } });
 
         const result = await store.login('test@example.com', 'password');
 
@@ -66,8 +67,7 @@ describe('AuthStore', () => {
         expect(store.token).toBeNull();
         expect(store.isAuthenticated).toBe(false);
         expect(store.user).toBeNull();
-        expect(Cookies.remove).toHaveBeenCalledWith('l_t');
-        expect(Cookies.remove).toHaveBeenCalledWith('l_u');
+        expect(auth_controller.logout).toHaveBeenCalledTimes(1);
     });
 
     it('init restores session if cookie exists', async () => {
@@ -79,10 +79,31 @@ describe('AuthStore', () => {
 
         await store.init();
 
-        expect(axios.defaults.headers.common['Authorization']).toBe('Bearer existing-token');
+        expect(axios.defaults.headers.common['Authorization']).toBeUndefined();
+        expect(auth_controller.getCurrentUserData).toHaveBeenCalled();
+    });
+
+    it('rejects a sign-in that cannot load a real profile', async () => {
+        const store = useAuthStore();
+        Cookies.get.mockReturnValue('unverified');
+        auth_controller.loginWithCredentials.mockResolvedValue({ result: true });
+        auth_controller.getCurrentUserData.mockResolvedValue({ result: true, data: null });
+        const result = await store.login('test@example.com', 'password');
+        expect(result.success).toBe(false);
+        expect(store.isAuthenticated).toBe(false);
+        expect(auth_controller.purgeAuth).toHaveBeenCalled();
     });
 
     describe('Token Refresh', () => {
+        it('coalesces concurrent refreshes from the timer and API clients', async () => {
+            const store = useAuthStore();
+            Cookies.get.mockReturnValue('renewed');
+            auth_controller.refreshToken.mockResolvedValue({ result: true });
+            const results = await Promise.all([store.refreshToken(), store.refreshToken()]);
+            expect(results.every(result => result.success)).toBe(true);
+            expect(auth_controller.refreshToken).toHaveBeenCalledTimes(1);
+        });
+
         it('refreshToken success updates token', async () => {
             const store = useAuthStore();
             auth_controller.refreshToken.mockResolvedValue({ result: true });
@@ -100,16 +121,6 @@ describe('AuthStore', () => {
             store.isAuthenticated = true;
 
             auth_controller.refreshToken.mockResolvedValue({ result: false });
-            // The store implementation returns success: false if result is falsy, but doesn't explicit logout unless it throws.
-            // Wait, looking at code: 
-            // if (res && res.result) { ... } return { success: false };
-            // It ONLY correctly logs out in the CATCH block.
-            // So if controller returns { result: false }, it just returns { success: false } without clearing state?
-            // Let's verify expectations against current code:
-            // "if (res && res.result) ... return { success: true }; return { success: false };"
-            // The catch block does the clearing. So we should simulate an ERROR to test the clearing behavior usually associated with expiration.
-
-            // Test 1: Graceful failure (e.g. backend says invalid reuse) - State should clear now.
             const result = await store.refreshToken();
             expect(result.success).toBe(false);
             expect(store.token).toBeNull();
@@ -128,6 +139,7 @@ describe('AuthStore', () => {
     describe('User Profile', () => {
         it('fetchUserProfile success updates user', async () => {
             const store = useAuthStore();
+            Cookies.get.mockReturnValue('verified-token');
             const mockUser = { id: 1, name: 'Test' };
             auth_controller.getCurrentUserData.mockResolvedValue({ result: true, data: mockUser });
 
@@ -135,6 +147,16 @@ describe('AuthStore', () => {
 
             expect(result.success).toBe(true);
             expect(store.user).toEqual(mockUser);
+        });
+
+        it('does not restore a stale profile after logout', async () => {
+            const store = useAuthStore();
+            Cookies.get.mockReturnValue('old');
+            auth_controller.getCurrentUserData.mockResolvedValue({ result: true, data: { id: 1 } });
+            const pending = store.fetchUserProfile();
+            auth_controller.sessionRevision++;
+            expect((await pending).success).toBe(false);
+            expect(store.user).toBeNull();
         });
 
         it('does not treat a stale mock cookie as proof of identity', async () => {
@@ -150,6 +172,7 @@ describe('AuthStore', () => {
         const store = useAuthStore();
         const user = { id: 2, firstName: 'Operator' };
         auth_controller.loginWithCredentials.mockResolvedValue({ result: true });
+        auth_controller.getCurrentUserData.mockResolvedValue({ result: true, data: { id: 1 } });
         auth_controller.getCurrentUserData.mockResolvedValue({ result: true, data: user });
         Cookies.get.mockImplementation(key => key === 'l_t' ? 'session' : null);
         expect((await store.login('operator@example.test', 'test')).success).toBe(true);

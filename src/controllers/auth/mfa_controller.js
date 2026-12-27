@@ -1,5 +1,5 @@
 import axios from "axios";
-import Cookies from "js-cookie";
+import authController from "./auth_controller";
 
 class MfaController {
   /**
@@ -30,7 +30,7 @@ class MfaController {
         userId: res.data.userId,
       };
     } catch (error) {
-      console.error("MFA setup failed:", error);
+      console.error("MFA setup failed:", error.response?.status);
       return {
         result: false,
         message: error.response?.data?.message || "Failed to setup MFA",
@@ -53,7 +53,7 @@ class MfaController {
         message: res.data.message,
       };
     } catch (error) {
-      console.error("MFA enable failed:", error);
+      console.error("MFA enable failed:", error.response?.status);
       return {
         result: false,
         message: error.response?.data?.message || "Failed to enable MFA",
@@ -88,12 +88,12 @@ class MfaController {
 
       const res = await axios.post("Mfa/Login", requestData);
 
-      if (res.data.result) {
+      if (res.data.result === true) {
         // Set authentication data
         this.setAuth({
-          token: res.data.accessToken,
+          token: res.data.accessToken ?? res.data.token,
           refreshToken: res.data.refreshToken,
-          uid: res.data.userId,
+          uid: res.data.userId ?? res.data.uid,
           email: email,
           userType: res.data.userType,
         });
@@ -111,7 +111,7 @@ class MfaController {
         };
       }
     } catch (error) {
-      console.error("MFA login failed:", error);
+      console.error("MFA login failed:", error.response?.status);
       return {
         result: false,
         message: error.response?.data?.message || "Failed to login with MFA",
@@ -134,7 +134,7 @@ class MfaController {
         lastUsedAt: res.data.lastUsedAt,
       };
     } catch (error) {
-      console.error("Get MFA status failed:", error);
+      console.error("Get MFA status failed:", error.response?.status);
       return {
         result: false,
         message: error.response?.data?.message || "Failed to get MFA status",
@@ -158,7 +158,7 @@ class MfaController {
         message: res.data.message,
       };
     } catch (error) {
-      console.error("MFA disable failed:", error);
+      console.error("MFA disable failed:", error.response?.status);
       return {
         result: false,
         message: error.response?.data?.message || "Failed to disable MFA",
@@ -184,7 +184,7 @@ class MfaController {
         remainingCodes: res.data.remainingCodes,
       };
     } catch (error) {
-      console.error("Generate backup codes failed:", error);
+      console.error("Generate backup codes failed:", error.response?.status);
       return {
         result: false,
         message:
@@ -213,15 +213,15 @@ class MfaController {
       });
 
       return {
-        result: res.data.result,
+        result: res.data.result === true && typeof res.data.data?.hasMfa === 'boolean',
         message: res.data.message,
-        hasMfa: res.data.data?.hasMfa || false,
+        hasMfa: res.data.data?.hasMfa,
         userId: res.data.data?.userId,
         backupCodesRemaining: res.data.data?.backupCodesRemaining,
         lastUsedAt: res.data.data?.lastUsedAt,
       };
     } catch (error) {
-      console.error("Check MFA status failed:", error);
+      console.error("Check MFA status failed:", error.response?.status);
       return {
         result: false,
         message: error.response?.data?.message || "Failed to check MFA status",
@@ -234,19 +234,7 @@ class MfaController {
    * Set authentication data after successful MFA login
    */
   setAuth(data) {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${data.token}`;
-    axios.defaults.headers.common["Accept"] = "application/json";
-
-    Cookies.set("l_t", data.token, { expires: 7, secure: true });
-    Cookies.set("login_user_id", data.uid, { expires: 7, secure: true });
-    Cookies.set("login_email", data.email, { expires: 7, secure: true });
-
-    if (data.refreshToken) {
-      Cookies.set("refresh_token", data.refreshToken, {
-        expires: 7,
-        secure: true,
-      });
-    }
+    authController.setAuth(data);
   }
 }
 

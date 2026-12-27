@@ -1,3 +1,4 @@
+import { fastApiFetch } from '@/utils/fastApiClient';
 import { ref } from 'vue';
 
 /**
@@ -65,7 +66,7 @@ export function useBulkOperations() {
         results.value = [];
 
         try {
-            const response = await fetch('/api/v1/permit-cases/bulk/bulk-sync', {
+            const response = await fastApiFetch('/api/v1/permit-cases/bulk/bulk-sync', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -110,7 +111,7 @@ export function useBulkOperations() {
         results.value = [];
 
         try {
-            const response = await fetch('/api/v1/permit-cases/bulk/bulk-link', {
+            const response = await fastApiFetch('/api/v1/permit-cases/bulk/bulk-link', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -147,7 +148,7 @@ export function useBulkOperations() {
         }
 
         try {
-            const response = await fetch('/api/v1/permit-cases/bulk/bulk-summary', {
+            const response = await fastApiFetch('/api/v1/permit-cases/bulk/bulk-summary', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

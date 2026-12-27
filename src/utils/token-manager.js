@@ -45,7 +45,7 @@ class TokenManager {
       const timeUntilExpiry = (payload.exp - now) * 1000; // Convert to milliseconds
 
       // If token expires within the threshold, refresh it
-      if (timeUntilExpiry <= this.refreshThreshold) {
+      if (timeUntilExpiry <= this.refreshThreshold && (timeUntilExpiry <= 0 || Cookies.get('refresh_token'))) {
         console.log("Token expiring soon, refreshing...");
         const authStore = useAuthStore();
         await authStore.refreshToken();

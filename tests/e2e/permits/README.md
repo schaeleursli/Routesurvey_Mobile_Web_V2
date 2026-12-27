@@ -26,16 +26,17 @@ E2E_SOAK_ITERS=3 E2E_SOAK_DELAY=0 npx playwright test tests/e2e/permits/permits.
 
 The stress test opens alternating cases, selects a section and requirements tab, toggles evidence, waits for the save response and returns to the dashboard. The normal delay between actions is 500 ms. Each browser writes a summary to `test-results/soak-<browser>.json`. Open the standard browser report with `npx playwright show-report`.
 
-## Real backend
+## Backend verification
 
-Use a disposable test project with seeded cases. These workflows create and modify records, including title and attachment edits. Configure the API endpoints for that environment and supply credentials through the environment. Keep credentials and saved sessions out of version control.
+Use `npm run test:permits:integration` for create, edit and reload checks against a disposable local FastAPI instance and PostgreSQL database. Authentication and survey routes use local fixtures. The script applies the compatibility patch only to its temporary copy of the legacy backend.
 
-| Variable | Use |
+Production checks run separately from the editing suite. Use a secure process environment for test account inputs. Do not put them in source files, shell history or Vite variables.
+
+| Command | What it checks |
 | --- | --- |
-| `E2E_MODE` | Defaults to local fixtures. The real backend command selects `real`. |
-| `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD` | Sign in through the login form in real mode |
-| `E2E_TEST_PROJECT_ID` | Project containing the seeded cases |
-| `E2E_BLOCKED_CASE_ID` and `E2E_READY_CASE_ID` | Cases available in that project |
-| `VITE_API_URL` and `VITE_FASTAPI_URL` | Application and permit API bases for the test deployment |
+| `npm run verify:live` | The deployed sign-in form, browser-readable CSRF token and cross-origin preflight responses in Chromium, Firefox and WebKit |
+| `npm run verify:live:health` | The public checks plus a JSON health response from the permit service in each browser |
+| `npm run verify:live:account` | One Chromium sign-in with `E2E_TEST_EMAIL`, `E2E_TEST_PASSWORD` and, when required, a fresh `E2E_TEST_MFA_CODE`. Checks the session cookie and authenticated profile response |
+| `npm run test:e2e:permits:real` | Health, signed-in profile and a read-only permit list request for the authorized `E2E_TEST_PROJECT_ID` UUID |
 
-Run `npm run test:e2e:permits:real` only against that test environment. Assertions that rely on specific fixture values require matching seed data. The workspace also needs same-origin access to `/api/v1`. No real backend credentials are required for the default suite.
+The health and permit commands default to the deployed console origin. For a separate trusted service, set `VITE_FASTAPI_URL` to its HTTPS origin. The authenticated permit check sends the session bearer token to that origin. It reads the list directly without accepting the disclaimer or changing records. The script closes its temporary browser and writes no storage state, reports or traces. The regular Playwright suite rejects `E2E_MODE=real` to keep its write operations local.

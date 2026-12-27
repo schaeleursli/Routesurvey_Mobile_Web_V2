@@ -1,116 +1,50 @@
+import { mainApi } from './apiEndpoints';
 
 class CSRFManager {
-  constructor() {
-    this.token = null;
-    this.isInitialized = false;
-    this.initializationPromise = null;
-  }
+  token = null;
+  pending = null;
+  expires = 0;
 
-  /**
-   * Initialize CSRF protection
-   * Fetches initial CSRF token and sets up automatic token refresh
-   */
-  async init() {
-    if (this.isInitialized) {
-      return this.token;
-    }
-
-    if (this.initializationPromise) {
-      return this.initializationPromise;
-    }
-
-    this.initializationPromise = this._fetchToken();
-    this.token = await this.initializationPromise;
-    this.isInitialized = true;
-    this.initializationPromise = null;
-
-    // Set up periodic token refresh (every 30 minutes)
-    this._setupTokenRefresh();
-
-    return this.token;
-  }
-
-  /**
-   * Fetch CSRF token from the server
-   */
-  async _fetchToken() {
-    this.token = "fake-csrf-token-for-verification";
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("csrf_token", this.token);
-    }
-    console.log("CSRF token mocked for verification");
-    return this.token;
-  }
-
-  /**
-   * Get current CSRF token
-   */
   getToken() {
-    // First try memory
-    if (this.token) {
-      return this.token;
-    }
-
-    // Then try sessionStorage
-    if (typeof window !== "undefined") {
-      const storedToken = sessionStorage.getItem("csrf_token");
-      if (storedToken) {
-        this.token = storedToken;
-        return this.token;
-      }
-    }
-
-    return null;
+    return Date.now() < this.expires ? this.token : null;
   }
 
-  /**
-   * Refresh CSRF token
-   */
-  async refreshToken() {
-    this.token = null;
-    this.isInitialized = false;
-    return await this.init();
+  async init() {
+    if (this.getToken()) return this.token;
+    if (this.pending) return this.pending;
+    // Fetch outside the Axios retry chain. A failed bootstrap must be retryable.
+    const request = fetch(mainApi + '/Security/csrf-token', {
+      credentials: 'include', cache: 'no-store', redirect: 'error',
+      headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(10000)
+    }).then(async response => {
+      if (!response.ok) throw new Error('Could not obtain a CSRF token');
+      const { token } = await response.json();
+      if (typeof token !== 'string' || !token.trim()) throw new Error('Invalid CSRF response');
+      if (this.pending !== request) throw new Error('Session changed during CSRF initialization');
+      this.token = token;
+      this.expires = Date.now() + 30 * 60 * 1000;
+      return token;
+    }).finally(() => {
+      if (this.pending === request) this.pending = null;
+    });
+    this.pending = request;
+    return request;
   }
 
-  /**
-   * Setup periodic token refresh
-   */
-  _setupTokenRefresh() {
-    if (typeof window === "undefined") return;
-
-    // Refresh token every 30 minutes
-    setInterval(async () => {
-      try {
-        await this._fetchToken();
-        console.log("CSRF token refreshed automatically");
-      } catch (error) {
-        console.error("Failed to refresh CSRF token:", error);
-      }
-    }, 30 * 60 * 1000); // 30 minutes
+  refreshToken(previous) {
+    if (!previous || this.token === previous) this.token = null;
+    return this.init();
   }
 
-  /**
-   * Clear CSRF token (useful for logout)
-   */
   clearToken() {
     this.token = null;
-    this.isInitialized = false;
-    this.initializationPromise = null;
-
-    if (typeof window !== "undefined") {
-      sessionStorage.removeItem("csrf_token");
-    }
+    this.pending = null;
+    sessionStorage.removeItem('csrf_token');
   }
 
-  /**
-   * Check if CSRF protection is available
-   */
   isAvailable() {
-    return this.getToken() !== null;
+    return Boolean(this.getToken());
   }
 }
 
-// Create singleton instance
-const csrfManager = new CSRFManager();
-
-export default csrfManager;
+export default new CSRFManager();

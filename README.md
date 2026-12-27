@@ -147,3 +147,14 @@ For private deployment, build with `VITE_PRIVATE_MAP_SERVICES=true`. Configure t
 The private build removes public lookup hosts from the page connection policy and ignores prior opt-in. Provision the proxies before enabling this build option. No public fallback is used.
 
 Vite serves the MapLibre browser distribution, its worker, and the photo editor as versioned local assets. Deploy the whole build directory so those on-demand files remain available. See [permit review and API verification](docs/permits/us/README.md#review-zip) and [FM-03 refresh instructions](docs/FM-01.md#refreshing-the-calculator).
+
+## Production sessions and permit routing
+
+The deployed console at `https://route-survey.survys.com` uses `https://api.route-survey.survys.com/api` for authentication by default. Other hosts default to `/api`. Set `VITE_API_URL` at build time to change the main API base. Use HTTPS for remote services. HTTP is supported on loopback during development.
+
+Permit traffic defaults to the console origin. There are two deployment options.
+
+- For same-origin routing, enable Apache modules `proxy`, `proxy_http`, `headers` and `rewrite`. Define `RS_PERMIT_UPSTREAM` in Apache before loading [the virtual host](route_survey_console.conf). Supply a trusted, access-controlled service origin without a trailing slash. Use a loopback service or configure Apache TLS proxying with certificate verification for an HTTPS upstream. The gateway forwards the bearer header and strips browser cookies. The backend must enforce user and project permissions.
+- For a separate service, build with `VITE_FASTAPI_URL` set to its trusted HTTPS origin. Allow the console origin, credentials and the required HTTP methods and headers, including `Authorization`, `Content-Type`, `Cache-Control` and `X-CSRF-Token`, on that service.
+
+The gateway reserves `/health` and `/api/v1/` even when no upstream is defined. A successful health check requires JSON with a status of `healthy` or `ok`. See [the verification commands](tests/e2e/permits/README.md#backend-verification) for public, signed-in and isolated write checks.

@@ -61,7 +61,7 @@ export default defineConfig({
 
     /* Run your local dev server before starting the tests */
     webServer: {
-        env: process.env.E2E_MODE === 'real' ? {} : {
+        env: {
             VITE_API_URL: '/api', VITE_FASTAPI_URL: '/', VITE_APP_NAME: 'RouteSurvey'
         },
         command: 'npm run build -- --mode e2e && npm run preview -- --port 5174',

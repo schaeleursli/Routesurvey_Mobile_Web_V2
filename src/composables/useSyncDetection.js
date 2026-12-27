@@ -1,3 +1,4 @@
+import { fastApiFetch } from '@/utils/fastApiClient';
 import { ref, onUnmounted } from 'vue';
 
 /**
@@ -17,6 +18,7 @@ export function useSyncDetection(caseId, options = {}) {
     const syncStatus = ref(null);
 
     let pollInterval = null;
+    let pending;
 
     /**
      * Check current sync status
@@ -24,14 +26,21 @@ export function useSyncDetection(caseId, options = {}) {
     const checkSyncStatus = async () => {
         if (!caseId) return null;
 
+        pending?.abort();
+        const request = new AbortController();
+        pending = request;
         try {
-            const response = await fetch(`/api/v1/permit-cases/${caseId}/engineering-status`);
+            const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}/engineering-status`, {
+                signal: request.signal
+            });
 
             if (!response.ok) {
                 throw new Error('Failed to check sync status');
             }
 
             const status = await response.json();
+            if (request.signal.aborted) return null;
+            if (typeof status?.is_linked !== 'boolean') throw new Error('Invalid engineering status');
             syncStatus.value = status;
             isOutOfSync.value = status.is_out_of_sync || false;
             lastCheckTime.value = new Date();
@@ -39,26 +48,22 @@ export function useSyncDetection(caseId, options = {}) {
 
             return status;
         } catch (err) {
-            error.value = err.message;
-            console.error('Sync detection error:', err);
+            if (!request.signal.aborted) {
+                syncStatus.value = null;
+                error.value = err.message;
+            }
             return null;
+        } finally {
+            if (pending === request) pending = null;
         }
     };
 
-    /**
-     * Start polling for sync status
-     */
-    const startPolling = async () => {
+    // The workspace obtains the initial status before enabling export.
+    const startPolling = () => {
         if (!enabled || isPolling.value) return;
-
         isPolling.value = true;
-
-        // Initial check
-        await checkSyncStatus();
-
-        // Set up interval
-        pollInterval = setInterval(async () => {
-            await checkSyncStatus();
+        pollInterval = setInterval(() => {
+            if (!pending) checkSyncStatus();
         }, intervalMs);
     };
 
@@ -66,6 +71,7 @@ export function useSyncDetection(caseId, options = {}) {
      * Stop polling
      */
     const stopPolling = () => {
+        pending?.abort();
         if (pollInterval) {
             clearInterval(pollInterval);
             pollInterval = null;

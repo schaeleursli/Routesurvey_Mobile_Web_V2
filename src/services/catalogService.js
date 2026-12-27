@@ -1,3 +1,4 @@
+import { fastApiFetch } from '@/utils/fastApiClient';
 /**
  * Equipment Catalog Service
  * 
@@ -5,9 +6,7 @@
  * Catalog includes tractors, trailers, modules, SPMTs, and assembly presets.
  */
 
-// FastAPI backend URL
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8002';
-const CATALOG_ENDPOINT = `${API_BASE_URL}/api/v1/catalog/items`;
+const CATALOG_ENDPOINT = '/api/v1/catalog/items';
 
 /**
  * Fetch all catalog items
@@ -29,7 +28,7 @@ export async function getCatalogItems(filters = {}) {
     const url = params.toString() ? `${CATALOG_ENDPOINT}?${params}` : CATALOG_ENDPOINT;
 
     try {
-        const response = await fetch(url);
+        const response = await fastApiFetch(url);
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
@@ -67,7 +66,7 @@ export async function getCatalogItemsByCategory(category) {
  */
 export async function getCatalogItemById(id) {
     try {
-        const response = await fetch(`${CATALOG_ENDPOINT}/${id}`);
+        const response = await fastApiFetch(`${CATALOG_ENDPOINT}/${id}`);
         if (!response.ok) {
             if (response.status === 404) {
                 throw new Error('Catalog item not found');

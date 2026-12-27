@@ -1,42 +1,22 @@
-/**
- * MFA Utility Functions
- */
+// Keep the pending second factor in this tab's memory only. A reload starts
+// a fresh sign-in instead of recovering a password from browser storage.
+let pending = null;
 
-/**
- * Clear all stored MFA credentials from session storage
- */
 export const clearMfaCredentials = () => {
-  sessionStorage.removeItem("mfa_login_email");
-  sessionStorage.removeItem("mfa_login_password");
-  sessionStorage.removeItem("mfa_user_id");
+  pending = null;
+  sessionStorage.removeItem('mfa_login_email');
+  sessionStorage.removeItem('mfa_login_password');
+  sessionStorage.removeItem('mfa_user_id');
 };
 
-/**
- * Store MFA credentials in session storage
- */
 export const storeMfaCredentials = (email, password, userId = null) => {
-  sessionStorage.setItem("mfa_login_email", email);
-  sessionStorage.setItem("mfa_login_password", password);
-  if (userId) {
-    sessionStorage.setItem("mfa_user_id", userId);
-  }
+  clearMfaCredentials();
+  pending = { email, password, userId };
 };
 
-/**
- * Get stored MFA credentials from session storage
- */
-export const getMfaCredentials = () => {
-  const email = sessionStorage.getItem("mfa_login_email");
-  const password = sessionStorage.getItem("mfa_login_password");
-  const userId = sessionStorage.getItem("mfa_user_id");
-
-  return {
-    email,
-    password,
-    userId,
-    hasCredentials: !!(email && password),
-  };
-};
+export const getMfaCredentials = () => ({
+  ...pending, hasCredentials: Boolean(pending?.email && pending?.password)
+});
 
 /**
  * Validate MFA code format (6 digits)

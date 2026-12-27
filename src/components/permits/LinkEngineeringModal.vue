@@ -129,6 +129,7 @@
 </template>
 
 <script setup>
+import { fastApiFetch } from '@/utils/fastApiClient';
 import { ref, computed, onMounted } from 'vue';
 import { PhX, PhWarning, PhMagnifyingGlass, PhCalculator, PhCalendarBlank, PhClock, PhTray, PhInfo, PhLink } from '@phosphor-icons/vue';
 
@@ -163,7 +164,7 @@ const fetchCalcJobs = async () => {
     error.value = null;
     
     try {
-        const response = await fetch(`/api/v1/calc-jobs?project=${props.projectId}&status=complete`);
+        const response = await fastApiFetch(`/api/v1/calc-jobs?project=${props.projectId}&status=complete`);
         
         if (!response.ok) {
             throw new Error('Failed to load calculations');

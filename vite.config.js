@@ -3,6 +3,7 @@ import vue from "@vitejs/plugin-vue";
 import path from "path";
 
 let privateMaps = false;
+const configuredApis = new Set();
 
 export default defineConfig({
   plugins: [
@@ -11,8 +12,21 @@ export default defineConfig({
       name: "private-map-policy",
       configResolved(config) {
         privateMaps = config.env.VITE_PRIVATE_MAP_SERVICES === "true";
+        configuredApis.clear();
+        for (const base of [config.env.VITE_API_URL, config.env.VITE_FASTAPI_URL]) {
+          if (!base || /^\/(?!\/)/.test(base)) continue;
+          const url = new URL(base);
+          if ((url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname))) ||
+              url.username || url.password || url.search || url.hash) {
+            throw new Error("Invalid RouteSurvey API origin");
+          }
+          configuredApis.add(url.origin);
+        }
       },
       transformIndexHtml(html) {
+        if (configuredApis.size) {
+          html = html.replace("connect-src 'self'", "connect-src 'self' " + [...configuredApis].join(" "));
+        }
         return privateMaps ? html.replace("https://router.project-osrm.org https://nominatim.openstreetmap.org https://overpass-api.de ", "") : html;
       },
     },

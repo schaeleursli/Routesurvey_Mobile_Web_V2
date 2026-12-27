@@ -680,8 +680,13 @@ router.beforeEach(async (to, from, next) => {
 
   if (token) {
     // User is authenticated
-    if (!authStore.user) {
-      await authStore.fetchUserProfile();
+    if (!authStore.user || authStore.token !== token) {
+      const profile = await authStore.fetchUserProfile();
+      if (profile.stale && Cookies.get('l_t')) return next(false);
+      if (!profile.success || !authStore.isAuthenticated) {
+        if (!profile.stale) authStore.clearSession();
+        return isPublic ? next() : next({ name: 'login' });
+      }
     }
 
     // Onboarding Check - DEPRECATED: New lightweight onboarding uses Dashboard tour

@@ -4,11 +4,11 @@ import fixturesData from './permits.fixtures.json' with { type: 'json' };
 
 /**
  * Global test fixtures for Permits E2E testing
- * Use per-context local records unless real mode is explicitly selected.
+ * These tests edit per-context local records. Live checks use a separate read-only script.
  */
 
 export interface PermitsTestContext {
-    mode: 'mock' | 'real';
+    mode: 'mock';
     projectId: string;
     blockedCaseId: string;
     readyCaseId: string;
@@ -17,47 +17,14 @@ export interface PermitsTestContext {
     networkFailures: string[];
 }
 
-const IS_MOCK_MODE = process.env.E2E_MODE !== 'real';
-
-function requireId(key: string) {
-    const value = process.env[key];
-    if (!value) throw new Error(`Set ${key} for a real permit run`);
-    return value;
-}
-
 /**
  * Extended test with global fixtures and error tracking
  */
 const baseTest = base.extend<PermitsTestContext>({
-    mode: async ({}, use) => {
-        await use(IS_MOCK_MODE ? 'mock' : 'real');
-    },
-
-    projectId: async ({ mode }, use) => {
-        if (mode === 'mock') {
-            await use(fixturesData.ids.projectId);
-        } else {
-            // In real mode, use actual project from environment or test setup
-            const realProjectId = requireId('E2E_TEST_PROJECT_ID');
-            await use(realProjectId);
-        }
-    },
-
-    blockedCaseId: async ({ mode }, use) => {
-        if (mode === 'mock') {
-            await use(fixturesData.ids.blockedCaseId);
-        } else {
-            await use(requireId('E2E_BLOCKED_CASE_ID'));
-        }
-    },
-
-    readyCaseId: async ({ mode }, use) => {
-        if (mode === 'mock') {
-            await use(fixturesData.ids.readyCaseId);
-        } else {
-            await use(requireId('E2E_READY_CASE_ID'));
-        }
-    },
+    mode: 'mock',
+    projectId: fixturesData.ids.projectId,
+    blockedCaseId: fixturesData.ids.blockedCaseId,
+    readyCaseId: fixturesData.ids.readyCaseId,
 
     consoleLogs: async ({}, use) => {
         const logs: string[] = [];
@@ -98,7 +65,7 @@ const baseTest = base.extend<PermitsTestContext>({
             console.warn(`⚠️ REQUEST FAILED: ${failure}`);
         });
 
-        if (IS_MOCK_MODE) await servePermits(page);
+        await servePermits(page);
 
         // Use the page
         await use(page);
@@ -119,7 +86,7 @@ const baseTest = base.extend<PermitsTestContext>({
     }
 });
 
-export async function loginToApp(page: Page, mode: 'mock' | 'real') {
+export async function loginToApp(page: Page, mode: 'mock') {
     if (mode === 'mock') await signInFixture(page);
 }
 

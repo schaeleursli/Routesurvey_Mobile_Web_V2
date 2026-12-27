@@ -23,6 +23,9 @@ test('create, edit and reload a permit through FastAPI and PostgreSQL', async ({
     await page.getByRole('button', { name: 'Create Case', exact: true }).click();
     const response = await created;
     expect(response.status(), (await response.text()).slice(0, 240)).toBe(201);
+    expect(response.request().headers()).toMatchObject({
+        authorization: 'Bearer local-browser-fixture', 'x-csrf-token': 'local-csrf'
+    });
     const record = await response.json();
     expect(record.project_id).toBe(project);
     await expect(page.getByTestId('permits-case-title')).toHaveText(title);
@@ -33,6 +36,9 @@ test('create, edit and reload a permit through FastAPI and PostgreSQL', async ({
     await page.getByPlaceholder('Name', { exact: true }).fill('Local review');
     const update = await patched;
     expect(update.status()).toBe(200);
+    expect(update.request().headers()).toMatchObject({
+        authorization: 'Bearer local-browser-fixture', 'x-csrf-token': 'local-csrf'
+    });
     expect((await update.json()).payload_json.compliance.preparedBy).toBe('Local review');
     await expect(page.getByText('Saving…')).toBeHidden();
     await page.reload();

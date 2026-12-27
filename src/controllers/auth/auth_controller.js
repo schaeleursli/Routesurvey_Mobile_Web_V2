@@ -2,11 +2,20 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import tokenManager from "@/utils/token-manager";
 
-class AuthController {
-  setAuth(data, remember = false) {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${data.token}`;
-    axios.defaults.headers.common["Accept"] = "application/json";
+import csrfManager from "@/utils/csrf-manager";
+import { clearMfaCredentials } from "@/utils/mfa-utils";
 
+class AuthController {
+  sessionRevision = 0;
+
+  setAuth(data, remember = false) {
+    data = { ...data, token: data.token ?? data.accessToken, uid: data.uid ?? data.userId };
+    if (typeof data.token !== 'string' || !data.token.trim() || !data.uid) {
+      throw new Error('Incomplete sign-in response');
+    }
+    this.sessionRevision++;
+    Cookies.remove('refresh_token');
+    csrfManager.clearToken();
     const isSecure = window.location.protocol === "https:";
 
     Cookies.set("l_t", data.token, {
@@ -41,54 +50,31 @@ class AuthController {
     Cookies.remove("login_email");
     Cookies.remove("refresh_token");
 
-    // Clear axios headers
-    delete axios.defaults.headers.common["Authorization"];
+    this.sessionRevision++;
+    Cookies.remove('l_u');
+    csrfManager.clearToken();
+    clearMfaCredentials();
+    sessionStorage.removeItem('rs.publicMapLookups');
 
     // Stop token monitoring
     tokenManager.cleanup();
   }
 
   async refreshToken() {
-    try {
-      const refreshToken = Cookies.get("refresh_token");
-      if (!refreshToken) {
-        throw new Error("No refresh token available");
-      }
-
-      const res = await axios.post("Token/refresh", {
-        refreshToken: refreshToken,
-      });
-
-      if (res.data.result) {
-        const isSecure = window.location.protocol === "https:";
-        // Update stored tokens
-        Cookies.set("l_t", res.data.accessToken, {
-          expires: 1,
-          secure: isSecure,
-        });
-        Cookies.set("refresh_token", res.data.refreshToken, {
-          expires: 7,
-          secure: isSecure,
-        });
-
-        // Update axios headers
-        axios.defaults.headers.common[
-          "Authorization"
-        ] = `Bearer ${res.data.accessToken}`;
-
-        return {
-          result: true,
-          message: "Token refreshed successfully",
-        };
-      } else {
-        throw new Error(res.data.message || "Failed to refresh token");
-      }
-    } catch (error) {
-      console.error("Token refresh failed:", error);
-      // If refresh fails, logout the user
-      this.purgeAuth();
-      throw error;
+    const revision = this.sessionRevision;
+    const refreshToken = Cookies.get('refresh_token');
+    if (!refreshToken) throw new Error('No refresh token available');
+    const { data } = await axios.post('Token/refresh', { refreshToken });
+    if (this.sessionRevision !== revision || Cookies.get('refresh_token') !== refreshToken) {
+      throw new Error('Session changed during refresh');
     }
+    if (data?.result !== true || typeof data.accessToken !== 'string' || !data.accessToken.trim()) {
+      throw new Error('Session renewal failed');
+    }
+    const secure = window.location.protocol === 'https:';
+    Cookies.set('l_t', data.accessToken, { expires: 1, secure });
+    if (data.refreshToken) Cookies.set('refresh_token', data.refreshToken, { expires: 7, secure });
+    return { result: true };
   }
 
   async logout() {
@@ -102,7 +88,7 @@ class AuthController {
         });
       }
     } catch (error) {
-      console.error("Logout error:", error);
+      console.warn("Remote logout unavailable", error.response?.status);
     } finally {
       // Always clear local auth data
       this.purgeAuth();
@@ -113,7 +99,7 @@ class AuthController {
     try {
       await axios.post("Token/revoke-all");
     } catch (error) {
-      console.error("Revoke all tokens error:", error);
+      console.error("Revoke all tokens error:", error.response?.status);
     } finally {
       this.purgeAuth();
     }
@@ -136,9 +122,7 @@ class AuthController {
         Password: String(password).trim(),
       });
 
-      // console.log(res.data);
-
-      if (res.data.result) {
+      if (res.data.result === true) {
         this.setAuth(
           {
             ...res.data,
@@ -158,10 +142,9 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
-        message: String(error),
+        message: error.response?.status === 401 ? 'Invalid credentials' : 'Unable to sign in. Please try again.',
       };
     }
   }
@@ -183,7 +166,7 @@ class AuthController {
         Password: String(password).trim(),
       });
 
-      if (res.data.result) {
+      if (res.data.result === true) {
         this.setAuth(
           {
             ...res.data,
@@ -203,7 +186,6 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
         message: String(error),
@@ -228,7 +210,7 @@ class AuthController {
         Password: String(password).trim(),
       });
 
-      if (res.data.result) {
+      if (res.data.result === true) {
         this.setAuth(
           {
             ...res.data,
@@ -248,7 +230,6 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
         message: String(error),
@@ -262,11 +243,11 @@ class AuthController {
         "Users/GetUserData/" + Number(Cookies.get("login_user_id"))
       );
 
-      if (res.data.result) {
+      if (res.data.result === true) {
         return {
           result: true,
           message: String(res.data.message),
-          data: res.data.userData,
+          data: res.data.userData ?? res.data.data,
         };
       } else {
         return {
@@ -274,8 +255,7 @@ class AuthController {
           message: String(res.data.message),
         };
       }
-    } catch (error) {
-      console.log(error);
+    } catch {
       return null;
     }
   }
@@ -301,7 +281,6 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
         message: String(error),
@@ -330,7 +309,6 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
         message: String(error),
@@ -359,7 +337,6 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
         message: String(error),
@@ -387,7 +364,6 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
         message: String(error),
@@ -412,7 +388,6 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
         message: String(error),
@@ -450,7 +425,6 @@ class AuthController {
         };
       }
     } catch (error) {
-      console.log(error);
       return {
         result: false,
         message: String(error),

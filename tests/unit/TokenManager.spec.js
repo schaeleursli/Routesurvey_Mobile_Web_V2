@@ -79,6 +79,13 @@ describe('TokenManager', () => {
             expect(refreshTokenMock).toHaveBeenCalled()
         })
 
+        it('keeps a valid access-only session until it expires', async () => {
+            Cookies.get.mockImplementation(key => key === 'l_t' ? 'access-only' : undefined)
+            vi.spyOn(TokenManager, 'decodeJWT').mockReturnValue({ exp: Math.floor(Date.now() / 1000) + 60 })
+            await TokenManager.checkTokenExpiration()
+            expect(refreshTokenMock).not.toHaveBeenCalled()
+        })
+
         it('does not refresh if token is fresh', async () => {
             Cookies.get.mockReturnValue('fresh-token')
             const now = Math.floor(Date.now() / 1000)

@@ -1,3 +1,4 @@
+import { fastApiFetch } from '@/utils/fastApiClient';
 import { ref } from 'vue';
 
 /**
@@ -32,7 +33,7 @@ export function useAuditTrail(caseId) {
             if (options.limit) params.append('limit', options.limit);
             if (options.offset) params.append('offset', options.offset);
 
-            const response = await fetch(
+            const response = await fastApiFetch(
                 `/api/v1/permit-cases/${caseId}/audit-trail?${params.toString()}`
             );
 
@@ -59,7 +60,7 @@ export function useAuditTrail(caseId) {
         if (!caseId || !fieldPath) return null;
 
         try {
-            const response = await fetch(
+            const response = await fastApiFetch(
                 `/api/v1/permit-cases/${caseId}/field-history/${encodeURIComponent(fieldPath)}?limit=${limit}`
             );
 

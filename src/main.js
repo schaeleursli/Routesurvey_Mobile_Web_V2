@@ -28,34 +28,32 @@ import i18n from "@/core/plugins/i18n";
 
 // Import axios interceptors for automatic token refresh
 import "@/utils/axios-interceptors";
+import { mainApi } from "@/utils/apiEndpoints";
 
 // Import token manager for monitoring token expiration
 import tokenManager from "@/utils/token-manager";
 
 // Import CSRF manager for CSRF protection
 import csrfManager from "@/utils/csrf-manager";
+import { clearMfaCredentials } from "@/utils/mfa-utils";
 
 const app = createApp(App);
 
-axios.defaults.baseURL = import.meta.env.VITE_API_URL;
+axios.defaults.baseURL = mainApi;
 
 // Initialize authentication and CSRF protection
 const initializeSecurity = async () => {
-  // Initialize CSRF protection first
+  // Discard credentials persisted by older console releases.
+  clearMfaCredentials();
   try {
     await csrfManager.init();
     console.log("CSRF protection initialized");
   } catch (error) {
-    console.warn("CSRF protection not available:", error);
+    console.warn("CSRF initialization failed. The next write will retry.", error.message);
   }
 
   // Initialize authentication if user is logged in
   if (Cookies.get("l_t")) {
-    axios.defaults.headers.common["Authorization"] = `Bearer ${Cookies.get(
-      "l_t"
-    )}`;
-    axios.defaults.headers.common["Accept"] = "application/json";
-
     // Initialize token monitoring if user is authenticated
     tokenManager.init();
   }
@@ -93,6 +91,7 @@ const mountApp = () => {
     app.use(createPinia());
 
     app.use(router);
+    window.addEventListener('rs-session-expired', () => router.replace({ name: 'login' }));
 
     // Provide global helpers to prevent injection warnings/errors
     app.provide('showMessage', (options) => console.log('Global Message:', options));

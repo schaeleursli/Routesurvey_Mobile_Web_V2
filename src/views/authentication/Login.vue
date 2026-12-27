@@ -207,13 +207,17 @@ const validateResetForm = () => {
 }
 
 const handleLogin = async () => {
-    if (!validateForm()) return
+    if (isLoading.value || !validateForm()) return
 
     isLoading.value = true
 
     try {
         const mfaStatus = await mfa_controller.checkMfaStatus(form.email, form.password)
-        if (mfaStatus.result && mfaStatus.hasMfa) {
+        if (!mfaStatus.result) {
+            errors.password = mfaStatus.message || 'Unable to verify sign-in. Please try again.'
+            return
+        }
+        if (mfaStatus.hasMfa) {
             storeMfaCredentials(form.email, form.password, mfaStatus.userId)
             router.push('/mfa-verification')
             return
@@ -226,7 +230,7 @@ const handleLogin = async () => {
             errors.password = res.message
         }
     } catch (error) {
-        console.error('Login failed exception:', error)
+        console.error('Login failed', error.response?.status)
         errors.password = 'Login failed. Please try again.'
     } finally {
         isLoading.value = false

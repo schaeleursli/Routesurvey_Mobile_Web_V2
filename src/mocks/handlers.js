@@ -12,6 +12,7 @@ const API_BASE = 'https://api.route-survey.survys.com/api';
 
 export const handlers = [
     // --- Auth & User ---
+    http.get('*/api/Security/csrf-token', () => HttpResponse.json({ token: 'fixture-csrf' })),
     // Handle both /Users/GetUserData and /Users/GetUserData/123
     http.get(`${API_BASE}/Users/GetUserData`, () => {
         return HttpResponse.json({

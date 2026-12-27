@@ -29,7 +29,7 @@
                 <span v-else-if="saving" role="status">Saving…</span>
                 <!-- Phase 2.0: Link Engineering Action -->
                 <button
-                    v-if="!engineeringStatus?.is_linked && caseData"
+                    v-if="engineeringStatus?.is_linked === false && caseData"
                     class="btn btn-outline"
                     @click="handleLinkEngineering"
                     title="Link transport engineering calculation"
@@ -59,6 +59,10 @@
             </div>
         </div>
 
+        <div v-if="statusError && caseData" role="alert">
+            Engineering status is unavailable. Export is disabled until the status can be verified.
+            <button type="button" class="btn btn-outline" @click="refreshEngineeringStatus">Retry status</button>
+        </div>
         <div v-if="exportError" role="alert">{{ exportError }}</div>
         <details v-if="canExport(caseData) && !saving">
             <summary>Supporting files for review ZIP (optional)</summary>
@@ -191,6 +195,7 @@
 </template>
 
 <script setup>
+import { fastApiFetch } from '@/utils/fastApiClient';
 import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue';
 import { canExport, buildReviewBundle } from '@/features/permits/us/reviewBundle';
 import { useRoute } from 'vue-router';
@@ -225,11 +230,12 @@ const selectedBlockId = ref(sessionStorage.getItem(storageKey) || 'vehicle_load'
 const showLinkModal = ref(false);
 const showSyncNotification = ref(false);
 const showDiffViewer = ref(false); // Phase 2.3
-const engineeringStatus = ref(null);
-const { getEngineeringStatus, linkEngineering, syncEngineering } = useEngineeringIntegration();
+const { linkEngineering, syncEngineering } = useEngineeringIntegration();
 
 // Real-time Sync Detection
-const { isOutOfSync, startPolling } = useSyncDetection(caseId, {
+const {
+    isOutOfSync, syncStatus: engineeringStatus, error: statusError, checkSyncStatus, startPolling, stopPolling
+} = useSyncDetection(caseId, {
     intervalMs: 30000 // 30 seconds
 });
 
@@ -245,7 +251,7 @@ const exporting = ref(false);
 const exportError = ref('');
 const supportingFiles = ref([]);
 const isExportDisabled = computed(() => exporting.value || saving.value || Boolean(saveError.value)
-    || isOutOfSync.value || engineeringStatus.value?.is_out_of_sync || !canExport(caseData.value));
+    || loading.value || !engineeringStatus.value || isOutOfSync.value || !canExport(caseData.value));
 const exportTooltip = computed(() => isExportDisabled.value
     ? 'Save a READY case and resolve outstanding issues before exporting'
     : 'Download the saved application and validation for review');
@@ -271,12 +277,19 @@ const authorityCards = computed(() => {
 });
 
 // Methods
+const refreshEngineeringStatus = async () => {
+    const status = await checkSyncStatus();
+    if (disposed || !status) return;
+    if (status.is_linked) startPolling();
+    else stopPolling();
+};
+
 const loadCase = async () => {
     loading.value = true;
     error.value = null;
     
     try {
-        const response = await fetch(`/api/v1/permit-cases/${caseId}`);
+        const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}`);
         
         if (!response.ok) {
             throw new Error('Failed to load permit case');
@@ -286,7 +299,9 @@ const loadCase = async () => {
         if (saved.id !== caseId || saved.project_id !== route.params.projectId) {
             throw new Error('The permit does not match this project.');
         }
-        caseData.value = saved;
+        if (disposed) return;
+        await refreshEngineeringStatus();
+        if (!disposed) caseData.value = saved;
     } catch (err) {
         error.value = err.message;
     } finally {
@@ -302,7 +317,7 @@ const debouncedUpdate = debounce(() => {
     const body = JSON.stringify({ title: caseData.value.title, payload_json: caseData.value.payload_json });
     pending = pending.then(async () => {
         try {
-            const response = await fetch(`/api/v1/permit-cases/${caseId}`, {
+            const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}`, {
                 method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body
             });
             if (!response.ok) throw new Error('Failed to save permit changes');
@@ -341,7 +356,7 @@ const handleExport = async () => {
     exporting.value = true;
     exportError.value = '';
     try {
-        const response = await fetch(`/api/v1/permit-cases/${caseId}`, { cache: 'no-store' });
+        const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}`, { cache: 'no-store' });
         if (!response.ok) throw new Error('Unable to verify the saved case. Retry the export.');
         const saved = await response.json();
         if (saved.id !== caseId || saved.project_id !== route.params.projectId
@@ -349,7 +364,7 @@ const handleExport = async () => {
             throw new Error('The saved case changed or is no longer ready. Reload before exporting.');
         }
         const zip = await buildReviewBundle(saved, supportingFiles.value);
-        if (version !== revision || isOutOfSync.value || disposed) {
+        if (version !== revision || !engineeringStatus.value || isOutOfSync.value || disposed) {
             throw new Error('Case edited during export. Review the saved case and try again.');
         }
         const link = document.createElement('a');
@@ -432,13 +447,6 @@ const handleLinkConfirm = async (calcJobId) => {
         
         // Reload case and status
         await loadCase();
-        engineeringStatus.value = await getEngineeringStatus(caseId);
-        
-        // Start polling now that engineering is linked
-        if (engineeringStatus.value?.is_linked) {
-            startPolling();
-        }
-        
         console.log('Engineering calculation linked successfully');
     } catch (err) {
         console.error('Link engineering failed:', err);
@@ -455,7 +463,7 @@ const handleSyncFromNotification = async () => {
 const handleDiffSync = async ({ fields, updates }) => {
     try {
         // PATCH the case with selective updates
-        const response = await fetch(`/api/v1/permit-cases/${caseId}`, {
+        const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -479,22 +487,7 @@ const handleDiffSync = async ({ fields, updates }) => {
 };
 
 // Lifecycle
-onMounted(async () => {
-    await loadCase();
-    // Phase 2.0: Load engineering status
-    if (caseId) {
-        try {
-            engineeringStatus.value = await getEngineeringStatus(caseId);
-            
-            // Start sync detection if linked
-            if (engineeringStatus.value?.is_linked) {
-                startPolling();
-            }
-        } catch (err) {
-            console.error('Failed to load engineering status:', err);
-        }
-    }
-});
+onMounted(loadCase);
 
 // Watch for out-of-sync state changes
 watch(isOutOfSync, (newVal, oldVal) => {

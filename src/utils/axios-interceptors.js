@@ -1,142 +1,64 @@
-import axios from "axios";
-import Cookies from "js-cookie";
-import { useAuthStore } from "@/stores/auth";
-import csrfManager from "@/utils/csrf-manager";
+import axios from 'axios';
+import authController from '@/controllers/auth/auth_controller';
+import Cookies from 'js-cookie';
+import { useAuthStore } from '@/stores/auth';
+import csrfManager from '@/utils/csrf-manager';
+import { mainApi, matchesApi } from './apiEndpoints';
 
-// Flag to prevent multiple refresh attempts
-let isRefreshing = false;
-let failedQueue = [];
+const mutation = method => ['POST', 'PUT', 'DELETE', 'PATCH'].includes(method?.toUpperCase());
+const sessionAction = /\/(?:Token\/(?:refresh|logout|revoke-all)|Users\/(?:LoginMain|LoginAdmin|LoginWithPhoneNumber|CheckMfaStatus)|Mfa\/Login)\/?$/i;
 
-const processQueue = (error, token = null) => {
-  failedQueue.forEach((prom) => {
-    if (error) {
-      prom.reject(error);
-    } else {
-      prom.resolve(token);
+export function installSession(client, base) {
+  client.interceptors.request.use(async config => {
+    const uri = client.getUri(config);
+    if (!matchesApi(uri, base)) return config;
+    const path = new URL(uri, location.origin).pathname;
+    config.rsSessionAction = sessionAction.test(path);
+    if (config.rsSessionAction || path.includes('/Users/GetUserData/')) config.timeout ||= 15000;
+    config.rsApi = true;
+    config.withCredentials = true;
+    const revision = authController.sessionRevision;
+    const user = Cookies.get('login_user_id');
+    if (mutation(config.method)) {
+      config.headers['X-CSRF-Token'] = await csrfManager.init();
     }
+    if (revision !== authController.sessionRevision || user !== Cookies.get('login_user_id') ||
+        (config.rsRetry && (user !== config.rsUser || revision !== config.rsRevision))) {
+      throw new Error('RouteSurvey session changed');
+    }
+    config.rsRevision = revision;
+    config.rsUser = user;
+    const token = Cookies.get('l_t');
+    if (token && (!config.rsSessionAction || /\/Token\/(logout|revoke-all)$/i.test(path))) config.headers.Authorization = 'Bearer ' + token;
+    else delete config.headers.Authorization;
+    return config;
   });
 
-  failedQueue = [];
-};
-
-// Request interceptor to add auth token and CSRF token
-axios.interceptors.request.use(
-  async (config) => {
-    // Add authentication token
-    const token = Cookies.get("l_t");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+  client.interceptors.response.use(undefined, async error => {
+    const request = error.config;
+    const response = error.response;
+    if (!request?.rsApi || !response || request.rsRevision !== authController.sessionRevision || request.rsUser !== Cookies.get('login_user_id')) throw error;
+    const message = response.data?.message ?? response.data?.detail ?? response.data;
+    if (response.status === 403 && !request.rsCsrfRetry && mutation(request.method)
+        && /csrf|antiforgery/i.test(message)) {
+      request.rsCsrfRetry = true;
+      request.rsRetry = true;
+      await csrfManager.refreshToken(request.headers['X-CSRF-Token']);
+      return client(request);
     }
-
-    // Add CSRF token for state-changing requests (POST, PUT, DELETE, PATCH)
-    const csrfToken = csrfManager.getToken();
-    if (
-      csrfToken &&
-      ["POST", "PUT", "DELETE", "PATCH"].includes(config.method?.toUpperCase())
-    ) {
-      config.headers["X-CSRF-Token"] = csrfToken;
+    // Never refresh an unsuccessful login or a refresh request itself.
+    if (response.status !== 401 || request.rsSessionAction || request.rsAuthRetry ||
+        !request.headers.Authorization || !request.rsUser) throw error;
+    request.rsAuthRetry = true;
+    request.rsRetry = true;
+    if (request.headers.Authorization === 'Bearer ' + Cookies.get('l_t')) {
+      const { success } = await useAuthStore().refreshToken();
+      if (!success) throw error;
     }
+    if (!Cookies.get('l_t')) throw error;
+    return client(request);
+  });
+}
 
-    // Ensure credentials are included for CSRF protection
-    config.withCredentials = true;
-
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
-
-// Response interceptor to handle token refresh and CSRF token refresh
-axios.interceptors.response.use(
-  (response) => {
-    return response;
-  },
-  async (error) => {
-    const originalRequest = error.config;
-
-    // Handle CSRF token expiration (403 Forbidden with CSRF error)
-    if (
-      error.response?.status === 403 &&
-      (error.response.data?.message?.toLowerCase().includes("csrf") ||
-        error.response.data?.message?.toLowerCase().includes("antiforgery"))
-    ) {
-      console.log("CSRF token expired, refreshing...");
-      try {
-        await csrfManager.refreshToken();
-        const newCsrfToken = csrfManager.getToken();
-
-        if (
-          newCsrfToken &&
-          ["POST", "PUT", "DELETE", "PATCH"].includes(
-            originalRequest.method?.toUpperCase()
-          )
-        ) {
-          originalRequest.headers["X-CSRF-Token"] = newCsrfToken;
-        }
-
-        // Retry the original request with new CSRF token
-        return axios(originalRequest);
-      } catch (csrfError) {
-        console.error("Failed to refresh CSRF token:", csrfError);
-        return Promise.reject(error);
-      }
-    }
-
-    // If the error is 401 and we haven't tried to refresh yet
-    if (error.response?.status === 401 && !originalRequest._retry) {
-      if (isRefreshing) {
-        // If we're already refreshing, queue this request
-        return new Promise((resolve, reject) => {
-          failedQueue.push({ resolve, reject });
-        })
-          .then((token) => {
-            originalRequest.headers.Authorization = `Bearer ${token}`;
-            return axios(originalRequest);
-          })
-          .catch((err) => {
-            return Promise.reject(err);
-          });
-      }
-
-      originalRequest._retry = true;
-      isRefreshing = true;
-
-      try {
-        // Try to refresh the token
-        const authStore = useAuthStore();
-        await authStore.refreshToken(); // This will handle the refresh logic
-
-        // Update the original request with new token
-        const newToken = Cookies.get("l_t");
-        originalRequest.headers.Authorization = `Bearer ${newToken}`;
-
-        // Process queued requests
-        processQueue(null, newToken);
-
-        // Retry the original request
-        return axios(originalRequest);
-      } catch (refreshError) {
-        // If refresh fails, process queue with error and redirect to login
-        processQueue(refreshError, null);
-
-        // Clear auth and redirect to login
-        const authStore = useAuthStore();
-        authStore.logout();
-
-        // Redirect to login page
-        if (typeof window !== "undefined") {
-          window.location.href = "/login";
-        }
-
-        return Promise.reject(refreshError);
-      } finally {
-        isRefreshing = false;
-      }
-    }
-
-    return Promise.reject(error);
-  }
-);
-
+installSession(axios, mainApi);
 export default axios;

@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia';
 import Cookies from 'js-cookie';
-import axios from 'axios';
 import auth_controller from '@/controllers/auth/auth_controller';
 import tokenManager from '@/utils/token-manager';
+
+const renewals = new WeakMap();
 
 export const DISCLAIMER_VERSION = "2026-01-30-v1";
 
@@ -28,7 +29,6 @@ export const useAuthStore = defineStore('auth', {
          */
         async init() {
             if (this.token) {
-                axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`;
                 tokenManager.init();
 
                 // Fetch user data if we have a token but no user data
@@ -45,8 +45,12 @@ export const useAuthStore = defineStore('auth', {
             try {
                 this.isLoading = true;
 
+                const revision = auth_controller.sessionRevision;
                 const res = await auth_controller.getCurrentUserData();
-                if (res && res.result) {
+                if (revision !== auth_controller.sessionRevision) return { success: false, stale: true };
+                if (Cookies.get('l_t') && res?.result === true && res.data && typeof res.data === 'object' && !Array.isArray(res.data)) {
+                    this.token = Cookies.get('l_t');
+                    this.isAuthenticated = Boolean(this.token);
                     this.user = res.data;
                     return { success: true, data: res.data };
                 } else {
@@ -74,16 +78,11 @@ export const useAuthStore = defineStore('auth', {
                 const res = await auth_controller.loginWithCredentials(email, password, remember);
 
                 if (res.result) {
-                    this.token = Cookies.get('l_t');
-                    this.isAuthenticated = true;
-                    // Note: auth_controller handles cookie setting
-
-                    // Initialize token monitoring
-                    tokenManager.init();
-
-                    // Fetch user profile immediately after login
-                    await this.fetchUserProfile();
-
+                    const profile = await this.fetchUserProfile();
+                    if (!profile.success || !this.isAuthenticated) {
+                        if (!profile.stale) this.clearSession();
+                        return { success: false, message: 'Could not verify the signed-in profile.' };
+                    }
                     return { success: true };
                 } else {
                     this.error = res.message;
@@ -102,29 +101,23 @@ export const useAuthStore = defineStore('auth', {
         /**
          * Logout user
          */
+        clearSession() {
+            auth_controller.purgeAuth();
+            this.resetSessionState();
+        },
+
+        resetSessionState() {
+            this.user = null;
+            this.token = null;
+            this.isAuthenticated = false;
+            renewals.delete(this);
+        },
+
         async logout() {
             try {
-                // Call backend logout if API exists
-                // await auth_controller.logout(); 
-
-                // Clear local state
-                this.user = null;
-                this.token = null;
-                this.isAuthenticated = false;
-
-                // Clear cookies
-                Cookies.remove('l_t');
-                Cookies.remove('l_u'); // Assuming l_u is user info
-                Cookies.remove('login_user_id');
-                Cookies.remove('login_email');
-
-                // Clear axios header
-                delete axios.defaults.headers.common['Authorization'];
-
-                // Stop token manager
-                // tokenManager.stop(); // If stop method exists
-            } catch (err) {
-                console.error('Logout error:', err);
+                await auth_controller.logout();
+            } finally {
+                this.resetSessionState();
             }
         },
 
@@ -210,25 +203,37 @@ export const useAuthStore = defineStore('auth', {
         },
 
         async refreshToken() {
+            if (renewals.has(this)) return renewals.get(this);
+            const operation = this.renewSession();
+            renewals.set(this, operation);
             try {
-                const res = await auth_controller.refreshToken();
-                if (res && res.result) {
-                    this.token = Cookies.get('l_t');
+                return await operation;
+            } finally {
+                if (renewals.get(this) === operation) renewals.delete(this);
+            }
+        },
+
+        async renewSession() {
+            const revision = auth_controller.sessionRevision;
+            try {
+                const result = await auth_controller.refreshToken();
+                if (revision !== auth_controller.sessionRevision) return { success: false };
+                const token = Cookies.get('l_t');
+                if (result?.result && token) {
+                    this.token = token;
+                    this.isAuthenticated = true;
+                    tokenManager.init();
                     return { success: true };
                 }
-
-                // If refresh failed (but didn't throw), we must clear the session
-                this.user = null;
-                this.token = null;
-                this.isAuthenticated = false;
-                return { success: false };
-            } catch (err) {
-                console.error('Refresh token error:', err);
-                this.user = null;
-                this.token = null;
-                this.isAuthenticated = false;
-                return { success: false, message: err.message };
+            } catch (error) {
+                if (revision !== auth_controller.sessionRevision) return { success: false };
+                // A temporary network failure during proactive renewal can be retried.
+                if (error.isAxiosError && (!error.response || error.response.status >= 500)) return { success: false };
             }
+            const active = Boolean(this.user);
+            this.clearSession();
+            if (active) window.dispatchEvent(new Event('rs-session-expired'));
+            return { success: false };
         },
 
         async completeOnboarding(data) {

@@ -7,8 +7,7 @@
 import axios from 'axios';
 import type { SurveyPoint } from '@/lib/surveyCore';
 
-// Base API URL - adjust based on environment
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+import { mainApi as API_BASE } from '@/utils/apiEndpoints';
 
 export interface FetchPointsResponse {
     success: boolean;

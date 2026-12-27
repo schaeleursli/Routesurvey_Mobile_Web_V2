@@ -1,26 +1,29 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
+import { fastApiFetch } from '@/utils/fastApiClient';
 import EngineeringDiffViewer from '@/components/permits/EngineeringDiffViewer.vue';
+
+vi.mock('@/utils/fastApiClient', () => ({ fastApiFetch: vi.fn() }));
 
 const original = { width_m: 5.5, height_m: 5.8, length_m: 44, gross_kg: 200000 };
 const outputs = { transport: { overall: { ...original, width_m: 5.893, length_m: 45.11 } } };
 const response = () => ({ ok: true, json: async () => ({ outputs }) });
 
 function render(source = 'ENGINEERING', request = vi.fn().mockResolvedValue(response())) {
-    vi.stubGlobal('fetch', request);
+    fastApiFetch.mockImplementation(request);
     const currentData = { transport: { overall: { ...original, _meta: { source } } } };
     return mount(EngineeringDiffViewer, { props: { currentData, caseId: 'case-1', calcJobId: 'engjob-123' } });
 }
 
 describe('EngineeringDiffViewer', () => {
-    afterEach(() => vi.unstubAllGlobals());
+    afterEach(() => fastApiFetch.mockReset());
 
     it('loads the selected job and compares both columns', async () => {
         const wrapper = render();
         await wrapper.vm.$nextTick();
         expect(wrapper.find('.loading-state').exists()).toBe(true);
         await flushPromises();
-        expect(fetch).toHaveBeenCalledWith('/api/v1/calc-jobs/engjob-123');
+        expect(fastApiFetch).toHaveBeenCalledWith('/api/v1/calc-jobs/engjob-123');
         expect(wrapper.get('th.col-current').text()).toContain('Current');
         expect(wrapper.get('th.col-latest').text()).toContain('Latest Engineering');
         expect(wrapper.findAll('tbody tr')).toHaveLength(4);

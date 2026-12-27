@@ -65,6 +65,8 @@ async function localRequest(route: Route, origin: string, templates: Map<string,
 
     const path = url.pathname.slice(5);
     const ok = (data: unknown, fields = {}) => route.fulfill({ json: { result: true, data, ...fields } });
+    if (path === 'Security/csrf-token') return route.fulfill({ json: { token: 'local-csrf' } });
+    if (path === 'Users/CheckMfaStatus') return ok({ hasMfa: false });
     if (path === 'Users/LoginMain') return route.fulfill({ json: { result: true, token: 'local-session', uid: 999, email: user.email } });
     if (path === 'Users/CompleteOnboarding') return ok(true);
     if (path.startsWith('Users/GetUserData')) return profile(route, 'Admin');
@@ -98,20 +100,18 @@ async function localRequest(route: Route, origin: string, templates: Map<string,
 export const test = base.extend<{ signedIn: boolean }>({
     signedIn: [false, { option: true }],
     page: async ({ page, baseURL, signedIn }, use) => {
-        if (process.env.E2E_MODE !== 'real') {
-            if (!baseURL) throw new Error('Local app URL required');
-            const { origin, hostname } = new URL(baseURL);
-            if (!['localhost', '127.0.0.1'].includes(hostname)) throw new Error('Mock tests require a local server');
-            const templates = new Map<string, Record<string, unknown>>();
-            await page.context().route('**/*', route => localRequest(route, origin, templates));
-            await page.addInitScript(() => {
-                sessionStorage.setItem('rs.publicMapLookups', 'yes');
-                localStorage.setItem('rs_onboarding_completed', 'true');
-                localStorage.setItem('rs_onboarding_version', '1');
-                localStorage.setItem('disclaimerAcceptedVersion', '2026-01-30-v1');
-            });
-            if (signedIn) await signInFixture(page);
-        }
+        if (!baseURL) throw new Error('Local app URL required');
+        const { origin, hostname } = new URL(baseURL);
+        if (!['localhost', '127.0.0.1'].includes(hostname)) throw new Error('Mock tests require a local server');
+        const templates = new Map<string, Record<string, unknown>>();
+        await page.context().route('**/*', route => localRequest(route, origin, templates));
+        await page.addInitScript(() => {
+            sessionStorage.setItem('rs.publicMapLookups', 'yes');
+            localStorage.setItem('rs_onboarding_completed', 'true');
+            localStorage.setItem('rs_onboarding_version', '1');
+            localStorage.setItem('disclaimerAcceptedVersion', '2026-01-30-v1');
+        });
+        if (signedIn) await signInFixture(page);
         await use(page);
     }
 });

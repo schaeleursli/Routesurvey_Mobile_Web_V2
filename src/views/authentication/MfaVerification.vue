@@ -87,7 +87,7 @@ const errors = reactive({
     backupCode: ''
 })
 
-// Get login credentials from route params or session storage
+// Use the pending sign-in for this tab
 const loginCredentials = reactive({
     email: '',
     password: '',
@@ -95,13 +95,14 @@ const loginCredentials = reactive({
 })
 
 onMounted(() => {
-    // Get stored credentials from session storage
+    // Consume the pending credentials once.
     const credentials = getMfaCredentials()
 
     if (credentials.hasCredentials) {
         loginCredentials.email = credentials.email
         loginCredentials.password = credentials.password
         loginCredentials.userId = credentials.userId
+        clearMfaCredentials()
     } else {
         // If no stored credentials, redirect back to login
         router.push('/login')
@@ -154,6 +155,7 @@ const validateForm = () => {
 }
 
 const handleVerification = async () => {
+    if (isLoading.value) return
     if (!validateForm()) return
 
     isLoading.value = true

@@ -1,3 +1,4 @@
+import { fastApiFetch } from '@/utils/fastApiClient';
 /**
  * Engineering Integration Composable
  * 
@@ -19,7 +20,7 @@ export function useEngineeringIntegration() {
         error.value = null;
 
         try {
-            const response = await fetch(`/api/v1/permit-cases/${caseId}/link-engineering`, {
+            const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}/link-engineering`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ calc_job_id: calcJobId })
@@ -47,7 +48,7 @@ export function useEngineeringIntegration() {
         error.value = null;
 
         try {
-            const response = await fetch(`/api/v1/permit-cases/${caseId}/sync-engineering`, {
+            const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}/sync-engineering`, {
                 method: 'POST'
             });
 
@@ -73,7 +74,7 @@ export function useEngineeringIntegration() {
         error.value = null;
 
         try {
-            const response = await fetch(`/api/v1/permit-cases/${caseId}/engineering-status`);
+            const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}/engineering-status`);
 
             if (!response.ok) {
                 const errorData = await response.json();
@@ -134,7 +135,7 @@ export function useEngineeringIntegration() {
             }
 
             // Fetch latest calc job info
-            const calcJobResponse = await fetch(`/api/v1/calc-jobs/${status.engineering_job_id}`);
+            const calcJobResponse = await fastApiFetch(`/api/v1/calc-jobs/${status.engineering_job_id}`);
             if (!calcJobResponse.ok) {
                 return { hasUpdates: false };
             }
@@ -201,7 +202,7 @@ export function useEngineeringIntegration() {
         error.value = null;
 
         try {
-            const response = await fetch(`/api/v1/permit-cases/${caseId}/unlink-engineering`, {
+            const response = await fastApiFetch(`/api/v1/permit-cases/${caseId}/unlink-engineering`, {
                 method: 'POST'
             });
 
